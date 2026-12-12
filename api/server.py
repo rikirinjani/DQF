@@ -893,8 +893,14 @@ def _query_scoped(req):
         summary = (f"Best option among ranked candidates for {objective} in the evaluated "
                    f"catalogue: {best['name']} (overall {best['overall']}/10).")
     elif status == "no_rankable":
-        summary = (f"No rankable option for {objective}: eligible drugs lack compatible "
-                   f"evidence in the evaluated catalogue.")
+        rules = {r.get("rule") for u in res["eligible_unranked"] for r in u.get("reasons", [])}
+        if rules == {"noncomparable_evidence"}:
+            summary = (f"No ranking for {objective}: the eligible drugs' efficacy figures "
+                       f"come from different trials that cannot be compared head to head. "
+                       f"Each drug is listed in eligible_unranked with the reason.")
+        else:
+            summary = (f"No rankable option for {objective}: eligible drugs lack compatible "
+                       f"evidence in the evaluated catalogue.")
     else:
         summary = (f"No eligible option found for {objective} in the evaluated "
                    f"catalogue/filter.")

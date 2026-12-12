@@ -7,7 +7,8 @@ Covers the D1 (2026-10-17) contract for api/evidence.json `endpoints`:
   - exact field set and order; every record legacy_unsourced, nothing invented
   - Diabetes A1c moved off the nnt_bp_control key; units/direction per endpoint
   - CI strings parsed, missing CI recorded as not_reported
-  - objective-scoped `evidence` (5 PPI rows) and drugs.json untouched (D4)
+  - objective-scoped `evidence`: 5 PPI rows label-sourced, flagged noncomparable (P2-3 B);
+    drugs.json untouched (D4)
   - scoped path ignores `endpoints`; migration builder reproduces the stored section
 Run: python rag-queries/test_typed_evidence.py
 """
@@ -34,10 +35,11 @@ SOURCES = {
 }
 FIELDS = ["endpoint", "value", "unit", "direction", "comparator", "horizon_weeks",
           "population", "dose", "source", "uncertainty", "derived_from", "status"]
-PPI_VALUES = {"omeprazole": 85, "esomeprazole": 90, "pantoprazole": 89,
-              "lansoprazole": 86, "rabeprazole": 84}
+# P2-3 (option B, 2026-12-12): DailyMed §14 label values, flagged noncomparable.
+PPI_VALUES = {"omeprazole": 74.0, "esomeprazole": 93.5, "pantoprazole": 92.6,
+              "lansoprazole": 95.4, "rabeprazole": 84.0}
 PPI_FIELDS = ["value", "unit", "comparator", "horizon_weeks", "population", "dose",
-              "source", "uncertainty"]
+              "source", "uncertainty", "value_kind", "derived_from", "status"]
 CI_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*$")
 
 
@@ -116,7 +118,7 @@ def test_uncertainty_parsed():
     assert ENDPOINTS["lovastatin"]["nnt_mace_5yr"]["uncertainty"] == {"kind": "not_reported"}
 
 
-def test_objective_evidence_untouched():
+def test_objective_evidence_p2_3():
     ev = EVIDENCE["evidence"]
     assert set(ev) == set(PPI_VALUES), sorted(ev)
     for drug_id, value in PPI_VALUES.items():
@@ -124,6 +126,13 @@ def test_objective_evidence_untouched():
         rec = ev[drug_id]["erosive_esophagitis_healing"]
         assert list(rec.keys()) == PPI_FIELDS, (drug_id, list(rec.keys()))
         assert rec["value"] == value, (drug_id, rec["value"])
+        assert rec["status"] == "label_sourced_noncomparable", drug_id
+        assert rec["source"]["kind"] == "fda_label" and rec["source"]["setid"], drug_id
+        assert rec["uncertainty"]["low"] <= value <= rec["uncertainty"]["high"], drug_id
+        assert rec["derived_from"] == "api/drugs.json l4_clinical.ee_healing_8wk_pct", drug_id
+    assert ev["esomeprazole"]["erosive_esophagitis_healing"]["value_kind"] == "dqf_derived_pool"
+    assert ev["esomeprazole"]["erosive_esophagitis_healing"]["comparator"] == "active"
+    assert EVIDENCE["version"] == "1.2.0"
 
 
 def test_drugs_json_a1c_efficacy():

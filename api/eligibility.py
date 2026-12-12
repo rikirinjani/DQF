@@ -151,6 +151,15 @@ def evidence_for(drug_id, objective):
 
 CONTRACT_FIELDS = ("unit", "comparator", "horizon_weeks", "population")
 
+# Evidence statuses that are never ranked, whatever their fields say.
+# legacy_unsourced: P2-0 records with no source. label_sourced_noncomparable: P2-3 PPI
+# label values from trials that cannot be compared head to head (user decision B,
+# 2026-12-12); unranked until efficacy tiers (P2-4 / D3).
+UNRANKABLE_STATUS = {
+    "legacy_unsourced": "unsourced_evidence",
+    "label_sourced_noncomparable": "noncomparable_evidence",
+}
+
 
 def _norm(s):
     return s.strip().lower() if isinstance(s, str) else s
@@ -188,8 +197,8 @@ def contract_ok(ev, contract):
     """
     if not ev:
         return False, "no_compatible_evidence"
-    if ev.get("status") == "legacy_unsourced":
-        return False, "unsourced_evidence"
+    if ev.get("status") in UNRANKABLE_STATUS:
+        return False, UNRANKABLE_STATUS[ev["status"]]
     for field in CONTRACT_FIELDS:
         if ev.get(field) is None:
             return False, "incomplete_evidence"

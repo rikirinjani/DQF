@@ -12,6 +12,7 @@ Covers the Astra review's required assertions:
 Run: python rag-queries/test_indication_gate.py
 """
 import asyncio
+import contextlib
 import copy
 import sys
 from pathlib import Path
@@ -34,6 +35,21 @@ def _req(**kw):
                 pregnancy_status="not_pregnant", lactation="no", hepatic_function="normal")
     base.update(kw)
     return QueryRequest(**base)
+
+
+@contextlib.contextmanager
+def _comparable():
+    """Live PPI evidence is label_sourced_noncomparable (P2-3, option B), so nothing ranks.
+    Ranking mechanics are tested on a copy with that flag cleared."""
+    orig = eligibility.EVIDENCE
+    ev = copy.deepcopy(orig)
+    for recs in ev["evidence"].values():
+        recs[OBJECTIVE].pop("status", None)
+    eligibility.EVIDENCE = ev
+    try:
+        yield
+    finally:
+        eligibility.EVIDENCE = orig
 
 
 def _patient(**kw):
@@ -121,6 +137,7 @@ def _assess_omeprazole_with(**overrides):
     """assess() omeprazole alone with its evidence record patched."""
     orig = eligibility.EVIDENCE
     ev = copy.deepcopy(orig)
+    ev["evidence"]["omeprazole"][OBJECTIVE].pop("status", None)
     ev["evidence"]["omeprazole"][OBJECTIVE].update(overrides)
     eligibility.EVIDENCE = ev
     try:
@@ -162,14 +179,18 @@ def test_contract_normalised_match():
 def test_contract_missing_field_fails_closed():
     contract = dict(eligibility.objective_contract(OBJECTIVE))
     del contract["populations"]
-    ev = eligibility.evidence_for("omeprazole", OBJECTIVE)
+    ev = dict(eligibility.evidence_for("omeprazole", OBJECTIVE))
+    ev.pop("status", None)
     assert eligibility.contract_ok(ev, contract) == (False, "contract_incomplete:population")
 
 
-def test_ppi_evidence_meets_contract():
+def test_ppi_evidence_noncomparable_but_fields_meet_contract():
     contract = eligibility.objective_contract(OBJECTIVE)
     for pid in PPIS:
-        ok, why = eligibility.contract_ok(eligibility.evidence_for(pid, OBJECTIVE), contract)
+        ev = eligibility.evidence_for(pid, OBJECTIVE)
+        assert eligibility.contract_ok(ev, contract) == (False, "noncomparable_evidence"), pid
+        cleared = {k: v for k, v in ev.items() if k != "status"}
+        ok, why = eligibility.contract_ok(cleared, contract)
         assert ok, (pid, why)
 
 
@@ -200,8 +221,22 @@ def test_no_neutral_imputation():
 
 
 # --- server scoped path -----------------------------------------------------
-def test_scoped_three_states():
+def test_scoped_noncomparable_unranked():
+    # P2-3 option B: label-sourced PPI values are not comparable across trials -> no ranking
     res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
+    assert res["mode"] == "objective_scoped"
+    assert res["status"] == "no_rankable"
+    assert res["eligible_ranked"] == []
+    assert {u["id"] for u in res["eligible_unranked"]} == set(PPIS)
+    assert all([r["rule"] for r in u["reasons"]] == ["noncomparable_evidence"]
+               for u in res["eligible_unranked"])
+    assert len(res["excluded"]) == 90
+    assert "cannot be compared" in res["summary"], res["summary"]
+
+
+def test_scoped_three_states():
+    with _comparable():
+        res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
     assert res["mode"] == "objective_scoped"
     assert res["status"] == "ok"
     assert len(res["eligible_ranked"]) == 5
@@ -211,9 +246,11 @@ def test_scoped_three_states():
 
 
 def test_scoped_ranking_uses_evidence_transform():
-    res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
+    with _comparable():
+        res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
     ranked = res["eligible_ranked"]
-    # esomeprazole (90%) must out-score rabeprazole (84%) on efficacy
+    assert len(ranked) == 5
+    # esomeprazole (93.5%) must out-score rabeprazole (84%) on efficacy
     eff = {r["id"]: r["scores"]["efficacy"] for r in ranked}
     assert eff["esomeprazole"] > eff["rabeprazole"], eff
     # overall sorted descending
@@ -222,7 +259,9 @@ def test_scoped_ranking_uses_evidence_transform():
 
 
 def test_scoped_combo_suggestions_disabled():
-    res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
+    with _comparable():
+        res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
+    assert len(res["eligible_ranked"]) == 5
     assert all(r["combo_suggestions"] == [] for r in res["eligible_ranked"])
 
 
@@ -236,6 +275,9 @@ def test_scoped_class_filter_reported():
     res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE, drug_class="PPI")))
     assert res["filter_effects"]["class_filter"] == ["PPI"]
     assert res["filter_effects"]["removed"] == 90
+    assert len(res["eligible_unranked"]) == 5
+    with _comparable():
+        res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE, drug_class="PPI")))
     assert len(res["eligible_ranked"]) == 5
 
 

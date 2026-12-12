@@ -28,7 +28,7 @@ DRUGS = ROOT / "api" / "drugs.json"
 EVIDENCE = ROOT / "api" / "evidence.json"
 PROPOSAL = Path(__file__).resolve().parent / "p2-0-typed-evidence-proposal.json"
 BACKUP_DIR = ROOT / "rag-queries" / "l3_output" / "_backups"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # class -> (source key, typed endpoint key, expected count)
 SOURCES = {

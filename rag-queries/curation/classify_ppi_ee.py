@@ -134,8 +134,15 @@ RANKING_DECISION = {
         "C_keep_current_values": "Record sources/PMIDs as evidence only; leave ranking on the current "
                                  "values until tiers.",
     },
-    "decision": None,
+    "decision": {"option": "B_apply_unranked", "user_words": "B: apply, unranked",
+                 "date": "2026-12-12",
+                 "status_applied": "label_sourced_noncomparable",
+                 "contract_ok_reason": "noncomparable_evidence"},
 }
+
+# PMIDs whose abstract reproduces the label trial behind the value (fingerprint_match).
+# "related" trials did not produce the value and stay in rag_check only.
+TRIAL_PMIDS = {"pantoprazole": ["11095320"], "esomeprazole": ["16642422"]}
 
 
 def pct(cell):
@@ -225,20 +232,22 @@ def main(raw_path, out_path):
             "value": got["value"], "unit": "percent", "comparator": spec["comparator"],
             "horizon_weeks": 8, "population": "erosive esophagitis", "dose": spec["dose"],
             "source": {"kind": "fda_label", "system": "DailyMed SPL", "setid": spec["setid"],
-                       "label_title": lab["title"][-90:].strip(), "effective": lab["effective"],
-                       "section": got["quote"]["section"]},
+                       "label": lab["query"], "effective": lab["effective"],
+                       "section": got["quote"]["section"],
+                       "trial_pmids": TRIAL_PMIDS.get(drug_id, []),
+                       **({"trial_pmids_note": "label Study 3 only; Studies 2 and 4 not "
+                           "found in the RAG"} if drug_id == "esomeprazole" else {})},
             "uncertainty": {"kind": ("wilson_95_derived_approx_lifetable" if "studies" in got
                                      else "wilson_95_derived"), "low": got["ci95"][0],
                             "high": got["ci95"][1], "n": got["n"]},
+            "value_kind": "dqf_derived_pool" if "studies" in got else "label_table",
             "derived_from": old[drug_id]["erosive_esophagitis_healing"]["source"],
-            "status": "label_sourced",
+            "status": RANKING_DECISION["decision"]["status_applied"],
         }
         props[drug_id] = {"current_value": old[drug_id]["erosive_esophagitis_healing"]["value"],
                           "proposed": rec, "deciding_quote": got["quote"],
                           **({"placebo_week8": got["placebo_value"]} if "placebo_value" in got else {}),
                           **({"pool": got["studies"], "method": got["method"]} if "studies" in got else {})}
-        if "studies" in got:
-            props[drug_id]["value_kind"] = "dqf_derived_pool"
         props[drug_id]["rag_check"] = RAG_CHECK[drug_id]
         if drug_id in ALT:
             a = simple(lab, ALT[drug_id])

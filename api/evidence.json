@@ -1,64 +1,149 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
-        "value": 85,
+        "value": 74.0,
         "unit": "percent",
         "comparator": "placebo",
         "horizon_weeks": 8,
         "population": "erosive esophagitis",
-        "dose": "standard once-daily",
-        "source": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-        "uncertainty": null
+        "dose": "20 mg once daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "b6761f84-53ac-4745-a8c8-1e5427d7e179",
+          "label": "Prilosec",
+          "effective": "20240319",
+          "section": "14.5 EE due to Acid-Mediated GERD",
+          "trial_pmids": []
+        },
+        "uncertainty": {
+          "kind": "wilson_95_derived",
+          "low": 63.7,
+          "high": 82.2,
+          "n": 83
+        },
+        "value_kind": "label_table",
+        "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+        "status": "label_sourced_noncomparable"
       }
     },
     "esomeprazole": {
       "erosive_esophagitis_healing": {
-        "value": 90,
+        "value": 93.5,
         "unit": "percent",
-        "comparator": "placebo",
+        "comparator": "active",
         "horizon_weeks": 8,
         "population": "erosive esophagitis",
-        "dose": "standard once-daily",
-        "source": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-        "uncertainty": null
+        "dose": "40 mg once daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "f4853677-1622-4037-688b-fdf533a11d96",
+          "label": "Nexium",
+          "effective": "20251219",
+          "section": "14 CLINICAL STUDIES",
+          "trial_pmids": [
+            "16642422"
+          ],
+          "trial_pmids_note": "label Study 3 only; Studies 2 and 4 not found in the RAG"
+        },
+        "uncertainty": {
+          "kind": "wilson_95_derived_approx_lifetable",
+          "low": 92.5,
+          "high": 94.4,
+          "n": 2446
+        },
+        "value_kind": "dqf_derived_pool",
+        "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+        "status": "label_sourced_noncomparable"
       }
     },
     "pantoprazole": {
       "erosive_esophagitis_healing": {
-        "value": 89,
+        "value": 92.6,
         "unit": "percent",
         "comparator": "placebo",
         "horizon_weeks": 8,
         "population": "erosive esophagitis",
-        "dose": "standard once-daily",
-        "source": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-        "uncertainty": null
+        "dose": "40 mg once daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "08098cb2-c048-4640-f387-6beec4a38936",
+          "label": "Protonix",
+          "effective": "20260518",
+          "section": "14 CLINICAL STUDIES",
+          "trial_pmids": [
+            "11095320"
+          ]
+        },
+        "uncertainty": {
+          "kind": "wilson_95_derived",
+          "low": 87.5,
+          "high": 95.7,
+          "n": 162
+        },
+        "value_kind": "label_table",
+        "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+        "status": "label_sourced_noncomparable"
       }
     },
     "lansoprazole": {
       "erosive_esophagitis_healing": {
-        "value": 86,
+        "value": 95.4,
         "unit": "percent",
         "comparator": "placebo",
         "horizon_weeks": 8,
         "population": "erosive esophagitis",
-        "dose": "standard once-daily",
-        "source": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-        "uncertainty": null
+        "dose": "30 mg once daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "71ba78cb-7e46-43eb-9425-fa130f537f84",
+          "label": "Prevacid",
+          "effective": "20250708",
+          "section": "14 CLINICAL STUDIES",
+          "trial_pmids": []
+        },
+        "uncertainty": {
+          "kind": "wilson_95_derived",
+          "low": 87.3,
+          "high": 98.4,
+          "n": 65
+        },
+        "value_kind": "label_table",
+        "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+        "status": "label_sourced_noncomparable"
       }
     },
     "rabeprazole": {
       "erosive_esophagitis_healing": {
-        "value": 84,
+        "value": 84.0,
         "unit": "percent",
         "comparator": "placebo",
         "horizon_weeks": 8,
         "population": "erosive esophagitis",
-        "dose": "standard once-daily",
-        "source": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-        "uncertainty": null
+        "dose": "20 mg once daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "1eb38279-0237-4967-be7a-c53a826c1138",
+          "label": "Aciphex",
+          "effective": "20260127",
+          "section": "14 CLINICAL STUDIES",
+          "trial_pmids": []
+        },
+        "uncertainty": {
+          "kind": "wilson_95_derived",
+          "low": 65.3,
+          "high": 93.6,
+          "n": 25
+        },
+        "value_kind": "label_table",
+        "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+        "status": "label_sourced_noncomparable"
       }
     }
   },

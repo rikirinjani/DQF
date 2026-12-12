@@ -17,7 +17,13 @@
    "B_apply_unranked": "Apply the sourcing (source, uncertainty, PMIDs) but flag the records so contract_ok returns them unranked (e.g. status 'label_sourced_noncomparable'); all 5 PPIs become eligible_unranked until tiers (P2-4/D3).",
    "C_keep_current_values": "Record sources/PMIDs as evidence only; leave ranking on the current values until tiers."
   },
-  "decision": null
+  "decision": {
+   "option": "B_apply_unranked",
+   "user_words": "B: apply, unranked",
+   "date": "2026-12-12",
+   "status_applied": "label_sourced_noncomparable",
+   "contract_ok_reason": "noncomparable_evidence"
+  }
  },
  "apply_scope": "api/evidence.json evidence section only; api/drugs.json untouched",
  "drugs": {
@@ -34,9 +40,10 @@
      "kind": "fda_label",
      "system": "DailyMed SPL",
      "setid": "b6761f84-53ac-4745-a8c8-1e5427d7e179",
-     "label_title": "EC® (omeprazole magnesium) for delayed-release oral suspension Initial U.S. Approval: 1989",
+     "label": "Prilosec",
      "effective": "20240319",
-     "section": "14.5 EE due to Acid-Mediated GERD"
+     "section": "14.5 EE due to Acid-Mediated GERD",
+     "trial_pmids": []
     },
     "uncertainty": {
      "kind": "wilson_95_derived",
@@ -44,8 +51,9 @@
      "high": 82.2,
      "n": 83
     },
+    "value_kind": "label_table",
     "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-    "status": "label_sourced"
+    "status": "label_sourced_noncomparable"
    },
    "deciding_quote": {
     "section": "14.5 EE due to Acid-Mediated GERD",
@@ -88,9 +96,12 @@
      "kind": "fda_label",
      "system": "DailyMed SPL",
      "setid": "08098cb2-c048-4640-f387-6beec4a38936",
-     "label_title": "TONIX (pantoprazole sodium) for delayed-release oral suspensionInitial U.S. approval: 2000",
+     "label": "Protonix",
      "effective": "20260518",
-     "section": "14 CLINICAL STUDIES"
+     "section": "14 CLINICAL STUDIES",
+     "trial_pmids": [
+      "11095320"
+     ]
     },
     "uncertainty": {
      "kind": "wilson_95_derived",
@@ -98,8 +109,9 @@
      "high": 95.7,
      "n": 162
     },
+    "value_kind": "label_table",
     "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-    "status": "label_sourced"
+    "status": "label_sourced_noncomparable"
    },
    "deciding_quote": {
     "section": "14 CLINICAL STUDIES",
@@ -151,9 +163,10 @@
      "kind": "fda_label",
      "system": "DailyMed SPL",
      "setid": "71ba78cb-7e46-43eb-9425-fa130f537f84",
-     "label_title": "B (lansoprazole) delayed-release orally disintegrating tablets Initial U.S. Approval: 1995",
+     "label": "Prevacid",
      "effective": "20250708",
-     "section": "14 CLINICAL STUDIES"
+     "section": "14 CLINICAL STUDIES",
+     "trial_pmids": []
     },
     "uncertainty": {
      "kind": "wilson_95_derived",
@@ -161,8 +174,9 @@
      "high": 98.4,
      "n": 65
     },
+    "value_kind": "label_table",
     "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-    "status": "label_sourced"
+    "status": "label_sourced_noncomparable"
    },
    "deciding_quote": {
     "section": "14 CLINICAL STUDIES",
@@ -215,9 +229,10 @@
      "kind": "fda_label",
      "system": "DailyMed SPL",
      "setid": "1eb38279-0237-4967-be7a-c53a826c1138",
-     "label_title": "EX® (rabeprazole sodium) delayed-release tablets, for oral use Initial U.S. Approval: 1999",
+     "label": "Aciphex",
      "effective": "20260127",
-     "section": "14 CLINICAL STUDIES"
+     "section": "14 CLINICAL STUDIES",
+     "trial_pmids": []
     },
     "uncertainty": {
      "kind": "wilson_95_derived",
@@ -225,8 +240,9 @@
      "high": 93.6,
      "n": 25
     },
+    "value_kind": "label_table",
     "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-    "status": "label_sourced"
+    "status": "label_sourced_noncomparable"
    },
    "deciding_quote": {
     "section": "14 CLINICAL STUDIES",
@@ -285,9 +301,13 @@
      "kind": "fda_label",
      "system": "DailyMed SPL",
      "setid": "f4853677-1622-4037-688b-fdf533a11d96",
-     "label_title": "ole magnesium) for delayed-release oral suspensionInitial U.S. Approval: 1989 (omeprazole)",
+     "label": "Nexium",
      "effective": "20251219",
-     "section": "14 CLINICAL STUDIES"
+     "section": "14 CLINICAL STUDIES",
+     "trial_pmids": [
+      "16642422"
+     ],
+     "trial_pmids_note": "label Study 3 only; Studies 2 and 4 not found in the RAG"
     },
     "uncertainty": {
      "kind": "wilson_95_derived_approx_lifetable",
@@ -295,8 +315,9 @@
      "high": 94.4,
      "n": 2446
     },
+    "value_kind": "dqf_derived_pool",
     "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
-    "status": "label_sourced"
+    "status": "label_sourced_noncomparable"
    },
    "deciding_quote": {
     "section": "14 CLINICAL STUDIES",
@@ -326,7 +347,6 @@
     }
    ],
    "method": "arm-n-weighted mean of 3 studies (life-table Week 8)",
-   "value_kind": "dqf_derived_pool",
    "rag_check": {
     "label_trial": "fingerprint_match (Study 3 only)",
     "found": [
