@@ -1,0 +1,350 @@
+{
+ "id": "P2-3-PPI-EE-SOURCING",
+ "status": "PROPOSED",
+ "kernel": "rikirinjani/dqf-ppi-ee-sourcing-cpu v1",
+ "rule": "(one per drug, applied in order):\n  1. the drug's own reference-listed (brand) label, newest effective date;\n  2. adult EE healing trial at the standard labelled healing dose, Week 8 row;\n  3. placebo-controlled trial if the label has one, else active-controlled.\nEvery value keeps its deciding quote (table caption + header + Week 8 row, verbatim)\nand is re-read from the raw table here, so a typo in SPEC fails loudly.\nuncertainty = Wilson 95% interval from the reported % and arm n (derived: labels give\nno CI); for esomeprazole the arm-n-weighted pool of the 3 studies at 40 mg.",
+ "rag_check_method": "public /api/ask (personas plain, top 3) x5 + /api/paper per PMID, 2026-12-12; raw: ppi_ee_rag_check_raw.json",
+ "caveats": [
+  "NOT FOR CROSS-DRUG RANKING AS-IS: the five values come from different trials (placebo- vs active-controlled, per-protocol vs life-table, Hetzel-Dent vs LA grading, n=25 to n=2446). Differences between drugs mostly reflect trial design, not the drug.",
+  "Esomeprazole 93.5 is a DQF-derived pool of three active-controlled studies (comparator active), not a single label number.",
+  "uncertainty is a Wilson 95% interval computed by DQF (labels give no CI); for esomeprazole it is applied to life-table rates and is approximate.",
+  "The RAG check confirmed the label trial for pantoprazole and esomeprazole (Study 3) only; for omeprazole, lansoprazole and rabeprazole it found related trials, which point the other way from the label values (omeprazole higher, lansoprazole lower, rabeprazole higher)."
+ ],
+ "ranking_decision": {
+  "why": "Each proposed record has status label_sourced and passes the P2-2 contract (percent / placebo-or-active / 8 / erosive esophagitis), so applying it as-is WOULD rank the PPIs on these values.",
+  "options": {
+   "A_apply_and_rank": "Apply; scoped ranking uses the label values (expected shift: lansoprazole up, omeprazole down). Needs a pre-apply Kaggle run with updated snapshot.",
+   "B_apply_unranked": "Apply the sourcing (source, uncertainty, PMIDs) but flag the records so contract_ok returns them unranked (e.g. status 'label_sourced_noncomparable'); all 5 PPIs become eligible_unranked until tiers (P2-4/D3).",
+   "C_keep_current_values": "Record sources/PMIDs as evidence only; leave ranking on the current values until tiers."
+  },
+  "decision": null
+ },
+ "apply_scope": "api/evidence.json evidence section only; api/drugs.json untouched",
+ "drugs": {
+  "omeprazole": {
+   "current_value": 85,
+   "proposed": {
+    "value": 74.0,
+    "unit": "percent",
+    "comparator": "placebo",
+    "horizon_weeks": 8,
+    "population": "erosive esophagitis",
+    "dose": "20 mg once daily",
+    "source": {
+     "kind": "fda_label",
+     "system": "DailyMed SPL",
+     "setid": "b6761f84-53ac-4745-a8c8-1e5427d7e179",
+     "label_title": "EC® (omeprazole magnesium) for delayed-release oral suspension Initial U.S. Approval: 1989",
+     "effective": "20240319",
+     "section": "14.5 EE due to Acid-Mediated GERD"
+    },
+    "uncertainty": {
+     "kind": "wilson_95_derived",
+     "low": 63.7,
+     "high": 82.2,
+     "n": 83
+    },
+    "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+    "status": "label_sourced"
+   },
+   "deciding_quote": {
+    "section": "14.5 EE due to Acid-Mediated GERD",
+    "caption": "",
+    "header": "20 mg omeprazole magnesium delayed-release capsules (n = 83) / 40 mg omeprazole magnesium delayed-release capsules (n = 87) / Placebo (n = 43) | Week 4 / 39(p < 0.01) omeprazole magnesium delayed-release capsules versus placebo. / 45 / 7",
+    "week8_row": "Week 8 | 74 | 75 | 14"
+   },
+   "placebo_week8": 14.0,
+   "rag_check": {
+    "label_trial": "no_match_in_rag",
+    "found": [
+     {
+      "pmid": "16642422",
+      "fit": "related",
+      "study": "RCT, esomeprazole 40 mg vs omeprazole 20 mg, n=1148",
+      "omeprazole_20mg_week8": 89.8,
+      "note": "life-table estimate, 95% CI 87.2-92.4; this is Nexium label Study 3"
+     },
+     {
+      "pmid": "8792693",
+      "fit": "related",
+      "study": "RCT, lansoprazole 30/15 mg vs omeprazole 20 mg vs placebo, n=1284",
+      "omeprazole_20mg_week8": 90.7,
+      "note": "omeprazole arm n=431; placebo 40.0%"
+     }
+    ],
+    "finding": "Same 20 mg dose reaches ~90% in larger active-controlled trials; the label's own placebo-controlled trial (n=83, per protocol, grade >=2) gives 74. The gap is trial population/analysis, not dose."
+   }
+  },
+  "pantoprazole": {
+   "current_value": 89,
+   "proposed": {
+    "value": 92.6,
+    "unit": "percent",
+    "comparator": "placebo",
+    "horizon_weeks": 8,
+    "population": "erosive esophagitis",
+    "dose": "40 mg once daily",
+    "source": {
+     "kind": "fda_label",
+     "system": "DailyMed SPL",
+     "setid": "08098cb2-c048-4640-f387-6beec4a38936",
+     "label_title": "TONIX (pantoprazole sodium) for delayed-release oral suspensionInitial U.S. approval: 2000",
+     "effective": "20260518",
+     "section": "14 CLINICAL STUDIES"
+    },
+    "uncertainty": {
+     "kind": "wilson_95_derived",
+     "low": 87.5,
+     "high": 95.7,
+     "n": 162
+    },
+    "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+    "status": "label_sourced"
+   },
+   "deciding_quote": {
+    "section": "14 CLINICAL STUDIES",
+    "caption": "Table 8: Erosive Esophagitis Healing Rates (Per Protocol)",
+    "header": "PROTONIX / Placebo | Week / 10 mg daily (n = 153) / 20 mg daily (n = 158) / 40 mg daily (n = 162) / (n = 68)",
+    "week8_row": "8 | 66.0% | 83.5% | 92.6% | 39.7%"
+   },
+   "placebo_week8": 39.7,
+   "rag_check": {
+    "label_trial": "fingerprint_match",
+    "found": [
+     {
+      "pmid": "11095320",
+      "fit": "fingerprint_match",
+      "study": "RCT, pantoprazole 10/20/40 mg vs placebo, n=603, Hetzel-Dent grade >=2",
+      "pantoprazole_40mg_week8": 88,
+      "placebo_week8": 33,
+      "note": "abstract: cumulative 8-wk healing (all randomised); label Table 8 is per protocol (n=541): 92.6 vs 39.7"
+     }
+    ],
+    "finding": "Same trial; 88 (abstract) vs 92.6 (label per protocol) is an analysis-population difference. The current DQF value 89 is close to the abstract figure."
+   },
+   "alternative": {
+    "value": 82.9,
+    "n": 70,
+    "ci95": [
+     72.4,
+     89.9
+    ],
+    "comparator": "active (nizatidine 150 mg bid)",
+    "quote": {
+     "section": "14 CLINICAL STUDIES",
+     "caption": "Table 9: Erosive Esophagitis Healing Rates (Per Protocol)",
+     "header": "PROTONIX / Nizatidine | Week / 20 mg daily (n = 72) / 40 mg daily (n = 70) / 150 mg twice daily (n = 70)",
+     "week8_row": "8 | 79.2% | 82.9% | 41.4%"
+    }
+   }
+  },
+  "lansoprazole": {
+   "current_value": 86,
+   "proposed": {
+    "value": 95.4,
+    "unit": "percent",
+    "comparator": "placebo",
+    "horizon_weeks": 8,
+    "population": "erosive esophagitis",
+    "dose": "30 mg once daily",
+    "source": {
+     "kind": "fda_label",
+     "system": "DailyMed SPL",
+     "setid": "71ba78cb-7e46-43eb-9425-fa130f537f84",
+     "label_title": "B (lansoprazole) delayed-release orally disintegrating tablets Initial U.S. Approval: 1995",
+     "effective": "20250708",
+     "section": "14 CLINICAL STUDIES"
+    },
+    "uncertainty": {
+     "kind": "wilson_95_derived",
+     "low": 87.3,
+     "high": 98.4,
+     "n": 65
+    },
+    "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+    "status": "label_sourced"
+   },
+   "deciding_quote": {
+    "section": "14 CLINICAL STUDIES",
+    "caption": "Table 18. Erosive Esophagitis Healing Rates",
+    "header": "Week / PREVACID / Placebo (N=63) | 15 mg daily (N=69) / 30 mg daily (N=65) / 60 mg daily (N=72)",
+    "week8_row": "8 | 90.9% | 95.4% | 94.4% | 52.5%"
+   },
+   "placebo_week8": 52.5,
+   "rag_check": {
+    "label_trial": "no_match_in_rag",
+    "found": [
+     {
+      "pmid": "8792693",
+      "fit": "related",
+      "study": "RCT, lansoprazole 30/15 mg vs omeprazole 20 mg vs placebo, n=1284",
+      "lansoprazole_30mg_week8": 90.0,
+      "placebo_week8": 40.0,
+      "note": "lansoprazole 30 mg arm n=422"
+     }
+    ],
+    "not_found": "label Table 18 trial (15/30/60 mg vs placebo, N=63-72 per arm) and Table 19 (vs ranitidine, N=115/127)",
+    "finding": "A trial ~6x larger gives 90.0 for 30 mg, below the label's 95.4 (n=65)."
+   },
+   "alternative": {
+    "value": 92.1,
+    "n": 115,
+    "ci95": [
+     85.7,
+     95.8
+    ],
+    "comparator": "active (ranitidine 150 mg bid)",
+    "quote": {
+     "section": "14 CLINICAL STUDIES",
+     "caption": "Table 19. Erosive Esophagitis Healing Rates",
+     "header": "Week / PREVACID 30 mg daily (N=115) / Ranitidine 150 mg twice daily (N=127) | 2 / 66.7%(p≤0.001) vs ranitidine. / 38.7%",
+     "week8_row": "8 | 92.1% | 69.9%"
+    }
+   }
+  },
+  "rabeprazole": {
+   "current_value": 84,
+   "proposed": {
+    "value": 84.0,
+    "unit": "percent",
+    "comparator": "placebo",
+    "horizon_weeks": 8,
+    "population": "erosive esophagitis",
+    "dose": "20 mg once daily",
+    "source": {
+     "kind": "fda_label",
+     "system": "DailyMed SPL",
+     "setid": "1eb38279-0237-4967-be7a-c53a826c1138",
+     "label_title": "EX® (rabeprazole sodium) delayed-release tablets, for oral use Initial U.S. Approval: 1999",
+     "effective": "20260127",
+     "section": "14 CLINICAL STUDIES"
+    },
+    "uncertainty": {
+     "kind": "wilson_95_derived",
+     "low": 65.3,
+     "high": 93.6,
+     "n": 25
+    },
+    "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+    "status": "label_sourced"
+   },
+   "deciding_quote": {
+    "section": "14 CLINICAL STUDIES",
+    "caption": "Table 7: Healing of Erosive or Ulcerative Gastroesophageal Reflux Disease (GERD) Percentage of Patients Healed",
+    "header": "ACIPHEX delayed-release tablets | Week / 10 mg once dailyN=27 / 20 mg once dailyN=25 / 40 mg once dailyN=26 / PlaceboN=25",
+    "week8_row": "8 | 93% | 84% | 85% | 12%"
+   },
+   "placebo_week8": 12.0,
+   "rag_check": {
+    "label_trial": "no_match_in_rag",
+    "found": [
+     {
+      "pmid": "9892879",
+      "fit": "related",
+      "study": "RCT, rabeprazole 20 mg vs omeprazole 20 mg, n=100/102 (Europe)",
+      "week8": "92%-94%",
+      "note": "abstract does not say which arm is 92 and which 94"
+     },
+     {
+      "pmid": "11199361",
+      "fit": "related",
+      "study": "RCT, rabeprazole 20 mg qd / 10 mg bid vs omeprazole 20 mg, n=310",
+      "week8": null,
+      "note": "abstract states equivalence, gives no rates"
+     }
+    ],
+    "not_found": "label Table 7 (10/20/40 mg vs placebo, N=25-27 per arm) and Table 8 (vs ranitidine, N=167/169)",
+    "finding": "Related active-controlled trial reports ~92-94% at 8 weeks for 20 mg, above the label's 84 (n=25)."
+   },
+   "alternative": {
+    "value": 87.0,
+    "n": 167,
+    "ci95": [
+     81.1,
+     91.3
+    ],
+    "comparator": "active (ranitidine 150 mg qid)",
+    "quote": {
+     "section": "14 CLINICAL STUDIES",
+     "caption": "Table 8: Healing of Erosive or Ulcerative Gastroesophageal Reflux Disease (GERD) Percentage of Patients Healed",
+     "header": "Week / 20 mg ACIPHEX delayed-release tablets once dailyN=167 / Ranitidine 150 mg four times dailyN=169 | 4 / 59%(p<0.001 versus ranitidine) / 36%",
+     "week8_row": "8 | 87% | 66%"
+    }
+   }
+  },
+  "esomeprazole": {
+   "current_value": 90,
+   "proposed": {
+    "value": 93.5,
+    "unit": "percent",
+    "comparator": "active",
+    "horizon_weeks": 8,
+    "population": "erosive esophagitis",
+    "dose": "40 mg once daily",
+    "source": {
+     "kind": "fda_label",
+     "system": "DailyMed SPL",
+     "setid": "f4853677-1622-4037-688b-fdf533a11d96",
+     "label_title": "ole magnesium) for delayed-release oral suspensionInitial U.S. Approval: 1989 (omeprazole)",
+     "effective": "20251219",
+     "section": "14 CLINICAL STUDIES"
+    },
+    "uncertainty": {
+     "kind": "wilson_95_derived_approx_lifetable",
+     "low": 92.5,
+     "high": 94.4,
+     "n": 2446
+    },
+    "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
+    "status": "label_sourced"
+   },
+   "deciding_quote": {
+    "section": "14 CLINICAL STUDIES",
+    "caption": "Table 11: EE Healing Rate (Life-Table Analysis) in Adults with EE Treated with NEXIUM Delayed-Release Capsules or Omeprazole Delayed-Release Capsules Once Daily in Four Clinical Studies",
+    "header": "Study / No. of Patients / Treatment Group / EE Healing Rates / Significance Level log-rank test vs. omeprazole 20 mg. | Week 4 / Week 8",
+    "arm_rows": [
+     "2 | 654 | NEXIUM 40 mg | 75.9% | 94.1% | p < 0.001",
+     "3 | 576 | NEXIUM 40 mg | 71.5% | 92.2% | N.S.",
+     "4 | 1216 | NEXIUM 40 mg | 81.7% | 93.7% | p < 0.001"
+    ]
+   },
+   "pool": [
+    {
+     "n": 654,
+     "week8": 94.1,
+     "row": "2 | 654 | NEXIUM 40 mg | 75.9% | 94.1% | p < 0.001"
+    },
+    {
+     "n": 576,
+     "week8": 92.2,
+     "row": "3 | 576 | NEXIUM 40 mg | 71.5% | 92.2% | N.S."
+    },
+    {
+     "n": 1216,
+     "week8": 93.7,
+     "row": "4 | 1216 | NEXIUM 40 mg | 81.7% | 93.7% | p < 0.001"
+    }
+   ],
+   "method": "arm-n-weighted mean of 3 studies (life-table Week 8)",
+   "value_kind": "dqf_derived_pool",
+   "rag_check": {
+    "label_trial": "fingerprint_match (Study 3 only)",
+    "found": [
+     {
+      "pmid": "16642422",
+      "fit": "fingerprint_match",
+      "study": "RCT, esomeprazole 40 mg vs omeprazole 20 mg, n=1148 (576+572)",
+      "esomeprazole_40mg_week8": 92.2,
+      "ci95": [
+       89.9,
+       94.5
+      ],
+      "note": "label Study 3 row: 576 / 92.2% vs 572 / 89.8%"
+     }
+    ],
+    "not_found": "label Studies 2 (n=654/656/650) and 4 (n=1216/1209)",
+    "finding": "Study 3 reproduced exactly, with a reported CI. The proposed 93.5 is DQF's own n-weighted pool of Studies 2-4, not a label number."
+   }
+  }
+ }
+}
