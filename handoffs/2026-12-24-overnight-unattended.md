@@ -229,7 +229,7 @@ broken input with the same 5.0.
 
 1. **Approve or reject the three A1c records** (§2).
 2. ~~Apply classifier fix 1, not fix 2~~ — **DONE 2026-12-24**, on the user's word.
-   Applied to the working tree, not committed. `classify_a1c.py` +8/−0 (the diff
+   Applied, then committed as `77aca33` (not pushed). `classify_a1c.py` +8/−0 (the diff
    as staged, unaltered) and the re-run regenerated the tracked
    `a1c-proposal.json` (+87/−3). Ertugliflozin moved `gaps` → `proposed`; HEAD
    and the new file are identical in every other bucket, every other drug.
