@@ -1,0 +1,108 @@
+{
+  "generated": "2026-12-23",
+  "purpose": "P2-4 precondition: source the placebo healing rate for erosive_esophagitis_healing so the anchor floor can satisfy methodology/scoring-anchors.md",
+  "method": "Re-read the section-14 tables and prose already harvested in rag-queries/curation/ppi_ee_raw.json (DailyMed SPL, fetched 2026-10-17). NO new network fetch. Every stored drug value was re-traced to its own cell in the same table as the placebo cell, and every entry_quote is copied from the section text.",
+  "placebo_arms": [
+    {
+      "drug": "omeprazole",
+      "label": "Prilosec",
+      "setid": "b6761f84-53ac-4745-a8c8-1e5427d7e179",
+      "effective": "20240319",
+      "section": "14.5 EE due to Acid-Mediated GERD",
+      "table": "(untitled)",
+      "dose": "20 mg",
+      "drug_n": 83,
+      "drug_wk8_pct": 74.0,
+      "placebo_n": 43,
+      "placebo_wk8_pct": 14.0,
+      "entry_quote": "endoscopically diagnosed EE of grade 2 or above",
+      "grading_scale": "not named on the label",
+      "analysis": "per protocol"
+    },
+    {
+      "drug": "pantoprazole",
+      "label": "Protonix",
+      "setid": "08098cb2-c048-4640-f387-6beec4a38936",
+      "effective": "20260518",
+      "section": "14.1 EE Associated with GERD",
+      "table": "Table 8",
+      "dose": "40 mg",
+      "drug_n": 162,
+      "drug_wk8_pct": 92.6,
+      "placebo_n": 68,
+      "placebo_wk8_pct": 39.7,
+      "entry_quote": "endoscopically diagnosed EE of grade 2 or above (Hetzel-Dent scale). In this study, approximately 25% of enrolled patients had severe EE of grade 3, and 10% had grade 4",
+      "grading_scale": "Hetzel-Dent",
+      "analysis": "per protocol (n = 541 of 603 enrolled)"
+    },
+    {
+      "drug": "lansoprazole",
+      "label": "Prevacid",
+      "setid": "71ba78cb-7e46-43eb-9425-fa130f537f84",
+      "effective": "20250708",
+      "section": "14.8 Erosive Esophagitis",
+      "table": "Table 18",
+      "dose": "30 mg",
+      "drug_n": 65,
+      "drug_wk8_pct": 95.4,
+      "placebo_n": 63,
+      "placebo_wk8_pct": 52.5,
+      "entry_quote": "esophagitis with mucosal grading of two or more and grades three and four signifying erosive disease",
+      "grading_scale": "not named; the label itself says grades THREE AND FOUR signify erosive disease",
+      "analysis": "not stated (no per-protocol wording in 14.8)"
+    },
+    {
+      "drug": "rabeprazole",
+      "label": "Aciphex",
+      "setid": "1eb38279-0237-4967-be7a-c53a826c1138",
+      "effective": "20260127",
+      "section": "14.1 Healing of Erosive or Ulcerative GERD in Adults",
+      "table": "Table 7",
+      "dose": "20 mg",
+      "drug_n": 25,
+      "drug_wk8_pct": 84.0,
+      "placebo_n": 25,
+      "placebo_wk8_pct": 12.0,
+      "entry_quote": "only patients with GERD symptoms and at least grade 2 esophagitis (modified Hetzel-Dent grading scale) were eligible for entry. Endoscopic healing was defined as grade 0 or 1",
+      "grading_scale": "modified Hetzel-Dent",
+      "analysis": "not stated (103 patients randomised across 4 arms)"
+    }
+  ],
+  "no_placebo_arm": {
+    "esomeprazole": "Nexium 14.1 Table 11 is active-controlled against omeprazole 20 mg across four studies (life-table analysis). There is no placebo arm on the label, so no placebo rate exists to source."
+  },
+  "all_five_stored_values_traced": "For the four placebo-controlled drugs each stored value was re-traced to its own cell in the same table as the placebo cell. Esomeprazole 93.5 is not a single cell: it is the patient-weighted mean of the THREE NEXIUM 40 mg arms in Studies 2-4 (654+576+1216 = 2446; mean 93.45), recomputed to confirm. No stored value is wrong.",
+  "finding_1_placebo_spread": "The placebo 8-week healing rate spans 12.0% to 52.5% across the four placebo-controlled labels -- a 40.5-point range, against a 21.4-point range (74.0-95.4) in the active arms. Between-trial variation exceeds between-drug variation.",
+  "finding_2_the_labels_do_not_agree_on_what_erosive_means": "Prevacid's own text says 'mucosal grading of two or more and grades three and four signifying erosive disease' -- i.e. grade 2 entrants are NOT erosive on that scale -- while Protonix and Aciphex count grade 2 on the (modified) Hetzel-Dent scale as EE, and Protonix quantifies its severe fraction (25% grade 3, 10% grade 4). The trial with the highest placebo healing is the one whose label admits the mildest entrants. This is what the labels say; it is a plausible explanation for the spread and is NOT a proven cause. Grading does not explain the spread on its own: pantoprazole and rabeprazole use the same grade-2+ (modified) Hetzel-Dent entry and their placebo arms are 39.7% and 12.0%.",
+  "measure_dependence": [
+    {
+      "drug": "omeprazole",
+      "raw": 74.0,
+      "absolute_difference": 60.0,
+      "relative_of_healable": 69.8
+    },
+    {
+      "drug": "pantoprazole",
+      "raw": 92.6,
+      "absolute_difference": 52.9,
+      "relative_of_healable": 87.7
+    },
+    {
+      "drug": "lansoprazole",
+      "raw": 95.4,
+      "absolute_difference": 42.9,
+      "relative_of_healable": 90.3
+    },
+    {
+      "drug": "rabeprazole",
+      "raw": 84.0,
+      "absolute_difference": 72.0,
+      "relative_of_healable": 81.8
+    }
+  ],
+  "finding_3_the_order_is_not_identifiable": "Three defensible measures give three different answers. Raw rate: lansoprazole > pantoprazole > rabeprazole > omeprazole. Absolute placebo-adjusted difference: rabeprazole > omeprazole > pantoprazole > lansoprazole -- nearly the reverse, but only because an absolute difference is ceiling-limited by the placebo rate (lansoprazole's largest possible difference is 47.5). Relative healing of the healable fraction, (drug-placebo)/(100-placebo): lansoprazole 90.3 > pantoprazole 87.7 > rabeprazole 81.8 > omeprazole 69.8 -- the raw order again. The order is an artefact of the measure, so it is not identifiable from cross-trial label data. This CONFIRMS the existing label_sourced_noncomparable status; it does not supply a new ranking.",
+  "consequence_for_the_anchor": "The rule's floor clause ('the placebo/untreated rate for that condition, which must be sourced') assumes one placebo rate exists. Sourcing it found four, 12.0 to 52.5. Any single floor imports one trial's entry criteria into the scale for all five drugs. Pooling them is a defensible reading of the rule but hides a 40-point disagreement behind a constant no individual trial supports.",
+  "not_changed": "api/conditions.json, api/evidence.json and the anchor_provisional flag are untouched by this sourcing pass. No value was applied.",
+  "correction_p2_4_was_not_gated_by_this": "65226e8's handoff item 1b, its commit message and QMS 007 all state that clearing anchor_provisional gates P2-4 and that shipping tiers requires this placebo rate and a ceiling above 95.4. That is wrong. n6b-phase2-typed-evidence-plan.md line 56 defines P2-4 tiers as 'overlapping CIs share a tier', and the 2026-12-12 handoff says noncomparable values are 'treated as a tier, not a score'. Tiers group on the Wilson intervals already stored in evidence.json and never call transform(), so they never read an anchor. Non-comparability is P2-4's premise, not its blocker. On the stored intervals tiers today would give tier 1 = lansoprazole/esomeprazole/pantoprazole/rabeprazole and tier 2 = omeprazole, with no anchor involved.",
+  "what_the_placebo_rate_is_actually_good_for": "It tests the single tier boundary P2-4 would publish. That boundary isolates omeprazole and survives the raw and relative measures but not the absolute-difference measure, under which omeprazole (60.0) outscores pantoprazole (52.9) and lansoprazole (42.9). So the open question for P2-4 is whether its one boundary is a property of the drugs or of the trials, and label data alone cannot say."
+}

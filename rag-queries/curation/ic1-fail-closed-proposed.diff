@@ -1,0 +1,63 @@
+--- a/api/eligibility.py
++++ b/api/eligibility.py
+@@ -267,10 +267,13 @@
+     if v is None:
+         return None
+     if kind == "percent_higher_better":
+-        best = anchor.get("best", 95)
+-        worst = anchor.get("worst", 50)
+-        if best == worst:
+-            return 5.0
++        # IC-1 (2026-12-23): a missing anchor defaulted to best=95/worst=50 -- the
++        # very pair the anchoring rule disqualified for this objective -- so an
++        # objective declaring NO anchor still published a score. Decline instead.
++        best = anchor.get("best")
++        worst = anchor.get("worst")
++        if best is None or worst is None or best == worst:
++            return None
+         s = (v - worst) / (best - worst) * 10.0
+         return round(max(0.0, min(10.0, s)), 1)
+     if kind == "points_higher_better":
+@@ -281,15 +284,18 @@
+         # drug unscored rather than fail.
+         best = anchor.get("best")
+         worst = anchor.get("worst")
++        # IC-1b (2026-12-23): added in dfdc396, alongside the anchoring rule it
++        # contradicts -- a missing or degenerate anchor returned a bare 5.0.
+         if best is None or worst is None or best == worst:
+-            return 5.0
++            return None
+         s = (v - worst) / (best - worst) * 10.0
+         return round(max(0.0, min(10.0, s)), 1)
+     if kind == "nnt_lower_better":
+-        best = anchor.get("best", 2)
+-        worst = anchor.get("worst", 8)
+-        if best == worst:
+-            return 5.0
++        # IC-2 (2026-12-23): same defect with a hardcoded best=2/worst=8.
++        best = anchor.get("best")
++        worst = anchor.get("worst")
++        if best is None or worst is None or best == worst:
++            return None
+         s = (worst - v) / (worst - best) * 10.0
+         return round(max(0.0, min(10.0, s)), 1)
+     return None
+--- a/rag-queries/test_indication_gate.py
++++ b/rag-queries/test_indication_gate.py
+@@ -658,8 +658,14 @@
+     assert eligibility.transform({"value": 3.0}, c) == 10.0
+     vals = [eligibility.transform({"value": v}, c) for v in (0.4, 0.8, 1.2, 1.6)]
+     assert vals == sorted(vals), vals
+-    # degenerate or absent anchors fall back to neutral, never to None
+-    assert eligibility.transform({"value": 1.0}, {"transform": "points_higher_better"}) == 5.0
++    # PROPOSED (2026-12-23, IC-1b): this line previously read
++    #     "degenerate or absent anchors fall back to neutral, never to None"
++    #     assert transform({"value": 1.0}, {"transform": "points_higher_better"}) == 5.0
++    # which PINNED the fail-open behaviour that the anchoring rule
++    # (methodology/scoring-anchors.md, settled the same day) forbids: a score
++    # published from an anchor the objective never declared. Reversing it is a
++    # deliberate change of a recorded intent, not a bug fix.
++    assert eligibility.transform({"value": 1.0}, {"transform": "points_higher_better"}) is None
+     assert eligibility.transform({"value": None}, c) is None
+     # an unknown name still returns None (the failure mode this guards)
+     assert eligibility.transform({"value": 1.0}, {"transform": "points_lower_better"}) is None

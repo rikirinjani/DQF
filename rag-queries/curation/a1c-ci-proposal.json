@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-23",
+  "status": "PROPOSED -- nothing applied",
+  "purpose": "P2-4 precondition: give glycemic_control_a1c records the uncertainty field they lack (the key is ABSENT on all six), so tiers have intervals to group on.",
+  "method": "Interval parsed from the `quote` ALREADY STORED on each record -- sourced in P2-5, kept verbatim, never parsed into `uncertainty`. No new label reading for the interval itself, no network. The COVERAGE LEVEL was then verified against each record's own source table in a1c_raw.json.",
+  "correction": "An earlier version of this file hardcoded the coverage levels from a lookup table while stating they were 'read back from the label's own row label'. That was false -- they were hardcoded. They have since been checked against each source table, and the values held; where a row does not state its level, coverage_pct is null and coverage_source says so rather than guessing.",
+  "finding_coverage_levels_differ": "empagliflozin's A1c row is explicitly labelled '(97.5% CI)' -- the FPG and body-weight rows in the SAME table read '(95% CI)', so this is specific to the A1c endpoint, not the table. Mixing coverage levels in a tiering algorithm systematically widens empagliflozin's interval, and empagliflozin is the current top-ranked drug. Decide before tiers ship: convert to a common level, or record the level and refuse to tier across levels.",
+  "note_on_shape": "Stored PPI intervals read {kind: 'wilson_95_derived', low, high, n} -- derived by us from a count. These read {kind, low, high, coverage_pct, coverage_source} -- transcribed from the label, where the level varies and n is already on the record. Any tiering code must read both shapes.",
+  "records": {
+    "alogliptin": {
+      "value": 0.6,
+      "proposed_uncertainty": {
+        "kind": "label_ci_95_0",
+        "low": 0.3,
+        "high": 0.8,
+        "coverage_pct": 95.0,
+        "coverage_source": "read from the row label: Difference from placebo (adjusted mean with 95% confidence interval)",
+        "parsed_from_quote": "-0.6p<0.01 compared to placebo (-0.8, -0.3)"
+      },
+      "contains_value": true
+    },
+    "empagliflozin": {
+      "value": 0.9,
+      "proposed_uncertainty": {
+        "kind": "label_ci_97_5",
+        "low": 0.7,
+        "high": 1.0,
+        "coverage_pct": 97.5,
+        "coverage_source": "read from the row label: Difference from placebo (adjusted mean) (97.5% CI)",
+        "parsed_from_quote": "-0.9b (-1.0, -0.7)"
+      },
+      "contains_value": true
+    },
+    "exenatide": {
+      "value": 0.7,
+      "proposed_uncertainty": {
+        "kind": "label_ci_95_0",
+        "low": 0.3,
+        "high": 1.0,
+        "coverage_pct": 95.0,
+        "coverage_source": "read from the row label: Difference from placebo†(95% CI)",
+        "parsed_from_quote": "-0.7 [-1.0, -0.3]"
+      },
+      "contains_value": true
+    },
+    "linagliptin": {
+      "value": 0.7,
+      "proposed_uncertainty": {
+        "kind": "label_ci_95_0",
+        "low": 0.5,
+        "high": 0.9,
+        "coverage_pct": 95.0,
+        "coverage_source": "read from the row label: Difference from placebo (adjusted mean) (95% CI)",
+        "parsed_from_quote": "-0.7 (-0.9, -0.5)"
+      },
+      "contains_value": true
+    },
+    "pioglitazone": {
+      "value": 1.6,
+      "proposed_uncertainty": {
+        "kind": "label_ci_95_0",
+        "low": 1.0,
+        "high": 2.2,
+        "coverage_pct": 95.0,
+        "coverage_source": "read from the row label: Difference from placebo (adjusted mean)95% Confidence Interval",
+        "parsed_from_quote": "-1.6 (-2.2, -1.0)"
+      },
+      "contains_value": true
+    },
+    "sitagliptin": {
+      "value": 0.8,
+      "proposed_uncertainty": {
+        "kind": "label_ci_95_0",
+        "low": 0.6,
+        "high": 1.0,
+        "coverage_pct": 95.0,
+        "coverage_source": "read from the row label: Difference from placebo (adjusted mean) (95% CI)",
+        "parsed_from_quote": "-0.8 (-1.0, -0.6)"
+      },
+      "contains_value": true
+    }
+  }
+}

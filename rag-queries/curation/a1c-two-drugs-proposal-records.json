@@ -1,0 +1,64 @@
+{
+  "dapagliflozin": {
+    "value": 0.7,
+    "unit": "percentage_points",
+    "comparator": "placebo",
+    "horizon_weeks": 24,
+    "population": "type 2 diabetes, monotherapy",
+    "baseline_a1c": 8.0,
+    "dose": "FARXIGA 10 mg",
+    "source": {
+      "kind": "fda_label",
+      "system": "DailyMed SPL",
+      "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+      "label": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+      "effective": "20260603",
+      "section": "Table 7: Results at Week 24 (LOCF) in a Placebo-Controlled Trial of FARXIGA Monotherapy in Adults with Type 2 Diabetes Mellitus (Main Cohort AM Doses)",
+      "trial_pmids": [],
+      "trial_registry": "NCT00528372"
+    },
+    "uncertainty": {
+      "kind": "label_ci_95",
+      "low": 0.4,
+      "high": 1.0,
+      "n": 70
+    },
+    "value_kind": "label_table",
+    "quote": "−0.7p-value <0.0001 versus placebo. Sensitivity analyses yielded smaller estimates of treatment difference with placebo. (−1.0, −0.4)",
+    "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+    "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+    "caveat": "The label footnotes this cell: 'Sensitivity analyses yielded smaller estimates of treatment difference with placebo.' No smaller estimate is given. Source is the NDA holder's own SPL (AstraZeneca); an earlier draft of this record cited a REMEDYREPACK repackaging of the same label.",
+    "status": "label_sourced_contract_matched"
+  },
+  "saxagliptin": {
+    "value": 0.6,
+    "unit": "percentage_points",
+    "comparator": "placebo",
+    "horizon_weeks": 24,
+    "population": "type 2 diabetes, monotherapy",
+    "baseline_a1c": 8.0,
+    "dose": "ONGLYZA 5 mg",
+    "source": {
+      "kind": "fda_label",
+      "system": "DailyMed SPL",
+      "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+      "label": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+      "effective": "20261126",
+      "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus -- Monotherapy (table caption is empty on this SPL; duration from the section prose)",
+      "trial_pmids": []
+    },
+    "uncertainty": {
+      "kind": "label_ci_95",
+      "low": 0.4,
+      "high": 0.9,
+      "n": 103
+    },
+    "value_kind": "label_table",
+    "quote": "Hemoglobin A1C (%), Saxagliptin 5 mg N=103 | Difference from placebo (adjusted mean†): −0.6‡ | 95% Confidence Interval: (−0.9, −0.4)",
+    "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+    "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+    "caveat": "Sourced from a CURRENT generic SPL (Glenmark, 2026-11-26), not the brand. The only Onglyza-branded SPL in the harvest is a PHYSICIANS TOTAL CARE repackaging dated 2012, which an earlier draft of this record cited. The generic carries the identical monotherapy table; its caption is empty, so the 24-week duration comes from the section prose, quoted in duration_quote.",
+    "status": "label_sourced_contract_matched",
+    "duration_quote": "Monotherapy A total of 766 patients with type 2 diabetes mellitus inadequately controlled on diet and exercise (A1C ≥7% to ≤10%) participated in two 24-week, double-blind, placebo-controlled trials evaluating the efficacy and safety of saxagliptin monotherapy."
+  }
+}

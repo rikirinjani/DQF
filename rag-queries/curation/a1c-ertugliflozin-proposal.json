@@ -1,0 +1,34 @@
+{
+  "generated": "2026-12-23",
+  "status": "PROPOSED -- nothing applied",
+  "depends_on": "classifier fix 1 (a1c-classifier-false-negative.md); without it the classifier reports this drug as a gap",
+  "records": {
+    "ertugliflozin": {
+      "value": 0.7,
+      "unit": "percentage_points",
+      "comparator": "placebo",
+      "horizon_weeks": 26,
+      "population": "type 2 diabetes, monotherapy",
+      "dose": "15 mg once daily",
+      "source": {
+        "setid": "e6f3e718-bb99-48f1-ab94-b9f0af05fed6",
+        "label": "STEGLATRO (ERTUGLIFLOZIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+        "effective": "20260603",
+        "section": "14 CLINICAL STUDIES -- Table 4 (tables sit on the parent section, not 14.1)"
+      },
+      "value_kind": "label_table",
+      "baseline_a1c": 8.4,
+      "quote": "Table 4: Results at Week 26 from a Placebo-Controlled Monotherapy Study of STEGLATRO in Patients with Type 2 D | Difference from placebo (LS mean, 95% CI): -0.7 (-0.9, -0.4)",
+      "derived_from": "DailyMed SPL section 14, Table 4, row 'Difference from placebo (LS mean, 95% CI)'",
+      "dose_rule": "D5 highest approved monotherapy dose (5 mg and 15 mg approved; 15 mg taken)",
+      "status": "label_sourced_contract_matched",
+      "uncertainty": {
+        "kind": "label_ci_95",
+        "low": 0.4,
+        "high": 0.9,
+        "coverage_pct": 95.0
+      },
+      "caveat": "Recovered by proposed classifier fix 1; the unpatched classifier reports this drug as a gap. Values agree between the hand reading and the patched classifier run."
+    }
+  }
+}
