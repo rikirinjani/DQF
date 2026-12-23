@@ -924,21 +924,24 @@ def _query_scoped(req):
     # response-key names at the reader.
     label = ((eligibility.REGISTRY.get("objectives") or {}).get(objective) or {}).get(
         "display") or objective
+    # Only the first letter is lowered for mid-sentence use: .lower() on the
+    # whole string turned "Glycemic control (A1c)" into "(a1c)".
+    label = label[:1].lower() + label[1:]
     if status == "ok":
         best = ranked[0]
-        summary = (f"Best option among ranked candidates for {label.lower()} in the evaluated "
+        summary = (f"Best option among ranked candidates for {label} in the evaluated "
                    f"catalogue: {best['name']} (overall {best['overall']}/10).")
     elif status == "no_rankable":
         rules = {r.get("rule") for u in res["eligible_unranked"] for r in u.get("reasons", [])}
         if rules == {"noncomparable_evidence"}:
-            summary = (f"No ranking for {label.lower()}: the eligible drugs' efficacy figures "
+            summary = (f"No ranking for {label}: the eligible drugs' efficacy figures "
                        f"come from different trials that cannot be compared head to head. "
                        f"Each eligible drug is listed below with its reason.")
         else:
-            summary = (f"No rankable option for {label.lower()}: eligible drugs lack compatible "
+            summary = (f"No rankable option for {label}: eligible drugs lack compatible "
                        f"evidence in the evaluated catalogue.")
     else:
-        summary = (f"No eligible option found for {label.lower()} in the evaluated "
+        summary = (f"No eligible option found for {label} in the evaluated "
                    f"catalogue/filter.")
 
     return {

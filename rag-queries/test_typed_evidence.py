@@ -120,9 +120,12 @@ def test_uncertainty_parsed():
 
 def test_objective_evidence_p2_3():
     ev = EVIDENCE["evidence"]
-    assert set(ev) == set(PPI_VALUES), sorted(ev)
+    # P2-5 added glycemic_control_a1c records, so evidence.json is no longer
+    # PPIs-only. What this test is for is that the P2-3 PPI records stay exactly
+    # as sourced, so it asserts over those drugs rather than over the whole file.
+    assert set(PPI_VALUES) <= set(ev), sorted(set(PPI_VALUES) - set(ev))
     for drug_id, value in PPI_VALUES.items():
-        assert list(ev[drug_id]) == ["erosive_esophagitis_healing"], (drug_id, list(ev[drug_id]))
+        assert "erosive_esophagitis_healing" in ev[drug_id], (drug_id, list(ev[drug_id]))
         rec = ev[drug_id]["erosive_esophagitis_healing"]
         assert list(rec.keys()) == PPI_FIELDS, (drug_id, list(rec.keys()))
         assert rec["value"] == value, (drug_id, rec["value"])
@@ -132,7 +135,8 @@ def test_objective_evidence_p2_3():
         assert rec["derived_from"] == "api/drugs.json l4_clinical.ee_healing_8wk_pct", drug_id
     assert ev["esomeprazole"]["erosive_esophagitis_healing"]["value_kind"] == "dqf_derived_pool"
     assert ev["esomeprazole"]["erosive_esophagitis_healing"]["comparator"] == "active"
-    assert EVIDENCE["version"] == "1.2.0"
+    # 1.3.0: P2-5 added a second objective's records (2026-12-23).
+    assert EVIDENCE["version"] == "1.3.0"
 
 
 def test_drugs_json_a1c_efficacy():

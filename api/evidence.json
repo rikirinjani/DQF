@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
@@ -144,6 +144,156 @@
         "value_kind": "label_table",
         "derived_from": "api/drugs.json l4_clinical.ee_healing_8wk_pct",
         "status": "label_sourced_noncomparable"
+      }
+    },
+    "alogliptin": {
+      "glycemic_control_a1c": {
+        "value": 0.6,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 26,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "NESINA 25 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0",
+          "label": "NESINA (ALOGLIPTIN) TABLET, FILM COATED [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+          "effective": "20261130",
+          "section": "Table 3. Glycemic Parameters at Week 26 in a Placebo-Controlled Monotherapy Trial of NESINAIntent-to-treat population us",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 7.9,
+        "quote": "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "empagliflozin": {
+      "glycemic_control_a1c": {
+        "value": 0.9,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "JARDIANCE 25 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+          "label": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTIC",
+          "effective": "20261110",
+          "section": "Table 5 Results at Week 24 From a Placebo-Controlled Monotherapy Trial of JARDIANCE",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 7.9,
+        "quote": "-0.9b (-1.0, -0.7)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "exenatide": {
+      "glycemic_control_a1c": {
+        "value": 0.7,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "Exenatide 10 mcg BID",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949",
+          "label": "EXENATIDE INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+          "effective": "20260527",
+          "section": "14.1 Monotherapy",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 7.8,
+        "quote": "-0.7 [-1.0, -0.3]",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "linagliptin": {
+      "glycemic_control_a1c": {
+        "value": 0.7,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "Linagliptin 5 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+          "label": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+          "effective": "20260114",
+          "section": "Table 5 Glycemic Parameters in Placebo-Controlled Monotherapy Studies of Linagliptin*",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 8.0,
+        "quote": "-0.7 (-0.9, -0.5)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "pioglitazone": {
+      "glycemic_control_a1c": {
+        "value": 1.6,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 26,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "ACTOS 45 mg Once Daily",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+          "label": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+          "effective": "20261215",
+          "section": "14.1 Monotherapy",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 10.3,
+        "quote": "-1.6 (-2.2, -1.0)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "sitagliptin": {
+      "glycemic_control_a1c": {
+        "value": 0.8,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "JANUVIA 100 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+          "label": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+          "effective": "20241114",
+          "section": "Table 6: Glycemic Parameters in 18- and 24-Week Placebo-Controlled Studies of JANUVIA in Patients with Type 2 DiabetesIn",
+          "trial_pmids": []
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 8.0,
+        "quote": "-0.8 (-1.0, -0.6)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "status": "label_sourced_contract_matched"
       }
     }
   },

@@ -44,7 +44,10 @@ def _comparable():
     orig = eligibility.EVIDENCE
     ev = copy.deepcopy(orig)
     for recs in ev["evidence"].values():
-        recs[OBJECTIVE].pop("status", None)
+        # Since P2-5 a drug may carry records for other objectives too, so only
+        # the ones under test are cleared.
+        if OBJECTIVE in recs:
+            recs[OBJECTIVE].pop("status", None)
     eligibility.EVIDENCE = ev
     try:
         yield
@@ -71,7 +74,23 @@ def test_mapping_disposition_complete():
     all_ids = {d["id"] for d in server.drugs}
     assert mapped | unsupported == all_ids, "every drug must have an explicit disposition"
     assert mapped & unsupported == set(), "mapped and unsupported must be disjoint"
-    assert mapped == set(PPIS)
+    # Every mapped drug is mapped to an objective that exists, and the PPIs are
+    # exactly the drugs carrying the erosive-esophagitis objective. Asserting
+    # `mapped == PPIS` encoded the one-objective world and broke as soon as P2-5
+    # added glycemic_control_a1c.
+    known = set(eligibility.REGISTRY["objectives"])
+    for drug_id, spec in eligibility.CONDITION_MAP["map"].items():
+        assert spec["objectives"], drug_id
+        assert set(spec["objectives"]) <= known, (drug_id, spec["objectives"])
+    by_obj = {}
+    for drug_id, spec in eligibility.CONDITION_MAP["map"].items():
+        for o in spec["objectives"]:
+            by_obj.setdefault(o, set()).add(drug_id)
+    assert by_obj[OBJECTIVE] == set(PPIS)
+    # and every mapped drug has evidence for each objective it is mapped to
+    for drug_id, spec in eligibility.CONDITION_MAP["map"].items():
+        for o in spec["objectives"]:
+            assert o in eligibility.EVIDENCE["evidence"].get(drug_id, {}), (drug_id, o)
 
 
 # --- stage 1: eligibility ---------------------------------------------------
@@ -472,6 +491,72 @@ def test_scoped_and_legacy_share_gate():
     for d in server.drugs:
         state, _ = eligibility.hard_gate(d, patient)
         assert (state == "failed") == (d["id"] in PREG_X | HEP_CI), d["id"]
+
+
+def test_optional_contract_field_baseline_a1c():
+    """D10: baseline_a1c constrains only the objectives that define it.
+
+    It is NOT in CONTRACT_FIELDS: putting it there would make every PPI record
+    incomplete over a diabetes-specific field. But once an objective defines it,
+    a record without it is incomplete, never waved through.
+    """
+    contract = {"unit": "percentage_points", "comparators": ["placebo"],
+                "horizon_weeks": {"min": 24, "max": 26},
+                "populations": ["type 2 diabetes, monotherapy"],
+                "baseline_a1c": {"min": 7.5, "max": 8.5}}
+    base = {"value": 0.9, "unit": "percentage_points", "comparator": "placebo",
+            "horizon_weeks": 24, "population": "type 2 diabetes, monotherapy"}
+    ok, why = eligibility.contract_ok(dict(base, baseline_a1c=7.9), contract)
+    assert ok and why is None, why
+    ok, why = eligibility.contract_ok(dict(base, baseline_a1c=10.3), contract)
+    assert not ok and why == "contract_mismatch:baseline_a1c", why
+    for edge, want in ((7.5, True), (8.5, True), (7.4, False), (8.6, False)):
+        ok, _ = eligibility.contract_ok(dict(base, baseline_a1c=edge), contract)
+        assert ok is want, edge
+    # defined by the contract but absent from the record: incomplete, not ranked
+    ok, why = eligibility.contract_ok(dict(base), contract)
+    assert not ok and why == "incomplete_evidence:baseline_a1c", why
+    # an objective that does not define it is unaffected by its absence
+    loose = {k: v for k, v in contract.items() if k != "baseline_a1c"}
+    ok, why = eligibility.contract_ok(dict(base), loose)
+    assert ok, why
+
+
+def test_a1c_live_ranking_excludes_high_baseline():
+    """The live effect of D10: pioglitazone's 10.3% trials are not ranked."""
+    res = eligibility.assess(server.drugs, "glycemic_control_a1c", _patient())
+    assert res["status"] == "ok"
+    ranked = {r["drug"]["id"] for r in res["eligible_ranked"]}
+    assert "pioglitazone" not in ranked
+    assert ranked == {"empagliflozin", "sitagliptin", "exenatide", "linagliptin", "alogliptin"}
+    reasons = {u["id"]: [r["rule"] for r in u["reasons"]] for u in res["eligible_unranked"]}
+    assert reasons.get("pioglitazone") == ["contract_mismatch:baseline_a1c"], reasons
+    # every ranked trial sits inside the band
+    for r in res["eligible_ranked"]:
+        b = eligibility.EVIDENCE["evidence"][r["drug"]["id"]]["glycemic_control_a1c"]["baseline_a1c"]
+        assert 7.5 <= b <= 8.5, (r["drug"]["id"], b)
+
+
+def test_points_higher_better_transform():
+    """P2-5: absolute-difference transform, bounded and monotonic like the others.
+
+    An unknown transform name returns None, which would leave every drug
+    unscored instead of failing, so the name is part of the contract.
+    """
+    c = {"transform": "points_higher_better", "anchor": {"best": 2.0, "worst": 0.3}}
+    assert eligibility.transform({"value": 0.3}, c) == 0.0
+    assert eligibility.transform({"value": 2.0}, c) == 10.0
+    assert eligibility.transform({"value": 1.6}, c) == 7.6
+    # bounded outside the anchors, monotonic inside
+    assert eligibility.transform({"value": 0.1}, c) == 0.0
+    assert eligibility.transform({"value": 3.0}, c) == 10.0
+    vals = [eligibility.transform({"value": v}, c) for v in (0.4, 0.8, 1.2, 1.6)]
+    assert vals == sorted(vals), vals
+    # degenerate or absent anchors fall back to neutral, never to None
+    assert eligibility.transform({"value": 1.0}, {"transform": "points_higher_better"}) == 5.0
+    assert eligibility.transform({"value": None}, c) is None
+    # an unknown name still returns None (the failure mode this guards)
+    assert eligibility.transform({"value": 1.0}, {"transform": "points_lower_better"}) is None
 
 
 # --- Phase 3: /api/conditions + the render contract the UI depends on --------

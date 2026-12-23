@@ -31,6 +31,45 @@
         }
       },
       "contraindication_rules": []
+    },
+    "glycemic_control_a1c": {
+      "display": "Glycemic control (A1c)",
+      "eligible_classes": [
+        "Diabetes"
+      ],
+      "evidence": {
+        "outcome": "placebo-adjusted change from baseline in A1c",
+        "unit": "percentage_points",
+        "comparators": [
+          "placebo"
+        ],
+        "horizon_weeks": {
+          "min": 24,
+          "max": 26
+        },
+        "populations": [
+          "type 2 diabetes, monotherapy"
+        ],
+        "dose_regimen": "highest approved dose arm",
+        "source": "label / RCT",
+        "transform": "points_higher_better",
+        "anchor": {
+          "best": 2.0,
+          "worst": 0.3
+        },
+        "labels": {
+          "unit": "percentage points of A1c",
+          "comparator": "placebo",
+          "horizon": "24-26 weeks",
+          "dose": "highest approved dose",
+          "baseline": "trial mean baseline A1c 7.5-8.5%"
+        },
+        "baseline_a1c": {
+          "min": 7.5,
+          "max": 8.5
+        }
+      },
+      "contraindication_rules": []
     }
   }
 }

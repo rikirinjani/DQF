@@ -171,6 +171,15 @@ def evidence_for(drug_id, objective):
 
 CONTRACT_FIELDS = ("unit", "comparator", "horizon_weeks", "population")
 
+# Fields that only some objectives constrain. Checked ONLY when that objective's
+# contract defines them -- but once defined, a record missing the field is
+# incomplete, not waved through. Adding baseline_a1c to CONTRACT_FIELDS instead
+# would make every PPI record incomplete over a diabetes-specific field.
+# baseline_a1c: the trial's mean starting A1c (D10, user 2026-12-23). A higher
+# baseline mechanically yields a larger fall, so pioglitazone's 10.3% trials are
+# not comparable with the 7.8-8.0% trials of the rest.
+OPTIONAL_CONTRACT_FIELDS = ("baseline_a1c",)
+
 # Evidence statuses that are never ranked, whatever their fields say.
 # legacy_unsourced: P2-0 records with no source. label_sourced_noncomparable: P2-3 PPI
 # label values from trials that cannot be compared head to head (user decision B,
@@ -195,8 +204,8 @@ def _field_matches(field, value, contract):
         if not allowed:
             return None
         return _norm(value) in {_norm(a) for a in allowed}
-    if field == "horizon_weeks":
-        want = contract.get("horizon_weeks")
+    if field in ("horizon_weeks", "baseline_a1c"):
+        want = contract.get(field)
         if want is None:
             return None
         if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -231,6 +240,13 @@ def contract_ok(ev, contract):
             return False, "contract_incomplete:" + field
         if not m:
             return False, "contract_mismatch:" + field
+    for field in OPTIONAL_CONTRACT_FIELDS:
+        if contract.get(field) is None:
+            continue                      # this objective does not constrain it
+        if ev.get(field) is None:
+            return False, "incomplete_evidence:" + field
+        if not _field_matches(field, ev[field], contract):
+            return False, "contract_mismatch:" + field
     return True, None
 
 
@@ -245,6 +261,18 @@ def transform(ev, contract):
         best = anchor.get("best", 95)
         worst = anchor.get("worst", 50)
         if best == worst:
+            return 5.0
+        s = (v - worst) / (best - worst) * 10.0
+        return round(max(0.0, min(10.0, s)), 1)
+    if kind == "points_higher_better":
+        # An absolute difference in the outcome's own units, bigger is better
+        # (P2-5: placebo-adjusted A1c fall in percentage points). Same shape as
+        # percent_higher_better, but named for what it measures -- an unknown
+        # transform silently returns None, so a mis-named one would leave every
+        # drug unscored rather than fail.
+        best = anchor.get("best")
+        worst = anchor.get("worst")
+        if best is None or worst is None or best == worst:
             return 5.0
         s = (v - worst) / (best - worst) * 10.0
         return round(max(0.0, min(10.0, s)), 1)

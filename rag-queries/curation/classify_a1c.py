@@ -40,7 +40,11 @@ CHANGE_ROW = re.compile(r"change\s+from\s+baseline", re.I)
 # "HbA1c" has no word boundary before the A, so \ba1c\b misses it and every
 # table using that spelling was dropped as having no A1c row.
 A1C_ROW = re.compile(r"hba1c|\ba1c\b|h(?:a)?emoglobin\s+a1c", re.I)
-WEEKS = re.compile(r"(\d{1,3})\s*-?\s*week", re.I)
+# Both orders: "24-Week Study" and "Results at Week 24". Only matching the first
+# left empagliflozin's Week 24 monotherapy table with no duration at all.
+# Both orders, and a trailing footnote marker must not hide the number:
+# "Change at Week 30b" is 30 weeks, but \b after the digits refuses the "b".
+WEEKS = re.compile(r"(\d{1,3})(?!\d)\s*-?\s*weeks?\b|\bweeks?\s*(\d{1,3})(?!\d)", re.I)
 # A value in percentage points: -0.8, −0.8, 0.8. The bracketed CI that follows is
 # kept in the quote but never read as a value.
 VALUE = re.compile(r"[-−–]?\d+\.\d+")
@@ -79,13 +83,42 @@ def sections(label):
     return children or secs
 
 
-def arm_type(sec_title, caption):
+OTHER_DRUG = re.compile(
+    r"metformin|sitagliptin|saxagliptin|linagliptin|alogliptin|pioglitazone|rosiglitazone|"
+    r"glipizide|glimepiride|glyburide|glibenclamide|gliclazide|repaglinide|nateglinide|"
+    r"acarbose|insulin|sulfonylurea|sulphonylurea|empagliflozin|dapagliflozin|canagliflozin|"
+    r"ertugliflozin|liraglutide|dulaglutide|exenatide|semaglutide|tirzepatide", re.I)
+
+
+def arm_type(sec_title, caption, header_rows=(), drug_id=""):
+    """monotherapy / add_on, from the prose and then from the column headings.
+
+    Several labels leave the caption empty and give the section a neutral title
+    ("14.1 Glycemic Control in Adults with Type 2 Diabetes"), so prose alone
+    returned "unclear" for every dapagliflozin table. The column headings are the
+    reliable signal: an add-on arm names its partner ("Dapagliflozin 10 mg +
+    Metformin"), a monotherapy arm does not.
+    """
     text = f"{sec_title} {caption}"
-    if MONO.search(text) and not ADDON.search(text):
-        return "monotherapy"
     if ADDON.search(text):
         return "add_on"
-    return "unclear"
+    if MONO.search(text):
+        return "monotherapy"
+    mine = {w for w in re.split(r"[^a-z]+", drug_id.lower()) if w}
+    # A label-only header row carries the partner in its FIRST cell
+    # ("In Combination with Sulfonylurea"), so that cell counts too; in a row
+    # that holds values, cell 0 is just the parameter name.
+    cols = []
+    for row in header_rows:
+        label_only = not any(re.search(r"\d", c) for c in row[1:])
+        cols += [c for c in (row if label_only else row[1:]) if c.strip()]
+    if not cols:
+        return "unclear"
+    for c in cols:
+        for m in OTHER_DRUG.findall(c):
+            if m.lower() not in mine:
+                return "add_on"
+    return "monotherapy"
 
 
 def durations(*texts):
@@ -97,8 +130,35 @@ def durations(*texts):
     """
     out = []
     for t in texts:
-        out += [int(w) for w in WEEKS.findall(t or "")]
+        for a, b in WEEKS.findall(t or ""):
+            out.append(int(a or b))
     return sorted(set(out))
+
+
+def study_groups(header_rows, width):
+    """Column index -> the study it belongs to, when a spanning header says so.
+
+    A table reporting two studies side by side keeps a span row above the detail
+    row:
+        ['', '18-Week Study', '24-Week Study']                  <- 2 groups
+        ['', 'JANUVIA', 'Placebo', 'JANUVIA', 'Placebo']        <- 4 columns
+    The colspan is gone after flattening, but 4 columns over 2 groups divides
+    exactly, so column i belongs to group i // 2. The division must be exact and
+    every group must name a duration, otherwise nothing is returned and the
+    candidate goes to review rather than being guessed.
+    """
+    for row in header_rows:
+        groups = [c.strip() for c in row[1:] if c.strip()]
+        if len(groups) < 2 or len(groups) >= width - 1:
+            continue
+        if not all(WEEKS.search(g) for g in groups):
+            continue
+        cols = width - 1
+        if cols % len(groups):
+            continue
+        per = cols // len(groups)
+        return {i: groups[(i - 1) // per] for i in range(1, width)}
+    return {}
 
 
 def arm_labels(header_rows, width):
@@ -113,6 +173,12 @@ def arm_labels(header_rows, width):
     for row in header_rows:
         if len(row) == width and any(c.strip() for c in row[1:]):
             return {i: row[i].strip() for i in range(1, width)}
+        # Some labels omit the leading label cell in the column-heading row
+        # (linagliptin: ['Linagliptin 5 mg', 'Placebo', 'Linagliptin 5 mg',
+        # 'Placebo'] over a 5-cell data row), so the headings line up with
+        # columns 1..width-1 instead.
+        if len(row) == width - 1 and all(c.strip() for c in row):
+            return {i + 1: row[i].strip() for i in range(width - 1)}
     return {}
 
 
@@ -148,10 +214,17 @@ def classify(drug_id, label):
             if not PLACEBO.search(f"{cap} {stitle}") and not any(
                     PLACEBO.search(" ".join(r)) for r in tb.get("rows") or []):
                 continue
-            weeks = durations(cap, stitle, (sec.get("text") or "")[:400])
-            arm = arm_type(stitle, cap)
+            # A duration stated anywhere in the table applies to the table: several
+            # labels put it in a row label ("Change at Week 26") rather than the
+            # caption, and not always in the row holding the values. The section
+            # prose is NOT used -- it covers many trials at once, so it would tie
+            # a table to a duration that belongs to a different study.
+            row_labels = " ".join(r[0] for r in (tb.get("rows") or []) if r)
+            weeks = durations(cap, stitle, row_labels)
             header = [r for r in (tb.get("rows") or [])[:3]]
+            arm = arm_type(stitle, cap, header, drug_id)
             block = None
+            baseline = {}   # cell index -> that arm's baseline A1c
             for cells in tb.get("rows") or []:
                 if not cells:
                     continue
@@ -163,6 +236,14 @@ def classify(drug_id, label):
                     block = hm.group(1).lower()
                     if not VALUE.search(" ".join(cells[1:])):
                         continue
+                # Baseline A1c per arm, captured BEFORE the difference-row test
+                # (that test skips every other row, this one included). Kept so
+                # the trials behind a ranked set stay auditable: they are
+                # separate trials, and ranking them together assumes their
+                # baselines are close (D8, 2026-12-23).
+                if re.match(r"\s*baseline", head, re.I):
+                    baseline = {v["cell_index"]: v["value"] for v in row_values(cells)}
+                    continue
                 is_diff = DIFF_ROW.search(head)
                 is_change = CHANGE_ROW.search(head)
                 if not (is_diff or is_change):
@@ -181,9 +262,13 @@ def classify(drug_id, label):
                 # multi-dose table is several arms rather than an ambiguity.
                 cols = arm_labels(header, len(cells))
                 row_weeks = durations(head)
+                groups = study_groups(header, len(cells))
                 for v in vals:
                     v["arm_label"] = cols.get(v["cell_index"], "")
                     v["is_placebo_column"] = bool(PLACEBO.search(v["arm_label"]))
+                    v["baseline_a1c"] = baseline.get(v["cell_index"])
+                    v["study"] = groups.get(v["cell_index"], "")
+                    v["study_weeks"] = durations(v["study"]) if v["study"] else []
                 out.append({
                     "drug": drug_id,
                     "arm": arm,
@@ -218,15 +303,42 @@ def decide(cands):
         if c["measure"] != "placebo_adjusted" or c["arm"] != "monotherapy":
             continue
         weeks = [w for w in c["weeks"] if HORIZON[0] <= w <= HORIZON[1]]
-        # One duration only: a table covering 18 and 24 weeks at once no longer
-        # says which column is which once the colspans are flattened.
-        if len(c["weeks"]) != 1 or not weeks or not c["columns_mapped"]:
+        if not weeks or not c["columns_mapped"]:
             continue
         arms = [v for v in c["candidates"] if not v["is_placebo_column"]]
+        spanned = [v for v in arms if v["study_weeks"]]
+        if spanned:
+            # A spanning header states each column's own duration, so it wins
+            # over the table-level scan: "18- and 24-Week" in a caption does not
+            # even parse as two durations, and without this the 18-week column
+            # was kept as an arm of a table that looked single-duration.
+            arms = [v for v in spanned
+                    if all(HORIZON[0] <= w <= HORIZON[1] for w in v["study_weeks"])]
+            if not arms:
+                continue
+            weeks = sorted({w for v in arms for w in v["study_weeks"]})
+            if len(weeks) != 1:
+                continue
+        elif len(c["weeks"]) != 1:
+            # Several durations and no header to tell the columns apart: the
+            # mapping is unrecoverable, so this goes to review rather than a guess.
+            continue
         if not arms:
             continue
         good.append((c, weeks[0], arms))
     if not good:
+        # A duration that IS known and sits outside the horizon is the contract
+        # doing its job, not an open question. Reported separately so the two
+        # are never confused: one is answered, the other is not.
+        mono = [c for c in cands
+                if c["measure"] == "placebo_adjusted" and c["arm"] == "monotherapy"]
+        known = [c for c in mono if c["weeks"]]
+        if mono and known and all(
+                all(w < HORIZON[0] or w > HORIZON[1] for w in c["weeks"]) for c in known):
+            return None, {"excluded_by_contract": True,
+                          "rule": "contract_mismatch:horizon_weeks",
+                          "weeks_in_label": sorted({w for c in known for w in c["weeks"]}),
+                          "horizon": list(HORIZON), "candidates": known}
         return None, cands
     # One table is the monotherapy pivotal result; more than one means a choice
     # that is not ours to make.
@@ -237,10 +349,11 @@ def decide(cands):
     out["status"] = "proposed"
     out["horizon_weeks"] = week
     out["arms"] = [{"dose": a["arm_label"], "value": abs(a["value"]),
+                    "baseline_a1c": a.get("baseline_a1c"),
                     "sign_in_label": "negative" if a["value"] < 0 else "positive",
                     "quote_cell": a["cell"]} for a in arms]
     out["proposed_value"] = max(a["value"] for a in out["arms"])  # see D5
-    out["dose_rule_applied"] = "highest approved dose arm (provisional, D5)"
+    out["dose_rule_applied"] = "highest approved dose arm (D5, user 2026-12-23)"
     # Mechanical guard: a proposed number must be readable in the cell it came
     # from, and be a possible A1c fall. Flattening tables loses column alignment
     # quietly, so a value that cannot be found in its own quote is a parse fault,
@@ -266,6 +379,7 @@ def main():
               for d in drugs if d["class"] == "Diabetes"}
 
     proposals, review, gaps = {}, {}, dict(raw.get("no_us_label") or {})
+    excluded = {}
     for drug_id, rec in raw["drugs"].items():
         label = pick_label(rec)
         if label is None:
@@ -275,10 +389,22 @@ def main():
         if not cands:
             gaps[drug_id] = f"no A1c-vs-placebo row in section 14 ({label['setid']})"
             continue
+        mono = [c for c in cands
+                if c["measure"] == "placebo_adjusted" and c["arm"] == "monotherapy"]
+        if not mono:
+            # Every A1c-vs-placebo table in this label is an add-on trial, so the
+            # label states no monotherapy value at all. That is a gap in the
+            # source, not something a reviewer can resolve from these tables.
+            gaps[drug_id] = (f"no monotherapy placebo-adjusted A1c table in section 14 "
+                             f"({label['setid']}); only add-on trials")
+            continue
         good, rest = decide(cands)
         if good:
             good["stored_value"] = (stored.get(drug_id) or {}).get("value")
             proposals[drug_id] = good
+        elif isinstance(rest, dict) and rest.get("excluded_by_contract"):
+            excluded[drug_id] = dict(rest,
+                                     stored_value=(stored.get(drug_id) or {}).get("value"))
         else:
             review[drug_id] = {"stored_value": (stored.get(drug_id) or {}).get("value"),
                                "candidates": rest}
@@ -287,17 +413,24 @@ def main():
         "generated_from": pathlib.Path(args.raw).name,
         "contract_d2": raw.get("contract_d2"),
         "status": "PROPOSED — no data file is changed by this script",
-        "counts": {"proposed": len(proposals), "needs_review": len(review),
-                   "gaps": len(gaps)},
-        "proposed": proposals, "needs_review": review, "gaps": gaps,
+        "horizon_weeks": list(HORIZON),
+        "horizon_decision": "D6 (user, 2026-12-23): keep 24-26 weeks strict; a drug whose "
+                            "only monotherapy trial is longer is excluded, not rescaled",
+        "counts": {"proposed": len(proposals), "excluded_by_contract": len(excluded),
+                   "needs_review": len(review), "gaps": len(gaps)},
+        "proposed": proposals, "excluded_by_contract": excluded,
+        "needs_review": review, "gaps": gaps,
     }
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
-    print(f"proposed {len(proposals)} | needs_review {len(review)} | gaps {len(gaps)}")
+    print(f"proposed {len(proposals)} | excluded by contract {len(excluded)} | "
+          f"needs_review {len(review)} | gaps {len(gaps)}")
     for d, c in sorted(proposals.items()):
         print(f"  {d:18}{c['stored_value']!s:>6} -> {c['proposed_value']:<6} "
               f"{c['horizon_weeks']}wk  {len(c['arms'])} arm(s)  "
               f"{(c['table_caption'] or c['section'])[:52]}")
+    for d, c in sorted(excluded.items()):
+        print(f"  EXCL   {d}: label reports {c['weeks_in_label']} weeks, horizon {HORIZON}")
     for d in sorted(review):
         print(f"  REVIEW {d} ({len(review[d]['candidates'])} candidates)")
     for d, why in sorted(gaps.items()):
