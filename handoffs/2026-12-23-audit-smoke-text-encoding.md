@@ -295,9 +295,18 @@ This commit also carries `0536383`, which had no verification record of its own.
 
 Read the grid claim narrowly. With `PATCH_B64` empty, `before == after` is
 vacuous; the load-bearing check is `grid_matches_expected`, and the 704-query grid
-covers the **legacy** path only. `65226e8` is the first commit to touch
-`contract_ok`, which every *scoped* query passes through — the evidence for that
-path is the 46-check gate suite, not the grid.
+covers the **legacy** path only, so the evidence for the *scoped* path — which is
+what `contract_ok` sits on — is the 46-check gate suite, not the grid.
+
+> **Correction (same day).** The line above originally read "`65226e8` is the first
+> commit to touch `contract_ok`". False. `git log -L :contract_ok:api/eligibility.py`
+> lists `e67e8ef` (created it), `2a18f83`, `91cd9b8`, `dfdc396` and `65226e8` — and
+> `dfdc396`, which put the `OPTIONAL_CONTRACT_FIELDS` loop into this same function,
+> was verified by Kaggle v22 on a clean clone. The function has been exercised in a
+> clean clone before, more than once. Inferred, not checked; the same failure as the
+> "published figures" claim corrected earlier today. The false sentence is also in
+> the pushed commit message `ab4aedb`, which was not rewritten. The point the
+> sentence was supporting is unaffected.
 
 Artifact: `rag-queries/curation/gate-verification-65226e8.json`. Records: QMS
 `VER-2026-12-23-DQF-ANCHORING-RULE-007.json`, trace `dqf-anchoring-rule.pm1`,
