@@ -208,6 +208,48 @@ check("three quick backups get three distinct files",
 check("a crash mid-write leaves drugs.json intact",
       lambda: with_temp_store(crash_mid_write), '{"drugs": []}')
 
+print("=== G1 gate data loads fail closed (2026-12-23) ===")
+
+
+def _gate_data(mutate):
+    """Import eligibility against a throwaway copy of api/; the real files stay put.
+
+    mutate(dir) may delete or rewrite a file. Returns the raised message, or
+    "loaded" when the import succeeded.
+    """
+    import importlib.util
+    import shutil
+    with tempfile.TemporaryDirectory() as td:
+        api = Path(td) / "api"
+        shutil.copytree(ROOT / "api", api,
+                        ignore=shutil.ignore_patterns("__pycache__", "*.bak", "*.html"))
+        mutate(api)
+        spec = importlib.util.spec_from_file_location("eligibility_probe", api / "eligibility.py")
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except Exception as e:  # noqa: BLE001
+            return f"{type(e).__name__}: {e}"
+        return "loaded"
+
+
+def _raises_missing(mutate):
+    msg = _gate_data(mutate)
+    return msg.startswith("MissingGateData:")
+
+
+check("control: the real api/ directory still loads",
+      lambda: _gate_data(lambda d: None), "loaded")
+for fname, section in (("condition_map.json", "map"), ("conditions.json", "objectives"),
+                       ("evidence.json", "evidence")):
+    check(f"missing {fname} raises MissingGateData",
+          lambda f=fname: _raises_missing(lambda d, f=f: (d / f).unlink()), True)
+    check(f"{fname} without {section!r} raises MissingGateData",
+          lambda f=fname, s=section: _raises_missing(
+              lambda d, f=f, s=s: (lambda j: (d / f).write_text(
+                  json.dumps({k: v for k, v in j.items() if k != s}), encoding="utf-8"))(
+                      json.loads((d / f).read_text(encoding="utf-8")))), True)
+
 print("=== F10 dimension directions, gain_kw dedup ===")
 DD = classifier_audit.DIM_DIRECTION
 check("benefit dimensions registered",

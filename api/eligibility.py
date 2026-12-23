@@ -24,17 +24,37 @@ from pathlib import Path
 _DIR = Path(__file__).resolve().parent
 
 
-def _load(name):
+class MissingGateData(RuntimeError):
+    """A data file the eligibility gate needs is absent or has no usable content.
+
+    Fail closed. The previous `_load` returned {} for a missing file, so an
+    incomplete checkout or a half-written deploy left CONDITION_MAP empty: every
+    drug then mapped to no objective and the gate silently passed on empty data
+    instead of refusing to run (found 2026-12-23 when api/condition_map.json was
+    not copied to the Mac mini and test_indication_gate degraded to 24/36 rather
+    than failing). A gate that cannot see its own rules must not answer at all.
+    """
+
+
+def _load(name, require_keys=()):
     p = _DIR / name
     if not p.exists():
-        return {}
+        raise MissingGateData(f"{name} not found at {p} — the eligibility gate cannot run without it")
     with open(p, encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise MissingGateData(f"{name}: expected a JSON object, got {type(data).__name__}")
+    # A file that exists but lacks its top-level section fails the same way a
+    # missing file used to, so the shape is checked here too.
+    for key in require_keys:
+        if not data.get(key):
+            raise MissingGateData(f"{name}: required section {key!r} is missing or empty")
+    return data
 
 
-REGISTRY = _load("conditions.json")
-CONDITION_MAP = _load("condition_map.json")
-EVIDENCE = _load("evidence.json")
+REGISTRY = _load("conditions.json", ("objectives",))
+CONDITION_MAP = _load("condition_map.json", ("map", "unsupported_in_v1"))
+EVIDENCE = _load("evidence.json", ("evidence",))
 
 
 # ---------------------------------------------------------------------------

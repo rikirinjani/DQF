@@ -31,10 +31,15 @@ with open(DATA_PATH, encoding="utf-8") as f:
 drugs = drugs_data["drugs"]
 
 REGIMENS_PATH = Path(__file__).resolve().parent / "regimens.json"
-regimens_data = {}
-if REGIMENS_PATH.exists():
-    with open(REGIMENS_PATH, encoding="utf-8") as f:
-        regimens_data = json.load(f)
+# Fail closed, like eligibility._load: combo/mono suggestions are
+# recommendation-bearing output, so an absent regimens.json must stop the server
+# rather than silently drop every suggestion.
+if not REGIMENS_PATH.exists():
+    raise RuntimeError(f"regimens.json not found at {REGIMENS_PATH}")
+with open(REGIMENS_PATH, encoding="utf-8") as f:
+    regimens_data = json.load(f)
+if not regimens_data.get("conditions"):
+    raise RuntimeError("regimens.json: required section 'conditions' is missing or empty")
 
 # ---------------------------------------------------------------------------
 # Pydantic models
