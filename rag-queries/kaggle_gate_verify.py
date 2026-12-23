@@ -5,9 +5,19 @@
 # to the pushed commit, `kaggle kernels push -p <dir>`; pull results with
 # `kaggle kernels output rikirinjani/dqf-gate-verify-cpu -p <dir>`.
 #
-# Steps: clone @ EXPECTED_HEAD -> deps -> 6 suites -> 352-query grid (with gate
-# invariants) -> scoped smoke -> hard-gate membership snapshot.
+# Steps: clone @ EXPECTED_HEAD -> deps -> 704-query legacy grid -> optional patch
+# -> grid again -> 7 suites in parallel -> negative control on a pre-fix commit.
 # Output: /kaggle/working/gate_results.json
+#
+# READ THIS BEFORE TRUSTING grid_before == grid_after:
+# with PATCH_B64 empty, both hashes are taken from the SAME tree, so their being
+# equal proves nothing. That comparison is only meaningful when a patch is
+# applied between them. What makes the grid check real either way is
+# EXPECTED_GRID below, which pins the hash to the value established across
+# platforms; a silent change to legacy scoring fails there, not in before/after.
+#
+# The 704-query grid covers the LEGACY path only. It is NOT evidence about the
+# objective-scoped path (eligible_ranked / eligible_unranked / excluded).
 # ============================================================
 import json
 import os
@@ -20,6 +30,11 @@ EXPECTED_HEAD = "__HEAD__"
 # uncommitted work can be verified before the user approves a commit/push.
 PATCH_B64 = "__PATCH__"
 REPO_DIR = "/tmp/dqf-repo"
+# The legacy grid hash, identical on Kaggle (Linux x86) and the Mac mini
+# (Darwin arm64) across every change from 85661f7 to dbafaaa. Set to "" to skip
+# the check when a change is MEANT to alter legacy scoring -- and update it in
+# the same commit that changes the behaviour, never afterwards.
+EXPECTED_GRID = "ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716"
 RESULTS = {"expected_head": EXPECTED_HEAD}
 
 subprocess.run(["git", "clone", "--depth", "1", REPO, REPO_DIR], check=True, timeout=300)
@@ -28,6 +43,28 @@ head = subprocess.run(["git", "-C", REPO_DIR, "rev-parse", "--short=7", "HEAD"],
 RESULTS["head"] = head
 print("HEAD:", head, "| expected:", EXPECTED_HEAD, flush=True)
 assert head == EXPECTED_HEAD[:7], f"HEAD mismatch: {head} != {EXPECTED_HEAD}"
+subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                "fastapi", "uvicorn", "pydantic", "requests"], check=True)
+
+GRID = r"""
+import asyncio, hashlib, itertools, json, sys
+sys.path.insert(0, "api"); sys.path.insert(0, "rag-queries")
+import server, smoke_api_grid as g
+from server import QueryRequest
+h = hashlib.sha256(); n = 0
+for pain, cv in (("inflammatory", "moderate"), ("none", "low")):
+    for cls, age, renal, preg, lac, hep in itertools.product(g.CLASSES, [30, 70], ["normal", "severe"],
+            ["not_pregnant", "third_trimester"], ["no", "yes"], ["normal", "severe"]):
+        r = asyncio.run(server.query_drugs(QueryRequest(age=age, renal_function=renal, cv_risk=cv, gi_risk="high",
+            pain_type=pain, drug_class=cls, prioritize="balanced", pregnancy_status=preg, lactation=lac, hepatic_function=hep)))
+        h.update(json.dumps(r, sort_keys=True, ensure_ascii=False).encode()); n += 1
+print(json.dumps({"queries": n, "sha256": h.hexdigest()}))
+"""
+def grid_hash():
+    r = subprocess.run([sys.executable, "-c", GRID], cwd=REPO_DIR, capture_output=True, text=True,
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+    return json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {"error": r.stderr[-600:]}
+RESULTS["grid_before"] = grid_hash()
 if PATCH_B64 and PATCH_B64 != "__PATCH__":
     import base64
     import hashlib
@@ -37,8 +74,6 @@ if PATCH_B64 and PATCH_B64 != "__PATCH__":
                    input=patch, check=True)
     print("applied patch", RESULTS["patch_sha256"][:12], flush=True)
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q",
-                "fastapi", "uvicorn", "pydantic", "requests"], check=True)
 
 SUITES = [
     "rag-queries/test_indication_gate.py",
@@ -50,9 +85,31 @@ SUITES = [
     "rag-queries/smoke_api_grid.py",
 ]
 env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
-ok = True
+RESULTS["grid_after"] = grid_hash()
+ok = RESULTS["grid_before"] == RESULTS["grid_after"] and "sha256" in RESULTS["grid_after"]
+if EXPECTED_GRID:
+    RESULTS["grid_expected"] = EXPECTED_GRID
+    RESULTS["grid_matches_expected"] = RESULTS["grid_after"].get("sha256") == EXPECTED_GRID
+    ok &= RESULTS["grid_matches_expected"]
+print("grid before/after:", RESULTS["grid_before"], RESULTS["grid_after"], flush=True)
+from concurrent.futures import ThreadPoolExecutor
+def run_suite(t, cwd=REPO_DIR):
+    return subprocess.run([sys.executable, t], cwd=cwd, capture_output=True, text=True, env=env)
+with ThreadPoolExecutor(4) as ex:
+    RUNS = dict(zip(SUITES, ex.map(run_suite, SUITES)))
+# negative control: the new checks must fail on the code before fde0203
+PRE = "10996c1"
+OLD = "/tmp/dqf-old"
+subprocess.run(["git", "clone", "-q", "--no-checkout", REPO, OLD], check=True)
+subprocess.run(["git", "-C", OLD, "checkout", "-q", PRE], check=True)
+import shutil
+shutil.copy(REPO_DIR + "/rag-queries/smoke_audit_fixes.py", OLD + "/rag-queries/smoke_audit_fixes.py")
+c = run_suite("rag-queries/smoke_audit_fixes.py", OLD)
+RESULTS["negative_control"] = {"commit": PRE, "rc": c.returncode, "lines": c.stdout.splitlines(), "stderr": c.stderr[-600:]}
+ok &= c.returncode == 1
+RESULTS["audit_lines"] = RUNS["rag-queries/smoke_audit_fixes.py"].stdout.splitlines()
 for t in SUITES:
-    r = subprocess.run([sys.executable, t], cwd=REPO_DIR, capture_output=True, text=True, env=env)
+    r = RUNS[t]
     lines = (r.stdout or "").strip().splitlines()
     fails = [l for l in lines if l.strip().startswith(("FAIL", "ERROR"))]
     RESULTS[t] = {"rc": r.returncode, "tail": lines[-1] if lines else "",
