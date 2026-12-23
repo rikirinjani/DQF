@@ -258,6 +258,23 @@ def test_scoped_ranking_uses_evidence_transform():
     assert overalls == sorted(overalls, reverse=True)
 
 
+def test_scoped_ranked_row_matches_legacy_row():
+    """D-P3-3: one renderer draws both shapes, so a scoped ranked row must carry
+    every field the table and compare card read from a legacy row. No live data
+    reaches status ok yet, so without this the ok path would ship unrendered."""
+    with _comparable():
+        scoped = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
+    assert scoped["status"] == "ok", scoped["status"]
+    legacy = asyncio.run(server.query_drugs(_req()))
+    ppi = next(r for r in legacy["results"] if r["class"] == "PPI")
+    row = scoped["eligible_ranked"][0]
+    missing = set(ppi) - set(row)
+    assert not missing, f"scoped row lacks fields the renderer reads: {sorted(missing)}"
+    assert set(ppi["scores"]) <= set(row["scores"])
+    for key in ("id", "name", "class", "overall", "strengths", "concerns"):
+        assert key in row, key
+
+
 def test_scoped_combo_suggestions_disabled():
     with _comparable():
         res = asyncio.run(server.query_drugs(_req(objective=OBJECTIVE)))
@@ -455,6 +472,73 @@ def test_scoped_and_legacy_share_gate():
     for d in server.drugs:
         state, _ = eligibility.hard_gate(d, patient)
         assert (state == "failed") == (d["id"] in PREG_X | HEP_CI), d["id"]
+
+
+# --- Phase 3: /api/conditions + the render contract the UI depends on --------
+def test_api_conditions_shape():
+    """D-P3-1: the selector is built from this, so its shape is a contract."""
+    res = asyncio.run(server.get_conditions())
+    ids = [o["id"] for o in res["objectives"]]
+    assert ids == sorted(set(ids)), "ids must be unique"
+    assert OBJECTIVE in ids, ids
+    assert ids == [o["id"] for o in sorted(res["objectives"], key=lambda o: o["display"])]
+    for o in res["objectives"]:
+        assert o["display"] and isinstance(o["eligible_classes"], list)
+        ev = o["evidence"]
+        assert set(ev) == {"outcome", "unit", "comparators", "horizon_weeks", "populations"}
+    spec = next(o for o in res["objectives"] if o["id"] == OBJECTIVE)
+    assert spec["eligible_classes"] == ["PPI"] and spec["evidence"]["unit"] == "percent"
+
+
+def test_api_conditions_matches_registry():
+    """No second source of truth: every registry objective is offered, and no other."""
+    res = asyncio.run(server.get_conditions())
+    assert {o["id"] for o in res["objectives"]} == set(eligibility.REGISTRY["objectives"])
+
+
+def test_render_contract_both_paths():
+    """D-P3-3: the page reads eligible_ranked ?? results, and status drives the
+    banner. Both keys must therefore never be absent at once, and every status
+    the page labels must be one the server can actually return."""
+    LABELLED = {"objective_required", "no_rankable", "no_eligible", "unsupported", "ok"}
+    req = dict(age=45, renal_function="normal", cv_risk="low", gi_risk="low",
+               pain_type="none", drug_class="any", prioritize="balanced",
+               pregnancy_status="not_pregnant", lactation="no", hepatic_function="normal")
+    scoped = asyncio.run(server.query_drugs(QueryRequest(**req, objective=OBJECTIVE)))
+    legacy = asyncio.run(server.query_drugs(QueryRequest(**req)))
+    for res in (scoped, legacy):
+        # Key presence, not truthiness: 0 ranked drugs is an answer, and the page
+        # must read it as one (hence ?? in query-tool.html, not ||).
+        assert isinstance(res.get("eligible_ranked", res.get("results")), list)
+        assert res["status"] in LABELLED, res["status"]
+        assert res["summary"]
+        for key in ("excluded", "eligible_unranked"):
+            for row in res[key]:
+                assert row.get("name") or row.get("id")
+                assert isinstance(row.get("reasons"), list)
+    assert legacy["status"] == "objective_required"
+    # Not vacuous: this patient is hard-gated, so both paths must list drugs with
+    # reasons. The earlier assertions passed over empty lists before this.
+    gated = dict(req, pregnancy_status="third_trimester", hepatic_function="severe")
+    for res in (asyncio.run(server.query_drugs(QueryRequest(**gated, objective=OBJECTIVE))),
+                asyncio.run(server.query_drugs(QueryRequest(**gated)))):
+        assert res["excluded"], "a hard-gated patient must produce excluded rows"
+        for row in res["excluded"]:
+            assert row.get("name") and isinstance(row.get("reasons"), list) and row["reasons"]
+    unknown = asyncio.run(server.query_drugs(
+        QueryRequest(**req, objective="no_such_objective")))
+    assert unknown["status"] == "unsupported" and unknown["summary"]
+    # Every status the server emits must have a banner label in query-tool.html,
+    # or an unlabelled one silently reads as "Recommendation".
+    html = (ROOT / "api" / "query-tool.html").read_text(encoding="utf-8")
+    import re as _re
+    block = _re.search(r"const STATUS_LABEL = \{(.*?)\};", html, _re.S).group(1)
+    labelled = set(_re.findall(r"(\w+):", block))
+    emitted = set(_re.findall(r'"status": "(\w+)"|status = "(\w+)"', 
+                              (ROOT / "api" / "server.py").read_text(encoding="utf-8")))
+    emitted = {x for pair in emitted for x in pair if x} | {"ok", "no_rankable", "no_eligible",
+                                                            "unsupported", "objective_required"}
+    assert emitted <= labelled, f"statuses with no UI label: {sorted(emitted - labelled)}"
 
 
 if __name__ == "__main__":

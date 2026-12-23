@@ -1599,10 +1599,38 @@ def _extract_cyp2c19(findings: list, drug_id: str = None, drug_name: str = None)
     if m:
         return int(float(m.group(1)))
 
-    # Pattern 2: "CYP2C19 ... 70%" (single number only; ranges handled above)
-    m = re.search(r'CYP2C19[^.]*?(\d+)\s*%', all_text, re.I)
-    if m:
-        return int(m.group(1))
+    # Pattern 2: "CYP2C19 accounts for 60% of metabolism" (single number only;
+    # ranges handled above). Sentence-scoped, because the old
+    # `CYP2C19[^.]*?(\d+)\s*%` read ANY percentage in a CYP2C19 sentence as the
+    # metabolism fraction: "poor metabolisers showed a 300% higher AUC" gave 300
+    # and "no CYP2C19 involvement; 90% renal clearance" gave 90. A wrong value
+    # here crosses the PK thresholds at 50 and 80 in server._compute_pk, and
+    # cyp2c19_metabolism_pct is not in merge_l3.DEFAULT_LOCKED_FIELDS, so a
+    # pipeline re-run would overwrite the curated value. Two independent guards:
+    # the sentence must be about metabolism and not about something else that is
+    # measured in percent, and the value must be a possible fraction (<= 100).
+    # Anything ambiguous returns None and falls through to the known defaults.
+    for sentence in re.split(r'(?<=[.;])\s+', all_text):
+        if not re.search(r'CYP2C19', sentence, re.I):
+            continue
+        if not re.search(r'metaboli|pathway|substrate|biotransform', sentence, re.I):
+            continue
+        # Percentages that belong to something else, or a denied role for CYP2C19.
+        if re.search(r'auc|exposure|c ?max|concentration|bioavailab|renal|excret|urine|'
+                     r'increase|decrease|higher|lower|reduc|fold|inhibit|induc|'
+                     r'poor metaboli|extensive metaboli|intermediate metaboli|ultrarapid|'
+                     r'\bno\b|\bnot\b|\bnon-|minor|negligible|'
+                     # a share of PEOPLE, not of the dose
+                     r'patients?|subjects?|particip|population|genotype|allele|carrier',
+                     sentence, re.I):
+            continue
+        # Decimals must be captured, or "62.5%" matches as "5%".
+        nums = [float(n) for n in re.findall(r'(\d+(?:\.\d+)?)\s*%', sentence)]
+        # One percentage, and it can be a fraction. A second percentage, or one
+        # over 100, means the sentence measures something else as well, so the
+        # link between CYP2C19 and this number is no longer certain: decline.
+        if len(nums) == 1 and nums[0] <= 100:
+            return int(nums[0])
 
     # Pattern 3: "accounts for 60% of [drug] metabolism"
     m = re.search(r'(?:accounts? for|responsible for|mediated by|pathway for)\s*(\d+)\s*%\s*of\s*(?:the\s*)?metabolism', all_text, re.I)

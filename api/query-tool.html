@@ -389,6 +389,42 @@ body::after{
 /* ═══════════════════════════════════════════
    CLASS SEPARATOR HEADER
    ═══════════════════════════════════════════ */
+/* Phase 3: gated-drug lists (excluded / eligible-unranked) */
+.gated-box{
+  display:none;
+  margin-top:16px;
+  background:var(--bg-card-alt);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+}
+.gated-box.visible{display:block}
+.gated-box summary{
+  cursor:pointer;
+  color:var(--text-mid);
+  font-size:13px;
+  letter-spacing:.02em;
+}
+.gated-box[open] summary{margin-bottom:8px}
+.gated-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  max-height:260px;
+  overflow-y:auto;
+}
+.gated-list li{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:4px 0;
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+.gated-list li:first-child{border-top:none}
+.gated-list .gated-drug{color:var(--text)}
+.gated-list .gated-rules{color:var(--text-dim);font-family:ui-monospace,Menlo,monospace;font-size:12px;text-align:right}
+
 .class-separator{
   display:none;
   align-items:center;
@@ -1054,6 +1090,16 @@ tr.rank-1 .rank-num{
         </select>
       </div>
 
+      <!-- Phase 3 D-P3-2: defaults to "no specific goal" = the legacy path, so
+           what existing users see does not change until they pick a goal. -->
+      <div class="form-group">
+        <label for="objective">Treatment goal</label>
+        <select id="objective">
+          <option value="" selected>No specific goal (scores only)</option>
+        </select>
+        <div class="hint" id="objectiveHint">Without a goal, scores from different indications are not comparable and no drug is recommended.</div>
+      </div>
+
       <button class="submit-btn" id="submitBtn" onclick="submitQuery()">Rank Drugs</button>
       <div class="form-error" id="formError">
         <span class="form-error-msg" id="formErrorMsg"></span>
@@ -1119,6 +1165,17 @@ tr.rank-1 .rank-num{
       </div>
 
       <!-- Compare detail card -->
+      <!-- Phase 3 D-P3-4: gated drugs with their reasons, collapsed; the count
+           stays visible in the heading so nothing is hidden silently. -->
+      <details class="gated-box" id="excludedBox">
+        <summary><span id="excludedTitle">Not eligible</span></summary>
+        <ul class="gated-list" id="excludedList"></ul>
+      </details>
+      <details class="gated-box" id="unrankedBox">
+        <summary><span id="unrankedTitle">Eligible, not ranked</span></summary>
+        <ul class="gated-list" id="unrankedList"></ul>
+      </details>
+
       <div class="compare-card" id="compareCard">
         <div class="compare-accent" id="compareAccent"></div>
         <div class="compare-header">
@@ -1190,9 +1247,49 @@ function collectFormData(){
     pregnancy_status: $('pregnancyStatus').value,
     lactation: $('lactation').value,
     hepatic_function: $('hepaticFunction').value,
-    prioritize: $('prioritize').value
+    prioritize: $('prioritize').value,
+    // Phase 3: omitted when no goal is picked, so the request stays on the
+    // legacy path exactly as before.
+    ...($('objective').value ? {objective: $('objective').value} : {})
   };
 }
+
+/* ═══════════════════════════════════════════
+   TREATMENT GOALS (Phase 3, D-P3-1)
+   ═══════════════════════════════════════════ */
+const OBJECTIVE_HINT_DEFAULT = $('objectiveHint').textContent;
+let objectiveSpecs = {};
+
+async function loadObjectives(){
+  try{
+    const base = window.location.protocol === 'file:' ? 'http://localhost:8765' : '';
+    const resp = await fetch(base + '/api/conditions');
+    if(!resp.ok) return;                      // selector stays legacy-only
+    const data = await resp.json();
+    (data.objectives||[]).forEach(o=>{
+      objectiveSpecs[o.id] = o;
+      const opt = document.createElement('option');
+      opt.value = o.id;
+      opt.textContent = o.display;
+      $('objective').appendChild(opt);
+    });
+  }catch(err){
+    console.warn('Treatment goals unavailable:', err);
+  }
+}
+
+$('objective').addEventListener('change',function(){
+  const spec = objectiveSpecs[this.value];
+  if(!spec){ $('objectiveHint').textContent = OBJECTIVE_HINT_DEFAULT; return; }
+  const ev = spec.evidence||{};
+  const bits = [ev.outcome, ev.horizon_weeks ? `at ${ev.horizon_weeks} weeks` : null,
+                (ev.comparators||[]).length ? `vs ${(ev.comparators).join(' / ')}` : null]
+               .filter(Boolean);
+  $('objectiveHint').textContent =
+    `Ranks ${(spec.eligible_classes||[]).join(', ') || 'eligible'} drugs on ${bits.join(', ')}.`;
+});
+
+loadObjectives();
 
 /* ═══════════════════════════════════════════
    SUBMIT QUERY
@@ -1216,7 +1313,9 @@ async function submitQuery(){
 
     const data = await resp.json();
 
-    if(!data.results || !Array.isArray(data.results)){
+    // Phase 3 D-P3-3: the scoped path answers with eligible_ranked, the legacy
+    // path with results; either is valid, neither is "unexpected".
+    if(!Array.isArray(data.eligible_ranked) && !Array.isArray(data.results)){
       throw new Error('Unexpected response format from API');
     }
 
@@ -1237,23 +1336,66 @@ async function submitQuery(){
 }
 
 /* ═══════════════════════════════════════════
+   GATED DRUGS (Phase 3, D-P3-4)
+   ═══════════════════════════════════════════ */
+function renderGated(kind, rows, label){
+  const box = $(kind+'Box'), list = $(kind+'List');
+  list.innerHTML = '';
+  if(!Array.isArray(rows) || rows.length === 0){
+    box.classList.remove('visible');
+    box.open = false;
+    return;
+  }
+  rows.forEach(row=>{
+    // Rule ids verbatim: they are the audit trail (D-P3-4).
+    const rules = (row.reasons||[])
+      .filter(r=>r.state !== 'pass')
+      .map(r=>r.rule + (r.state === 'unknown' ? ' (unknown)' : ''));
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'gated-drug';
+    name.textContent = row.name || row.id;
+    const why = document.createElement('span');
+    why.className = 'gated-rules';
+    why.textContent = rules.join(', ') || '—';
+    li.appendChild(name); li.appendChild(why);
+    list.appendChild(li);
+  });
+  $(kind+'Title').textContent = `${label} (${rows.length})`;
+  box.classList.add('visible');
+}
+
+/* ═══════════════════════════════════════════
    RENDER RESULTS
    ═══════════════════════════════════════════ */
 function renderResults(data){
   showResults();
 
-  // Summary
+  // Summary (Phase 3 D-P3-5: status picks the label, the server owns the text)
+  const STATUS_LABEL = {
+    objective_required: 'Scores only — not a recommendation',
+    no_rankable: 'No ranking — evidence not comparable',
+    no_eligible: 'No eligible option',
+    unsupported: 'Treatment goal not supported',
+    ok: 'Recommendation'
+  };
   if(data.summary){
     summaryBox.classList.add('visible');
     summaryText.textContent = data.summary;
-    $('summaryLabel').textContent =
-      data.status === 'objective_required' ? 'Scores only — not a recommendation' : 'Recommendation';
+    $('summaryLabel').textContent = STATUS_LABEL[data.status] || 'Recommendation';
   }else{
     summaryBox.classList.remove('visible');
   }
 
-  // Sort by overall descending
-  const sorted = [...data.results].sort((a,b)=>(b.overall||0)-(a.overall||0));
+  renderGated('excluded', data.excluded, 'Not eligible');
+  renderGated('unranked', data.eligible_unranked, 'Eligible, not ranked');
+
+  // Sort by overall descending (either response shape — D-P3-3)
+  const ranked = data.eligible_ranked ?? data.results ?? [];
+  const sorted = [...ranked].sort((a,b)=>(b.overall||0)-(a.overall||0));
+  // Phase 3: with nothing ranked (no_rankable / no_eligible) an empty table of
+  // column headers reads as a broken page; the gated lists carry the answer.
+  tableWrap.classList.toggle('visible', sorted.length > 0);
 
   // Build table rows
   tableBody.innerHTML = '';

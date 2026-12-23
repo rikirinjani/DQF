@@ -798,6 +798,32 @@ async def get_drugs():
     return drugs_data
 
 
+@app.get("/api/conditions")
+async def get_conditions():
+    """Objectives the scoped path accepts, for the UI's treatment-goal selector.
+
+    Phase 3 D-P3-1: read straight from the registry, so api/conditions.json stays
+    the single source of truth. The evidence contract is echoed because it is what
+    makes a value rankable, and the UI shows it as the goal's definition.
+    """
+    out = []
+    for obj_id, spec in (eligibility.REGISTRY.get("objectives") or {}).items():
+        ev = spec.get("evidence") or {}
+        out.append({
+            "id": obj_id,
+            "display": spec.get("display") or obj_id,
+            "eligible_classes": spec.get("eligible_classes") or [],
+            "evidence": {
+                "outcome": ev.get("outcome"),
+                "unit": ev.get("unit"),
+                "comparators": ev.get("comparators") or [],
+                "horizon_weeks": ev.get("horizon_weeks"),
+                "populations": ev.get("populations") or [],
+            },
+        })
+    return {"schema_version": "1.0", "objectives": sorted(out, key=lambda o: o["display"])}
+
+
 def _compute_mechanism_scoped(drug, objective):
     """Condition-aware mechanism for the scoped path (no pain/cv inputs).
 
@@ -893,21 +919,26 @@ def _query_scoped(req):
         r.pop("_overall_raw", None)
 
     status = res["status"]
+    # Phase 3: the summary is now read by a person in query-tool.html, not only by
+    # an API client, so it names the objective as the UI does and does not quote
+    # response-key names at the reader.
+    label = ((eligibility.REGISTRY.get("objectives") or {}).get(objective) or {}).get(
+        "display") or objective
     if status == "ok":
         best = ranked[0]
-        summary = (f"Best option among ranked candidates for {objective} in the evaluated "
+        summary = (f"Best option among ranked candidates for {label.lower()} in the evaluated "
                    f"catalogue: {best['name']} (overall {best['overall']}/10).")
     elif status == "no_rankable":
         rules = {r.get("rule") for u in res["eligible_unranked"] for r in u.get("reasons", [])}
         if rules == {"noncomparable_evidence"}:
-            summary = (f"No ranking for {objective}: the eligible drugs' efficacy figures "
+            summary = (f"No ranking for {label.lower()}: the eligible drugs' efficacy figures "
                        f"come from different trials that cannot be compared head to head. "
-                       f"Each drug is listed in eligible_unranked with the reason.")
+                       f"Each eligible drug is listed below with its reason.")
         else:
-            summary = (f"No rankable option for {objective}: eligible drugs lack compatible "
+            summary = (f"No rankable option for {label.lower()}: eligible drugs lack compatible "
                        f"evidence in the evaluated catalogue.")
     else:
-        summary = (f"No eligible option found for {objective} in the evaluated "
+        summary = (f"No eligible option found for {label.lower()} in the evaluated "
                    f"catalogue/filter.")
 
     return {

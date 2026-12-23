@@ -48,3 +48,74 @@ Per `C:\Users\think\Project_v2\docs\MAC_MINI_GUIDE.md`, way B (user-approved, in
 
 - With `core.autocrlf` on, `git archive` writes CRLF. Build data diffs from `git show HEAD:<file>` or the patch rewrites the whole file.
 - The kernel used here added a before/after grid hash, parallel suites and a negative control on old code. Those are not in the repo template.
+
+---
+
+## Session 2 (2026-12-23 afternoon) — CYP2C19 pattern 2, Phase 3 UI, P2-5 A1c
+
+**Not committed.** Working tree at `8607976` + the changes below; the user has not
+been asked for a commit yet.
+
+### 1. CYP2C19 pattern 2 (the last KNOWN GAP) — fixed
+`_extract_cyp2c19` pattern 2 was `CYP2C19[^.]*?(\d+)\s*%`: any percentage in a
+CYP2C19 sentence became the metabolism fraction. Now sentence-scoped with two
+independent guards (the sentence must be about metabolism and not about AUC /
+exposure / renal / a share of patients; the value must be a single percentage
+<= 100). Three further defects found while testing it, all fixed:
+- `(\d+)` truncated decimals: "62.5%" read as 5.
+- the ambiguity test looked at plausible values only, so "150% and 60%" gave 60.
+- `_fetch_cyp2c19_fulltext` has NO second copy of the regex (it calls
+  `_extract_cyp2c19`), so the fix covers that path too.
+`smoke_audit_fixes.py` is now **49 checks** (was 47); no KNOWN GAP prints remain.
+All five PPI values still come from `PPI_CYP2C19_DEFAULTS`, unchanged.
+
+### 2. N6b Phase 3 — the objective-scoped path is now reachable from the UI
+Design + decisions D-P3-1..6: `rag-queries/curation/phase3-ui-design.md`.
+- new `GET /api/conditions`, read from `eligibility.REGISTRY` (no second source).
+- `api/query-tool.html`: "Treatment goal" selector (defaults to **no goal** = the
+  legacy path, so nothing changes for existing users), both response shapes via
+  `data.eligible_ranked ?? data.results`, status-driven banner, and collapsed
+  "Not eligible" / "Eligible, not ranked" lists showing rule ids verbatim.
+- server summaries now name the objective by its display name and no longer quote
+  response-key names at the reader (first time a person sees that text).
+- `test_indication_gate.py` 36 -> **40**: conditions shape, registry parity,
+  render contract on both paths, and a scoped-vs-legacy row key-parity test
+  (no live data reaches status `ok`, so the ranked table would otherwise ship
+  unrendered).
+- Checked live in a browser against the local server: goal hint, banner, counts,
+  gated lists, and the legacy path unchanged (95 drugs, "scores only").
+- **The 704-query grid hash does not cover the scoped path** — it is unchanged
+  here because no scoring code moved. Do not cite it as Phase 3 evidence.
+
+### 3. P2-5 Diabetes A1c — harvested, classified, PROPOSED (awaiting approval)
+- `rag-queries/curation/fetch_a1c_labels.py` ran on the Mac mini (detached,
+  ~12 min, 24/26 drugs with labels). Raw: `rag-queries/curation/raw/a1c_raw.json`.
+- First harvest was audited and **rejected**: both glyburide labels were
+  GLYBURIDE-METFORMIN combination products. The filter now rejects by
+  INGREDIENT (a title naming another antidiabetic), not by connective — that
+  also stops a label being rejected over an "... AND COMPANY" manufacturer.
+  Second run rejected 39 combination labels. Repackagers are flagged, and the
+  manufacturer's own label is preferred.
+- `rag-queries/curation/classify_a1c.py` reads only the "Difference from placebo"
+  row inside the **A1c parameter block** (an FPG row had come through as A1c:
+  pioglitazone 2.2), takes only the **leading** number in a cell (CI bounds and
+  p-values were being read as values), and asserts each proposed value is
+  readable in its own quote and is a possible A1c fall.
+- Result: **2 proposed, 10 need the user's call, 16 have no contract value**.
+  `a1c-proposal.json` + the readable `a1c-review.md`.
+- Open decision **D5**: D2 says nothing about dose. The highest approved dose arm
+  was used provisionally — that alone moves pioglitazone 0.9 -> 1.6.
+- Most "need your call" cases are tables covering two durations at once
+  (e.g. "18- and 24-Week Studies"); flattening the SPL loses which column is
+  which, and guessing was refused by design.
+- The 16 gaps (insulins, metformin, sulfonylureas, repaglinide, acarbose,
+  rosiglitazone) are real: those labels do not state a placebo-adjusted
+  monotherapy A1c fall. **A1c as the second objective would today rank 2 of 28.**
+
+### Verification
+Mac mini (`~/agent-work/dqf`, Darwin arm64, py 3.12.13): 7 suites PASS —
+indication gate 40/40, scorer hardening, anticoagulant, merge lock 8/8, typed
+evidence 10/10, audit smoke 49/49, api grid 352/0; grid hash
+`ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716` (unchanged
+across all three changes). **Kaggle clean-clone run still to do, with the commit.**
+No processes left running on the Mac; local uvicorn stopped.

@@ -1,0 +1,5714 @@
+{
+ "generated_from": "a1c_raw.json",
+ "contract_d2": "placebo-adjusted change from baseline, ~24-26 weeks, monotherapy, absolute percentage points",
+ "status": "PROPOSED — no data file is changed by this script",
+ "counts": {
+  "proposed": 2,
+  "needs_review": 10,
+  "gaps": 16
+ },
+ "proposed": {
+  "alogliptin": {
+   "drug": "alogliptin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    26
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.6,
+     "cell_index": 1,
+     "cell": "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
+     "arm_label": "NESINA 25 mg",
+     "is_placebo_column": false
+    }
+   ],
+   "table_caption": "Table 3. Glycemic Parameters at Week 26 in a Placebo-Controlled Monotherapy Trial of NESINAIntent-to-treat population using last observation in the trial",
+   "header_rows": [
+    [
+     "",
+     "NESINA 25 mg",
+     "Placebo"
+    ],
+    [
+     "A1C (%)",
+     "N=128",
+     "N=63"
+    ],
+    [
+     "Baseline (mean)",
+     "7.9",
+     "8.0"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean with 95% confidence interval)",
+    "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
+    "˗"
+   ],
+   "section": "14.2 Patients with Inadequate Glycemic Control on Diet and Exercise",
+   "setid": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0",
+   "label_title": "NESINA (ALOGLIPTIN) TABLET, FILM COATED [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+   "effective": "20261130",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 26,
+   "arms": [
+    {
+     "dose": "NESINA 25 mg",
+     "value": 0.6,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.6p<0.01 compared to placebo (-0.8, -0.3)"
+    }
+   ],
+   "proposed_value": 0.6,
+   "dose_rule_applied": "highest approved dose arm (provisional, D5)",
+   "stored_value": 0.6
+  },
+  "pioglitazone": {
+   "drug": "pioglitazone",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    26
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -1.0,
+     "cell_index": 2,
+     "cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+     "arm_label": "ACTOS 15 mg Once Daily",
+     "is_placebo_column": false
+    },
+    {
+     "value": -1.0,
+     "cell_index": 3,
+     "cell": "-1.0 (-1.6, -0.4)",
+     "arm_label": "ACTOS 30 mg Once Daily",
+     "is_placebo_column": false
+    },
+    {
+     "value": -1.6,
+     "cell_index": 4,
+     "cell": "-1.6 (-2.2, -1.0)",
+     "arm_label": "ACTOS 45 mg Once Daily",
+     "is_placebo_column": false
+    }
+   ],
+   "table_caption": "",
+   "header_rows": [
+    [
+     "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlle"
+    ],
+    [
+     "",
+     "Placebo",
+     "ACTOS 15 mg Once Daily",
+     "ACTOS 30 mg Once Daily",
+     "ACTOS 45 mg Once Daily"
+    ],
+    [
+     "Total Population"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean)95% Confidence Interval",
+    "",
+    "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+    "-1.0 (-1.6, -0.4)",
+    "-1.6 (-2.2, -1.0)"
+   ],
+   "section": "14.1 Monotherapy",
+   "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+   "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+   "effective": "20261215",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 26,
+   "arms": [
+    {
+     "dose": "ACTOS 15 mg Once Daily",
+     "value": 1.0,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)"
+    },
+    {
+     "dose": "ACTOS 30 mg Once Daily",
+     "value": 1.0,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.0 (-1.6, -0.4)"
+    },
+    {
+     "dose": "ACTOS 45 mg Once Daily",
+     "value": 1.6,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.6 (-2.2, -1.0)"
+    }
+   ],
+   "proposed_value": 1.6,
+   "dose_rule_applied": "highest approved dose arm (provisional, D5)",
+   "stored_value": 0.9
+  }
+ },
+ "needs_review": {
+  "empagliflozin": {
+   "stored_value": 0.8,
+   "candidates": [
+    {
+     "drug": "empagliflozin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7",
+       "arm_label": "JARDIANCE10 mgN=224",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "JARDIANCE25 mgN=224",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.1,
+       "cell_index": 3,
+       "cell": "0.1",
+       "arm_label": "PlaceboN=228",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 5 Results at Week 24 From a Placebo-Controlled Monotherapy Trial of JARDIANCE",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mgN=224",
+       "JARDIANCE25 mgN=224",
+       "PlaceboN=228"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.7",
+      "-0.8",
+      "0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7b (-0.9, -0.6)",
+       "arm_label": "JARDIANCE10 mgN=224",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.9,
+       "cell_index": 2,
+       "cell": "-0.9b (-1.0, -0.7)",
+       "arm_label": "JARDIANCE25 mgN=224",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 5 Results at Week 24 From a Placebo-Controlled Monotherapy Trial of JARDIANCE",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mgN=224",
+       "JARDIANCE25 mgN=224",
+       "PlaceboN=228"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (97.5% CI)",
+      "-0.7b (-0.9, -0.6)",
+      "-0.9b (-1.0, -0.7)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7",
+       "arm_label": "JARDIANCE10 mgN=217",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "JARDIANCE25 mgN=213",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 3,
+       "cell": "-0.1",
+       "arm_label": "PlaceboN=207",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 6 Results at Week 24 From a Placebo-Controlled Trial for JARDIANCE used in Combination with Metformin",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mgN=217",
+       "JARDIANCE25 mgN=213",
+       "PlaceboN=207"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.7",
+      "-0.8",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6b (-0.7, -0.4)",
+       "arm_label": "JARDIANCE10 mgN=217",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6b (-0.8, -0.5)",
+       "arm_label": "JARDIANCE25 mgN=213",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 6 Results at Week 24 From a Placebo-Controlled Trial for JARDIANCE used in Combination with Metformin",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mgN=217",
+       "JARDIANCE25 mgN=213",
+       "PlaceboN=207"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + metformin (adjusted mean) (95% CI)",
+      "-0.6b (-0.7, -0.4)",
+      "-0.6b (-0.8, -0.5)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "-0.8",
+       "arm_label": "JARDIANCE 10 mgN=225",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "JARDIANCE 25 mgN=216",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.2,
+       "cell_index": 3,
+       "cell": "-0.2",
+       "arm_label": "PlaceboN=225",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 8 Results at Week 24 from a Placebo-Controlled Trial for JARDIANCE in Combination with Metformin and Sulfonylurea",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=225",
+       "JARDIANCE 25 mgN=216",
+       "PlaceboN=225"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.8",
+      "-0.8",
+      "-0.2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6b (-0.8, -0.5)",
+       "arm_label": "JARDIANCE 10 mgN=225",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6b (-0.7, -0.4)",
+       "arm_label": "JARDIANCE 25 mgN=216",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8 Results at Week 24 from a Placebo-Controlled Trial for JARDIANCE in Combination with Metformin and Sulfonylurea",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=225",
+       "JARDIANCE 25 mgN=216",
+       "PlaceboN=225"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6b (-0.8, -0.5)",
+      "-0.6b (-0.7, -0.4)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "JARDIANCE 10 mgN=165",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7",
+       "arm_label": "JARDIANCE 25 mgN=168",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 3,
+       "cell": "-0.1",
+       "arm_label": "PlaceboN=165",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 10 Results of Placebo-Controlled Trial for JARDIANCE in Combination Therapy with Pioglitazone",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=165",
+       "JARDIANCE 25 mgN=168",
+       "PlaceboN=165"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.6",
+      "-0.7",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5b (-0.7, -0.3)",
+       "arm_label": "JARDIANCE 10 mgN=165",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6b (-0.8, -0.4)",
+       "arm_label": "JARDIANCE 25 mgN=168",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 10 Results of Placebo-Controlled Trial for JARDIANCE in Combination Therapy with Pioglitazone",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=165",
+       "JARDIANCE 25 mgN=168",
+       "PlaceboN=165"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + pioglitazone (adjusted mean) (95% CI)",
+      "-0.5b (-0.7, -0.3)",
+      "-0.6b (-0.8, -0.4)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "JARDIANCE 10 mgN=169",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7",
+       "arm_label": "JARDIANCE 25 mgN=155",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.0,
+       "cell_index": 3,
+       "cell": "0",
+       "arm_label": "PlaceboN=170",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.4,
+       "cell_index": 4,
+       "cell": "-0.4",
+       "arm_label": "JARDIANCE 10 mgN=169",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 5,
+       "cell": "-0.6",
+       "arm_label": "JARDIANCE 25 mgN=155",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.1,
+       "cell_index": 6,
+       "cell": "0.1",
+       "arm_label": "PlaceboN=170",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 11 Results at Week 18 and 78 for a Placebo-Controlled Trial for JARDIANCE in Combination with Insulin",
+     "header_rows": [
+      [
+       "",
+       "18 weeks(no insulin adjustment)",
+       "78 weeks(adjustable insulin dose after 18 weeks)"
+      ],
+      [
+       "",
+       "JARDIANCE 10 mgN=169",
+       "JARDIANCE 25 mgN=155",
+       "PlaceboN=170",
+       "JARDIANCE 10 mgN=169",
+       "JARDIANCE 25 mgN=155",
+       "PlaceboN=170"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.6",
+      "-0.7",
+      "0",
+      "-0.4",
+      "-0.6",
+      "0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6b (-0.8, -0.4)",
+       "arm_label": "JARDIANCE 10 mgN=169",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7b (-0.9, -0.5)",
+       "arm_label": "JARDIANCE 25 mgN=155",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 4,
+       "cell": "-0.5b (-0.7, -0.3)",
+       "arm_label": "JARDIANCE 10 mgN=169",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 5,
+       "cell": "-0.7b (-0.9, -0.5)",
+       "arm_label": "JARDIANCE 25 mgN=155",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11 Results at Week 18 and 78 for a Placebo-Controlled Trial for JARDIANCE in Combination with Insulin",
+     "header_rows": [
+      [
+       "",
+       "18 weeks(no insulin adjustment)",
+       "78 weeks(adjustable insulin dose after 18 weeks)"
+      ],
+      [
+       "",
+       "JARDIANCE 10 mgN=169",
+       "JARDIANCE 25 mgN=155",
+       "PlaceboN=170",
+       "JARDIANCE 10 mgN=169",
+       "JARDIANCE 25 mgN=155",
+       "PlaceboN=170"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (97.5% CI)",
+      "-0.6b (-0.8, -0.4)",
+      "-0.7b (-0.9, -0.5)",
+      "--",
+      "-0.5b (-0.7, -0.3)",
+      "-0.7b (-0.9, -0.5)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "-0.9",
+       "arm_label": "JARDIANCE 10 mgN=186",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.0,
+       "cell_index": 2,
+       "cell": "-1.0",
+       "arm_label": "JARDIANCE 25 mgN=189",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 3,
+       "cell": "-0.5",
+       "arm_label": "PlaceboN=188",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 12 Results at Week 18 for a Placebo-Controlled Trial for JARDIANCE in Combination with Insulin and with or without Metformin",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=186",
+       "JARDIANCE 25 mgN=189",
+       "PlaceboN=188"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.9",
+      "-1.0",
+      "-0.5"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "-0.4b (-0.6, -0.3)",
+       "arm_label": "JARDIANCE 10 mgN=186",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5b (-0.7, -0.4)",
+       "arm_label": "JARDIANCE 25 mgN=189",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 12 Results at Week 18 for a Placebo-Controlled Trial for JARDIANCE in Combination with Insulin and with or without Metformin",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE 10 mgN=186",
+       "JARDIANCE 25 mgN=189",
+       "PlaceboN=188"
+      ],
+      [
+       "aModified intent-to-treat population. Last observation on tr"
+      ],
+      [
+       "HbA1c (%)a"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.4b (-0.6, -0.3)",
+      "-0.5b (-0.7, -0.4)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.2,
+       "cell_index": 1,
+       "cell": "-0.2",
+       "arm_label": "JARDIANCE10 mg and 25 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.7,
+       "cell_index": 2,
+       "cell": "0.7",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 14 Results at Week 26 for a Placebo-Controlled Trial for JARDIANCE in Combination with Metformin and/or Insulin or as Monotherapy in Pediatric Patients Aged 10 to 17 Years with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mg and 25 mg",
+       "Placebo"
+      ],
+      [
+       "aModified intent-to-treat set (All randomized and treated pa"
+      ],
+      [
+       "HbA1c (%)b"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselinec",
+      "-0.2",
+      "0.7"
+     ],
+     "section": "14.2 Glycemic Control Trial in Pediatric Patients Aged 10 to 17 Years with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    },
+    {
+     "drug": "empagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "-0.8e (-1.5, -0.2)",
+       "arm_label": "JARDIANCE10 mg and 25 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 14 Results at Week 26 for a Placebo-Controlled Trial for JARDIANCE in Combination with Metformin and/or Insulin or as Monotherapy in Pediatric Patients Aged 10 to 17 Years with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "",
+       "JARDIANCE10 mg and 25 mg",
+       "Placebo"
+      ],
+      [
+       "aModified intent-to-treat set (All randomized and treated pa"
+      ],
+      [
+       "HbA1c (%)b"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placeboc (95% CI)",
+      "-0.8e (-1.5, -0.2)",
+      "--"
+     ],
+     "section": "14.2 Glycemic Control Trial in Pediatric Patients Aged 10 to 17 Years with Type 2 Diabetes Mellitus",
+     "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+     "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+     "effective": "20261110",
+     "repackager": false
+    }
+   ]
+  },
+  "dapagliflozin": {
+   "stored_value": 0.7,
+   "candidates": [
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "−0.9",
+       "arm_label": "Dapagliflozin 10 mg N=70 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "−0.8",
+       "arm_label": "Dapagliflozin 5 mg N=64 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.2,
+       "cell_index": 3,
+       "cell": "−0.2",
+       "arm_label": "Placebo N=75 †",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg N=70 †",
+       "Dapagliflozin 5 mg N=64 †",
+       "Placebo N=75 †"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "7.8",
+       "7.8"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.9",
+      "−0.8",
+      "−0.2"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7§ (−1.0, −0.4)",
+       "arm_label": "Dapagliflozin 10 mg N=70 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5 (−0.8, −0.2)",
+       "arm_label": "Dapagliflozin 5 mg N=64 †",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg N=70 †",
+       "Dapagliflozin 5 mg N=64 †",
+       "Placebo N=75 †"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "7.8",
+       "7.8"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.7§ (−1.0, −0.4)",
+      "−0.5 (−0.8, −0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "−0.8",
+       "arm_label": "Dapagliflozin 10 mg + Metformin N=135 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "−0.7",
+       "arm_label": "Dapagliflozin 5 mg +Metformin N= 137 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "−0.3",
+       "arm_label": "Placebo +Metformin N=137 †",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg + Metformin N=135 †",
+       "Dapagliflozin 5 mg +Metformin N= 137 †",
+       "Placebo +Metformin N=137 †"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8.2",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.8",
+      "−0.7",
+      "−0.3"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "−0.5§ (−0.7, −0.3)",
+       "arm_label": "Dapagliflozin 10 mg + Metformin N=135 †",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "−0.4§ (−0.6, −0.2)",
+       "arm_label": "Dapagliflozin 5 mg +Metformin N= 137 †",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg + Metformin N=135 †",
+       "Dapagliflozin 5 mg +Metformin N= 137 †",
+       "Placebo +Metformin N=137 †"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8.2",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.5§ (−0.7, −0.3)",
+      "−0.4§ (−0.6, −0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "−0.8",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 3,
+       "cell": "−0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.8",
+      "−0.6",
+      "−0.1"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7§ (−0.9, −0.5)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5§ (−0.7, −0.3)",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.7§ (−0.9, −0.5)",
+      "−0.5§ (−0.7, −0.3)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.86,
+       "cell_index": 1,
+       "cell": "−0.86",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.17,
+       "cell_index": 3,
+       "cell": "−0.17",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡ # )",
+      "−0.86",
+      "-",
+      "−0.17"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.69,
+       "cell_index": 1,
+       "cell": "−0.69§ (−0.89, −0.49)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡ #) (95% CI)",
+      "−0.69§ (−0.89, −0.49)",
+      "-",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.0,
+       "cell_index": 1,
+       "cell": "−1.0",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "−0.8",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 3,
+       "cell": "−0.4",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−1.0",
+      "−0.8",
+      "−0.4"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "−0.6§ (−0.8, −0.3)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "−0.4§ (−0.6, −0.2)",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.6§ (−0.8, −0.3)",
+      "−0.4§ (−0.6, −0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.45,
+       "cell_index": 1,
+       "cell": "−0.45",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.04,
+       "cell_index": 3,
+       "cell": "0.04",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.45",
+      "–",
+      "0.04"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.48,
+       "cell_index": 1,
+       "cell": "−0.48§ (−0.62, −0.34)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.48§ (−0.62, −0.34)",
+      "–",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "−0.9",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "−0.8",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "−0.3",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.9",
+      "−0.8",
+      "−0.3"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "−0.6§ (−0.7, −0.5)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5§ (−0.7, −0.4)",
+       "arm_label": "Dapagliflozin 5 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Dapagliflozin 10 mg",
+       "Dapagliflozin 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151†",
+       "N=142†",
+       "N=145†"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean‡) (95% CI)",
+      "−0.6§ (−0.7, −0.5)",
+      "−0.5§ (−0.7, −0.4)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "-0.4",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "-0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Dapagliflozin 10 mg",
+       "Placebo"
+      ],
+      [
+       "Number of patients:",
+       "N=160",
+       "N=161"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean*)",
+      "-0.4",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.3,
+       "cell_index": 1,
+       "cell": "-0.3† (-0.5, -0.1)",
+       "arm_label": "Dapagliflozin 10 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Dapagliflozin 10 mg",
+       "Placebo"
+      ],
+      [
+       "Number of patients:",
+       "N=160",
+       "N=161"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean*) (95% CI)",
+      "-0.3† (-0.5, -0.1)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+     "label_title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+     "effective": "20261211",
+     "repackager": false
+    }
+   ]
+  },
+  "canagliflozin": {
+   "stored_value": 0.8,
+   "candidates": [
+    {
+     "drug": "canagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.34,
+       "cell_index": 1,
+       "cell": "0.34",
+       "arm_label": "Placebo (N=87)",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.38,
+       "cell_index": 2,
+       "cell": "-0.38",
+       "arm_label": "INVOKANA (N=84)",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 20: Results at Week 26 in a Placebo-Controlled Trial of INVOKANA in Combination with Metformin HCl and/or Insulin or as Monotherapy in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus Modified intent-to-treat set (All randomized and treated patients with baseline HbA1C ",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Placebo (N=87)",
+       "INVOKANA (N=84)"
+      ],
+      [
+       "HbA 1C(%)"
+      ],
+      [
+       "Baseline (mean)",
+       "8.3",
+       "7.8"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline Multiple imputation using retrieved dropout approach with 1000 iterations for missing data (canagliflozin N=7 (8.3%), placebo N=7 (8.1%) for HbA1C and canagliflozin N=9 (10.7%), p",
+      "0.34",
+      "-0.38"
+     ],
+     "section": "14.2 Glycemic Control Trial in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus",
+     "setid": "b9057d3b-b104-4f09-8a61-c61ef9d4a3f3",
+     "label_title": "INVOKANA (CANAGLIFLOZIN) TABLET, FILM COATED [JANSSEN PHARMACEUTICALS, INC.]",
+     "effective": "20260611",
+     "repackager": false
+    }
+   ]
+  },
+  "semaglutide": {
+   "stored_value": 1.5,
+   "candidates": [
+    {
+     "drug": "semaglutide",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.2,
+       "cell_index": 2,
+       "cell": "-1.2 [-1.5, -0.9]c",
+       "arm_label": "OZEMPIC 0.5 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.4,
+       "cell_index": 3,
+       "cell": "-1.4 [-1.7, -1.1]c",
+       "arm_label": "OZEMPIC 1 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo",
+       "OZEMPIC 0.5 mg",
+       "OZEMPIC 1 mg"
+      ],
+      [
+       "Intent-to-Treat (ITT) Population (N)a",
+       "129",
+       "128",
+       "130"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob [95% CI]",
+      "",
+      "-1.2 [-1.5, -0.9]c",
+      "-1.4 [-1.7, -1.1]c"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+     "label_title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+     "effective": "20260601",
+     "repackager": false
+    }
+   ]
+  },
+  "tirzepatide": {
+   "stored_value": 2.1,
+   "candidates": [
+    {
+     "drug": "tirzepatide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -1.7,
+       "cell_index": 2,
+       "cell": "-1.7c (-2.0, -1.4)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.6,
+       "cell_index": 3,
+       "cell": "-1.6c (-1.9, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.6,
+       "cell_index": 4,
+       "cell": "-1.6c (-1.9, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 4: Results at Week 40 in a Trial of MOUNJARO as Monotherapy in Adult Patients with Type 2 Diabetes Mellitus with Inadequate Glycemic Control with Diet and Exercise",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-1.7c (-2.0, -1.4)",
+      "-1.6c (-1.9, -1.3)",
+      "-1.6c (-1.9, -1.3)"
+     ],
+     "section": "14.2 Monotherapy Use of MOUNJARO in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -43.0,
+       "cell_index": 2,
+       "cell": "-43c (-55, -32)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -43.0,
+       "cell_index": 3,
+       "cell": "-43c (-55, -32)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -42.0,
+       "cell_index": 4,
+       "cell": "-42c (-54, -30)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 4: Results at Week 40 in a Trial of MOUNJARO as Monotherapy in Adult Patients with Type 2 Diabetes Mellitus with Inadequate Glycemic Control with Diet and Exercise",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-43c (-55, -32)",
+      "-43c (-55, -32)",
+      "-42c (-54, -30)"
+     ],
+     "section": "14.2 Monotherapy Use of MOUNJARO in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -1.2,
+       "cell_index": 2,
+       "cell": "-1.2c (-1.5, -1.0)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.5,
+       "cell_index": 3,
+       "cell": "-1.5c (-1.8, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.5,
+       "cell_index": 4,
+       "cell": "-1.5c (-1.7, -1.2)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 40 in a Trial of MOUNJARO Added to Basal Insulin with or without Metformin in Adult Patients with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-1.2c (-1.5, -1.0)",
+      "-1.5c (-1.8, -1.3)",
+      "-1.5c (-1.7, -1.2)"
+     ],
+     "section": "14.4 MOUNJARO Use in Combination with Basal Insulin with or without Metformin in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -19.0,
+       "cell_index": 2,
+       "cell": "-19c (-27, -11)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -25.0,
+       "cell_index": 3,
+       "cell": "-25c (-32, -17)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -23.0,
+       "cell_index": 4,
+       "cell": "-23c (-31, -16)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 40 in a Trial of MOUNJARO Added to Basal Insulin with or without Metformin in Adult Patients with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-19c (-27, -11)",
+      "-25c (-32, -17)",
+      "-23c (-31, -16)"
+     ],
+     "section": "14.4 MOUNJARO Use in Combination with Basal Insulin with or without Metformin in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      22,
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -1.7,
+       "cell_index": 2,
+       "cell": "-1.7c (-2.4, -1.0)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -2.0,
+       "cell_index": 3,
+       "cell": "-2.0c (-2.7, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.8,
+       "cell_index": 4,
+       "cell": "-1.8c (-2.4, -1.2)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 30 in a Trial of MOUNJARO Added to Metformin or Basal Insulin, or Both in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-1.7c (-2.4, -1.0)",
+      "-2.0c (-2.7, -1.3)",
+      "-1.8c (-2.4, -1.2)"
+     ],
+     "section": "14.5 MOUNJARO Use in Combination with Metformin or Basal Insulin, or Both in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      22,
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -30.0,
+       "cell_index": 2,
+       "cell": "-30e (-53, -8)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -46.0,
+       "cell_index": 3,
+       "cell": "-46c (-68, -24)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -38.0,
+       "cell_index": 4,
+       "cell": "-38c (-57, -19)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 30 in a Trial of MOUNJARO Added to Metformin or Basal Insulin, or Both in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-30e (-53, -8)",
+      "-46c (-68, -24)",
+      "-38c (-57, -19)"
+     ],
+     "section": "14.5 MOUNJARO Use in Combination with Metformin or Basal Insulin, or Both in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    }
+   ]
+  },
+  "dulaglutide": {
+   "stored_value": 1.2,
+   "candidates": [
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.3,
+       "cell_index": 1,
+       "cell": "-0.3",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.3,
+       "cell_index": 2,
+       "cell": "-1.3",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 of TRULICITY Compared to Placebo as Add-On to Glimepiride in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Data post-onset of rescue ther"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-0.3",
+      "-1.3"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -1.1,
+       "cell_index": 2,
+       "cell": "-1.1 (-1.4, -0.7)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 of TRULICITY Compared to Placebo as Add-On to Glimepiride in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Data post-onset of rescue ther"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "",
+      "-1.1 (-1.4, -0.7)††"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": 2.0,
+       "cell_index": 1,
+       "cell": "2",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -28.0,
+       "cell_index": 2,
+       "cell": "-28",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 of TRULICITY Compared to Placebo as Add-On to Glimepiride in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Data post-onset of rescue ther"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "2",
+      "-28"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -30.0,
+       "cell_index": 2,
+       "cell": "-30 (-44, -15)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 of TRULICITY Compared to Placebo as Add-On to Glimepiride in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Data post-onset of rescue ther"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "",
+      "-30 (-44, -15)††"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.3,
+       "cell_index": 2,
+       "cell": "-1.3",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.5,
+       "cell_index": 3,
+       "cell": "-1.5",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.0,
+       "cell_index": 4,
+       "cell": "-1.0",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 26 of TRULICITY Compared to Placebo and Exenatide, All as Add-On to Metformin and Thiazolidinedione in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: BID = twice daily; HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Last observation carried forwa"
+      ],
+      [
+       "b Least-squares (LS) mean adjusted for baseline value and ot"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-0.5",
+      "-1.3",
+      "-1.5",
+      "-1.0"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8 (-1.0, -0.7)‡‡",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.1,
+       "cell_index": 3,
+       "cell": "-1.1 (-1.2, -0.9)‡‡",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 26 of TRULICITY Compared to Placebo and Exenatide, All as Add-On to Metformin and Thiazolidinedione in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: BID = twice daily; HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Last observation carried forwa"
+      ],
+      [
+       "b Least-squares (LS) mean adjusted for baseline value and ot"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "-",
+      "-0.8 (-1.0, -0.7)‡‡",
+      "-1.1 (-1.2, -0.9)‡‡",
+      "-"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -5.0,
+       "cell_index": 1,
+       "cell": "-5",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -34.0,
+       "cell_index": 2,
+       "cell": "-34",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -42.0,
+       "cell_index": 3,
+       "cell": "-42",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -24.0,
+       "cell_index": 4,
+       "cell": "-24",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 26 of TRULICITY Compared to Placebo and Exenatide, All as Add-On to Metformin and Thiazolidinedione in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: BID = twice daily; HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Last observation carried forwa"
+      ],
+      [
+       "b Least-squares (LS) mean adjusted for baseline value and ot"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-5",
+      "-34",
+      "-42",
+      "-24"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -30.0,
+       "cell_index": 2,
+       "cell": "-30 (-36, -23)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -38.0,
+       "cell_index": 3,
+       "cell": "-38 (-45, -31)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Results at Week 26 of TRULICITY Compared to Placebo and Exenatide, All as Add-On to Metformin and Thiazolidinedione in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: BID = twice daily; HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. Last observation carried forwa"
+      ],
+      [
+       "b Least-squares (LS) mean adjusted for baseline value and ot"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "-",
+      "-30 (-36, -23)",
+      "-38 (-45, -31)",
+      "-"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.2,
+       "cell_index": 2,
+       "cell": "-1.2",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.3,
+       "cell_index": 3,
+       "cell": "-1.3",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 24 of TRULICITY as Add-on to SGLT2i in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c; SGLT2i = sodium-gluco"
+      ],
+      [
+       "a Intent-to-treat population. At Week 24, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean adjusted for baseline value and other s"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-0.6",
+      "-1.2",
+      "-1.3"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7 (-0.8, -0.5)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 3,
+       "cell": "-0.8 (-0.9, -0.6)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 24 of TRULICITY as Add-on to SGLT2i in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c; SGLT2i = sodium-gluco"
+      ],
+      [
+       "a Intent-to-treat population. At Week 24, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean adjusted for baseline value and other s"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "-",
+      "-0.7 (-0.8, -0.5)††",
+      "-0.8 (-0.9, -0.6)††"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -6.0,
+       "cell_index": 1,
+       "cell": "-6",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -25.0,
+       "cell_index": 2,
+       "cell": "-25",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -30.0,
+       "cell_index": 3,
+       "cell": "-30",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 24 of TRULICITY as Add-on to SGLT2i in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c; SGLT2i = sodium-gluco"
+      ],
+      [
+       "a Intent-to-treat population. At Week 24, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean adjusted for baseline value and other s"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-6",
+      "-25",
+      "-30"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -19.0,
+       "cell_index": 2,
+       "cell": "-19 (-25, -13)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -24.0,
+       "cell_index": 3,
+       "cell": "-24 (-30, -18)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9: Results at Week 24 of TRULICITY as Add-on to SGLT2i in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c; SGLT2i = sodium-gluco"
+      ],
+      [
+       "a Intent-to-treat population. At Week 24, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean adjusted for baseline value and other s"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "-",
+      "-19 (-25, -13)",
+      "-24 (-30, -18)††"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.4,
+       "cell_index": 2,
+       "cell": "-1.4",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11: Results at Week 28 of TRULICITY Compared to Placebo as Add-On to Basal Insulin in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. At Week 28, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-0.7",
+      "-1.4"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7 (-0.9, -0.5)††",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11: Results at Week 28 of TRULICITY Compared to Placebo as Add-On to Basal Insulin in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. At Week 28, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "",
+      "-0.7 (-0.9, -0.5)††"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -30.0,
+       "cell_index": 1,
+       "cell": "-30",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -44.0,
+       "cell_index": 2,
+       "cell": "-44",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11: Results at Week 28 of TRULICITY Compared to Placebo as Add-On to Basal Insulin in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. At Week 28, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Change from baselineb",
+      "-30",
+      "-44"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26,
+      52
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -14.0,
+       "cell_index": 2,
+       "cell": "-14 (-23, -4)†",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11: Results at Week 28 of TRULICITY Compared to Placebo as Add-On to Basal Insulin in Adult Patients with Type 2 Diabetes Mellitusa",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Intent-to-treat population. At Week 28, primary efficacy w"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "",
+      "-14 (-23, -4)†"
+     ],
+     "section": "14.3 Glycemic Control Combination Therapy Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": 8.1,
+       "cell_index": 1,
+       "cell": "8.10.6-",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 7.9,
+       "cell_index": 2,
+       "cell": "7.9-0.6-1.2 (-1.8, -0.6)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 8.2,
+       "cell_index": 3,
+       "cell": "8.2-0.9-1.5 (-2.1, -0.9)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 8.0,
+       "cell_index": 4,
+       "cell": "8.0-0.8-1.4 (-1.9, -0.8)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 15: Glycemic Results at Week 26 in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus with Inadequate Glycemic Control Despite Diet and Exercise (With or Without Metformin and/or Basal Insulin)",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Combined results for TRULICITY 0.75 mg and 1.5 mg. The com"
+      ],
+      [
+       "b The change from baseline and difference from placebo were "
+      ]
+     ],
+     "quote_row": [
+      "BaselineChange from baseline at Week 26b Difference from placebo (95% CI)b",
+      "8.10.6-",
+      "7.9-0.6-1.2 (-1.8, -0.6)",
+      "8.2-0.9-1.5 (-2.1, -0.9)",
+      "8.0-0.8-1.4 (-1.9, -0.8)"
+     ],
+     "section": "14.6 Glycemic Control Trial in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    },
+    {
+     "drug": "dulaglutide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": 15917.1,
+       "cell_index": 1,
+       "cell": "15917.1-",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 149.0,
+       "cell_index": 2,
+       "cell": "149-12.8-29.9 (-50.7, -9.1)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 163.0,
+       "cell_index": 3,
+       "cell": "163-24.9-42.0 (-63.0, -20.9)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 156.0,
+       "cell_index": 4,
+       "cell": "156-18.9-35.9 (-54.2, -17.6)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 15: Glycemic Results at Week 26 in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus with Inadequate Glycemic Control Despite Diet and Exercise (With or Without Metformin and/or Basal Insulin)",
+     "header_rows": [
+      [
+       "Abbreviations: HbA1c = hemoglobin A1c."
+      ],
+      [
+       "a Combined results for TRULICITY 0.75 mg and 1.5 mg. The com"
+      ],
+      [
+       "b The change from baseline and difference from placebo were "
+      ]
+     ],
+     "quote_row": [
+      "BaselineChange from baseline at Week 26b Difference from placebo (95% CI)b",
+      "15917.1-",
+      "149-12.8-29.9 (-50.7, -9.1)",
+      "163-24.9-42.0 (-63.0, -20.9)",
+      "156-18.9-35.9 (-54.2, -17.6)"
+     ],
+     "section": "14.6 Glycemic Control Trial in Pediatric Patients 10 Years of Age and Older with Type 2 Diabetes Mellitus",
+     "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+     "label_title": "TRULICITY (DULAGLUTIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261117",
+     "repackager": false
+    }
+   ]
+  },
+  "exenatide": {
+   "stored_value": 0.9,
+   "candidates": [
+    {
+     "drug": "exenatide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      4,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5 [-0.9, -0.2]‡",
+       "arm_label": "Exenatide 5 mcg BID",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 3,
+       "cell": "-0.7 [-1.0, -0.3]",
+       "arm_label": "Exenatide 10 mcg* BID",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo BID",
+       "Exenatide 5 mcg BID",
+       "Exenatide 10 mcg* BID"
+      ],
+      [
+       "Intent-to-Treat Population (N)",
+       "77",
+       "77",
+       "78"
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo†(95% CI)",
+      "",
+      "-0.5 [-0.9, -0.2]‡",
+      "-0.7 [-1.0, -0.3]"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949",
+     "label_title": "EXENATIDE INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+     "effective": "20260527",
+     "repackager": false
+    },
+    {
+     "drug": "exenatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16,
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5 [-0.7, -0.2]‡",
+       "arm_label": "Exenatide 5 mcg BID",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.9,
+       "cell_index": 3,
+       "cell": "-0.9 [-1.1, -0.6]‡",
+       "arm_label": "Exenatide 10 mcg* BID",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo BID",
+       "Exenatide 5 mcg BID",
+       "Exenatide 10 mcg* BID"
+      ],
+      [
+       "In Combination with Metformin (30 Weeks)"
+      ],
+      [
+       "Intent-to-Treat Population (N)",
+       "113",
+       "110",
+       "113"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo† (95% CI)",
+      "",
+      "-0.5 [-0.7, -0.2]‡",
+      "-0.9 [-1.1, -0.6]‡"
+     ],
+     "section": "14.2 Combination Therapy with Oral Antihyperglycemic Medicines",
+     "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949",
+     "label_title": "EXENATIDE INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+     "effective": "20260527",
+     "repackager": false
+    },
+    {
+     "drug": "exenatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16,
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8 [-1.0, -0.6]‡",
+       "arm_label": "Exenatide 5 mcg BID",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.0,
+       "cell_index": 3,
+       "cell": "-1.0 [-1.2, -0.8]‡",
+       "arm_label": "Exenatide 10 mcg* BID",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo BID",
+       "Exenatide 5 mcg BID",
+       "Exenatide 10 mcg* BID"
+      ],
+      [
+       "In Combination with Metformin (30 Weeks)"
+      ],
+      [
+       "Intent-to-Treat Population (N)",
+       "113",
+       "110",
+       "113"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo† (95% CI)",
+      "",
+      "-0.8 [-1.0, -0.6]‡",
+      "-1.0 [-1.2, -0.8]‡"
+     ],
+     "section": "14.2 Combination Therapy with Oral Antihyperglycemic Medicines",
+     "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949",
+     "label_title": "EXENATIDE INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+     "effective": "20260527",
+     "repackager": false
+    },
+    {
+     "drug": "exenatide",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16,
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 3,
+       "cell": "-0.9 [-1.1, -0.7]‡",
+       "arm_label": "Exenatide 10 mcg* BID",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo BID",
+       "Exenatide 5 mcg BID",
+       "Exenatide 10 mcg* BID"
+      ],
+      [
+       "In Combination with Metformin (30 Weeks)"
+      ],
+      [
+       "Intent-to-Treat Population (N)",
+       "113",
+       "110",
+       "113"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo† (95% CI)",
+      "",
+      "Dose not studied",
+      "-0.9 [-1.1, -0.7]‡"
+     ],
+     "section": "14.2 Combination Therapy with Oral Antihyperglycemic Medicines",
+     "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949",
+     "label_title": "EXENATIDE INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+     "effective": "20260527",
+     "repackager": false
+    }
+   ]
+  },
+  "sitagliptin": {
+   "stored_value": 0.6,
+   "candidates": [
+    {
+     "drug": "sitagliptin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      18,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5",
+       "arm_label": "JANUVIA 100 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.1,
+       "cell_index": 2,
+       "cell": "0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.6,
+       "cell_index": 3,
+       "cell": "-0.6",
+       "arm_label": "JANUVIA 100 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.2,
+       "cell_index": 4,
+       "cell": "0.2",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 6: Glycemic Parameters in 18- and 24-Week Placebo-Controlled Studies of JANUVIA in Patients with Type 2 DiabetesIntent-to-treat population using last observation on study prior to metformin rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "18-Week Study",
+       "24-Week Study"
+      ],
+      [
+       "",
+       "JANUVIA 100 mg",
+       "Placebo",
+       "JANUVIA 100 mg",
+       "Placebo"
+      ],
+      [
+       "A1C (%)",
+       "N = 193",
+       "N = 103",
+       "N = 229",
+       "N = 244"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy status and baseline value.)",
+      "-0.5",
+      "0.1",
+      "-0.6",
+      "0.2"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      18,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+       "arm_label": "JANUVIA 100 mg",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 3,
+       "cell": "-0.8 (-1.0, -0.6)",
+       "arm_label": "JANUVIA 100 mg",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 6: Glycemic Parameters in 18- and 24-Week Placebo-Controlled Studies of JANUVIA in Patients with Type 2 DiabetesIntent-to-treat population using last observation on study prior to metformin rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "18-Week Study",
+       "24-Week Study"
+      ],
+      [
+       "",
+       "JANUVIA 100 mg",
+       "Placebo",
+       "JANUVIA 100 mg",
+       "Placebo"
+      ],
+      [
+       "A1C (%)",
+       "N = 193",
+       "N = 103",
+       "N = 229",
+       "N = 244"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+      "",
+      "-0.8 (-1.0, -0.6)",
+      ""
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7",
+       "arm_label": "JANUVIA 100 mg + Metformin",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.0,
+       "cell_index": 2,
+       "cell": "-0.0",
+       "arm_label": "Placebo + Metformin",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 7: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA in Add-on Combination Therapy with MetforminIntent-to-treat population using last observation on study prior to pioglitazone rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Metformin",
+       "Placebo + Metformin"
+      ],
+      [
+       "A1C (%)",
+       "N = 453",
+       "N = 224"
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "8.0"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy and baseline value.)",
+      "-0.7",
+      "-0.0"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7p<0.001 compared to placebo + metformin. (-0.8, -0.5)",
+       "arm_label": "JANUVIA 100 mg + Metformin",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA in Add-on Combination Therapy with MetforminIntent-to-treat population using last observation on study prior to pioglitazone rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Metformin",
+       "Placebo + Metformin"
+      ],
+      [
+       "A1C (%)",
+       "N = 453",
+       "N = 224"
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "8.0"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + metformin (adjusted mean) (95% CI)",
+      "-0.7p<0.001 compared to placebo + metformin. (-0.8, -0.5)",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.2,
+       "cell_index": 1,
+       "cell": "0.2",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7",
+       "arm_label": "Sitagliptin (JANUVIA) 100 mg QD",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 3,
+       "cell": "-0.8",
+       "arm_label": "MetforminHCl500 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.1,
+       "cell_index": 4,
+       "cell": "-1.1",
+       "arm_label": "MetforminHCl1000 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.4,
+       "cell_index": 5,
+       "cell": "-1.4",
+       "arm_label": "Sitagliptin50 mg bid +MetforminHCl500 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.9,
+       "cell_index": 6,
+       "cell": "-1.9",
+       "arm_label": "Sitagliptin50 mg bid +MetforminHCl1000 mg bid",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Glycemic Parameters at Final Visit (24-Week Study) for Sitagliptin and Metformin, Alone and in Combination as Initial TherapyIntent-to-treat population using last observation on study prior to glyburide (glibenclamide) rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "Placebo",
+       "Sitagliptin (JANUVIA) 100 mg QD",
+       "MetforminHCl500 mg bid",
+       "MetforminHCl1000 mg bid",
+       "Sitagliptin50 mg bid +MetforminHCl500 mg bid",
+       "Sitagliptin50 mg bid +MetforminHCl1000 mg bid"
+      ],
+      [
+       "A1C (%)",
+       "N = 165",
+       "N = 175",
+       "N = 178",
+       "N = 177",
+       "N = 183",
+       "N = 178"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.9",
+       "8.9",
+       "8.7",
+       "8.8",
+       "8.8"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy status and baseline value.)",
+      "0.2",
+      "-0.7",
+      "-0.8",
+      "-1.1",
+      "-1.4",
+      "-1.9"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8p<0.001 compared to placebo. (-1.1, -0.6)",
+       "arm_label": "Sitagliptin (JANUVIA) 100 mg QD",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.0,
+       "cell_index": 3,
+       "cell": "-1.0 (-1.2, -0.8)",
+       "arm_label": "MetforminHCl500 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.3,
+       "cell_index": 4,
+       "cell": "-1.3 (-1.5, -1.1)",
+       "arm_label": "MetforminHCl1000 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.6,
+       "cell_index": 5,
+       "cell": "-1.6 (-1.8, -1.3)",
+       "arm_label": "Sitagliptin50 mg bid +MetforminHCl500 mg bid",
+       "is_placebo_column": false
+      },
+      {
+       "value": -2.1,
+       "cell_index": 6,
+       "cell": "-2.1 (-2.3, -1.8)",
+       "arm_label": "Sitagliptin50 mg bid +MetforminHCl1000 mg bid",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 8: Glycemic Parameters at Final Visit (24-Week Study) for Sitagliptin and Metformin, Alone and in Combination as Initial TherapyIntent-to-treat population using last observation on study prior to glyburide (glibenclamide) rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "Placebo",
+       "Sitagliptin (JANUVIA) 100 mg QD",
+       "MetforminHCl500 mg bid",
+       "MetforminHCl1000 mg bid",
+       "Sitagliptin50 mg bid +MetforminHCl500 mg bid",
+       "Sitagliptin50 mg bid +MetforminHCl1000 mg bid"
+      ],
+      [
+       "A1C (%)",
+       "N = 165",
+       "N = 175",
+       "N = 178",
+       "N = 177",
+       "N = 183",
+       "N = 178"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.9",
+       "8.9",
+       "8.7",
+       "8.8",
+       "8.8"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "",
+      "-0.8p<0.001 compared to placebo. (-1.1, -0.6)",
+      "-1.0 (-1.2, -0.8)",
+      "-1.3 (-1.5, -1.1)",
+      "-1.6 (-1.8, -1.3)",
+      "-2.1 (-2.3, -1.8)"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "-0.9",
+       "arm_label": "JANUVIA 100 mg + Pioglitazone",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.2,
+       "cell_index": 2,
+       "cell": "-0.2",
+       "arm_label": "Placebo + Pioglitazone",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 10: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA in Add-on Combination Therapy with PioglitazoneIntent-to-treat population using last observation on study prior to metformin rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Pioglitazone",
+       "Placebo + Pioglitazone"
+      ],
+      [
+       "A1C (%)",
+       "N = 163",
+       "N = 174"
+      ],
+      [
+       "Baseline (mean)",
+       "8.1",
+       "8.0"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy status and baseline value.)",
+      "-0.9",
+      "-0.2"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7p<0.001 compared to placebo + pioglitazone. (-0.9, -0.5)",
+       "arm_label": "JANUVIA 100 mg + Pioglitazone",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 10: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA in Add-on Combination Therapy with PioglitazoneIntent-to-treat population using last observation on study prior to metformin rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Pioglitazone",
+       "Placebo + Pioglitazone"
+      ],
+      [
+       "A1C (%)",
+       "N = 163",
+       "N = 174"
+      ],
+      [
+       "Baseline (mean)",
+       "8.1",
+       "8.0"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + pioglitazone (adjusted mean) (95% CI)",
+      "-0.7p<0.001 compared to placebo + pioglitazone. (-0.9, -0.5)",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -2.4,
+       "cell_index": 1,
+       "cell": "-2.4",
+       "arm_label": "JANUVIA 100 mg + Pioglitazone",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.5,
+       "cell_index": 2,
+       "cell": "-1.5",
+       "arm_label": "Pioglitazone",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA in Combination with Pioglitazone as Initial Therapy Intent-to-treat population using last observation on study.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Pioglitazone",
+       "Pioglitazone"
+      ],
+      [
+       "A1C (%)",
+       "N = 251",
+       "N = 246"
+      ],
+      [
+       "Baseline (mean)",
+       "9.5",
+       "9.4"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for baseline value.)",
+      "-2.4",
+      "-1.5"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.0,
+       "cell_index": 1,
+       "cell": "-1.0",
+       "arm_label": "JANUVIA 100 mg + Metformin + Rosiglitazone",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "-0.4",
+       "arm_label": "Placebo + Metformin + Rosiglitazone",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 12: Glycemic Parameters at Week 18 for JANUVIA in Add-on Combination Therapy with Metformin and RosiglitazoneIntent-to-treat population using last observation on study prior to glipizide (or other sulfonylurea) rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Metformin + Rosiglitazone",
+       "Placebo + Metformin + Rosiglitazone"
+      ],
+      [
+       "A1C (%)",
+       "N = 176",
+       "N = 93"
+      ],
+      [
+       "Baseline (mean)",
+       "8.8",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy status and baseline value.)",
+      "-1.0",
+      "-0.4"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7 p<0.001 compared to placebo + metformin + rosiglitazone. (-0.9, -0.4)",
+       "arm_label": "JANUVIA 100 mg + Metformin + Rosiglitazone",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 12: Glycemic Parameters at Week 18 for JANUVIA in Add-on Combination Therapy with Metformin and RosiglitazoneIntent-to-treat population using last observation on study prior to glipizide (or other sulfonylurea) rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Metformin + Rosiglitazone",
+       "Placebo + Metformin + Rosiglitazone"
+      ],
+      [
+       "A1C (%)",
+       "N = 176",
+       "N = 93"
+      ],
+      [
+       "Baseline (mean)",
+       "8.8",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + rosiglitazone + metformin (adjusted mean) (95% CI)",
+      "-0.7 p<0.001 compared to placebo + metformin + rosiglitazone. (-0.9, -0.4)",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.3,
+       "cell_index": 1,
+       "cell": "-0.3",
+       "arm_label": "JANUVIA 100 mg+ Glimepiride",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.3,
+       "cell_index": 2,
+       "cell": "0.3",
+       "arm_label": "Placebo + Glimepiride",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.6,
+       "cell_index": 3,
+       "cell": "-0.6",
+       "arm_label": "JANUVIA 100 mg+ Glimepiride+ Metformin",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.3,
+       "cell_index": 4,
+       "cell": "0.3",
+       "arm_label": "Placebo+ Glimepiride+ Metformin",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 13: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA as Add-On Combination Therapy with Glimepiride, with or without MetforminIntent-to-treat population using last observation on study prior to pioglitazone rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg+ Glimepiride",
+       "Placebo + Glimepiride",
+       "JANUVIA 100 mg+ Glimepiride+ Metformin",
+       "Placebo+ Glimepiride+ Metformin"
+      ],
+      [
+       "A1C (%)",
+       "N = 102",
+       "N = 103",
+       "N = 115",
+       "N = 105"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.5",
+       "8.3",
+       "8.3"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares means adjusted for prior antihyperglycemic therapy status and baseline value.)",
+      "-0.3",
+      "0.3",
+      "-0.6",
+      "0.3"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6p<0.001 compared to placebo. (-0.8, -0.3)",
+       "arm_label": "JANUVIA 100 mg+ Glimepiride",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.9,
+       "cell_index": 3,
+       "cell": "-0.9 (-1.1, -0.7)",
+       "arm_label": "JANUVIA 100 mg+ Glimepiride+ Metformin",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 13: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA as Add-On Combination Therapy with Glimepiride, with or without MetforminIntent-to-treat population using last observation on study prior to pioglitazone rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg+ Glimepiride",
+       "Placebo + Glimepiride",
+       "JANUVIA 100 mg+ Glimepiride+ Metformin",
+       "Placebo+ Glimepiride+ Metformin"
+      ],
+      [
+       "A1C (%)",
+       "N = 102",
+       "N = 103",
+       "N = 115",
+       "N = 105"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.5",
+       "8.3",
+       "8.3"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6p<0.001 compared to placebo. (-0.8, -0.3)",
+      "",
+      "-0.9 (-1.1, -0.7)",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "JANUVIA 100 mg + Insulin (+/- Metformin)",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "-0.1",
+       "arm_label": "Placebo + Insulin (+/- Metformin)",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 14: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA as Add-on Combination Therapy with InsulinIntent-to-treat population using last observation on study prior to rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Insulin (+/- Metformin)",
+       "Placebo + Insulin (+/- Metformin)"
+      ],
+      [
+       "A1C (%)",
+       "N = 305",
+       "N = 312"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.6"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean Least squares means adjusted for metformin use at the screening visit (yes/no), type of insulin used at the screening visit (pre-mixed vs. non-pre-mixed [intermedia",
+      "-0.6",
+      "-0.1"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6p<0.001 compared to placebo. (-0.7, -0.4)",
+       "arm_label": "JANUVIA 100 mg + Insulin (+/- Metformin)",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 14: Glycemic Parameters at Final Visit (24-Week Study) for JANUVIA as Add-on Combination Therapy with InsulinIntent-to-treat population using last observation on study prior to rescue therapy.",
+     "header_rows": [
+      [
+       "",
+       "JANUVIA 100 mg + Insulin (+/- Metformin)",
+       "Placebo + Insulin (+/- Metformin)"
+      ],
+      [
+       "A1C (%)",
+       "N = 305",
+       "N = 312"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.6"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean , Treatment by stratum interaction was not significant (p>0.10) for metformin stratum and for insulin stratum.) (95% CI)",
+      "-0.6p<0.001 compared to placebo. (-0.7, -0.4)",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.9,
+       "cell_index": 1,
+       "cell": "-1.9",
+       "arm_label": "Sitagliptin 100 mg+Metformin+ Insulin Glargine",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.4,
+       "cell_index": 2,
+       "cell": "-1.4",
+       "arm_label": "Placebo+Metformin+ Insulin Glargine",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 15: Change from Baseline in A1C and FPG at Week 30 in the Maintenance of JANUVIA During Initiation and Titration of Insulin Glargine Study",
+     "header_rows": [
+      [
+       "",
+       "Sitagliptin 100 mg+Metformin+ Insulin Glargine",
+       "Placebo+Metformin+ Insulin Glargine"
+      ],
+      [
+       "A1C (%)",
+       "N = 373 N is the number of randomized and treated patients.",
+       "N = 370"
+      ],
+      [
+       "Baseline (mean)",
+       "8.8",
+       "8.8"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)Analysis of Covariance including all post-baseline data regardless of rescue or treatment discontinuation. Model estimates calculated using multiple imputation to m",
+      "-1.9",
+      "-1.4"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    },
+    {
+     "drug": "sitagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      2,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "-0.4 (-0.6, -0.3)p<0.001 compared to placebo.",
+       "arm_label": "Sitagliptin 100 mg+Metformin+ Insulin Glargine",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 15: Change from Baseline in A1C and FPG at Week 30 in the Maintenance of JANUVIA During Initiation and Titration of Insulin Glargine Study",
+     "header_rows": [
+      [
+       "",
+       "Sitagliptin 100 mg+Metformin+ Insulin Glargine",
+       "Placebo+Metformin+ Insulin Glargine"
+      ],
+      [
+       "A1C (%)",
+       "N = 373 N is the number of randomized and treated patients.",
+       "N = 370"
+      ],
+      [
+       "Baseline (mean)",
+       "8.8",
+       "8.8"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.4 (-0.6, -0.3)p<0.001 compared to placebo.",
+      ""
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+     "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+     "effective": "20241114",
+     "repackager": false
+    }
+   ]
+  },
+  "saxagliptin": {
+   "stored_value": 0.6,
+   "candidates": [
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4",
+       "arm_label": "Saxagliptin 2.5 mg N=102",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5",
+       "arm_label": "Saxagliptin 5 mg N=106",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=102",
+       "Saxagliptin 5 mg N=106",
+       "Placebo N=95"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=100",
+       "N=103",
+       "N=92"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8",
+       "7.9"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.4",
+      "−0.5",
+      "+0.2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 2.5 mg N=102",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 5 mg N=106",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=102",
+       "Saxagliptin 5 mg N=106",
+       "Placebo N=95"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=100",
+       "N=103",
+       "N=92"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8",
+       "7.9"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.6‡",
+      "−0.6‡",
+      ""
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7",
+       "arm_label": "Saxagliptin 2.5 mg + TZD N=195",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.9,
+       "cell_index": 2,
+       "cell": "−0.9",
+       "arm_label": "Saxagliptin 5 mg + TZD N=186",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "−0.3",
+       "arm_label": "Placebo + TZD N=184",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 1: Glycemic Parameters at Week 24 in a Placebo-Controlled Trial of Saxagliptin as Add-On Combination Therapy with a Thiazolidinedione*",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + TZD N=195",
+       "Saxagliptin 5 mg + TZD N=186",
+       "Placebo + TZD N=184"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=192",
+       "N=183",
+       "N=180"
+      ],
+      [
+       "Baseline (mean)",
+       "8.3",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.7",
+      "−0.9",
+      "−0.3"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4§",
+       "arm_label": "Saxagliptin 2.5 mg + TZD N=195",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 5 mg + TZD N=186",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 1: Glycemic Parameters at Week 24 in a Placebo-Controlled Trial of Saxagliptin as Add-On Combination Therapy with a Thiazolidinedione*",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + TZD N=195",
+       "Saxagliptin 5 mg + TZD N=186",
+       "Placebo + TZD N=184"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=192",
+       "N=183",
+       "N=180"
+      ],
+      [
+       "Baseline (mean)",
+       "8.3",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.4§",
+      "−0.6‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "−0.5",
+       "arm_label": "Saxagliptin 5 mg (N=153)†",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.2,
+       "cell_index": 2,
+       "cell": "−0.2",
+       "arm_label": "Placebo (N=162) †",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Saxagliptin 5 mg (N=153)†",
+       "Placebo (N=162) †"
+      ],
+      [
+       "In combination with Dapagliflozin and Metformin HCl"
+      ],
+      [
+       "Hemoglobin A1C (%)*"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.5",
+      "−0.2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4¶",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Saxagliptin 5 mg (N=153)†",
+       "Placebo (N=162) †"
+      ],
+      [
+       "In combination with Dapagliflozin and Metformin HCl"
+      ],
+      [
+       "Hemoglobin A1C (%)*"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean)",
+      "−0.4¶"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "change_from_baseline",
+     "weeks": [
+      12
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "−0.9",
+       "arm_label": "Saxagliptin 2.5 mg N=85",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "−0.4",
+       "arm_label": "Placebo N=85",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=85",
+       "Placebo N=85"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=81",
+       "N=83"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.9",
+      "−0.4"
+     ],
+     "section": "14.2 Renal Impairment",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "unclear",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      12
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4‡",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=85",
+       "Placebo N=85"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=81",
+       "N=83"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.4‡"
+     ],
+     "section": "14.2 Renal Impairment",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    }
+   ]
+  },
+  "linagliptin": {
+   "stored_value": 0.6,
+   "candidates": [
+    {
+     "drug": "linagliptin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "-0.4",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.1,
+       "cell_index": 2,
+       "cell": "0.1",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.4,
+       "cell_index": 3,
+       "cell": "-0.4",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.3,
+       "cell_index": 4,
+       "cell": "0.3",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 5 Glycemic Parameters in Placebo-Controlled Monotherapy Studies of Linagliptin*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "18-Week Study",
+       "24-Week Study"
+      ],
+      [
+       "Linagliptin 5 mg",
+       "Placebo",
+       "Linagliptin 5 mg",
+       "Placebo"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean***)",
+      "-0.4",
+      "0.1",
+      "-0.4",
+      "0.3"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6 (-0.9, -0.3)",
+       "arm_label": "",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.7,
+       "cell_index": 3,
+       "cell": "-0.7 (-0.9, -0.5)",
+       "arm_label": "",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 5 Glycemic Parameters in Placebo-Controlled Monotherapy Studies of Linagliptin*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "18-Week Study",
+       "24-Week Study"
+      ],
+      [
+       "Linagliptin 5 mg",
+       "Placebo",
+       "Linagliptin 5 mg",
+       "Placebo"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6 (-0.9, -0.3)",
+      "--",
+      "-0.7 (-0.9, -0.5)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5",
+       "arm_label": "Linagliptin 5 mg + Metformin",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.15,
+       "cell_index": 2,
+       "cell": "0.15",
+       "arm_label": "Placebo + Metformin",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 6 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Metformin*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Metformin",
+       "Placebo + Metformin"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean***)",
+      "-0.5",
+      "0.15"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6 (-0.8, -0.5)",
+       "arm_label": "Linagliptin 5 mg + Metformin",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 6 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Metformin*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Metformin",
+       "Placebo + Metformin"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + metformin (adjusted mean) (95% CI)",
+      "-0.6 (-0.8, -0.5)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.1,
+       "cell_index": 1,
+       "cell": "0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5",
+       "arm_label": "Linagliptin 5 mg Once Daily*",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 3,
+       "cell": "-0.6",
+       "arm_label": "Metformin 500 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.2,
+       "cell_index": 4,
+       "cell": "-1.2",
+       "arm_label": "Linagliptin 2.5 mg Twice Daily* + Metformin 500 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.1,
+       "cell_index": 5,
+       "cell": "-1.1",
+       "arm_label": "Metformin 1,000 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.6,
+       "cell_index": 6,
+       "cell": "-1.6",
+       "arm_label": "Linagliptin 2.5 mg Twice Daily* + Metformin 1,000 mg Twice Daily",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7 Glycemic Parameters at Final Visit (24-Week Study) for Linagliptin and Metformin, Alone and in Combination in Randomized Patients with Type 2 Diabetes Mellitus Inadequately Controlled on Diet and Exercise**",
+     "header_rows": [
+      [
+       "*Total daily dose of linagliptin is equal to 5 mg **Full ana"
+      ],
+      [
+       "",
+       "Placebo",
+       "Linagliptin 5 mg Once Daily*",
+       "Metformin 500 mg Twice Daily",
+       "Linagliptin 2.5 mg Twice Daily* + Metformin 500 mg Twice Dai",
+       "Metformin 1,000 mg Twice Daily",
+       "Linagliptin 2.5 mg Twice Daily* + Metformin 1,000 mg Twice D"
+      ],
+      [
+       "A1C (%)",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean****)",
+      "0.1",
+      "-0.5",
+      "-0.6",
+      "-1.2",
+      "-1.1",
+      "-1.6"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6 (-0.9, -0.3)",
+       "arm_label": "Linagliptin 5 mg Once Daily*",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.8,
+       "cell_index": 3,
+       "cell": "-0.8 (-1.0, -0.5)",
+       "arm_label": "Metformin 500 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.3,
+       "cell_index": 4,
+       "cell": "-1.3 (-1.6, -1.1)",
+       "arm_label": "Linagliptin 2.5 mg Twice Daily* + Metformin 500 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.2,
+       "cell_index": 5,
+       "cell": "-1.2 (-1.5, -0.9)",
+       "arm_label": "Metformin 1,000 mg Twice Daily",
+       "is_placebo_column": false
+      },
+      {
+       "value": -1.7,
+       "cell_index": 6,
+       "cell": "-1.7 (-2.0, -1.4)",
+       "arm_label": "Linagliptin 2.5 mg Twice Daily* + Metformin 1,000 mg Twice Daily",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 7 Glycemic Parameters at Final Visit (24-Week Study) for Linagliptin and Metformin, Alone and in Combination in Randomized Patients with Type 2 Diabetes Mellitus Inadequately Controlled on Diet and Exercise**",
+     "header_rows": [
+      [
+       "*Total daily dose of linagliptin is equal to 5 mg **Full ana"
+      ],
+      [
+       "",
+       "Placebo",
+       "Linagliptin 5 mg Once Daily*",
+       "Metformin 500 mg Twice Daily",
+       "Linagliptin 2.5 mg Twice Daily* + Metformin 500 mg Twice Dai",
+       "Metformin 1,000 mg Twice Daily",
+       "Linagliptin 2.5 mg Twice Daily* + Metformin 1,000 mg Twice D"
+      ],
+      [
+       "A1C (%)",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "--",
+      "-0.6 (-0.9, -0.3)",
+      "-0.8 (-1.0, -0.5)",
+      "-1.3 (-1.6, -1.1)",
+      "-1.2 (-1.5, -0.9)",
+      "-1.7 (-2.0, -1.4)"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.1,
+       "cell_index": 1,
+       "cell": "-1.1",
+       "arm_label": "Linagliptin 5 mg + Pioglitazone",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6",
+       "arm_label": "Placebo + Pioglitazone",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 9 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination Therapy with Pioglitazone*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Pioglitazone",
+       "Placebo + Pioglitazone"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean**)",
+      "-1.1",
+      "-0.6"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5 (-0.7, -0.3)",
+       "arm_label": "Linagliptin 5 mg + Pioglitazone",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 9 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination Therapy with Pioglitazone*",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation on study **"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Pioglitazone",
+       "Placebo + Pioglitazone"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + pioglitazone (adjusted mean) (95% CI)",
+      "-0.5 (-0.7, -0.3)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5",
+       "arm_label": "Linagliptin 5 mg + SU",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "-0.1",
+       "arm_label": "Placebo + SU",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 10 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Sulfonylurea*",
+     "header_rows": [
+      [
+       "SU = sulfonylurea *Full analysis population using last obser"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + SU",
+       "Placebo + SU"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean***)",
+      "-0.5",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5 (-0.7, -0.2)",
+       "arm_label": "Linagliptin 5 mg + SU",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 10 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Sulfonylurea*",
+     "header_rows": [
+      [
+       "SU = sulfonylurea *Full analysis population using last obser"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + SU",
+       "Placebo + SU"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + SU (adjusted mean) (95% CI)",
+      "-0.5 (-0.7, -0.2)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7",
+       "arm_label": "Linagliptin 5 mg + Metformin + SU",
+       "is_placebo_column": false
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "-0.1",
+       "arm_label": "Placebo + Metformin + SU",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 11 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Metformin and Sulfonylurea*",
+     "header_rows": [
+      [
+       "SU = sulfonylurea *Full analysis population using last obser"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Metformin + SU",
+       "Placebo + Metformin + SU"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean***)",
+      "-0.7",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6 (-0.7, -0.5)",
+       "arm_label": "Linagliptin 5 mg + Metformin + SU",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 11 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Metformin and Sulfonylurea*",
+     "header_rows": [
+      [
+       "SU = sulfonylurea *Full analysis population using last obser"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Metformin + SU",
+       "Placebo + Metformin + SU"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6 (-0.7, -0.5)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "Linagliptin 5 mg + Insulin",
+       "is_placebo_column": false
+      },
+      {
+       "value": 0.1,
+       "cell_index": 2,
+       "cell": "0.1",
+       "arm_label": "Placebo + Insulin",
+       "is_placebo_column": true
+      }
+     ],
+     "table_caption": "Table 12 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Insulin *",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation carried for"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Insulin",
+       "Placebo + Insulin"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean***)",
+      "-0.6",
+      "0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    },
+    {
+     "drug": "linagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7 (-0.7, -0.6)",
+       "arm_label": "Linagliptin 5 mg + Insulin",
+       "is_placebo_column": false
+      }
+     ],
+     "table_caption": "Table 12 Glycemic Parameters in Placebo-Controlled Study for Linagliptin in Combination with Insulin *",
+     "header_rows": [
+      [
+       "*Full analysis population using last observation carried for"
+      ],
+      [
+       "",
+       "Linagliptin 5 mg + Insulin",
+       "Placebo + Insulin"
+      ],
+      [
+       "A1C (%)",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.7 (-0.7, -0.6)",
+      "--"
+     ],
+     "section": "14.1 Glycemic Control Trials",
+     "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+     "label_title": "LINAGLIPTIN TABLET, FILM COATED [SUNSHINE LAKE PHARMA CO., LTD.]",
+     "effective": "20260114",
+     "repackager": false
+    }
+   ]
+  }
+ },
+ "gaps": {
+  "vildagliptin": "EMA SmPC only (Galvus)",
+  "gliclazide": "EMA SmPC only (Diamicron); not FDA-approved",
+  "metformin": "no A1c-vs-placebo row in section 14 (48846f1d-54df-479f-9f24-4c9adb1f8829)",
+  "ertugliflozin": "no A1c-vs-placebo row in section 14 (e6f3e718-bb99-48f1-ab94-b9f0af05fed6)",
+  "liraglutide": "no A1c-vs-placebo row in section 14 (625ac780-70a9-41e4-a892-bcba0f803f1c)",
+  "rosiglitazone": "no A1c-vs-placebo row in section 14 (ef14122b-7fff-45fa-b13b-0ea9e48bd57d)",
+  "glipizide": "no usable DailyMed label found",
+  "glimepiride": "no A1c-vs-placebo row in section 14 (9b74fbac-9e04-4927-9981-1e3dace89c6d)",
+  "glyburide": "no usable DailyMed label found",
+  "repaglinide": "no A1c-vs-placebo row in section 14 (6ae28683-28cc-408e-90f9-6a3dddfc668d)",
+  "acarbose": "no A1c-vs-placebo row in section 14 (656769ee-e292-4950-83df-a38e6b1a9d6e)",
+  "pramlintide": "no A1c-vs-placebo row in section 14 (4aea30ff-eb0d-45c1-b114-3127966328ff)",
+  "insulin-glargine": "no A1c-vs-placebo row in section 14 (d5e07a0c-7e14-4756-9152-9fea485d654a)",
+  "insulin-aspart": "no A1c-vs-placebo row in section 14 (1861fcee-7673-4afe-a206-08fa05c0add2)",
+  "insulin-lispro": "no A1c-vs-placebo row in section 14 (c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f)",
+  "insulin-degludec": "no A1c-vs-placebo row in section 14 (456c5e87-3dfd-46fa-8ac0-c6128d4c97c6)"
+ }
+}

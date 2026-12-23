@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""DQF P2-5: turn the harvested DailyMed section 14 into PROPOSED A1c evidence.
+
+Reads rag-queries/curation/raw/a1c_raw.json (fetch_a1c_labels.py) and writes a
+proposal. It NEVER writes api/drugs.json or api/evidence.json: standing rule 3
+(evidence first) means a data value changes only after the user approves it.
+
+D2 contract (user-approved 2026-10-17): placebo-adjusted change from baseline at
+~24-26 weeks, monotherapy, absolute percentage points.
+
+What it does and does not decide
+--------------------------------
+The label states the contract value directly, in the "Difference from placebo
+(adjusted mean)" row of a section 14 table, so nothing is computed from two
+numbers unless marked derived.
+
+What it will not do is guess a column. A caption like "18- and 24-Week
+Placebo-Controlled Studies" covers two studies whose columns are flattened into
+one row by the SPL-to-text step, and the colspan that said which value belongs to
+which study is gone. Where a row carries one value and the caption one duration,
+the value is proposed. Where either is ambiguous, every candidate is emitted with
+status "needs_review" and the verbatim row, for the user to resolve. Picking the
+larger, the first or the last would be inventing evidence.
+
+  python3 classify_a1c.py [--raw ...] [--out ...]
+"""
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DEFAULT_RAW = ROOT / "rag-queries" / "curation" / "raw" / "a1c_raw.json"
+DEFAULT_OUT = ROOT / "rag-queries" / "curation" / "a1c-proposal.json"
+
+HORIZON = (24, 26)                      # D2
+DIFF_ROW = re.compile(r"difference\s+(?:from|vs\.?|versus)\s+placebo", re.I)
+CHANGE_ROW = re.compile(r"change\s+from\s+baseline", re.I)
+# "HbA1c" has no word boundary before the A, so \ba1c\b misses it and every
+# table using that spelling was dropped as having no A1c row.
+A1C_ROW = re.compile(r"hba1c|\ba1c\b|h(?:a)?emoglobin\s+a1c", re.I)
+WEEKS = re.compile(r"(\d{1,3})\s*-?\s*week", re.I)
+# A value in percentage points: -0.8, −0.8, 0.8. The bracketed CI that follows is
+# kept in the quote but never read as a value.
+VALUE = re.compile(r"[-−–]?\d+\.\d+")
+MONO = re.compile(r"monotherapy|as monotherapy|initial therapy", re.I)
+ADDON = re.compile(r"add-?on|combination|in combination|plus metformin|"
+                   r"with metformin|insulin|dual|triple", re.I)
+PLACEBO = re.compile(r"placebo", re.I)
+# A section 14 table stacks parameter blocks: HbA1c, then FPG, then body weight,
+# each with its own "Change from baseline" and "Difference from placebo" rows.
+# Reading the whole table for an A1c mention let an FPG row through as A1c
+# (pioglitazone came out at 2.2 points that way), so the block is tracked.
+PARAM_HEADING = re.compile(r"^\s*(hba1c|a1c|h(?:a)?emoglobin\s*a1c|fpg|fasting plasma glucose|"
+                           r"ppg|post-?prandial|body ?weight|weight|systolic|diastolic|"
+                           r"blood pressure|bmi|triglycerid|hdl|ldl|cholesterol)\b", re.I)
+
+
+def pick_label(rec):
+    """The manufacturer's own label when there is one, newest first."""
+    labels = rec.get("labels") or []
+    if not labels:
+        return None
+    return sorted(labels, key=lambda l: (l.get("repackager", False),
+                                         -int(l.get("effective") or 0)))[0]
+
+
+def sections(label):
+    """Section 14's subsections only, deduplicated.
+
+    parse() keeps "14 CLINICAL STUDIES" and every "14.x", so the parent repeats
+    each child's tables. The subsection titles are the monotherapy / add-on
+    signal, so the children are what we classify; the parent is used only when a
+    label has no subsections. A table seen twice is never corroboration.
+    """
+    secs = label.get("clinical_studies") or []
+    children = [s for s in secs if re.match(r"\s*14\.\d", s.get("title", ""))]
+    return children or secs
+
+
+def arm_type(sec_title, caption):
+    text = f"{sec_title} {caption}"
+    if MONO.search(text) and not ADDON.search(text):
+        return "monotherapy"
+    if ADDON.search(text):
+        return "add_on"
+    return "unclear"
+
+
+def durations(*texts):
+    """Week numbers named in any of these texts.
+
+    The duration is not always in the caption: several labels leave the caption
+    empty and put it in the row label ("Change at Week 26") or in the section
+    prose, so the caller passes all three.
+    """
+    out = []
+    for t in texts:
+        out += [int(w) for w in WEEKS.findall(t or "")]
+    return sorted(set(out))
+
+
+def arm_labels(header_rows, width):
+    """Column index -> its heading, only when the mapping is unambiguous.
+
+    A header row of the same width as the data row maps one-to-one. When the
+    table stacks two studies under spanning headers (e.g. "18-Week Study" /
+    "24-Week Study"), the flattened rows no longer line up and the colspan that
+    carried the mapping is gone, so this returns nothing and the candidate goes
+    to review rather than being guessed.
+    """
+    for row in header_rows:
+        if len(row) == width and any(c.strip() for c in row[1:]):
+            return {i: row[i].strip() for i in range(1, width)}
+    return {}
+
+
+def row_values(cells):
+    """Values in a flattened row, with the cell each came from."""
+    found = []
+    for i, c in enumerate(cells[1:], start=1):
+        # The value is the number the cell LEADS with. What follows is the
+        # confidence interval and the p-value, e.g.
+        #   "-1.6 (-2.2, -1.0)" -> -1.6, and
+        #   "-1.0p <=0.05 vs. placebo (-1.6, -0.4)" -> -1.0.
+        # Reading every number in the cell made pioglitazone's CI bound (2.2)
+        # look like its A1c fall.
+        m = re.match(r"\s*([-−–]?\d+(?:\.\d+)?)", c)
+        if not m:
+            continue
+        found.append({"value": float(m.group(1).replace("−", "-").replace("–", "-")),
+                      "cell_index": i, "cell": c[:120]})
+    return found
+
+
+def classify(drug_id, label):
+    """Every A1c-versus-placebo candidate in this label, with its quote."""
+    out, seen = [], set()
+    for sec in sections(label):
+        stitle = sec.get("title", "")
+        for tb in sec.get("tables") or []:
+            cap = tb.get("caption", "")
+            key = (cap, len(tb.get("rows") or []))
+            if key in seen:
+                continue
+            seen.add(key)
+            if not PLACEBO.search(f"{cap} {stitle}") and not any(
+                    PLACEBO.search(" ".join(r)) for r in tb.get("rows") or []):
+                continue
+            weeks = durations(cap, stitle, (sec.get("text") or "")[:400])
+            arm = arm_type(stitle, cap)
+            header = [r for r in (tb.get("rows") or [])[:3]]
+            block = None
+            for cells in tb.get("rows") or []:
+                if not cells:
+                    continue
+                head = cells[0]
+                hm = PARAM_HEADING.match(head)
+                if hm:
+                    # A heading row names the block; a row like "HbA1c (%)" has
+                    # no values of its own.
+                    block = hm.group(1).lower()
+                    if not VALUE.search(" ".join(cells[1:])):
+                        continue
+                is_diff = DIFF_ROW.search(head)
+                is_change = CHANGE_ROW.search(head)
+                if not (is_diff or is_change):
+                    continue
+                # Only rows inside the A1c block count. With no block heading at
+                # all, fall back to the row's own text (some labels write
+                # "Hemoglobin A1c (%) Baseline Change at week 26" in one cell).
+                in_a1c = (block is not None and A1C_ROW.search(block)) or \
+                         (block is None and A1C_ROW.search(head))
+                if not in_a1c:
+                    continue
+                vals = row_values(cells)
+                if not vals:
+                    continue
+                # Each value's own column heading carries the dose, so a
+                # multi-dose table is several arms rather than an ambiguity.
+                cols = arm_labels(header, len(cells))
+                row_weeks = durations(head)
+                for v in vals:
+                    v["arm_label"] = cols.get(v["cell_index"], "")
+                    v["is_placebo_column"] = bool(PLACEBO.search(v["arm_label"]))
+                out.append({
+                    "drug": drug_id,
+                    "arm": arm,
+                    "measure": "placebo_adjusted" if is_diff else "change_from_baseline",
+                    "weeks": sorted(set(weeks + row_weeks)),
+                    "weeks_from_row": row_weeks,
+                    "columns_mapped": bool(cols),
+                    "candidates": vals,
+                    "table_caption": cap[:300],
+                    "header_rows": [[c[:60] for c in r] for r in header],
+                    "quote_row": [c[:200] for c in cells],
+                    "section": stitle,
+                    "setid": label["setid"],
+                    "label_title": label.get("search_title", "")[:140],
+                    "effective": label.get("effective"),
+                    "repackager": label.get("repackager", False),
+                })
+    return out
+
+
+def decide(cands):
+    """Per drug: the qualifying monotherapy arms, or everything for review.
+
+    An arm qualifies when it is the contract measure (placebo-adjusted),
+    monotherapy, at one duration inside 24-26 weeks, and its column is mapped to
+    a heading so the value's dose is known. D2 does not say which dose to use
+    when a label reports several, so every qualifying dose arm is proposed and
+    the dose rule is left to the user (decision D5, below).
+    """
+    good = []
+    for c in cands:
+        if c["measure"] != "placebo_adjusted" or c["arm"] != "monotherapy":
+            continue
+        weeks = [w for w in c["weeks"] if HORIZON[0] <= w <= HORIZON[1]]
+        # One duration only: a table covering 18 and 24 weeks at once no longer
+        # says which column is which once the colspans are flattened.
+        if len(c["weeks"]) != 1 or not weeks or not c["columns_mapped"]:
+            continue
+        arms = [v for v in c["candidates"] if not v["is_placebo_column"]]
+        if not arms:
+            continue
+        good.append((c, weeks[0], arms))
+    if not good:
+        return None, cands
+    # One table is the monotherapy pivotal result; more than one means a choice
+    # that is not ours to make.
+    if len(good) > 1:
+        return None, cands
+    c, week, arms = good[0]
+    out = dict(c)
+    out["status"] = "proposed"
+    out["horizon_weeks"] = week
+    out["arms"] = [{"dose": a["arm_label"], "value": abs(a["value"]),
+                    "sign_in_label": "negative" if a["value"] < 0 else "positive",
+                    "quote_cell": a["cell"]} for a in arms]
+    out["proposed_value"] = max(a["value"] for a in out["arms"])  # see D5
+    out["dose_rule_applied"] = "highest approved dose arm (provisional, D5)"
+    # Mechanical guard: a proposed number must be readable in the cell it came
+    # from, and be a possible A1c fall. Flattening tables loses column alignment
+    # quietly, so a value that cannot be found in its own quote is a parse fault,
+    # not evidence.
+    for a in out["arms"]:
+        txt = a["quote_cell"].replace("−", "-").replace("–", "-")
+        shown = f"{a['value']:g}"
+        if shown not in txt and f"{a['value']:.1f}" not in txt:
+            raise AssertionError(f"{out['drug']}: {shown} is not in its quote {txt!r}")
+        if not 0.05 <= a["value"] <= 3.5:
+            raise AssertionError(f"{out['drug']}: {shown} is not a possible A1c fall")
+    return out, []
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default=str(DEFAULT_RAW))
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    args = ap.parse_args()
+    raw = json.load(open(args.raw, encoding="utf-8"))
+    drugs = json.load(open(ROOT / "api" / "drugs.json", encoding="utf-8"))["drugs"]
+    stored = {d["id"]: (d.get("l4_clinical") or {}).get("a1c_efficacy")
+              for d in drugs if d["class"] == "Diabetes"}
+
+    proposals, review, gaps = {}, {}, dict(raw.get("no_us_label") or {})
+    for drug_id, rec in raw["drugs"].items():
+        label = pick_label(rec)
+        if label is None:
+            gaps[drug_id] = "no usable DailyMed label found"
+            continue
+        cands = classify(drug_id, label)
+        if not cands:
+            gaps[drug_id] = f"no A1c-vs-placebo row in section 14 ({label['setid']})"
+            continue
+        good, rest = decide(cands)
+        if good:
+            good["stored_value"] = (stored.get(drug_id) or {}).get("value")
+            proposals[drug_id] = good
+        else:
+            review[drug_id] = {"stored_value": (stored.get(drug_id) or {}).get("value"),
+                               "candidates": rest}
+
+    doc = {
+        "generated_from": pathlib.Path(args.raw).name,
+        "contract_d2": raw.get("contract_d2"),
+        "status": "PROPOSED — no data file is changed by this script",
+        "counts": {"proposed": len(proposals), "needs_review": len(review),
+                   "gaps": len(gaps)},
+        "proposed": proposals, "needs_review": review, "gaps": gaps,
+    }
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    print(f"proposed {len(proposals)} | needs_review {len(review)} | gaps {len(gaps)}")
+    for d, c in sorted(proposals.items()):
+        print(f"  {d:18}{c['stored_value']!s:>6} -> {c['proposed_value']:<6} "
+              f"{c['horizon_weeks']}wk  {len(c['arms'])} arm(s)  "
+              f"{(c['table_caption'] or c['section'])[:52]}")
+    for d in sorted(review):
+        print(f"  REVIEW {d} ({len(review[d]['candidates'])} candidates)")
+    for d, why in sorted(gaps.items()):
+        print(f"  GAP    {d}: {why}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

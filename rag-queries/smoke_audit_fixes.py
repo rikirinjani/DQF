@@ -139,13 +139,36 @@ for phrase, want in (
 check("a bare '80% CYP2C19' is not pattern 1 (strict superset of the old regex)",
       lambda: extract_l3._extract_cyp2c19(
           [{"text": "The drug inhibited 80% CYP2C19 activity."}], drug_id="omeprazole"), 70)
-# Separate defect, NOT part of this fix: pattern 2 reads any percentage in a CYP2C19
-# sentence as the metabolism fraction. Reported, not counted, until the user approves it.
-for _t in ("CYP2C19 poor metabolisers showed a 300% higher AUC.",
-           "No CYP2C19 involvement; 90% renal clearance."):
-    _v = extract_l3._extract_cyp2c19([{"text": _t}], drug_id="omeprazole")
-    if _v != 70:
-        print(f"KNOWN GAP: pattern 2 returns {_v} for {_t!r} (expected the 70 default)")
+
+print("=== G2 CYP2C19 pattern 2 is sentence-scoped (2026-12-23) ===")
+# Each of these used to be read as the metabolism fraction. 70 = the omeprazole
+# default, i.e. the extractor declined and fell through.
+for phrase, want in (
+        ("CYP2C19 poor metabolisers showed a 300% higher AUC.", 70),
+        ("No CYP2C19 involvement; 90% renal clearance.", 70),
+        ("CYP2C19 metabolism gave a 3-fold, 250% exposure increase.", 70),
+        ("CYP2C19 inhibition raised the AUC by 80%.", 70),
+        ("Genotype affected 40% of patients taking the CYP2C19 substrate.", 70),
+        # still extracted: unambiguous metabolism fraction
+        ("CYP2C19 accounts for 60% of the metabolism.", 60),
+        ("Hepatic metabolism is 55% CYP2C19-mediated.", 55),
+):
+    check(f"{want} from {phrase!r}",
+          lambda p=phrase: extract_l3._extract_cyp2c19([{"text": p}], drug_id="omeprazole"), want)
+check("62.5% is read whole, not as 5 (decimal capture)",
+      lambda: extract_l3._extract_cyp2c19(
+          [{"text": "CYP2C19 accounts for 62.5% of the metabolism."}], drug_id="omeprazole"), 62)
+check("a percentage over 100 in the sentence makes it ambiguous, so declined",
+      lambda: extract_l3._extract_cyp2c19(
+          [{"text": "CYP2C19 metabolism: 150% of control and 60% of the dose."}],
+          drug_id="omeprazole"), 70)
+check("a sentence with two plausible percentages is ambiguous, so declined",
+      lambda: extract_l3._extract_cyp2c19(
+          [{"text": "CYP2C19 metabolism was 30% in one group and 60% in another."}],
+          drug_id="omeprazole"), 70)
+check("no drug default and nothing extractable returns None",
+      lambda: extract_l3._extract_cyp2c19(
+          [{"text": "CYP2C19 poor metabolisers showed a 300% higher AUC."}]), None)
 
 print("=== F8 monotherapy suggestion, critical warnings, sort ===")
 REG = {"conditions": {"gastritis_gerd": {"regimens": [
