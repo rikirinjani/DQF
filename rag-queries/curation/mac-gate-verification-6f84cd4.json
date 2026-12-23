@@ -1,0 +1,54 @@
+{
+ "rag-queries/test_indication_gate.py": {
+  "rc": 0,
+  "tail": "36/36 passed",
+  "gaps": [],
+  "stderr": ""
+ },
+ "rag-queries/test_scorer_hardening.py": {
+  "rc": 0,
+  "tail": "ALL CHECKS PASSED",
+  "gaps": [],
+  "stderr": ""
+ },
+ "rag-queries/test_anticoagulant_scorer.py": {
+  "rc": 0,
+  "tail": "ALL ANTICOAGULANT SCORER CHECKS PASSED",
+  "gaps": [],
+  "stderr": ""
+ },
+ "rag-queries/test_merge_lock.py": {
+  "rc": 0,
+  "tail": "8/8 passed",
+  "gaps": [],
+  "stderr": ""
+ },
+ "rag-queries/test_typed_evidence.py": {
+  "rc": 0,
+  "tail": "10/10 passed",
+  "gaps": [],
+  "stderr": ""
+ },
+ "rag-queries/smoke_audit_fixes.py": {
+  "rc": 0,
+  "tail": "ALL 31 CHECKS PASSED",
+  "gaps": [
+   "KNOWN GAP: pattern 2 returns 300 for 'CYP2C19 poor metabolisers showed a 300% higher AUC.' (expected the 70 default)",
+   "KNOWN GAP: pattern 2 returns 90 for 'No CYP2C19 involvement; 90% renal clearance.' (expected the 70 default)"
+  ],
+  "stderr": ""
+ },
+ "rag-queries/smoke_api_grid.py": {
+  "rc": 0,
+  "tail": "queries run: 352, failures: 0",
+  "gaps": [],
+  "stderr": ""
+ },
+ "grid_hash": {
+  "queries": 704,
+  "sha256": "ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716"
+ },
+ "verdict": "PASS",
+ "platform": "Darwin arm64",
+ "python": "3.12.13"
+}
