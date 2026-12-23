@@ -134,3 +134,61 @@ crashlog --complete, retrace (trace-clean).
 than the kernel actually used — it lacks the grid before/after comparison, the
 parallel suite runner and the `10996c1` negative control. The working version
 lives only in the scratch kernel dir, which a cleanup can delete. Worth syncing.
+
+---
+
+## Session 3 (2026-12-23) — P2-5 applied: A1c is the second objective
+
+Pushed `dfdc396`. **The framework now returns a recommendation.** Every objective
+until now answered `no_rankable`; `glycemic_control_a1c` returns `status: ok`,
+which is what efficacy tiers (P2-4, D3) were waiting for.
+
+### User decisions, all 2026-12-23
+- **D5** dose: the highest approved dose arm
+- **D6** horizon: 24–26 weeks stays strict (excludes semaglutide at 30 weeks and
+  tirzepatide at 40 — the two strongest drugs in the class, both now visible as
+  `contract_mismatch:horizon_weeks`)
+- **D8** comparability: contract-matched records are rankable
+  (`label_sourced_contract_matched`)
+- **D10** baseline: the trial's mean baseline A1c must fall in 7.5–8.5
+- **D9 is STILL OPEN**: the anchors (best 2.0 / worst 0.3) are invented constants
+  with no approval. They put the whole ranked set at 5.5–6.0 instead of across
+  the scale, because D6 excluded the drugs that approach 2.0.
+
+### Live result
+empagliflozin 0.9 (6.0), sitagliptin 0.8 (5.9), exenatide 0.7 (5.7),
+linagliptin 0.7 (5.7), alogliptin 0.6 (5.5). Unranked: pioglitazone (baseline),
+semaglutide, tirzepatide. `api/drugs.json` untouched; `api/evidence.json` 1.3.0.
+
+### What the sourcing found
+- **sitagliptin and linagliptin both stored the 18-week value** of a table
+  reporting 18- and 24-week monotherapy studies side by side.
+- **empagliflozin's 0.8 matched no arm in any label** (0.7 at 10 mg, 0.9 at 25 mg).
+- **pioglitazone's trials ran at 10.3% baseline A1c** against 7.8–8.0 for every
+  other drug; it had been leading the ranking on trial population, not effect.
+  That is what D10 fixes.
+- Two drugs still unsourced (**dapagliflozin 0.7, saxagliptin 0.6**): their
+  tables state no trial duration anywhere, and the section prose covers several
+  trials at once. A human confirming "both monotherapy trials ran 24 weeks"
+  settles them.
+- 18 diabetes drugs have no contract value from a US label at all.
+
+### Traps worth remembering
+- `baseline_a1c` is in a new `OPTIONAL_CONTRACT_FIELDS`, NOT `CONTRACT_FIELDS` —
+  the latter is required on every record, so a diabetes-specific field there
+  would have marked every PPI record incomplete.
+- An **unknown transform name returns None**, so a plausible-looking
+  `points_higher_better` in config would have left every drug silently unscored.
+  It is now implemented, with tests.
+- `apply_a1c.py` wrote **indent=1 into files stored with indent=2**: 220 real
+  insertions appeared as 7616 deletions. Caught in review before the commit.
+  Always read the diffstat of a data change. Same class as the CRLF trap above.
+
+### Verification
+Kaggle `dqf-gate-verify-cpu` **v22**, clean clone @ dfdc396: **PASS** — 7 suites,
+gate 43/43, audit smoke 49/49, api grid 352/0, grid before == after ==
+`ff2b679e…`, negative control @ `10996c1` rc 1. Mac mini agreed on the same tree.
+Artifact: `rag-queries/curation/gate-verification-dfdc396.json`.
+Records: QMS `VER-2026-12-23-DQF-A1C-SECOND-OBJECTIVE-005.json`, trace
+`dqf-a1c-second-objective.pm1`, MemPalace `dqf-a1c-second-objective.txt`,
+crashlog --complete, retrace (trace-clean).

@@ -1,0 +1,255 @@
+{
+ "expected_head": "dfdc396",
+ "head": "dfdc396",
+ "grid_before": {
+  "queries": 704,
+  "sha256": "ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716"
+ },
+ "grid_after": {
+  "queries": 704,
+  "sha256": "ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716"
+ },
+ "negative_control": {
+  "commit": "10996c1",
+  "rc": 1,
+  "lines": [
+   "=== F1 _score_risk saturation ===",
+   "FAIL: default=2, one keyword stays at 2 | got 3, want 2",
+   "PASS: control: default=1, one keyword gives 2",
+   "=== F2 dead branches ===",
+   "FAIL: sucralfate-class ddi_risk=3 costs 2 points against ddi_risk=1 | got 0.0, want 2.0",
+   "FAIL: 'COX-2 selective' scores 8 for inflammatory pain | got 3, want 8",
+   "=== F3 null safety ===",
+   "FAIL: NSAID with null NNT scores as the 4.0 fallback | got \"TypeError: 'NoneType' object is not subscriptable\", want True",
+   "FAIL: statin with null NNT is neutral, never best in class | got \"TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'\", want 5.0",
+   "FAIL: PPI with null PK fields stays neutral | got \"TypeError: '>' not supported between instances of 'NoneType' and 'int'\", want 5.0",
+   "FAIL: null l3 risks do not crash safety | got \"TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\", want True",
+   "=== F4 pregnancy / lactation narratives ===",
+   "FAIL: 'contraindicated (label)' is penalised like category X | got False, want True",
+   "FAIL: 'compatible (label)' does not crash and equals 'safe' | got \"UnboundLocalError: cannot access local variable 'penalty' where it is not associated with a value\", want True",
+   "FAIL: null lactation data is caution (1 point), never safe | got \"UnboundLocalError: cannot access local variable 'penalty' where it is not associated with a value\", want 1.0",
+   "=== F5 H2RA renal penalty applied once ===",
+   "FAIL: moderate impairment, 70% renal clearance: 5 - 2 = 3 | got 1.0, want 3.0",
+   "=== F6 risk polarity (source) ===",
+   "FAIL: renal_toxicity_risk: call found, no adverse_context_terms argument | got False, want True",
+   "FAIL: aluminum_exposure: call found, no adverse_context_terms argument | got False, want True",
+   "=== F7 CYP2C19 range ===",
+   "FAIL: 'CYP2C19 (60-80%)' gives the midpoint 70 | got 80, want 70",
+   "PASS: control: '70% via CYP2C19' gives 70",
+   "FAIL: extracts 70 from 'It is 70% metabolized via CYP2C19.' | got None, want 70",
+   "FAIL: extracts 70 from 'About 70% is metabolised by CYP2C19.' | got None, want 70",
+   "FAIL: extracts 25 from 'Roughly 25% of the dose is cleared through CYP2C19.' | got None, want 25",
+   "PASS: extracts 60 from 'CYP2C19 accounts for 60% of the metabolism.'",
+   "PASS: a bare '80% CYP2C19' is not pattern 1 (strict superset of the old regex)",
+   "=== G2 CYP2C19 pattern 2 is sentence-scoped (2026-12-23) ===",
+   "FAIL: 70 from 'CYP2C19 poor metabolisers showed a 300% higher AUC.' | got 300, want 70",
+   "FAIL: 70 from 'No CYP2C19 involvement; 90% renal clearance.' | got 90, want 70",
+   "FAIL: 70 from 'CYP2C19 metabolism gave a 3-fold, 250% exposure increase.' | got 250, want 70",
+   "FAIL: 70 from 'CYP2C19 inhibition raised the AUC by 80%.' | got 80, want 70",
+   "PASS: 70 from 'Genotype affected 40% of patients taking the CYP2C19 substrate.'",
+   "PASS: 60 from 'CYP2C19 accounts for 60% of the metabolism.'",
+   "FAIL: 55 from 'Hepatic metabolism is 55% CYP2C19-mediated.' | got 70, want 55",
+   "FAIL: 62.5% is read whole, not as 5 (decimal capture) | got 70, want 62",
+   "FAIL: a percentage over 100 in the sentence makes it ambiguous, so declined | got 150, want 70",
+   "FAIL: a sentence with two plausible percentages is ambiguous, so declined | got 30, want 70",
+   "FAIL: no drug default and nothing extractable returns None | got 300, want None",
+   "=== F8 monotherapy suggestion, critical warnings, sort ===",
+   "FAIL: monotherapy regimen is returned | got [], want ['m1']",
+   "FAIL: contraindication survives the 4-item cap, listed first | got ('Short t\u00bd requires frequent dosing', 4), want ('Contraindicated in pregnancy (Category X)', 4)",
+   "FAIL: ranking sorts on the unrounded score (source) | got False, want True",
+   "=== F9 merge_l3 locks, backups, atomic write ===",
+   "FAIL: locked field keeps the expert value | got \"TypeError: merge() got an unexpected keyword argument 'locked_fields'\", want 1",
+   "FAIL: control: locked_fields=set() lets the pipeline value in | got \"TypeError: merge() got an unexpected keyword argument 'locked_fields'\", want 3",
+   "  Backup written: /tmp/tmp9sg4g3hb/_backups/drugs_20261223_084055.json",
+   "  Backup written: /tmp/tmp9sg4g3hb/_backups/drugs_20261223_084055.json",
+   "  Backup written: /tmp/tmp9sg4g3hb/_backups/drugs_20261223_084055.json",
+   "FAIL: three quick backups get three distinct files | got 1, want 3",
+   "FAIL: a crash mid-write leaves drugs.json intact | got '{\"dru', want '{\"drugs\": []}'",
+   "=== G1 gate data loads fail closed (2026-12-23) ===",
+   "FAIL: control: the real api/ directory still loads | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp575wln_c/api/eligibility.py'\", want 'loaded'",
+   "FAIL: missing condition_map.json raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp9uds_gu7/api/condition_map.json'\", want True",
+   "FAIL: condition_map.json without 'map' raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp9dna6pc4/api/condition_map.json'\", want True",
+   "FAIL: missing conditions.json raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp2h6kuaiq/api/conditions.json'\", want True",
+   "FAIL: conditions.json without 'objectives' raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmppxjdgxnk/api/conditions.json'\", want True",
+   "FAIL: missing evidence.json raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpar_dotdg/api/evidence.json'\", want True",
+   "FAIL: evidence.json without 'evidence' raises MissingGateData | got \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpvmqgvgdv/api/evidence.json'\", want True",
+   "=== F10 dimension directions, gain_kw dedup ===",
+   "FAIL: benefit dimensions registered | got [None, None, None], want ['benefit', 'benefit', 'benefit']",
+   "FAIL: direction-agnostic dimensions registered as None | got ['missing', 'missing', 'missing', 'missing', 'missing'], want [None, None, None, None, None]",
+   "FAIL: gain_kw lists 'weight gain' once (source) | got 2, want 1",
+   "",
+   "FAILED: 43/49 -> ['default=2, one keyword stays at 2', 'sucralfate-class ddi_risk=3 costs 2 points against ddi_risk=1', \"'COX-2 selective' scores 8 for inflammatory pain\", 'NSAID with null NNT scores as the 4.0 fallback', 'statin with null NNT is neutral, never best in class', 'PPI with null PK fields stays neutral', 'null l3 risks do not crash safety', \"'contraindicated (label)' is penalised like category X\", \"'compatible (label)' does not crash and equals 'safe'\", 'null lactation data is caution (1 point), never safe', 'moderate impairment, 70% renal clearance: 5 - 2 = 3', 'renal_toxicity_risk: call found, no adverse_context_terms argument', 'aluminum_exposure: call found, no adverse_context_terms argument', \"'CYP2C19 (60-80%)' gives the midpoint 70\", \"extracts 70 from 'It is 70% metabolized via CYP2C19.'\", \"extracts 70 from 'About 70% is metabolised by CYP2C19.'\", \"extracts 25 from 'Roughly 25% of the dose is cleared through CYP2C19.'\", \"70 from 'CYP2C19 poor metabolisers showed a 300% higher AUC.'\", \"70 from 'No CYP2C19 involvement; 90% renal clearance.'\", \"70 from 'CYP2C19 metabolism gave a 3-fold, 250% exposure increase.'\", \"70 from 'CYP2C19 inhibition raised the AUC by 80%.'\", \"55 from 'Hepatic metabolism is 55% CYP2C19-mediated.'\", '62.5% is read whole, not as 5 (decimal capture)', 'a percentage over 100 in the sentence makes it ambiguous, so declined', 'a sentence with two plausible percentages is ambiguous, so declined', 'no drug default and nothing extractable returns None', 'monotherapy regimen is returned', 'contraindication survives the 4-item cap, listed first', 'ranking sorts on the unrounded score (source)', 'locked field keeps the expert value', 'control: locked_fields=set() lets the pipeline value in', 'three quick backups get three distinct files', 'a crash mid-write leaves drugs.json intact', 'control: the real api/ directory still loads', 'missing condition_map.json raises MissingGateData', \"condition_map.json without 'map' raises MissingGateData\", 'missing conditions.json raises MissingGateData', \"conditions.json without 'objectives' raises MissingGateData\", 'missing evidence.json raises MissingGateData', \"evidence.json without 'evidence' raises MissingGateData\", 'benefit dimensions registered', 'direction-agnostic dimensions registered as None', \"gain_kw lists 'weight gain' once (source)\"]"
+  ],
+  "stderr": ""
+ },
+ "audit_lines": [
+  "=== F1 _score_risk saturation ===",
+  "PASS: default=2, one keyword stays at 2",
+  "PASS: control: default=1, one keyword gives 2",
+  "=== F2 dead branches ===",
+  "PASS: sucralfate-class ddi_risk=3 costs 2 points against ddi_risk=1",
+  "PASS: 'COX-2 selective' scores 8 for inflammatory pain",
+  "=== F3 null safety ===",
+  "PASS: NSAID with null NNT scores as the 4.0 fallback",
+  "PASS: statin with null NNT is neutral, never best in class",
+  "PASS: PPI with null PK fields stays neutral",
+  "PASS: null l3 risks do not crash safety",
+  "=== F4 pregnancy / lactation narratives ===",
+  "PASS: 'contraindicated (label)' is penalised like category X",
+  "PASS: 'compatible (label)' does not crash and equals 'safe'",
+  "PASS: null lactation data is caution (1 point), never safe",
+  "=== F5 H2RA renal penalty applied once ===",
+  "PASS: moderate impairment, 70% renal clearance: 5 - 2 = 3",
+  "=== F6 risk polarity (source) ===",
+  "PASS: renal_toxicity_risk: call found, no adverse_context_terms argument",
+  "PASS: aluminum_exposure: call found, no adverse_context_terms argument",
+  "=== F7 CYP2C19 range ===",
+  "PASS: 'CYP2C19 (60-80%)' gives the midpoint 70",
+  "PASS: control: '70% via CYP2C19' gives 70",
+  "PASS: extracts 70 from 'It is 70% metabolized via CYP2C19.'",
+  "PASS: extracts 70 from 'About 70% is metabolised by CYP2C19.'",
+  "PASS: extracts 25 from 'Roughly 25% of the dose is cleared through CYP2C19.'",
+  "PASS: extracts 60 from 'CYP2C19 accounts for 60% of the metabolism.'",
+  "PASS: a bare '80% CYP2C19' is not pattern 1 (strict superset of the old regex)",
+  "=== G2 CYP2C19 pattern 2 is sentence-scoped (2026-12-23) ===",
+  "PASS: 70 from 'CYP2C19 poor metabolisers showed a 300% higher AUC.'",
+  "PASS: 70 from 'No CYP2C19 involvement; 90% renal clearance.'",
+  "PASS: 70 from 'CYP2C19 metabolism gave a 3-fold, 250% exposure increase.'",
+  "PASS: 70 from 'CYP2C19 inhibition raised the AUC by 80%.'",
+  "PASS: 70 from 'Genotype affected 40% of patients taking the CYP2C19 substrate.'",
+  "PASS: 60 from 'CYP2C19 accounts for 60% of the metabolism.'",
+  "PASS: 55 from 'Hepatic metabolism is 55% CYP2C19-mediated.'",
+  "PASS: 62.5% is read whole, not as 5 (decimal capture)",
+  "PASS: a percentage over 100 in the sentence makes it ambiguous, so declined",
+  "PASS: a sentence with two plausible percentages is ambiguous, so declined",
+  "PASS: no drug default and nothing extractable returns None",
+  "=== F8 monotherapy suggestion, critical warnings, sort ===",
+  "PASS: monotherapy regimen is returned",
+  "PASS: contraindication survives the 4-item cap, listed first",
+  "PASS: ranking sorts on the unrounded score (source)",
+  "=== F9 merge_l3 locks, backups, atomic write ===",
+  "PASS: locked field keeps the expert value",
+  "PASS: control: locked_fields=set() lets the pipeline value in",
+  "  Backup written: /tmp/tmpr7vi86st/_backups/drugs_20261223_084052.json",
+  "  Backup written: /tmp/tmpr7vi86st/_backups/drugs_20261223_084052_1.json",
+  "  Backup written: /tmp/tmpr7vi86st/_backups/drugs_20261223_084052_2.json",
+  "PASS: three quick backups get three distinct files",
+  "PASS: a crash mid-write leaves drugs.json intact",
+  "=== G1 gate data loads fail closed (2026-12-23) ===",
+  "PASS: control: the real api/ directory still loads",
+  "PASS: missing condition_map.json raises MissingGateData",
+  "PASS: condition_map.json without 'map' raises MissingGateData",
+  "PASS: missing conditions.json raises MissingGateData",
+  "PASS: conditions.json without 'objectives' raises MissingGateData",
+  "PASS: missing evidence.json raises MissingGateData",
+  "PASS: evidence.json without 'evidence' raises MissingGateData",
+  "=== F10 dimension directions, gain_kw dedup ===",
+  "PASS: benefit dimensions registered",
+  "PASS: direction-agnostic dimensions registered as None",
+  "PASS: gain_kw lists 'weight gain' once (source)",
+  "",
+  "ALL 49 CHECKS PASSED"
+ ],
+ "rag-queries/test_indication_gate.py": {
+  "rc": 0,
+  "tail": "43/43 passed",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/test_scorer_hardening.py": {
+  "rc": 0,
+  "tail": "ALL CHECKS PASSED",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/test_anticoagulant_scorer.py": {
+  "rc": 0,
+  "tail": "ALL ANTICOAGULANT SCORER CHECKS PASSED",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/test_merge_lock.py": {
+  "rc": 0,
+  "tail": "8/8 passed",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/test_typed_evidence.py": {
+  "rc": 0,
+  "tail": "10/10 passed",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/smoke_audit_fixes.py": {
+  "rc": 0,
+  "tail": "ALL 49 CHECKS PASSED",
+  "fails": [],
+  "stderr": ""
+ },
+ "rag-queries/smoke_api_grid.py": {
+  "rc": 0,
+  "tail": "queries run: 352, failures: 0",
+  "fails": [],
+  "stderr": ""
+ },
+ "snapshot": {
+  "scoped": {
+   "status": "no_rankable",
+   "ranked": [],
+   "unranked": 5,
+   "excluded": 90
+  },
+  "pregnant": {
+   "results": 93,
+   "excluded": [
+    "lovastatin",
+    "warfarin"
+   ]
+  },
+  "hepatic_moderate": {
+   "results": 95,
+   "excluded": []
+  },
+  "hepatic_severe": {
+   "results": 85,
+   "excluded": [
+    "acarbose",
+    "atorvastatin",
+    "carvedilol",
+    "lovastatin",
+    "methyldopa",
+    "nebivolol",
+    "pitavastatin",
+    "pravastatin",
+    "rosuvastatin",
+    "simvastatin"
+   ]
+  },
+  "legacy_status": "objective_required",
+  "legacy_summary": "95 drugs scored, not recommended: scores are not comparable across indications. Pass `objective` for a recommendation.",
+  "legacy_top3": [
+   "celecoxib",
+   "diclofenac",
+   "pantoprazole"
+  ],
+  "null_safety_fields": {
+   "pregnancy_safety": [
+    "gliclazide",
+    "vildagliptin"
+   ],
+   "lactation_safety": [
+    "gliclazide",
+    "vildagliptin"
+   ],
+   "hepatic_safety": [
+    "atenolol",
+    "clonidine",
+    "gliclazide",
+    "hydralazine",
+    "terazosin",
+    "vildagliptin"
+   ]
+  }
+ },
+ "verdict": "PASS"
+}
