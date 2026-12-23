@@ -1,0 +1,48 @@
+--- a/rag-queries/curation/classify_a1c.py
++++ b/rag-queries/curation/classify_a1c.py
+@@ -61,12 +61,22 @@
+                            r"blood pressure|bmi|triglycerid|hdl|ldl|cholesterol)\b", re.I)
+ 
+ 
+-def pick_label(rec):
++def pick_label(rec, rec_id=None):
+     """The manufacturer's own label when there is one, newest first."""
+     labels = rec.get("labels") or []
+     if not labels:
+         return None
++    # PROPOSED FIX 2 (2026-12-23): sorting on effective date alone picks a GENERIC
++    # SPL whenever one is newer than the brand's, and the generic SPLs carry empty
++    # table captions -- which is where the horizon is read from. fetch_a1c_labels.py
++    # already states the intent ("brand first: the reference-listed label carries
++    # the pivotal monotherapy trial"); this honours it. A label is treated as brand
++    # when its search query is not the ingredient name.
++    def is_generic(l):
++        q = (l.get("query") or "").strip().lower()
++        return q == (rec_id or "").strip().lower()
+     return sorted(labels, key=lambda l: (l.get("repackager", False),
++                                         is_generic(l),
+                                          -int(l.get("effective") or 0)))[0]
+ 
+ 
+@@ -80,6 +90,12 @@
+     """
+     secs = label.get("clinical_studies") or []
+     children = [s for s in secs if re.match(r"\s*14\.\d", s.get("title", ""))]
++    # PROPOSED FIX 1 (2026-12-23): some labels (Steglatro) put every table on the
++    # PARENT and leave the 14.x children empty, so "children or secs" dropped all
++    # of them and the drug was reported as having no A1c-vs-placebo row. Fall back
++    # to the parent when the children hold no tables between them.
++    if children and not any(s.get("tables") for s in children):
++        return secs
+     return children or secs
+ 
+ 
+@@ -381,7 +397,7 @@
+     proposals, review, gaps = {}, {}, dict(raw.get("no_us_label") or {})
+     excluded = {}
+     for drug_id, rec in raw["drugs"].items():
+-        label = pick_label(rec)
++        label = pick_label(rec, drug_id)
+         if label is None:
+             gaps[drug_id] = "no usable DailyMed label found"
+             continue

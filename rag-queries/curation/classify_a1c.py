@@ -80,6 +80,14 @@ def sections(label):
     """
     secs = label.get("clinical_studies") or []
     children = [s for s in secs if re.match(r"\s*14\.\d", s.get("title", ""))]
+    # PROPOSED FIX (2026-12-23): some labels put every table on the PARENT and
+    # leave the 14.x children empty -- Steglatro's 14.1/14.2 hold none of its
+    # seven tables. "children or secs" then returned the empty children and
+    # discarded every table before any row matching ran, so the drug was
+    # reported as having no A1c-vs-placebo row when its label carries one.
+    # Fall back to the parent when the children hold no tables between them.
+    if children and not any(s.get("tables") for s in children):
+        return secs
     return children or secs
 
 

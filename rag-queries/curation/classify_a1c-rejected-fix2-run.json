@@ -1,0 +1,2413 @@
+{
+ "generated_from": "a1c_raw.json",
+ "contract_d2": "placebo-adjusted change from baseline, ~24-26 weeks, monotherapy, absolute percentage points",
+ "status": "PROPOSED — no data file is changed by this script",
+ "horizon_weeks": [
+  24,
+  26
+ ],
+ "horizon_decision": "D6 (user, 2026-12-23): keep 24-26 weeks strict; a drug whose only monotherapy trial is longer is excluded, not rescaled",
+ "counts": {
+  "proposed": 7,
+  "excluded_by_contract": 2,
+  "needs_review": 2,
+  "gaps": 17
+ },
+ "proposed": {
+  "empagliflozin": {
+   "drug": "empagliflozin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    24
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.7,
+     "cell_index": 1,
+     "cell": "-0.7b (-0.9, -0.6)",
+     "arm_label": "JARDIANCE10 mgN=224",
+     "is_placebo_column": false,
+     "baseline_a1c": 7.9,
+     "study": "",
+     "study_weeks": []
+    },
+    {
+     "value": -0.9,
+     "cell_index": 2,
+     "cell": "-0.9b (-1.0, -0.7)",
+     "arm_label": "JARDIANCE25 mgN=224",
+     "is_placebo_column": false,
+     "baseline_a1c": 7.9,
+     "study": "",
+     "study_weeks": []
+    }
+   ],
+   "table_caption": "Table 5 Results at Week 24 From a Placebo-Controlled Monotherapy Trial of JARDIANCE",
+   "header_rows": [
+    [
+     "",
+     "JARDIANCE10 mgN=224",
+     "JARDIANCE25 mgN=224",
+     "PlaceboN=228"
+    ],
+    [
+     "aModified intent-to-treat population. Last observation on tr"
+    ],
+    [
+     "HbA1c (%)a"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean) (97.5% CI)",
+    "-0.7b (-0.9, -0.6)",
+    "-0.9b (-1.0, -0.7)",
+    "--"
+   ],
+   "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+   "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+   "label_title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+   "effective": "20261110",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 24,
+   "arms": [
+    {
+     "dose": "JARDIANCE10 mgN=224",
+     "value": 0.7,
+     "baseline_a1c": 7.9,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.7b (-0.9, -0.6)"
+    },
+    {
+     "dose": "JARDIANCE25 mgN=224",
+     "value": 0.9,
+     "baseline_a1c": 7.9,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.9b (-1.0, -0.7)"
+    }
+   ],
+   "proposed_value": 0.9,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.8
+  },
+  "ertugliflozin": {
+   "drug": "ertugliflozin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    26
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.6,
+     "cell_index": 2,
+     "cell": "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+     "arm_label": "STEGLATRO 5 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.2,
+     "study": "",
+     "study_weeks": []
+    },
+    {
+     "value": -0.7,
+     "cell_index": 3,
+     "cell": "-0.7 (-0.9, -0.4)",
+     "arm_label": "STEGLATRO 15 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.4,
+     "study": "",
+     "study_weeks": []
+    }
+   ],
+   "table_caption": "Table 4: Results at Week 26 from a Placebo-Controlled Monotherapy Study of STEGLATRO in Patients with Type 2 Diabetes MellitusN includes all randomized and treated patients with a baseline measurement of the outcome variable. At Week 26, the primary HbA1c endpoint was missing for 23%, 11%, and 16% o",
+   "header_rows": [
+    [
+     "",
+     "Placebo",
+     "STEGLATRO 5 mg",
+     "STEGLATRO 15 mg"
+    ],
+    [
+     "HbA1c (%)",
+     "N = 153",
+     "N = 155",
+     "N = 151"
+    ],
+    [
+     "Baseline (mean)",
+     "8.1",
+     "8.2",
+     "8.4"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (LS mean, 95% CI)",
+    "",
+    "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+    "-0.7 (-0.9, -0.4)"
+   ],
+   "section": "14 CLINICAL STUDIES",
+   "setid": "e6f3e718-bb99-48f1-ab94-b9f0af05fed6",
+   "label_title": "STEGLATRO (ERTUGLIFLOZIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+   "effective": "20260603",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 26,
+   "arms": [
+    {
+     "dose": "STEGLATRO 5 mg",
+     "value": 0.6,
+     "baseline_a1c": 8.2,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.6p<0.001 compared to placebo. (-0.8, -0.4)"
+    },
+    {
+     "dose": "STEGLATRO 15 mg",
+     "value": 0.7,
+     "baseline_a1c": 8.4,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.7 (-0.9, -0.4)"
+    }
+   ],
+   "proposed_value": 0.7,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.7
+  },
+  "exenatide": {
+   "drug": "exenatide",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    24
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.5,
+     "cell_index": 2,
+     "cell": "−0.5 [−0.9, −0.2]p <0.01, treatment vs. placebo.",
+     "arm_label": "BYETTA 5 mcg BID",
+     "is_placebo_column": false,
+     "baseline_a1c": 7.9,
+     "study": "",
+     "study_weeks": []
+    },
+    {
+     "value": -0.7,
+     "cell_index": 3,
+     "cell": "−0.7 [−1.0, −0.3]",
+     "arm_label": "BYETTA 10 mcg BYETTA 5 mcg twice daily (BID) for 1 month followed by 10 mcg BID for 5 months before the morning and evening meals. BID",
+     "is_placebo_column": false,
+     "baseline_a1c": 7.8,
+     "study": "",
+     "study_weeks": []
+    }
+   ],
+   "table_caption": "Table 7: Results of 24-Week Placebo-Controlled Trial of BYETTA used as Monotherapy",
+   "header_rows": [
+    [
+     "",
+     "Placebo BID",
+     "BYETTA 5 mcg BID",
+     "BYETTA 10 mcg BYETTA 5 mcg twice daily (BID) for 1 month fol"
+    ],
+    [
+     "Intent-to-Treat Population (N)",
+     "77",
+     "77",
+     "78"
+    ],
+    [
+     "HbA1c (%), Mean"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (95% CI)",
+    "",
+    "−0.5 [−0.9, −0.2]p <0.01, treatment vs. placebo.",
+    "−0.7 [−1.0, −0.3]"
+   ],
+   "section": "14.1 Monotherapy",
+   "setid": "53d03c03-ebf7-418d-88a8-533eabd2ee4f",
+   "label_title": "BYETTA (EXENATIDE) INJECTION [ASTRAZENECA PHARMACEUTICALS LP]",
+   "effective": "20250902",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 24,
+   "arms": [
+    {
+     "dose": "BYETTA 5 mcg BID",
+     "value": 0.5,
+     "baseline_a1c": 7.9,
+     "sign_in_label": "negative",
+     "quote_cell": "−0.5 [−0.9, −0.2]p <0.01, treatment vs. placebo."
+    },
+    {
+     "dose": "BYETTA 10 mcg BYETTA 5 mcg twice daily (BID) for 1 month followed by 10 mcg BID for 5 months before the morning and evening meals. BID",
+     "value": 0.7,
+     "baseline_a1c": 7.8,
+     "sign_in_label": "negative",
+     "quote_cell": "−0.7 [−1.0, −0.3]"
+    }
+   ],
+   "proposed_value": 0.7,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.9
+  },
+  "sitagliptin": {
+   "drug": "sitagliptin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    24
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.6,
+     "cell_index": 1,
+     "cell": "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+     "arm_label": "JANUVIA 100 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.0,
+     "study": "18-Week Study",
+     "study_weeks": [
+      18
+     ]
+    },
+    {
+     "value": -0.8,
+     "cell_index": 3,
+     "cell": "-0.8 (-1.0, -0.6)",
+     "arm_label": "JANUVIA 100 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.0,
+     "study": "24-Week Study",
+     "study_weeks": [
+      24
+     ]
+    }
+   ],
+   "table_caption": "Table 6: Glycemic Parameters in 18- and 24-Week Placebo-Controlled Studies of JANUVIA in Patients with Type 2 DiabetesIntent-to-treat population using last observation on study prior to metformin rescue therapy.",
+   "header_rows": [
+    [
+     "",
+     "18-Week Study",
+     "24-Week Study"
+    ],
+    [
+     "",
+     "JANUVIA 100 mg",
+     "Placebo",
+     "JANUVIA 100 mg",
+     "Placebo"
+    ],
+    [
+     "A1C (%)",
+     "N = 193",
+     "N = 103",
+     "N = 229",
+     "N = 244"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean) (95% CI)",
+    "-0.6p<0.001 compared to placebo. (-0.8, -0.4)",
+    "",
+    "-0.8 (-1.0, -0.6)",
+    ""
+   ],
+   "section": "14.1 Monotherapy",
+   "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+   "label_title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+   "effective": "20241114",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 24,
+   "arms": [
+    {
+     "dose": "JANUVIA 100 mg",
+     "value": 0.8,
+     "baseline_a1c": 8.0,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.8 (-1.0, -0.6)"
+    }
+   ],
+   "proposed_value": 0.8,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.6
+  },
+  "linagliptin": {
+   "drug": "linagliptin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    18,
+    24,
+    624
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.6,
+     "cell_index": 1,
+     "cell": "-0.6 (-0.9, -0.3)",
+     "arm_label": "TRADJENTA 5 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.1,
+     "study": "18-Week Trial",
+     "study_weeks": [
+      18
+     ]
+    },
+    {
+     "value": -0.7,
+     "cell_index": 3,
+     "cell": "-0.7 (-0.9, -0.5)",
+     "arm_label": "TRADJENTA 5 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 8.0,
+     "study": "24-Week Trial",
+     "study_weeks": [
+      24
+     ]
+    }
+   ],
+   "table_caption": "Table 5 Glycemic Parameters in Placebo-Controlled Monotherapy Trials of TRADJENTA*",
+   "header_rows": [
+    [
+     "",
+     "18-Week Trial",
+     "24-Week Trial"
+    ],
+    [
+     "",
+     "TRADJENTA 5 mg",
+     "Placebo",
+     "TRADJENTA 5 mg",
+     "Placebo"
+    ],
+    [
+     "*Full analysis population using last observation on trial"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean) (95% CI)",
+    "-0.6 (-0.9, -0.3)",
+    "--",
+    "-0.7 (-0.9, -0.5)",
+    "--"
+   ],
+   "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+   "setid": "c797ea5c-cab7-494b-9044-27eba0cfe40f",
+   "label_title": "TRADJENTA (LINAGLIPTIN) TABLET, FILM COATED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
+   "effective": "20250321",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 24,
+   "arms": [
+    {
+     "dose": "TRADJENTA 5 mg",
+     "value": 0.7,
+     "baseline_a1c": 8.0,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.7 (-0.9, -0.5)"
+    }
+   ],
+   "proposed_value": 0.7,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.6
+  },
+  "alogliptin": {
+   "drug": "alogliptin",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    26
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -0.6,
+     "cell_index": 1,
+     "cell": "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
+     "arm_label": "NESINA 25 mg",
+     "is_placebo_column": false,
+     "baseline_a1c": 7.9,
+     "study": "",
+     "study_weeks": []
+    }
+   ],
+   "table_caption": "Table 3. Glycemic Parameters at Week 26 in a Placebo-Controlled Monotherapy Trial of NESINAIntent-to-treat population using last observation in the trial",
+   "header_rows": [
+    [
+     "",
+     "NESINA 25 mg",
+     "Placebo"
+    ],
+    [
+     "A1C (%)",
+     "N=128",
+     "N=63"
+    ],
+    [
+     "Baseline (mean)",
+     "7.9",
+     "8.0"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean with 95% confidence interval)",
+    "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
+    "˗"
+   ],
+   "section": "14.2 Patients with Inadequate Glycemic Control on Diet and Exercise",
+   "setid": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0",
+   "label_title": "NESINA (ALOGLIPTIN) TABLET, FILM COATED [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+   "effective": "20261130",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 26,
+   "arms": [
+    {
+     "dose": "NESINA 25 mg",
+     "value": 0.6,
+     "baseline_a1c": 7.9,
+     "sign_in_label": "negative",
+     "quote_cell": "-0.6p<0.01 compared to placebo (-0.8, -0.3)"
+    }
+   ],
+   "proposed_value": 0.6,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.6
+  },
+  "pioglitazone": {
+   "drug": "pioglitazone",
+   "arm": "monotherapy",
+   "measure": "placebo_adjusted",
+   "weeks": [
+    26
+   ],
+   "weeks_from_row": [],
+   "columns_mapped": true,
+   "candidates": [
+    {
+     "value": -1.0,
+     "cell_index": 2,
+     "cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+     "arm_label": "ACTOS 15 mg Once Daily",
+     "is_placebo_column": false,
+     "baseline_a1c": 10.2,
+     "study": "",
+     "study_weeks": []
+    },
+    {
+     "value": -1.0,
+     "cell_index": 3,
+     "cell": "-1.0 (-1.6, -0.4)",
+     "arm_label": "ACTOS 30 mg Once Daily",
+     "is_placebo_column": false,
+     "baseline_a1c": 10.2,
+     "study": "",
+     "study_weeks": []
+    },
+    {
+     "value": -1.6,
+     "cell_index": 4,
+     "cell": "-1.6 (-2.2, -1.0)",
+     "arm_label": "ACTOS 45 mg Once Daily",
+     "is_placebo_column": false,
+     "baseline_a1c": 10.3,
+     "study": "",
+     "study_weeks": []
+    }
+   ],
+   "table_caption": "",
+   "header_rows": [
+    [
+     "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlle"
+    ],
+    [
+     "",
+     "Placebo",
+     "ACTOS 15 mg Once Daily",
+     "ACTOS 30 mg Once Daily",
+     "ACTOS 45 mg Once Daily"
+    ],
+    [
+     "Total Population"
+    ]
+   ],
+   "quote_row": [
+    "Difference from placebo (adjusted mean)95% Confidence Interval",
+    "",
+    "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+    "-1.0 (-1.6, -0.4)",
+    "-1.6 (-2.2, -1.0)"
+   ],
+   "section": "14.1 Monotherapy",
+   "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+   "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+   "effective": "20261215",
+   "repackager": false,
+   "status": "proposed",
+   "horizon_weeks": 26,
+   "arms": [
+    {
+     "dose": "ACTOS 15 mg Once Daily",
+     "value": 1.0,
+     "baseline_a1c": 10.2,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)"
+    },
+    {
+     "dose": "ACTOS 30 mg Once Daily",
+     "value": 1.0,
+     "baseline_a1c": 10.2,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.0 (-1.6, -0.4)"
+    },
+    {
+     "dose": "ACTOS 45 mg Once Daily",
+     "value": 1.6,
+     "baseline_a1c": 10.3,
+     "sign_in_label": "negative",
+     "quote_cell": "-1.6 (-2.2, -1.0)"
+    }
+   ],
+   "proposed_value": 1.6,
+   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
+   "stored_value": 0.9
+  }
+ },
+ "excluded_by_contract": {
+  "semaglutide": {
+   "excluded_by_contract": true,
+   "rule": "contract_mismatch:horizon_weeks",
+   "weeks_in_label": [
+    30
+   ],
+   "horizon": [
+    24,
+    26
+   ],
+   "candidates": [
+    {
+     "drug": "semaglutide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.2,
+       "cell_index": 2,
+       "cell": "-1.2 [-1.5, -0.9]c",
+       "arm_label": "OZEMPIC 0.5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.4,
+       "cell_index": 3,
+       "cell": "-1.4 [-1.7, -1.1]c",
+       "arm_label": "OZEMPIC 1 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo",
+       "OZEMPIC 0.5 mg",
+       "OZEMPIC 1 mg"
+      ],
+      [
+       "Intent-to-Treat (ITT) Population (N)a",
+       "129",
+       "128",
+       "130"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob [95% CI]",
+      "",
+      "-1.2 [-1.5, -0.9]c",
+      "-1.4 [-1.7, -1.1]c"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+     "label_title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+     "effective": "20260601",
+     "repackager": false
+    }
+   ],
+   "stored_value": 1.5
+  },
+  "tirzepatide": {
+   "excluded_by_contract": true,
+   "rule": "contract_mismatch:horizon_weeks",
+   "weeks_in_label": [
+    40
+   ],
+   "horizon": [
+    24,
+    26
+   ],
+   "candidates": [
+    {
+     "drug": "tirzepatide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -1.7,
+       "cell_index": 2,
+       "cell": "-1.7c (-2.0, -1.4)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.6,
+       "cell_index": 3,
+       "cell": "-1.6c (-1.9, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.6,
+       "cell_index": 4,
+       "cell": "-1.6c (-1.9, -1.3)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 4: Results at Week 40 in a Trial of MOUNJARO as Monotherapy in Adult Patients with Type 2 Diabetes Mellitus with Inadequate Glycemic Control with Diet and Exercise",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-1.7c (-2.0, -1.4)",
+      "-1.6c (-1.9, -1.3)",
+      "-1.6c (-1.9, -1.3)"
+     ],
+     "section": "14.2 Monotherapy Use of MOUNJARO in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    },
+    {
+     "drug": "tirzepatide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      40
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -43.0,
+       "cell_index": 2,
+       "cell": "-43c (-55, -32)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 154.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -43.0,
+       "cell_index": 3,
+       "cell": "-43c (-55, -32)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 153.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -42.0,
+       "cell_index": 4,
+       "cell": "-42c (-54, -30)",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 154.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 4: Results at Week 40 in a Trial of MOUNJARO as Monotherapy in Adult Patients with Type 2 Diabetes Mellitus with Inadequate Glycemic Control with Diet and Exercise",
+     "header_rows": [
+      [
+       "a The modified intent-to-treat population consists of all ra"
+      ],
+      [
+       "b Least-squares mean from ANCOVA adjusted for baseline value"
+      ],
+      [
+       "c p<0.001 (two-sided) for superiority versus placebo, adjust"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob (95% CI)",
+      "--",
+      "-43c (-55, -32)",
+      "-43c (-55, -32)",
+      "-42c (-54, -30)"
+     ],
+     "section": "14.2 Monotherapy Use of MOUNJARO in Adult Patients with Type 2 Diabetes Mellitus",
+     "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+     "label_title": "MOUNJARO (TIRZEPATIDE) INJECTION, SOLUTION MOUNJARO KWIKPEN (TIRZEPATIDE) INJECTION, SOLUTION [ELI LILLY AND COMPANY]",
+     "effective": "20261208",
+     "repackager": false
+    }
+   ],
+   "stored_value": 2.1
+  }
+ },
+ "needs_review": {
+  "dapagliflozin": {
+   "stored_value": 0.7,
+   "candidates": [
+    {
+     "drug": "dapagliflozin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "−0.9",
+       "arm_label": "FARXIGA 10 mg N=70 All randomized patients who took at least one dose of double-blind trial medication during the short-term double-blind period.",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "−0.8",
+       "arm_label": "FARXIGA 5 mg N=64",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.2,
+       "cell_index": 3,
+       "cell": "−0.2",
+       "arm_label": "Placebo N=75",
+       "is_placebo_column": true,
+       "baseline_a1c": 7.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) in a Placebo-Controlled Trial of FARXIGA Monotherapy in Adults with Type 2 Diabetes Mellitus (Main Cohort AM Doses)",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg N=70 All randomized patients who took at least",
+       "FARXIGA 5 mg N=64",
+       "Placebo N=75"
+      ],
+      [
+       "HbA1c (%)"
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "7.8",
+       "7.8"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares mean adjusted for baseline value.)",
+      "−0.9",
+      "−0.8",
+      "−0.2"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7p-value <0.0001 versus placebo. Sensitivity analyses yielded smaller estimates of treatment difference with placebo.",
+       "arm_label": "FARXIGA 10 mg N=70 All randomized patients who took at least one dose of double-blind trial medication during the short-term double-blind period.",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5(−0.8, −0.2)",
+       "arm_label": "FARXIGA 5 mg N=64",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 7: Results at Week 24 (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) in a Placebo-Controlled Trial of FARXIGA Monotherapy in Adults with Type 2 Diabetes Mellitus (Main Cohort AM Doses)",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg N=70 All randomized patients who took at least",
+       "FARXIGA 5 mg N=64",
+       "Placebo N=75"
+      ],
+      [
+       "HbA1c (%)"
+      ],
+      [
+       "Baseline (mean)",
+       "8.0",
+       "7.8",
+       "7.8"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "−0.7p-value <0.0001 versus placebo. Sensitivity analyses yielded smaller estimates of treatment difference with placebo. (−1.0, −0.4)",
+      "−0.5(−0.8, −0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      1,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "-0.8",
+       "arm_label": "FARXIGA 10 mg + Metformin N=135 All randomized patients who took at least one dose of double-blind trial medication during the short-term double-blind period.",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7",
+       "arm_label": "FARXIGA 5 mg + Metformin N=137",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "-0.3",
+       "arm_label": "Placebo + Metformin N=137",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 10: Results of a 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trial of FARXIGA in Add-On Combination with Metformin",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg + Metformin N=135 All randomized patients who ",
+       "FARXIGA 5 mg + Metformin N=137",
+       "Placebo + Metformin N=137"
+      ],
+      [
+       "HbA1c (%)"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8.2",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares mean adjusted for baseline value.)",
+      "-0.8",
+      "-0.7",
+      "-0.3"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      1,
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "-0.5p-value <0.0001 versus placebo + metformin. (-0.7, -0.3)",
+       "arm_label": "FARXIGA 10 mg + Metformin N=135 All randomized patients who took at least one dose of double-blind trial medication during the short-term double-blind period.",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "-0.4 (-0.6, -0.2)",
+       "arm_label": "FARXIGA 5 mg + Metformin N=137",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 10: Results of a 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trial of FARXIGA in Add-On Combination with Metformin",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg + Metformin N=135 All randomized patients who ",
+       "FARXIGA 5 mg + Metformin N=137",
+       "Placebo + Metformin N=137"
+      ],
+      [
+       "HbA1c (%)"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8.2",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.5p-value <0.0001 versus placebo + metformin. (-0.7, -0.3)",
+      "-0.4 (-0.6, -0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 1,
+       "cell": "-0.8",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.1,
+       "cell_index": 3,
+       "cell": "-0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares mean adjusted for baseline value based on an ANCOVA model.)",
+      "-0.8",
+      "-0.6",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "-0.7 (-0.9, -0.5)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5 (-0.7, -0.3)",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.7 (-0.9, -0.5)",
+      "-0.5 (-0.7, -0.3)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.86,
+       "cell_index": 1,
+       "cell": "-0.86",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.08,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.17,
+       "cell_index": 3,
+       "cell": "-0.17",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.24,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean Least squares mean adjusted for baseline value based on a longitudinal repeated measures model.)",
+      "-0.86",
+      "-",
+      "-0.17"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.69,
+       "cell_index": 1,
+       "cell": "-0.69p-value <0.0001 versus placebo. (-0.89, -0.49)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.08,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean ) (95% CI)",
+      "-0.69p-value <0.0001 versus placebo. (-0.89, -0.49)",
+      "-",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.0,
+       "cell_index": 1,
+       "cell": "-1.0",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.4,
+       "cell_index": 3,
+       "cell": "-0.4",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-1.0",
+      "-0.8",
+      "-0.4"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6 (-0.8, -0.3)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "-0.4 (-0.6, -0.2)",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6 (-0.8, -0.3)",
+      "-0.4 (-0.6, -0.2)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.45,
+       "cell_index": 1,
+       "cell": "-0.45",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": 0.04,
+       "cell_index": 3,
+       "cell": "0.04",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 7.97,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.45",
+      "–",
+      "0.04"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.48,
+       "cell_index": 1,
+       "cell": "-0.48 (-0.62, -0.34)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.48 (-0.62, -0.34)",
+      "–",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "-0.9",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.6,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.6,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "-0.3",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.5,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean)",
+      "-0.9",
+      "-0.8",
+      "-0.3"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6 (-0.7, -0.5)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.6,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "-0.5 (-0.7, -0.4)",
+       "arm_label": "FARXIGA 5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.6,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 12: Results of 24-Week (LOCFLOCF: last observation (prior to rescue for rescued patients) carried forward.) Placebo-Controlled Trials of FARXIGA in Combination with Antidiabetic Agents",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 10 mg",
+       "FARXIGA 5 mg",
+       "Placebo"
+      ],
+      [
+       "In Combination with Sulfonylurea (Glimepiride)"
+      ],
+      [
+       "Intent-to-Treat Population",
+       "N=151 Randomized and treated patients with baseline and at l",
+       "N=142",
+       "N=145"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.6 (-0.7, -0.5)",
+      "-0.5 (-0.7, -0.4)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [
+      24
+     ],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "-0.4",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "-0.1",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 13: Results at Week 24 of Placebo-Controlled Trial for FARXIGA in Adults with Type 2 Diabetes Mellitus and Renal Impairment (eGFR 45 to less than 60 mL/min/1.73 m2)",
+     "header_rows": [
+      [
+       "",
+       "FARXIGA 10 mg",
+       "Placebo"
+      ],
+      [
+       "Number of patients:",
+       "N=160",
+       "N=161"
+      ],
+      [
+       "HbA1c (%)"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares mean adjusted for baseline value; at Week 24, HbA1c was missing for 5.6% and 6.8% of individuals treated with FARXIGA and placebo, respectively. Retrie",
+      "-0.4",
+      "-0.1"
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.3,
+       "cell_index": 1,
+       "cell": "-0.3p-value =0.008 versus placebo. (-0.5, - 0.1)",
+       "arm_label": "FARXIGA 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 13: Results at Week 24 of Placebo-Controlled Trial for FARXIGA in Adults with Type 2 Diabetes Mellitus and Renal Impairment (eGFR 45 to less than 60 mL/min/1.73 m2)",
+     "header_rows": [
+      [
+       "",
+       "FARXIGA 10 mg",
+       "Placebo"
+      ],
+      [
+       "Number of patients:",
+       "N=160",
+       "N=161"
+      ],
+      [
+       "HbA1c (%)"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-0.3p-value =0.008 versus placebo. (-0.5, - 0.1)",
+      ""
+     ],
+     "section": "14.1 Glycemic Control in Adults with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "-0.6",
+       "arm_label": "FARXIGA 5 mg and 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": 0.4,
+       "cell_index": 2,
+       "cell": "0.4",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 14: Results at Week 26 in a Placebo-Controlled Trial of FARXIGA as Add-On to Metformin and/or Insulin in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 5 mg and 10 mg",
+       "Placebo"
+      ],
+      [
+       "Intent-to-Treat Population (N) All randomized patients who r",
+       "81",
+       "76"
+      ],
+      [
+       "HbA1c Multiple imputations using placebo washout approach fo"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanLeast squares mean adjusted for baseline value, treatment, age, gender and baseline diabetic medication.)",
+      "-0.6",
+      "0.4"
+     ],
+     "section": "14.2 Glycemic Control in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    },
+    {
+     "drug": "dapagliflozin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.0,
+       "cell_index": 1,
+       "cell": "-1.0p-value versus placebo <0.001. p-value is two-sided. (-1.6, -0.5)",
+       "arm_label": "FARXIGA 5 mg and 10 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 14: Results at Week 26 in a Placebo-Controlled Trial of FARXIGA as Add-On to Metformin and/or Insulin in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "FARXIGA 5 mg and 10 mg",
+       "Placebo"
+      ],
+      [
+       "Intent-to-Treat Population (N) All randomized patients who r",
+       "81",
+       "76"
+      ],
+      [
+       "HbA1c Multiple imputations using placebo washout approach fo"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean) (95% CI)",
+      "-1.0p-value versus placebo <0.001. p-value is two-sided. (-1.6, -0.5)",
+      ""
+     ],
+     "section": "14.2 Glycemic Control in Pediatric Patients Aged 10 Years and Older with Type 2 Diabetes Mellitus",
+     "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+     "label_title": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+     "effective": "20260603",
+     "repackager": false
+    }
+   ]
+  },
+  "saxagliptin": {
+   "stored_value": 0.6,
+   "candidates": [
+    {
+     "drug": "saxagliptin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4",
+       "arm_label": "Saxagliptin 2.5 mg N=102",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.5,
+       "cell_index": 2,
+       "cell": "−0.5",
+       "arm_label": "Saxagliptin 5 mg N=106",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=102",
+       "Saxagliptin 5 mg N=106",
+       "Placebo N=95"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=100",
+       "N=103",
+       "N=92"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8",
+       "7.9"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.4",
+      "−0.5",
+      "+0.2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 2.5 mg N=102",
+       "is_placebo_column": false,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 5 mg N=106",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=102",
+       "Saxagliptin 5 mg N=106",
+       "Placebo N=95"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=100",
+       "N=103",
+       "N=92"
+      ],
+      [
+       "Baseline (mean)",
+       "7.9",
+       "8",
+       "7.9"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.6‡",
+      "−0.6‡",
+      ""
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7",
+       "arm_label": "Saxagliptin 2.5 mg + TZD N=195",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.9,
+       "cell_index": 2,
+       "cell": "−0.9",
+       "arm_label": "Saxagliptin 5 mg + TZD N=186",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "−0.3",
+       "arm_label": "Placebo + TZD N=184",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 1: Glycemic Parameters at Week 24 in a Placebo-Controlled Trial of Saxagliptin as Add-On Combination Therapy with a Thiazolidinedione*",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + TZD N=195",
+       "Saxagliptin 5 mg + TZD N=186",
+       "Placebo + TZD N=184"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=192",
+       "N=183",
+       "N=180"
+      ],
+      [
+       "Baseline (mean)",
+       "8.3",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.7",
+      "−0.9",
+      "−0.3"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4§",
+       "arm_label": "Saxagliptin 2.5 mg + TZD N=195",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6‡",
+       "arm_label": "Saxagliptin 5 mg + TZD N=186",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "Table 1: Glycemic Parameters at Week 24 in a Placebo-Controlled Trial of Saxagliptin as Add-On Combination Therapy with a Thiazolidinedione*",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + TZD N=195",
+       "Saxagliptin 5 mg + TZD N=186",
+       "Placebo + TZD N=184"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=192",
+       "N=183",
+       "N=180"
+      ],
+      [
+       "Baseline (mean)",
+       "8.3",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.4§",
+      "−0.6‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "−0.5",
+       "arm_label": "Saxagliptin 5 mg (N=153)†",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.2,
+       "cell_index": 2,
+       "cell": "−0.2",
+       "arm_label": "Placebo (N=162) †",
+       "is_placebo_column": true,
+       "baseline_a1c": 7.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Saxagliptin 5 mg (N=153)†",
+       "Placebo (N=162) †"
+      ],
+      [
+       "In combination with Dapagliflozin and Metformin HCl"
+      ],
+      [
+       "Hemoglobin A1C (%)*"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean‡)",
+      "−0.5",
+      "−0.2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4¶",
+       "arm_label": "In combination with Dapagliflozin and Metformin HCl",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Saxagliptin 5 mg (N=153)†",
+       "Placebo (N=162) †"
+      ],
+      [
+       "In combination with Dapagliflozin and Metformin HCl"
+      ],
+      [
+       "Hemoglobin A1C (%)*"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean)",
+      "−0.4¶"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 1,
+       "cell": "−0.9",
+       "arm_label": "Saxagliptin 2.5 mg N=85",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.4,
+       "cell_index": 2,
+       "cell": "−0.4",
+       "arm_label": "Placebo N=85",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=85",
+       "Placebo N=85"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=81",
+       "N=83"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.9",
+      "−0.4"
+     ],
+     "section": "14.2 Renal Impairment",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": false,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4‡",
+       "arm_label": "",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg N=85",
+       "Placebo N=85"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=81",
+       "N=83"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.4‡"
+     ],
+     "section": "14.2 Renal Impairment",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    }
+   ]
+  }
+ },
+ "gaps": {
+  "vildagliptin": "EMA SmPC only (Galvus)",
+  "gliclazide": "EMA SmPC only (Diamicron); not FDA-approved",
+  "metformin": "no A1c-vs-placebo row in section 14 (48846f1d-54df-479f-9f24-4c9adb1f8829)",
+  "canagliflozin": "no monotherapy placebo-adjusted A1c table in section 14 (b9057d3b-b104-4f09-8a61-c61ef9d4a3f3); only add-on trials",
+  "liraglutide": "no monotherapy placebo-adjusted A1c table in section 14 (5a9ef4ea-c76a-4d34-a604-27c5b505f5a4); only add-on trials",
+  "dulaglutide": "no monotherapy placebo-adjusted A1c table in section 14 (463050bd-2b1c-40f5-b3c3-0a04bb433309); only add-on trials",
+  "rosiglitazone": "no A1c-vs-placebo row in section 14 (ef14122b-7fff-45fa-b13b-0ea9e48bd57d)",
+  "glipizide": "no usable DailyMed label found",
+  "glimepiride": "no A1c-vs-placebo row in section 14 (9b74fbac-9e04-4927-9981-1e3dace89c6d)",
+  "glyburide": "no usable DailyMed label found",
+  "repaglinide": "no A1c-vs-placebo row in section 14 (813f781f-7db8-49ed-b4ed-a829c37eddb7)",
+  "acarbose": "no A1c-vs-placebo row in section 14 (656769ee-e292-4950-83df-a38e6b1a9d6e)",
+  "pramlintide": "no A1c-vs-placebo row in section 14 (4aea30ff-eb0d-45c1-b114-3127966328ff)",
+  "insulin-glargine": "no A1c-vs-placebo row in section 14 (d5e07a0c-7e14-4756-9152-9fea485d654a)",
+  "insulin-aspart": "no A1c-vs-placebo row in section 14 (1861fcee-7673-4afe-a206-08fa05c0add2)",
+  "insulin-lispro": "no A1c-vs-placebo row in section 14 (c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f)",
+  "insulin-degludec": "no A1c-vs-placebo row in section 14 (456c5e87-3dfd-46fa-8ac0-c6128d4c97c6)"
+ }
+}
