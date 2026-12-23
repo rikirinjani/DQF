@@ -236,9 +236,38 @@ one. A new assertion pins the live registry anchors so config and test can't dri
 ### Open, in priority order
 1. **Cross-objective anchoring inconsistency.** `erosive_esophagitis_healing` is
    95/50 (plausible-range); A1c is zero-based. Same 0–10 display, different
-   meanings. **Bites when P2-4 compares across objectives** — settle before
-   building tiers. Not fixed here: changing the PPI anchor moves published figures.
-2. **P2-4 efficacy tiers** — now unblocked, and the reason D9 mattered.
+   meanings.
+   **CORRECTION (same day):** the claim that changing the PPI anchor "moves
+   published figures" was wrong, as was "bites when P2-4 compares across
+   objectives". All five PPI records are `label_sourced_noncomparable`, so they
+   never reach `transform()` — the 95/50 anchor scores nothing today (proved by
+   setting it to 60/59: scoped response byte-identical, legacy grid unchanged).
+   And nothing in D3 or the design says tiers compare across objectives. The real
+   bite is that **P2-4 is what makes PPI records rankable** (2026-12-12 handoff:
+   "tiers are what make the PPIs rankable again"), so P2-4 is exactly when that
+   anchor goes live — and 95/50 is miscalibrated: lansoprazole's 95.4 sits ABOVE
+   the ceiling and clamps to 10.0, with three of five PPIs at >= 9.5.
+1b. **SETTLED (2026-12-23, user: "Rule + gate").** The anchoring rule is now
+   written down in **`methodology/scoring-anchors.md`** and enforced in code.
+   The rule: **floor = the no-treatment reference for that quantity type** — 0.0
+   for a placebo-adjusted *difference* (A1c), the *sourced placebo rate* for an
+   absolute *rate* (PPI healing %) — and **ceiling = class-achievable with
+   headroom above the best stored value**. A difference has a natural zero; a
+   level does not, which is why the two objectives could never share a floor.
+   Anchors are fixed a priori and never derived from the set being ranked.
+   **The gate:** `anchor_provisional: true` on an objective's `evidence` block
+   makes `contract_ok()` fail closed with reason `anchor_provisional`, checked
+   LAST so a record with a real data problem still reports that instead. The PPI
+   anchor is flagged. `api/conditions.json` → 1.3.0. Inert today (PPI records
+   stop at `noncomparable_evidence` first), and the scoped and legacy outputs are
+   unchanged.
+   **This is what gates P2-4.** To ship tiers, someone must source the placebo
+   healing rate for erosive esophagitis from the labels — the same work P2-5 did
+   for A1c — and set a ceiling above 95.4, then clear the flag. Clearing it
+   without fixing the anchor fails `test_anchors_have_headroom_above_stored_values`
+   immediately, with the numbers (95 vs 95.4).
+
+2. **P2-4 efficacy tiers** — unblocked by P2-5, but now gated by 1b above.
 3. **dapagliflozin, saxagliptin** — values clear (0.7, 0.6), trial duration absent
    from their tables. A human confirming 24 weeks adds two to the ranked set.
 4. **`rag-queries/kaggle_gate_verify.py` is still stale** — the kernel actually

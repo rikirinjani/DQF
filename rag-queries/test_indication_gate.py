@@ -14,6 +14,7 @@ Run: python rag-queries/test_indication_gate.py
 import asyncio
 import contextlib
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -49,10 +50,16 @@ def _comparable():
         if OBJECTIVE in recs:
             recs[OBJECTIVE].pop("status", None)
     eligibility.EVIDENCE = ev
+    # The PPI anchor is anchor_provisional, which fails closed, so clearing the
+    # record status alone no longer makes anything rankable -- this fixture
+    # exists to exercise ranking mechanics, so it must clear both. The live gate
+    # is tested on its own in test_anchor_provisional_fails_closed.
+    eligibility.REGISTRY, orig_reg = _clear_provisional_anchor()
     try:
         yield
     finally:
         eligibility.EVIDENCE = orig
+        eligibility.REGISTRY = orig_reg
 
 
 def _patient(**kw):
@@ -152,6 +159,31 @@ def test_contract_rejects_incomplete_evidence():
     assert not ok and why == "incomplete_evidence"
 
 
+def _field_contract():
+    """The live contract with anchor_provisional stripped.
+
+    For tests of FIELD logic that assert a record passes: the live PPI objective
+    cannot return (True, None) by design while its anchor is provisional, so
+    asserting against the live contract would only re-test the gate.
+    """
+    return {k: v for k, v in eligibility.objective_contract(OBJECTIVE).items()
+            if k != "anchor_provisional"}
+
+
+def _clear_provisional_anchor():
+    """Registry copy with OBJECTIVE's anchor_provisional cleared, and the original.
+
+    The live PPI anchor is provisional and fails closed, so any helper that makes
+    PPI evidence rankable must clear the flag as well as the record status -- or
+    every field-level assertion collapses to ["anchor_provisional"]. One place,
+    so a third copy cannot drift.
+    """
+    orig = eligibility.REGISTRY
+    reg = copy.deepcopy(orig)
+    reg["objectives"][OBJECTIVE]["evidence"].pop("anchor_provisional", None)
+    return reg, orig
+
+
 def _assess_omeprazole_with(**overrides):
     """assess() omeprazole alone with its evidence record patched."""
     orig = eligibility.EVIDENCE
@@ -159,10 +191,12 @@ def _assess_omeprazole_with(**overrides):
     ev["evidence"]["omeprazole"][OBJECTIVE].pop("status", None)
     ev["evidence"]["omeprazole"][OBJECTIVE].update(overrides)
     eligibility.EVIDENCE = ev
+    eligibility.REGISTRY, orig_reg = _clear_provisional_anchor()
     try:
         return eligibility.assess([BY_ID["omeprazole"]], OBJECTIVE, _patient())
     finally:
         eligibility.EVIDENCE = orig
+        eligibility.REGISTRY = orig_reg
 
 
 def test_contract_mismatch_per_field():
@@ -184,7 +218,7 @@ def test_contract_rejects_unsourced_evidence():
 
 
 def test_contract_normalised_match():
-    contract = eligibility.objective_contract(OBJECTIVE)
+    contract = _field_contract()
     ev = {"value": 88, "unit": " Percent ", "comparator": "ACTIVE", "horizon_weeks": 8,
           "population": "Erosive Esophagitis"}
     assert eligibility.contract_ok(ev, contract) == (True, None)
@@ -204,7 +238,7 @@ def test_contract_missing_field_fails_closed():
 
 
 def test_ppi_evidence_noncomparable_but_fields_meet_contract():
-    contract = eligibility.objective_contract(OBJECTIVE)
+    contract = _field_contract()
     for pid in PPIS:
         ev = eligibility.evidence_for(pid, OBJECTIVE)
         assert eligibility.contract_ok(ev, contract) == (False, "noncomparable_evidence"), pid
@@ -491,6 +525,67 @@ def test_scoped_and_legacy_share_gate():
     for d in server.drugs:
         state, _ = eligibility.hard_gate(d, patient)
         assert (state == "failed") == (d["id"] in PREG_X | HEP_CI), d["id"]
+
+
+def test_anchor_provisional_fails_closed():
+    """The anchoring rule's gate (methodology/scoring-anchors.md, 2026-12-23).
+
+    An objective whose anchors do not satisfy the rule must publish no score,
+    even when the evidence itself is perfect. This is what stops P2-4 from making
+    the PPI records rankable under the miscalibrated 95/50 anchor.
+    """
+    base = {"value": 88, "unit": "percent", "comparator": "active",
+            "horizon_weeks": 8, "population": "erosive esophagitis"}
+    good = _field_contract()
+    assert eligibility.contract_ok(base, good) == (True, None)
+    # same record, same fields, provisional anchor -> no score
+    assert eligibility.contract_ok(base, dict(good, anchor_provisional=True)) == \
+        (False, "anchor_provisional")
+    # checked LAST: a real data problem still reports itself, not the anchor
+    prov = dict(good, anchor_provisional=True)
+    assert eligibility.contract_ok(dict(base, unit="nnt"), prov) == \
+        (False, "contract_mismatch:unit")
+    assert eligibility.contract_ok(dict(base, comparator=None), prov) == \
+        (False, "incomplete_evidence")
+    # an explicit false is not a gate
+    assert eligibility.contract_ok(base, dict(good, anchor_provisional=False)) == (True, None)
+
+
+def test_ppi_anchor_is_provisional_and_scores_nothing():
+    """The PPI anchor is latent: 95/50 has never scored anything.
+
+    All five records are label_sourced_noncomparable, so they stop before
+    transform(). Proved rather than asserted from reading: an absurd anchor
+    leaves the scoped response byte-identical. If this test ever fails, a PPI
+    score has become reachable and the anchor must be re-derived first.
+    """
+    spec = eligibility.REGISTRY["objectives"][OBJECTIVE]["evidence"]
+    assert spec.get("anchor_provisional") is True, "PPI anchor must stay flagged"
+    before = json.dumps(asyncio.run(server.query_drugs(_req(objective=OBJECTIVE))),
+                        sort_keys=True)
+    orig = spec["anchor"]
+    try:
+        spec["anchor"] = {"best": 60, "worst": 59}
+        after = json.dumps(asyncio.run(server.query_drugs(_req(objective=OBJECTIVE))),
+                           sort_keys=True)
+    finally:
+        spec["anchor"] = orig
+    assert before == after, "the PPI anchor reached an output; it is no longer latent"
+
+
+def test_anchors_have_headroom_above_stored_values():
+    """A ceiling at or below a stored value clamps to 10.0 and hides the gap
+    between 'best available' and 'better than anything we have'. Required of
+    every non-provisional objective; the PPI anchor fails it (95 < 95.4), which
+    is part of why it is flagged."""
+    for obj_id, spec in eligibility.REGISTRY["objectives"].items():
+        ev = spec["evidence"]
+        values = [recs[obj_id]["value"] for recs in eligibility.EVIDENCE["evidence"].values()
+                  if obj_id in recs and recs[obj_id].get("value") is not None]
+        if not values or ev.get("anchor_provisional"):
+            continue
+        best = (ev.get("anchor") or {}).get("best")
+        assert best is not None and best > max(values), (obj_id, best, max(values))
 
 
 def test_optional_contract_field_baseline_a1c():

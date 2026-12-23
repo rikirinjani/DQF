@@ -247,6 +247,15 @@ def contract_ok(ev, contract):
             return False, "incomplete_evidence:" + field
         if not _field_matches(field, ev[field], contract):
             return False, "contract_mismatch:" + field
+    # The anchoring rule (methodology/scoring-anchors.md) fails closed: an
+    # objective whose anchors do not satisfy it must not publish a score. Checked
+    # LAST, so this fires only for a record that would otherwise rank -- a record
+    # with a real data problem still reports that problem, which is the more
+    # useful answer. Inert today: the PPI records stop at noncomparable_evidence
+    # above. This is what gates P2-4, since efficacy tiers are the mechanism that
+    # would make those records rankable.
+    if contract.get("anchor_provisional"):
+        return False, "anchor_provisional"
     return True, None
 
 

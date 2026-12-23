@@ -238,6 +238,12 @@ plainly wherever this ranking is shown to a prescriber.
 
 `erosive_esophagitis_healing` is anchored 95/50 — a plausible-range scale, not a
 zero-based one. A1c is now zero-based. Both render on the same 0–10 display, so
-the two numbers do not mean the same thing, which matters once P2-4 tiers compare
-across objectives. Not changed here: the PPI anchor predates this work and
-altering it would move published figures. Needs a decision of its own.
+the two numbers do not mean the same thing. Needs a decision of its own.
+
+**Correction (2026-12-23, same day).** This section first said the PPI anchor was
+left alone because changing it "would move published figures". That was wrong.
+All five PPI records are `label_sourced_noncomparable`, so they never reach
+`transform()` and that objective returns `no_rankable` — **the 95/50 anchor
+currently scores nothing.** Verified by setting it to an absurd 60/59: the scoped
+PPI response was byte-identical and the legacy grid hash unchanged. Nothing is
+published from it, so there is no figure to move.
