@@ -21,7 +21,8 @@
 ## 3. Open
 
 **Needs a user decision**
-- **CYP2C19 extractor bug (not fixed):** `extract_l3._extract_cyp2c19` misses "70% metabolized via CYP2C19", which its docstring promises. The regex treats "metabolized" and "via" as alternatives. The five stored PPI values equal the built-in defaults. `smoke_audit_fixes.py` prints it as KNOWN GAP; turn that into a normal check when it is fixed.
+- **CYP2C19 pattern 2 (still open):** `_extract_cyp2c19` reads any percentage in a CYP2C19 sentence as the metabolism fraction ("300% higher AUC" -> 300, "90% renal" -> 90). No effect on current data (all 5 PPI values come from `PPI_CYP2C19_DEFAULTS`), but `cyp2c19_metabolism_pct` is NOT in `merge_l3.DEFAULT_LOCKED_FIELDS`, so a pipeline re-run could overwrite it, and the value crosses the PK thresholds at 50 and 80. `smoke_audit_fixes.py` prints both cases as KNOWN GAP. Needs a decision on what a percentage near "CYP2C19" may mean.
+  - Pattern 1 was fixed at `d52dc17` (verb AND preposition; Kaggle v18 PASS, no data change) — see `VER-2026-12-23-DQF-CYP2C19-EXTRACTOR-002`.
 - Second objective: Diabetes A1c (P2-5; contract D2 already set), H2RA or statins. Efficacy tiers (P2-4) follow it.
 - Phase 3 UI design (`objective` selector, `/api/conditions`, showing excluded/unranked).
 
