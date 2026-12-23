@@ -270,8 +270,10 @@ one. A new assertion pins the live registry anchors so config and test can't dri
 2. **P2-4 efficacy tiers** — unblocked by P2-5, but now gated by 1b above.
 3. **dapagliflozin, saxagliptin** — values clear (0.7, 0.6), trial duration absent
    from their tables. A human confirming 24 weeks adds two to the ranked set.
-4. **`rag-queries/kaggle_gate_verify.py` is still stale** — the kernel actually
-   used lives only in a scratch dir that cleanup can clear. Sync it into the repo.
+4. ~~**`rag-queries/kaggle_gate_verify.py` is still stale**~~ — **done** in
+   `0536383`. The repo now holds the script the kernel actually runs, with
+   `__HEAD__` / `__PATCH__` placeholders and an `EXPECTED_GRID` check that fails
+   on a wrong or errored grid hash. v24 and v25 were both built from it.
 
 ### Verification
 Kaggle `dqf-gate-verify-cpu` **v23**, clean clone @ 7af9dbf: **PASS** — 7 suites,
@@ -280,3 +282,23 @@ gate 43/43, audit smoke 49/49, api grid 352/0, grid before == after ==
 Artifact: `rag-queries/curation/gate-verification-7af9dbf.json`. Records: QMS
 `VER-2026-12-23-DQF-A1C-ANCHORS-D9-006.json`, trace `dqf-a1c-anchors-d9.pm1`,
 MemPalace `dqf-a1c-anchors-d9.txt`, crashlog --complete, retrace (trace-clean).
+
+### Verification of 65226e8 (the anchoring rule)
+Kaggle `dqf-gate-verify-cpu` **v25**, clean clone @ `65226e8`: **PASS** — 7 suites
+rc 0, gate **46/46**, audit smoke 49/49, api grid 352/0, grid
+`ff2b679e…` before == after **and** `grid_matches_expected: True` against the hash
+now pinned in the repo's own script, negative control @ `10996c1` rc 1. The Mac
+mini ran the same tree before the commit (46/46) — that is a second architecture,
+not a second clean clone.
+
+This commit also carries `0536383`, which had no verification record of its own.
+
+Read the grid claim narrowly. With `PATCH_B64` empty, `before == after` is
+vacuous; the load-bearing check is `grid_matches_expected`, and the 704-query grid
+covers the **legacy** path only. `65226e8` is the first commit to touch
+`contract_ok`, which every *scoped* query passes through — the evidence for that
+path is the 46-check gate suite, not the grid.
+
+Artifact: `rag-queries/curation/gate-verification-65226e8.json`. Records: QMS
+`VER-2026-12-23-DQF-ANCHORING-RULE-007.json`, trace `dqf-anchoring-rule.pm1`,
+MemPalace `dqf-anchoring-rule.txt`, crashlog --complete, retrace (trace-clean).
