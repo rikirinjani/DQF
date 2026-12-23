@@ -119,3 +119,18 @@ evidence 10/10, audit smoke 49/49, api grid 352/0; grid hash
 `ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716` (unchanged
 across all three changes). **Kaggle clean-clone run still to do, with the commit.**
 No processes left running on the Mac; local uvicorn stopped.
+
+### Session 2 verification closed (2026-12-23)
+Pushed `7879862`. Kaggle CPU kernel `rikirinjani/dqf-gate-verify-cpu` **v21**,
+clean clone @ 7879862: **PASS** — 7 suites, gate 40/40, audit smoke 49/49, api
+grid 352/0, grid before == after == `ff2b679e…`, negative control @ `10996c1`
+rc 1. Two environments agree (Mac mini + Kaggle). Artifact:
+`rag-queries/curation/gate-verification-7879862.json`.
+Records: QMS `VER-2026-12-23-DQF-CYP2C19-PHASE3-A1C-004.json`, trace
+`dqf-cyp2c19-phase3-a1c.pm1`, MemPalace `dqf-cyp2c19-phase3-a1c.txt`,
+crashlog --complete, retrace (trace-clean).
+
+**Noticed, not fixed:** `rag-queries/kaggle_gate_verify.py` in the repo is older
+than the kernel actually used — it lacks the grid before/after comparison, the
+parallel suite runner and the `10996c1` negative control. The working version
+lives only in the scratch kernel dir, which a cleanup can delete. Worth syncing.
