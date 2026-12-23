@@ -1584,10 +1584,20 @@ def _extract_cyp2c19(findings: list, drug_id: str = None, drug_name: str = None)
     if m:
         return int((float(m.group(1)) + float(m.group(2))) / 2)
 
-    # Pattern 1: "70% metabolized via CYP2C19"
-    m = re.search(r'(\d+)\s*%\s*(?:metabolized|via|through|by)\s*CYP2C19', all_text, re.I)
+    # Pattern 1: "70% metabolized via CYP2C19".
+    # The verb and the preposition are each optional and may BOTH appear: the
+    # old alternation (metabolized|via|through|by) allowed only one of them, so
+    # the docstring's own example "70% metabolized via CYP2C19" fell through to
+    # pattern 2, whose greedy [^.]*? then returned a later, unrelated percentage
+    # (or, with no second percentage in the sentence, nothing at all).
+    # At least one of the verb / preposition is required, so this stays a strict
+    # superset of the old alternation and never matches a bare "80% CYP2C19".
+    m = re.search(
+        r'(\d+(?:\.\d+)?)\s*%\s*(?:of\s+(?:the\s+)?(?:dose|drug)\s+)?(?:is\s+|are\s+)?'
+        r'(?:(?:metaboli[sz]ed|cleared|eliminated)\s+(?:via\s+|through\s+|by\s+)?'
+        r'|(?:via|through|by)\s+)(?:the\s+)?CYP2C19', all_text, re.I)
     if m:
-        return int(m.group(1))
+        return int(float(m.group(1)))
 
     # Pattern 2: "CYP2C19 ... 70%" (single number only; ranges handled above)
     m = re.search(r'CYP2C19[^.]*?(\d+)\s*%', all_text, re.I)

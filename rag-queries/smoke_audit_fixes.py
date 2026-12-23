@@ -127,10 +127,25 @@ check("'CYP2C19 (60-80%)' gives the midpoint 70",
       lambda: extract_l3._extract_cyp2c19([{"text": "Metabolised by CYP2C19 (60-80%)."}]), 70)
 check("control: '70% via CYP2C19' gives 70",
       lambda: extract_l3._extract_cyp2c19([{"text": "Cleared 70% via CYP2C19."}]), 70)
-# Not part of fde0203: the docstring promises this phrase, the regex misses it. Reported, not
-# counted, until the extractor is fixed; then turn it into a normal check.
-if extract_l3._extract_cyp2c19([{"text": "It is 70% metabolized via CYP2C19."}]) != 70:
-    print("KNOWN GAP: '70% metabolized via CYP2C19' is not extracted (documented in the docstring)")
+# Verb AND preposition together — the docstring's own example, missed until 2026-12-23.
+for phrase, want in (
+        ("It is 70% metabolized via CYP2C19.", 70),
+        ("About 70% is metabolised by CYP2C19.", 70),
+        ("Roughly 25% of the dose is cleared through CYP2C19.", 25),
+        ("CYP2C19 accounts for 60% of the metabolism.", 60),   # pattern 2, unchanged
+):
+    check(f"extracts {want} from {phrase!r}",
+          lambda p=phrase: extract_l3._extract_cyp2c19([{"text": p}]), want)
+check("a bare '80% CYP2C19' is not pattern 1 (strict superset of the old regex)",
+      lambda: extract_l3._extract_cyp2c19(
+          [{"text": "The drug inhibited 80% CYP2C19 activity."}], drug_id="omeprazole"), 70)
+# Separate defect, NOT part of this fix: pattern 2 reads any percentage in a CYP2C19
+# sentence as the metabolism fraction. Reported, not counted, until the user approves it.
+for _t in ("CYP2C19 poor metabolisers showed a 300% higher AUC.",
+           "No CYP2C19 involvement; 90% renal clearance."):
+    _v = extract_l3._extract_cyp2c19([{"text": _t}], drug_id="omeprazole")
+    if _v != 70:
+        print(f"KNOWN GAP: pattern 2 returns {_v} for {_t!r} (expected the 70 default)")
 
 print("=== F8 monotherapy suggestion, critical warnings, sort ===")
 REG = {"conditions": {"gastritis_gerd": {"regimens": [
