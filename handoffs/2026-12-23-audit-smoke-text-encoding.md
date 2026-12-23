@@ -192,3 +192,62 @@ Artifact: `rag-queries/curation/gate-verification-dfdc396.json`.
 Records: QMS `VER-2026-12-23-DQF-A1C-SECOND-OBJECTIVE-005.json`, trace
 `dqf-a1c-second-objective.pm1`, MemPalace `dqf-a1c-second-objective.txt`,
 crashlog --complete, retrace (trace-clean).
+
+---
+
+## Session 3 addendum — D9 settled, P2-5 complete (`7af9dbf`)
+
+`glycemic_control_a1c` anchored `{best: 2.0, worst: 0.0}`; `api/conditions.json`
+1.1.0 → 1.2.0. Final ranking: empagliflozin 6.3, sitagliptin 6.2, exenatide 6.0,
+linagliptin 6.0, alogliptin 5.9; pioglitazone unranked on baseline.
+**P2-5 is now closed — every decision D5/D6/D8/D9/D10 is settled and applied.**
+
+### The thing to carry forward
+**The anchors do not change the ranking.** Five candidate pairs run through the
+real endpoint gave an identical order under every one — the transform is linear,
+so anchors move only the absolute level. They decide what the number *means* and
+where **P2-4's tier thresholds** fall. Model this kind of choice before
+presenting it; hand-computed efficacy would have missed it.
+
+**The clustering was the finding, not a defect.** Earlier sections of this
+handoff treated the tight 5.5–6.0 band as a symptom. That was wrong. The five
+sourced values span **0.6–0.9 — a 0.3-point range, the same margin used to
+declare two drugs equivalent**. These five drugs are *not clinically
+distinguishable* on A1c. The order is stable; the gaps are inside the noise.
+Anything that widens the apparent spread manufactures a distinction the evidence
+does not support. **This belongs in whatever a prescriber eventually sees.**
+
+**Anchors must never come from the set being ranked.** A floor at the current
+minimum (0.6) would score the last drug 0.0 for being last and would move as soon
+as a lower value was sourced — a rank dressed as a measurement. A ceiling of 1.7
+is tirzepatide at 40 weeks, which the contract rejects. 0.0 is the only
+non-invented floor: no placebo-adjusted effect.
+
+**Provenance limit, recorded on purpose:** sponsor analysis plans use a 0.3%-point
+non-inferiority margin and cite FDA guidance, but the guidance itself was not
+read. Nothing in the repo calls 0.3 an FDA threshold. Don't add it without
+reading the primary source.
+
+**A test can keep passing while testing nothing.** The clamp assertion used 0.1
+as "below the anchor" — true at a 0.3 floor, vacuous at 0.0. Now `0.1 → 0.5` plus
+`-0.2 → 0.0`. When you move a constant, hunt every assertion derived from the old
+one. A new assertion pins the live registry anchors so config and test can't drift.
+
+### Open, in priority order
+1. **Cross-objective anchoring inconsistency.** `erosive_esophagitis_healing` is
+   95/50 (plausible-range); A1c is zero-based. Same 0–10 display, different
+   meanings. **Bites when P2-4 compares across objectives** — settle before
+   building tiers. Not fixed here: changing the PPI anchor moves published figures.
+2. **P2-4 efficacy tiers** — now unblocked, and the reason D9 mattered.
+3. **dapagliflozin, saxagliptin** — values clear (0.7, 0.6), trial duration absent
+   from their tables. A human confirming 24 weeks adds two to the ranked set.
+4. **`rag-queries/kaggle_gate_verify.py` is still stale** — the kernel actually
+   used lives only in a scratch dir that cleanup can clear. Sync it into the repo.
+
+### Verification
+Kaggle `dqf-gate-verify-cpu` **v23**, clean clone @ 7af9dbf: **PASS** — 7 suites,
+gate 43/43, audit smoke 49/49, api grid 352/0, grid before == after ==
+`ff2b679e…`, negative control @ `10996c1` rc 1. Mac mini agreed.
+Artifact: `rag-queries/curation/gate-verification-7af9dbf.json`. Records: QMS
+`VER-2026-12-23-DQF-A1C-ANCHORS-D9-006.json`, trace `dqf-a1c-anchors-d9.pm1`,
+MemPalace `dqf-a1c-anchors-d9.txt`, crashlog --complete, retrace (trace-clean).
