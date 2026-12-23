@@ -1,0 +1,638 @@
+diff --git a/api/drugs.json b/api/drugs.json
+index 739b90c..40b7fa9 100644
+--- a/api/drugs.json
++++ b/api/drugs.json
+@@ -31,7 +31,7 @@
+         "vd_l_per_kg": 0.1,
+         "metabolism": "CYP2C9 + CYP2C8",
+         "renal_excretion_pct": 10,
+-        "special": "Short tÂ½ but prolonged synovial residence"
++        "special": "Short t½ but prolonged synovial residence"
+       },
+       "l3_systems": {
+         "cox_inhibition": "Balanced COX-1/COX-2",
+@@ -137,7 +137,7 @@
+         "vd_l_per_kg": 1.4,
+         "metabolism": "CYP2C9 + glucuronidation",
+         "renal_excretion_pct": 65,
+-        "special": "Enterohepatic recirculation; synovial tÂ½ 8-12h despite plasma 1.2h"
++        "special": "Enterohepatic recirculation; synovial t½ 8-12h despite plasma 1.2h"
+       },
+       "l3_systems": {
+         "cox_inhibition": "COX-2 preferential",
+@@ -241,7 +241,7 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "COX-2 selective â€” 300x selectivity over COX-1",
++        "mechanism": "COX-2 selective — 300x selectivity over COX-1",
+         "selectivity": "COX-2 >> COX-1 (~300x)"
+       },
+       "l2_pk": {
+@@ -250,7 +250,7 @@
+         "vd_l_per_kg": 5.5,
+         "metabolism": "CYP2C9 (major)",
+         "renal_excretion_pct": 27,
+-        "special": "Long tÂ½ allows QD dosing; CNS penetration minimal"
++        "special": "Long t½ allows QD dosing; CNS penetration minimal"
+       },
+       "l3_systems": {
+         "cox_inhibition": "COX-2 selective (spares COX-1)",
+@@ -259,14 +259,14 @@
+         "renal_risk": 1,
+         "platelet_effect": "None (COX-1 spared)",
+         "off_targets": [
+-          "PGI2 suppression â†’ CV risk paradox",
++          "PGI2 suppression → CV risk paradox",
+           "Platelet",
+           "Ppar"
+         ],
+         "anti_inflammatory": true,
+         "analgesic": true,
+         "antipyretic": true,
+-        "note": "GI sparing is the main advantage; CV risk is the main disadvantage â€” same molecular feature (COX-2 selectivity) drives both",
++        "note": "GI sparing is the main advantage; CV risk is the main disadvantage — same molecular feature (COX-2 selectivity) drives both",
+         "ddi_risk": 1,
+         "_evidence": {
+           "pmids": [
+@@ -347,14 +347,14 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "Prodrug â†’ AM404 (TRPV1, cannabinoid); COX-independent",
++        "mechanism": "Prodrug → AM404 (TRPV1, cannabinoid); COX-independent",
+         "selectivity": "Not a COX inhibitor in periphery; central COX inhibition debated"
+       },
+       "l2_pk": {
+         "bioavailability": 88,
+         "half_life_h": 2.5,
+         "vd_l_per_kg": 0.9,
+-        "metabolism": "UGT1A1/1A6 (major), CYP2E1 (minor â†’ NAPQI)",
++        "metabolism": "UGT1A1/1A6 (major), CYP2E1 (minor → NAPQI)",
+         "renal_excretion_pct": 5,
+         "special": "Hepatotoxic at high doses via NAPQI; no COX-mediated duration amplification"
+       },
+@@ -365,7 +365,7 @@
+         "renal_risk": 2,
+         "platelet_effect": "None",
+         "off_targets": [
+-          "AM404 â†’ TRPV1 desensitization",
++          "AM404 → TRPV1 desensitization",
+           "Central TRPA1",
+           "5-HT3",
+           "Cannabinoid CB1 indirect",
+@@ -376,7 +376,7 @@
+         "anti_inflammatory": false,
+         "analgesic": true,
+         "antipyretic": true,
+-        "note": "Zero COX-related adverse effects â€” safest on GI, CV, renal, and platelet axes. But no anti-inflammatory activity.",
++        "note": "Zero COX-related adverse effects — safest on GI, CV, renal, and platelet axes. But no anti-inflammatory activity.",
+         "ddi_risk": 1,
+         "_evidence": {
+           "pmids": [
+@@ -448,15 +448,15 @@
+         "bioavailability": 14,
+         "half_life_h": 14.0,
+         "vd_l_per_kg": 5.4,
+-        "metabolism": "CYP3A4 â†’ active ortho/para-hydroxy metabolites",
++        "metabolism": "CYP3A4 → active ortho/para-hydroxy metabolites",
+         "renal_excretion_pct": 2,
+-        "special": "Active metabolites extend effective tÂ½ to 20-30h"
++        "special": "Active metabolites extend effective t½ to 20-30h"
+       },
+       "l3_systems": {
+         "ldl_reduction_pct": 42,
+         "pleiotropic_effects": [
+           "eNOS upregulation",
+-          "Anti-inflammatory (CRP â†“)",
++          "Anti-inflammatory (CRP ↓)",
+           "Plaque stabilization",
+           "Endothelial",
+           "Plaque",
+@@ -550,7 +550,7 @@
+         "vd_l_per_kg": 1.4,
+         "metabolism": "CYP2C9 (minor), mostly unchanged",
+         "renal_excretion_pct": 10,
+-        "special": "Most potent statin (max LDL reduction ~55%); hydrophilic â†’ less muscle penetration"
++        "special": "Most potent statin (max LDL reduction ~55%); hydrophilic → less muscle penetration"
+       },
+       "l3_systems": {
+         "ldl_reduction_pct": 52,
+@@ -566,7 +566,7 @@
+         "hepatic_risk": 1,
+         "renal_safety": "Caution in severe renal impairment",
+         "ddi_risk": 2,
+-        "note": "Minimal drug interactions â€” safest for polypharmacy patients",
++        "note": "Minimal drug interactions — safest for polypharmacy patients",
+         "renal_risk": 1,
+         "hmgcr_inhibition": null,
+         "lipophilicity": null,
+@@ -636,14 +636,14 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "Lactone prodrug â†’ active hydroxy acid; CYP3A4 dependent",
+-        "selectivity": "Hepatic selective; lipophilic â†’ wider tissue distribution"
++        "mechanism": "Lactone prodrug → active hydroxy acid; CYP3A4 dependent",
++        "selectivity": "Hepatic selective; lipophilic → wider tissue distribution"
+       },
+       "l2_pk": {
+         "bioavailability": 5,
+         "half_life_h": 3.0,
+         "vd_l_per_kg": 3.2,
+-        "metabolism": "CYP3A4 (major â€” prodrug activation + clearance)",
++        "metabolism": "CYP3A4 (major — prodrug activation + clearance)",
+         "renal_excretion_pct": 13,
+         "special": "Prodrug; highest myopathy risk at high doses (80mg restricted)"
+       },
+@@ -731,7 +731,7 @@
+           }
+         ],
+         "mechanism": "Direct HMGCR inhibition; hydrophilic, non-CYP",
+-        "selectivity": "Hepatic selective; hydrophilic â†’ minimal peripheral penetration"
++        "selectivity": "Hepatic selective; hydrophilic → minimal peripheral penetration"
+       },
+       "l2_pk": {
+         "bioavailability": 18,
+@@ -739,7 +739,7 @@
+         "vd_l_per_kg": 0.5,
+         "metabolism": "Renal clearance (no significant CYP)",
+         "renal_excretion_pct": 47,
+-        "special": "No CYP metabolism â€” zero DDI burden; shortest tÂ½"
++        "special": "No CYP metabolism — zero DDI burden; shortest t½"
+       },
+       "l3_systems": {
+         "ldl_reduction_pct": 30,
+@@ -755,7 +755,7 @@
+         "hepatic_risk": null,
+         "renal_safety": "Safe",
+         "ddi_risk": 1,
+-        "note": "Zero DDI risk; minimal muscle penetration â†’ lowest myopathy risk",
++        "note": "Zero DDI risk; minimal muscle penetration → lowest myopathy risk",
+         "hmgcr_inhibition": null,
+         "lipophilicity": null,
+         "transport_effects": [],
+@@ -831,7 +831,7 @@
+         "pleiotropic_effects": [
+           "eNOS upregulation",
+           "Anti-inflammatory",
+-          "Adiponectin â†‘",
++          "Adiponectin ↑",
+           "Endothelial",
+           "Plaque",
+           "Vascular"
+@@ -840,7 +840,7 @@
+         "hepatic_risk": null,
+         "renal_safety": "Safe (biliary excretion)",
+         "ddi_risk": 2,
+-        "note": "No CYP-mediated DDI â€” good for polypharmacy; glucose neutrality vs other statins",
++        "note": "No CYP-mediated DDI — good for polypharmacy; glucose neutrality vs other statins",
+         "hmgcr_inhibition": null,
+         "lipophilicity": null,
+         "transport_effects": [],
+@@ -1051,7 +1051,7 @@
+         "vd_l_per_kg": 0.24,
+         "metabolism": "CYP2C19 (>80%) + CYP3A4",
+         "renal_excretion_pct": 77,
+-        "special": "CYP2C19 auto-inhibition â†’ non-linear PK; 3-10x AUC variation by genotype"
++        "special": "CYP2C19 auto-inhibition → non-linear PK; 3-10x AUC variation by genotype"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H+/K+ ATPase irreversible inhibition",
+@@ -1061,7 +1061,7 @@
+         "duration_h": 24,
+         "tolerance": false,
+         "healing_ability": 2,
+-        "cyp2c19_inhibition": "Strong (Ki 2-6 ÂµM)",
++        "cyp2c19_inhibition": "Strong (Ki 2-6 µM)",
+         "cyp2c19_metabolism_pct": 70,
+         "ddi_risk": 3,
+         "pump_recovery_t_half_h": 27,
+@@ -1070,7 +1070,7 @@
+         "pneumonia_risk": 1,
+         "ckd_risk": 1,
+         "fracture_risk": 1,
+-        "note": "Gold standard PPI â€” most studied, but highest CYP2C19 DDI burden",
++        "note": "Gold standard PPI — most studied, but highest CYP2C19 DDI burden",
+         "bone_fracture_risk": 1,
+         "acid_rebound": 3,
+         "_evidence": {
+@@ -1134,7 +1134,7 @@
+           "Zollinger-Ellison"
+         ],
+         "pregnancy_safety": "Category C",
+-        "ddi_burden": "High â€” clopidogrel, warfarin, diazepam, phenytoin"
++        "ddi_burden": "High — clopidogrel, warfarin, diazepam, phenytoin"
+       },
+       "pregnancy_safety": "C",
+       "lactation_safety": "safe",
+@@ -1161,7 +1161,7 @@
+         "vd_l_per_kg": 0.24,
+         "metabolism": "CYP2C19 (~70%) + CYP3A4",
+         "renal_excretion_pct": 80,
+-        "special": "S-enantiomer reduces CYP2C19 metabolism â†’ 67% higher AUC than same-dose omeprazole"
++        "special": "S-enantiomer reduces CYP2C19 metabolism → 67% higher AUC than same-dose omeprazole"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H+/K+ ATPase irreversible inhibition",
+@@ -1171,7 +1171,7 @@
+         "duration_h": 24,
+         "tolerance": false,
+         "healing_ability": 3,
+-        "cyp2c19_inhibition": "Moderate (Ki ~8 ÂµM)",
++        "cyp2c19_inhibition": "Moderate (Ki ~8 µM)",
+         "cyp2c19_metabolism_pct": 60,
+         "ddi_risk": 3,
+         "pump_recovery_t_half_h": 27,
+@@ -1180,7 +1180,7 @@
+         "pneumonia_risk": 1,
+         "ckd_risk": 1,
+         "fracture_risk": 1,
+-        "note": "Most potent acid suppression â€” best severe EE healing rates",
++        "note": "Most potent acid suppression — best severe EE healing rates",
+         "bone_fracture_risk": 1,
+         "acid_rebound": 2,
+         "_evidence": {
+@@ -1240,7 +1240,7 @@
+           "Maintenance therapy"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "Moderate â€” retains CYP2C19 inhibition; avoid with clopidogrel"
++        "ddi_burden": "Moderate — retains CYP2C19 inhibition; avoid with clopidogrel"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "safe",
+@@ -1267,7 +1267,7 @@
+         "vd_l_per_kg": 0.15,
+         "metabolism": "CYP2C19 + sulfate conjugation (unique)",
+         "renal_excretion_pct": 75,
+-        "special": "No CYP2C19 inhibition â€” safest PPI for DDI; linear PK; unique sulfate conjugation"
++        "special": "No CYP2C19 inhibition — safest PPI for DDI; linear PK; unique sulfate conjugation"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H+/K+ ATPase irreversible inhibition",
+@@ -1277,7 +1277,7 @@
+         "duration_h": 24,
+         "tolerance": false,
+         "healing_ability": 1,
+-        "cyp2c19_inhibition": "None (Ki 14-69 ÂµM)",
++        "cyp2c19_inhibition": "None (Ki 14-69 µM)",
+         "cyp2c19_metabolism_pct": 25,
+         "ddi_risk": 1,
+         "pump_recovery_t_half_h": 46,
+@@ -1286,7 +1286,7 @@
+         "pneumonia_risk": 1,
+         "ckd_risk": 1,
+         "fracture_risk": 1,
+-        "note": "No CYP2C19 inhibition â€” PPI of choice for polypharmacy / clopidogrel patients",
++        "note": "No CYP2C19 inhibition — PPI of choice for polypharmacy / clopidogrel patients",
+         "bone_fracture_risk": 2,
+         "acid_rebound": 2,
+         "_evidence": {
+@@ -1351,7 +1351,7 @@
+           "H. pylori eradication"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "Lowest â€” no CYP2C19 inhibition; safe with clopidogrel"
++        "ddi_burden": "Lowest — no CYP2C19 inhibition; safe with clopidogrel"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "safe",
+@@ -1388,7 +1388,7 @@
+         "duration_h": 24,
+         "tolerance": false,
+         "healing_ability": 2,
+-        "cyp2c19_inhibition": "Strongest in vitro (Ki 0.4-1.5 ÂµM)",
++        "cyp2c19_inhibition": "Strongest in vitro (Ki 0.4-1.5 µM)",
+         "cyp2c19_metabolism_pct": 50,
+         "ddi_risk": 2,
+         "pump_recovery_t_half_h": 13,
+@@ -1461,7 +1461,7 @@
+           "H. pylori eradication"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "High â€” strongest CYP2C19 inhibition in vitro"
++        "ddi_burden": "High — strongest CYP2C19 inhibition in vitro"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "safe",
+@@ -1488,7 +1488,7 @@
+         "vd_l_per_kg": 0.34,
+         "metabolism": "Non-enzymatic reduction (major); CYP2C19 (minor)",
+         "renal_excretion_pct": 33,
+-        "special": "CYP2C19-independent clearance â€” consistent across genotypes; fastest onset"
++        "special": "CYP2C19-independent clearance — consistent across genotypes; fastest onset"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H+/K+ ATPase irreversible inhibition",
+@@ -1498,7 +1498,7 @@
+         "duration_h": 24,
+         "tolerance": false,
+         "healing_ability": 2,
+-        "cyp2c19_inhibition": "None (Ki 17-21 ÂµM)",
++        "cyp2c19_inhibition": "None (Ki 17-21 µM)",
+         "cyp2c19_metabolism_pct": 10,
+         "ddi_risk": 2,
+         "pump_recovery_t_half_h": 24,
+@@ -1507,7 +1507,7 @@
+         "pneumonia_risk": 1,
+         "ckd_risk": 1,
+         "fracture_risk": 1,
+-        "note": "CYP2C19-independent metabolism â€” best for EM populations; fastest onset",
++        "note": "CYP2C19-independent metabolism — best for EM populations; fastest onset",
+         "bone_fracture_risk": 2,
+         "acid_rebound": 2,
+         "_evidence": {
+@@ -1574,7 +1574,7 @@
+           "H. pylori eradication"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "Low â€” no CYP2C19 inhibition or metabolism"
++        "ddi_burden": "Low — no CYP2C19 inhibition or metabolism"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "caution",
+@@ -1601,7 +1601,7 @@
+         "vd_l_per_kg": 1.0,
+         "metabolism": "Hepatic (minor); auto-inhibition",
+         "renal_excretion_pct": 60,
+-        "special": "Broad CYP inhibition (1A2, 2D6, 2C19, 3A4) â†’ highest DDI burden; antiandrogenic effects"
++        "special": "Broad CYP inhibition (1A2, 2D6, 2C19, 3A4) → highest DDI burden; antiandrogenic effects"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H2 receptor competitive antagonism",
+@@ -1665,7 +1665,7 @@
+           "Zollinger-Ellison"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "Highest â€” 30+ drug interactions (warfarin, theophylline, phenytoin)"
++        "ddi_burden": "Highest — 30+ drug interactions (warfarin, theophylline, phenytoin)"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "safe",
+@@ -1795,7 +1795,7 @@
+         "vd_l_per_kg": 1.2,
+         "metabolism": "Minimal (hepatic ~15%)",
+         "renal_excretion_pct": 68,
+-        "special": "Longest H2RA tÂ½ (2.5-3.5h); no CYP DDI; safest H2RA; preferred after ranitidine withdrawal"
++        "special": "Longest H2RA t½ (2.5-3.5h); no CYP DDI; safest H2RA; preferred after ranitidine withdrawal"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "H2 receptor competitive antagonism",
+@@ -1808,7 +1808,7 @@
+         "antiandrogenic": false,
+         "csf_penetration": "Lowest in class",
+         "ddi_risk": 1,
+-        "note": "Safest H2RA â€” no DDI, no antiandrogenicity, longest tÂ½; now the most-prescribed H2RA",
++        "note": "Safest H2RA — no DDI, no antiandrogenicity, longest t½; now the most-prescribed H2RA",
+         "h2_blockade": null,
+         "cns_penetration": true,
+         "off_targets": [
+@@ -1860,7 +1860,7 @@
+           "Nocturnal acid breakthrough"
+         ],
+         "pregnancy_safety": "Category B",
+-        "ddi_burden": "None â€” safest H2RA for polypharmacy"
++        "ddi_burden": "None — safest H2RA for polypharmacy"
+       },
+       "pregnancy_safety": "B",
+       "lactation_safety": "safe",
+@@ -1879,7 +1879,7 @@
+           }
+         ],
+         "mechanism": "Direct acid neutralization; combined Al (slow/constipating) + Mg (fast/laxative)",
+-        "selectivity": "Non-selective â€” local action only"
++        "selectivity": "Non-selective — local action only"
+       },
+       "l2_pk": {
+         "bioavailability": 0,
+@@ -1887,7 +1887,7 @@
+         "vd_l_per_kg": 0,
+         "metabolism": "None (local action)",
+         "renal_excretion_pct": 0,
+-        "special": "Non-systemic; Al accumulates in CKD (osteomalacia, encephalopathy); Mg accumulates â†’ hypermagnesemia"
++        "special": "Non-systemic; Al accumulates in CKD (osteomalacia, encephalopathy); Mg accumulates → hypermagnesemia"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "Direct acid neutralization",
+@@ -1942,8 +1942,8 @@
+             "unit": "mEq neutralization per g"
+           }
+         ],
+-        "mechanism": "Direct acid neutralization; fastest chemical reaction (COâ‚‚ byproduct)",
+-        "selectivity": "Non-selective; produces COâ‚‚ (belching)"
++        "mechanism": "Direct acid neutralization; fastest chemical reaction (CO₂ byproduct)",
++        "selectivity": "Non-selective; produces CO₂ (belching)"
+       },
+       "l2_pk": {
+         "bioavailability": 15,
+@@ -1963,7 +1963,7 @@
+         "milk_alkali_risk": true,
+         "chelation_ddi": true,
+         "ddi_risk": 2,
+-        "note": "Unique among antacids â€” produces acid rebound (Ca-gastrin mediated) and milk-alkali syndrome risk",
++        "note": "Unique among antacids — produces acid rebound (Ca-gastrin mediated) and milk-alkali syndrome risk",
+         "neutralization_capacity": 3,
+         "renal_toxicity_risk": 1,
+         "duration_min": 72,
+@@ -2004,7 +2004,7 @@
+           "Calcium supplementation"
+         ],
+         "pregnancy_safety": "Category C",
+-        "ddi_burden": "Chelation: FQs, tetracyclines, iron, thyroid; thiazide synergy â†’ hypercalcemia"
++        "ddi_burden": "Chelation: FQs, tetracyclines, iron, thyroid; thiazide synergy → hypercalcemia"
+       },
+       "pregnancy_safety": "A",
+       "lactation_safety": "safe",
+@@ -2022,7 +2022,7 @@
+             "unit": "mEq"
+           }
+         ],
+-        "mechanism": "Physical raft barrier â€” alginate + NaHCOâ‚ƒ â†’ COâ‚‚ gel floats on gastric contents",
++        "mechanism": "Physical raft barrier — alginate + NaHCO₃ → CO₂ gel floats on gastric contents",
+         "selectivity": "Physical barrier, not pharmacological"
+       },
+       "l2_pk": {
+@@ -2031,7 +2031,7 @@
+         "vd_l_per_kg": 0,
+         "metabolism": "None (non-systemic)",
+         "renal_excretion_pct": 0,
+-        "special": "Non-systemic â€” safest GI drug in pregnancy; high sodium content (~110-140 mg/dose)"
++        "special": "Non-systemic — safest GI drug in pregnancy; high sodium content (~110-140 mg/dose)"
+       },
+       "l3_systems": {
+         "acid_suppression_mechanism": "Physical raft barrier displacing acid pocket",
+@@ -2042,7 +2042,7 @@
+         "regurgitation_targeted": true,
+         "sodium_content_mg_per_dose": 125,
+         "ddi_risk": 1,
+-        "note": "Unique mechanism â€” targets regurgitation by physical barrier; no systemic absorption",
++        "note": "Unique mechanism — targets regurgitation by physical barrier; no systemic absorption",
+         "_evidence": {
+           "pmids": [
+             "16977507",
+@@ -2082,7 +2082,7 @@
+           "Breakthrough reflux on PPI"
+         ],
+         "pregnancy_safety": "Category B (safest in pregnancy)",
+-        "ddi_burden": "None â€” no absorption, no CYP, no chelation"
++        "ddi_burden": "None — no absorption, no CYP, no chelation"
+       },
+       "pregnancy_safety": "A",
+       "lactation_safety": "safe",
+@@ -2101,7 +2101,7 @@
+           }
+         ],
+         "mechanism": "Polymerizes at pH <4 into sticky gel barrier binding selectively to ulcerated mucosa (6-7x concentration vs normal)",
+-        "selectivity": "Topical â€” binds to positively charged proteins at ulcer base"
++        "selectivity": "Topical — binds to positively charged proteins at ulcer base"
+       },
+       "l2_pk": {
+         "bioavailability": 0.03,
+@@ -2112,7 +2112,7 @@
+         "special": "Minimal systemic absorption (<5%); requires acidic pH for activation; aluminum content ~200 mg/g"
+       },
+       "l3_systems": {
+-        "acid_suppression_mechanism": "None â€” no acid suppression at any dose",
++        "acid_suppression_mechanism": "None — no acid suppression at any dose",
+         "onset_min": 1,
+         "duration_h": 6,
+         "tolerance": false,
+@@ -2158,8 +2158,8 @@
+         "du_healing_8wk_pct": 81,
+         "gu_healing_8wk_pct": 87,
+         "gerd_healing_8wk_pct": 45,
+-        "pregnancy_safety": "Category B (minimal systemic absorption â€” low risk)",
+-        "ddi_burden": "High â€” 166 interactions (binds oral drugs, separate by 2h before/6h after)",
++        "pregnancy_safety": "Category B (minimal systemic absorption — low risk)",
++        "ddi_burden": "High — 166 interactions (binds oral drugs, separate by 2h before/6h after)",
+         "maintenance_capability": "limited",
+         "smoking_negates": true
+       },
+@@ -2198,14 +2198,14 @@
+         "vd_l_per_kg": 0.16,
+         "metabolism": "CYP2C9 (major), CYP1A2",
+         "renal_excretion_pct": 95,
+-        "special": "Long tÂ½ permits twice-daily dosing"
++        "special": "Long t½ permits twice-daily dosing"
+       },
+       "l3_systems": {
+         "gi_risk": 3,
+         "cv_risk": 2,
+         "renal_risk": 3,
+         "cns_penetration": false,
+-        "platelet_effect": "Reversible inhibition, duration ~tÂ½",
++        "platelet_effect": "Reversible inhibition, duration ~t½",
+         "cox_inhibition": null,
+         "off_targets": [
+           "Gpbar1",
+@@ -2322,7 +2322,7 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "Potent non-selective COX inhibition with strong COX-1 preference; phospholipase Aâ‚‚ inhibition",
++        "mechanism": "Potent non-selective COX inhibition with strong COX-1 preference; phospholipase A₂ inhibition",
+         "selectivity": "COX-1 >> COX-2 (~60x)"
+       },
+       "l2_pk": {
+@@ -2451,7 +2451,7 @@
+         "vd_l_per_kg": 0.15,
+         "metabolism": "CYP2C9 (major), CYP3A4",
+         "renal_excretion_pct": 50,
+-        "special": "Long tÂ½ enables once-daily dosing"
++        "special": "Long t½ enables once-daily dosing"
+       },
+       "l3_systems": {
+         "gi_risk": 2,
+@@ -2563,7 +2563,7 @@
+         "vd_l_per_kg": 0.13,
+         "metabolism": "CYP2C9 (major)",
+         "renal_excretion_pct": 10,
+-        "special": "Ultra-long tÂ½ enables once-daily dosing; enterohepatic recirculation"
++        "special": "Ultra-long t½ enables once-daily dosing; enterohepatic recirculation"
+       },
+       "l3_systems": {
+         "gi_risk": 3,
+@@ -2796,7 +2796,7 @@
+         "vd_l_per_kg": 0.18,
+         "metabolism": "Hepatic esterases (rapid hydrolysis to salicylate), CYP2C9",
+         "renal_excretion_pct": 10,
+-        "special": "Low-dose antiplatelet vs high-dose analgesic; salicylate tÂ½ extends to 15-30h at high doses"
++        "special": "Low-dose antiplatelet vs high-dose analgesic; salicylate t½ extends to 15-30h at high doses"
+       },
+       "l3_systems": {
+         "gi_risk": 3,
+@@ -2913,7 +2913,7 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "Competitive ACE inhibitor, blocks AngI â†’ AngII conversion",
++        "mechanism": "Competitive ACE inhibitor, blocks AngI → AngII conversion",
+         "selectivity": "ACE > ACE2 (no bradykinin breakdown)"
+       },
+       "l2_pk": {
+@@ -2922,7 +2922,7 @@
+         "vd_l_per_kg": 0.2,
+         "metabolism": "Not metabolized (renal elimination unchanged)",
+         "renal_excretion_pct": 100,
+-        "special": "Long ACE-binding half-life permits once-daily dosing despite short serum tÂ½"
++        "special": "Long ACE-binding half-life permits once-daily dosing despite short serum t½"
+       },
+       "l4_clinical": {
+         "nnt_bp_control": {
+@@ -3013,7 +3013,7 @@
+         "bioavailability": 33,
+         "half_life_h": 2.0,
+         "vd_l_per_kg": 0.4,
+-        "metabolism": "CYP2C9, CYP3A4 (prodrug â†’ E-3174 active metabolite, tÂ½ 6-9h)",
++        "metabolism": "CYP2C9, CYP3A4 (prodrug → E-3174 active metabolite, t½ 6-9h)",
+         "renal_excretion_pct": 60,
+         "special": "Active metabolite E-3174 has 10-40x greater AT1 affinity"
+       },
+@@ -3096,7 +3096,7 @@
+         "vd_l_per_kg": 21.0,
+         "metabolism": "CYP3A4 (extensive hepatic)",
+         "renal_excretion_pct": 10,
+-        "special": "Very long tÂ½ permits once-daily dosing; slow onset avoids reflex tachycardia"
++        "special": "Very long t½ permits once-daily dosing; slow onset avoids reflex tachycardia"
+       },
+       "l4_clinical": {
+         "nnt_bp_control": {
+@@ -3173,8 +3173,8 @@
+             "unit": "-log10 Ki"
+           }
+         ],
+-        "mechanism": "Selective Î²1 blocker; reduces CO, HR, and renin release",
+-        "selectivity": "Î²1 >> Î²2 (dose-dependent loss of selectivity at high doses)"
++        "mechanism": "Selective β1 blocker; reduces CO, HR, and renin release",
++        "selectivity": "β1 >> β2 (dose-dependent loss of selectivity at high doses)"
+       },
+       "l2_pk": {
+         "bioavailability": 50,
+@@ -3291,7 +3291,7 @@
+         "vd_l_per_kg": 3.0,
+         "metabolism": "Not metabolized (eliminated unchanged in urine)",
+         "renal_excretion_pct": 95,
+-        "special": "Duration longer than tÂ½ suggests prolonged tissue binding to RBC CA"
++        "special": "Duration longer than t½ suggests prolonged tissue binding to RBC CA"
+       },
+       "l4_clinical": {
+         "nnt_bp_control": {
+@@ -3386,7 +3386,7 @@
+         "vd_l_per_kg": 4.0,
+         "metabolism": "Not metabolized (eliminated unchanged in urine)",
+         "renal_excretion_pct": 50,
+-        "special": "Very long tÂ½ due to extensive RBC partitioning; superior to HCTZ in ALLHAT trial"
++        "special": "Very long t½ due to extensive RBC partitioning; superior to HCTZ in ALLHAT trial"
+       },
+       "l4_clinical": {
+         "nnt_bp_control": {
+@@ -3562,7 +3562,7 @@
+             "unit": "-log10 IC50"
+           }
+         ],
+-        "mechanism": "SGLT2 inhibitor; blocks renal glucose reabsorption â†’ glycosuria",
++        "mechanism": "SGLT2 inhibitor; blocks renal glucose reabsorption → glycosuria",
+         "selectivity": "SGLT2 >>> SGLT1 (>2500x)"
+       },
+       "l2_pk": {

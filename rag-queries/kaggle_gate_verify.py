@@ -5,7 +5,7 @@
 # to the pushed commit, `kaggle kernels push -p <dir>`; pull results with
 # `kaggle kernels output rikirinjani/dqf-gate-verify-cpu -p <dir>`.
 #
-# Steps: clone @ EXPECTED_HEAD -> deps -> 4 suites -> 352-query grid (with gate
+# Steps: clone @ EXPECTED_HEAD -> deps -> 6 suites -> 352-query grid (with gate
 # invariants) -> scoped smoke -> hard-gate membership snapshot.
 # Output: /kaggle/working/gate_results.json
 # ============================================================
@@ -46,6 +46,7 @@ SUITES = [
     "rag-queries/test_anticoagulant_scorer.py",
     "rag-queries/test_merge_lock.py",
     "rag-queries/test_typed_evidence.py",
+    "rag-queries/smoke_audit_fixes.py",
     "rag-queries/smoke_api_grid.py",
 ]
 env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")

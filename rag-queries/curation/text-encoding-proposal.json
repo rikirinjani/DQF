@@ -1,0 +1,383 @@
+{
+ "id": "text-encoding-fix",
+ "status": "PROPOSED",
+ "rule": "cp1252 -> UTF-8 round trip per non-ASCII run; display text only, no values",
+ "count": 75,
+ "changes": [
+  {
+   "path": "/drugs/ibuprofen/l2_pk/special",
+   "old": "Short tÂ½ but prolonged synovial residence",
+   "new": "Short t½ but prolonged synovial residence"
+  },
+  {
+   "path": "/drugs/diclofenac/l2_pk/special",
+   "old": "Enterohepatic recirculation; synovial tÂ½ 8-12h despite plasma 1.2h",
+   "new": "Enterohepatic recirculation; synovial t½ 8-12h despite plasma 1.2h"
+  },
+  {
+   "path": "/drugs/celecoxib/l1_binding/mechanism",
+   "old": "COX-2 selective â€” 300x selectivity over COX-1",
+   "new": "COX-2 selective — 300x selectivity over COX-1"
+  },
+  {
+   "path": "/drugs/celecoxib/l2_pk/special",
+   "old": "Long tÂ½ allows QD dosing; CNS penetration minimal",
+   "new": "Long t½ allows QD dosing; CNS penetration minimal"
+  },
+  {
+   "path": "/drugs/celecoxib/l3_systems/off_targets/0",
+   "old": "PGI2 suppression â†’ CV risk paradox",
+   "new": "PGI2 suppression → CV risk paradox"
+  },
+  {
+   "path": "/drugs/celecoxib/l3_systems/note",
+   "old": "GI sparing is the main advantage; CV risk is the main disadvantage â€” same molecular feature (COX-2 selectivity) drives both",
+   "new": "GI sparing is the main advantage; CV risk is the main disadvantage — same molecular feature (COX-2 selectivity) drives both"
+  },
+  {
+   "path": "/drugs/paracetamol/l1_binding/mechanism",
+   "old": "Prodrug â†’ AM404 (TRPV1, cannabinoid); COX-independent",
+   "new": "Prodrug → AM404 (TRPV1, cannabinoid); COX-independent"
+  },
+  {
+   "path": "/drugs/paracetamol/l2_pk/metabolism",
+   "old": "UGT1A1/1A6 (major), CYP2E1 (minor â†’ NAPQI)",
+   "new": "UGT1A1/1A6 (major), CYP2E1 (minor → NAPQI)"
+  },
+  {
+   "path": "/drugs/paracetamol/l3_systems/off_targets/0",
+   "old": "AM404 â†’ TRPV1 desensitization",
+   "new": "AM404 → TRPV1 desensitization"
+  },
+  {
+   "path": "/drugs/paracetamol/l3_systems/note",
+   "old": "Zero COX-related adverse effects â€” safest on GI, CV, renal, and platelet axes. But no anti-inflammatory activity.",
+   "new": "Zero COX-related adverse effects — safest on GI, CV, renal, and platelet axes. But no anti-inflammatory activity."
+  },
+  {
+   "path": "/drugs/atorvastatin/l2_pk/metabolism",
+   "old": "CYP3A4 â†’ active ortho/para-hydroxy metabolites",
+   "new": "CYP3A4 → active ortho/para-hydroxy metabolites"
+  },
+  {
+   "path": "/drugs/atorvastatin/l2_pk/special",
+   "old": "Active metabolites extend effective tÂ½ to 20-30h",
+   "new": "Active metabolites extend effective t½ to 20-30h"
+  },
+  {
+   "path": "/drugs/atorvastatin/l3_systems/pleiotropic_effects/1",
+   "old": "Anti-inflammatory (CRP â†“)",
+   "new": "Anti-inflammatory (CRP ↓)"
+  },
+  {
+   "path": "/drugs/rosuvastatin/l2_pk/special",
+   "old": "Most potent statin (max LDL reduction ~55%); hydrophilic â†’ less muscle penetration",
+   "new": "Most potent statin (max LDL reduction ~55%); hydrophilic → less muscle penetration"
+  },
+  {
+   "path": "/drugs/rosuvastatin/l3_systems/note",
+   "old": "Minimal drug interactions â€” safest for polypharmacy patients",
+   "new": "Minimal drug interactions — safest for polypharmacy patients"
+  },
+  {
+   "path": "/drugs/simvastatin/l1_binding/mechanism",
+   "old": "Lactone prodrug â†’ active hydroxy acid; CYP3A4 dependent",
+   "new": "Lactone prodrug → active hydroxy acid; CYP3A4 dependent"
+  },
+  {
+   "path": "/drugs/simvastatin/l1_binding/selectivity",
+   "old": "Hepatic selective; lipophilic â†’ wider tissue distribution",
+   "new": "Hepatic selective; lipophilic → wider tissue distribution"
+  },
+  {
+   "path": "/drugs/simvastatin/l2_pk/metabolism",
+   "old": "CYP3A4 (major â€” prodrug activation + clearance)",
+   "new": "CYP3A4 (major — prodrug activation + clearance)"
+  },
+  {
+   "path": "/drugs/pravastatin/l1_binding/selectivity",
+   "old": "Hepatic selective; hydrophilic â†’ minimal peripheral penetration",
+   "new": "Hepatic selective; hydrophilic → minimal peripheral penetration"
+  },
+  {
+   "path": "/drugs/pravastatin/l2_pk/special",
+   "old": "No CYP metabolism â€” zero DDI burden; shortest tÂ½",
+   "new": "No CYP metabolism — zero DDI burden; shortest t½"
+  },
+  {
+   "path": "/drugs/pravastatin/l3_systems/note",
+   "old": "Zero DDI risk; minimal muscle penetration â†’ lowest myopathy risk",
+   "new": "Zero DDI risk; minimal muscle penetration → lowest myopathy risk"
+  },
+  {
+   "path": "/drugs/pitavastatin/l3_systems/pleiotropic_effects/2",
+   "old": "Adiponectin â†‘",
+   "new": "Adiponectin ↑"
+  },
+  {
+   "path": "/drugs/pitavastatin/l3_systems/note",
+   "old": "No CYP-mediated DDI â€” good for polypharmacy; glucose neutrality vs other statins",
+   "new": "No CYP-mediated DDI — good for polypharmacy; glucose neutrality vs other statins"
+  },
+  {
+   "path": "/drugs/omeprazole/l2_pk/special",
+   "old": "CYP2C19 auto-inhibition â†’ non-linear PK; 3-10x AUC variation by genotype",
+   "new": "CYP2C19 auto-inhibition → non-linear PK; 3-10x AUC variation by genotype"
+  },
+  {
+   "path": "/drugs/omeprazole/l3_systems/cyp2c19_inhibition",
+   "old": "Strong (Ki 2-6 ÂµM)",
+   "new": "Strong (Ki 2-6 µM)"
+  },
+  {
+   "path": "/drugs/omeprazole/l3_systems/note",
+   "old": "Gold standard PPI â€” most studied, but highest CYP2C19 DDI burden",
+   "new": "Gold standard PPI — most studied, but highest CYP2C19 DDI burden"
+  },
+  {
+   "path": "/drugs/omeprazole/l4_clinical/ddi_burden",
+   "old": "High â€” clopidogrel, warfarin, diazepam, phenytoin",
+   "new": "High — clopidogrel, warfarin, diazepam, phenytoin"
+  },
+  {
+   "path": "/drugs/esomeprazole/l2_pk/special",
+   "old": "S-enantiomer reduces CYP2C19 metabolism â†’ 67% higher AUC than same-dose omeprazole",
+   "new": "S-enantiomer reduces CYP2C19 metabolism → 67% higher AUC than same-dose omeprazole"
+  },
+  {
+   "path": "/drugs/esomeprazole/l3_systems/cyp2c19_inhibition",
+   "old": "Moderate (Ki ~8 ÂµM)",
+   "new": "Moderate (Ki ~8 µM)"
+  },
+  {
+   "path": "/drugs/esomeprazole/l3_systems/note",
+   "old": "Most potent acid suppression â€” best severe EE healing rates",
+   "new": "Most potent acid suppression — best severe EE healing rates"
+  },
+  {
+   "path": "/drugs/esomeprazole/l4_clinical/ddi_burden",
+   "old": "Moderate â€” retains CYP2C19 inhibition; avoid with clopidogrel",
+   "new": "Moderate — retains CYP2C19 inhibition; avoid with clopidogrel"
+  },
+  {
+   "path": "/drugs/pantoprazole/l2_pk/special",
+   "old": "No CYP2C19 inhibition â€” safest PPI for DDI; linear PK; unique sulfate conjugation",
+   "new": "No CYP2C19 inhibition — safest PPI for DDI; linear PK; unique sulfate conjugation"
+  },
+  {
+   "path": "/drugs/pantoprazole/l3_systems/cyp2c19_inhibition",
+   "old": "None (Ki 14-69 ÂµM)",
+   "new": "None (Ki 14-69 µM)"
+  },
+  {
+   "path": "/drugs/pantoprazole/l3_systems/note",
+   "old": "No CYP2C19 inhibition â€” PPI of choice for polypharmacy / clopidogrel patients",
+   "new": "No CYP2C19 inhibition — PPI of choice for polypharmacy / clopidogrel patients"
+  },
+  {
+   "path": "/drugs/pantoprazole/l4_clinical/ddi_burden",
+   "old": "Lowest â€” no CYP2C19 inhibition; safe with clopidogrel",
+   "new": "Lowest — no CYP2C19 inhibition; safe with clopidogrel"
+  },
+  {
+   "path": "/drugs/lansoprazole/l3_systems/cyp2c19_inhibition",
+   "old": "Strongest in vitro (Ki 0.4-1.5 ÂµM)",
+   "new": "Strongest in vitro (Ki 0.4-1.5 µM)"
+  },
+  {
+   "path": "/drugs/lansoprazole/l4_clinical/ddi_burden",
+   "old": "High â€” strongest CYP2C19 inhibition in vitro",
+   "new": "High — strongest CYP2C19 inhibition in vitro"
+  },
+  {
+   "path": "/drugs/rabeprazole/l2_pk/special",
+   "old": "CYP2C19-independent clearance â€” consistent across genotypes; fastest onset",
+   "new": "CYP2C19-independent clearance — consistent across genotypes; fastest onset"
+  },
+  {
+   "path": "/drugs/rabeprazole/l3_systems/cyp2c19_inhibition",
+   "old": "None (Ki 17-21 ÂµM)",
+   "new": "None (Ki 17-21 µM)"
+  },
+  {
+   "path": "/drugs/rabeprazole/l3_systems/note",
+   "old": "CYP2C19-independent metabolism â€” best for EM populations; fastest onset",
+   "new": "CYP2C19-independent metabolism — best for EM populations; fastest onset"
+  },
+  {
+   "path": "/drugs/rabeprazole/l4_clinical/ddi_burden",
+   "old": "Low â€” no CYP2C19 inhibition or metabolism",
+   "new": "Low — no CYP2C19 inhibition or metabolism"
+  },
+  {
+   "path": "/drugs/cimetidine/l2_pk/special",
+   "old": "Broad CYP inhibition (1A2, 2D6, 2C19, 3A4) â†’ highest DDI burden; antiandrogenic effects",
+   "new": "Broad CYP inhibition (1A2, 2D6, 2C19, 3A4) → highest DDI burden; antiandrogenic effects"
+  },
+  {
+   "path": "/drugs/cimetidine/l4_clinical/ddi_burden",
+   "old": "Highest â€” 30+ drug interactions (warfarin, theophylline, phenytoin)",
+   "new": "Highest — 30+ drug interactions (warfarin, theophylline, phenytoin)"
+  },
+  {
+   "path": "/drugs/famotidine/l2_pk/special",
+   "old": "Longest H2RA tÂ½ (2.5-3.5h); no CYP DDI; safest H2RA; preferred after ranitidine withdrawal",
+   "new": "Longest H2RA t½ (2.5-3.5h); no CYP DDI; safest H2RA; preferred after ranitidine withdrawal"
+  },
+  {
+   "path": "/drugs/famotidine/l3_systems/note",
+   "old": "Safest H2RA â€” no DDI, no antiandrogenicity, longest tÂ½; now the most-prescribed H2RA",
+   "new": "Safest H2RA — no DDI, no antiandrogenicity, longest t½; now the most-prescribed H2RA"
+  },
+  {
+   "path": "/drugs/famotidine/l4_clinical/ddi_burden",
+   "old": "None â€” safest H2RA for polypharmacy",
+   "new": "None — safest H2RA for polypharmacy"
+  },
+  {
+   "path": "/drugs/aluminum-magnesium-hydroxide/l1_binding/selectivity",
+   "old": "Non-selective â€” local action only",
+   "new": "Non-selective — local action only"
+  },
+  {
+   "path": "/drugs/aluminum-magnesium-hydroxide/l2_pk/special",
+   "old": "Non-systemic; Al accumulates in CKD (osteomalacia, encephalopathy); Mg accumulates â†’ hypermagnesemia",
+   "new": "Non-systemic; Al accumulates in CKD (osteomalacia, encephalopathy); Mg accumulates → hypermagnesemia"
+  },
+  {
+   "path": "/drugs/calcium-carbonate/l1_binding/mechanism",
+   "old": "Direct acid neutralization; fastest chemical reaction (COâ‚‚ byproduct)",
+   "new": "Direct acid neutralization; fastest chemical reaction (CO₂ byproduct)"
+  },
+  {
+   "path": "/drugs/calcium-carbonate/l1_binding/selectivity",
+   "old": "Non-selective; produces COâ‚‚ (belching)",
+   "new": "Non-selective; produces CO₂ (belching)"
+  },
+  {
+   "path": "/drugs/calcium-carbonate/l3_systems/note",
+   "old": "Unique among antacids â€” produces acid rebound (Ca-gastrin mediated) and milk-alkali syndrome risk",
+   "new": "Unique among antacids — produces acid rebound (Ca-gastrin mediated) and milk-alkali syndrome risk"
+  },
+  {
+   "path": "/drugs/calcium-carbonate/l4_clinical/ddi_burden",
+   "old": "Chelation: FQs, tetracyclines, iron, thyroid; thiazide synergy â†’ hypercalcemia",
+   "new": "Chelation: FQs, tetracyclines, iron, thyroid; thiazide synergy → hypercalcemia"
+  },
+  {
+   "path": "/drugs/sodium-alginate/l1_binding/mechanism",
+   "old": "Physical raft barrier â€” alginate + NaHCOâ‚ƒ â†’ COâ‚‚ gel floats on gastric contents",
+   "new": "Physical raft barrier — alginate + NaHCO₃ → CO₂ gel floats on gastric contents"
+  },
+  {
+   "path": "/drugs/sodium-alginate/l2_pk/special",
+   "old": "Non-systemic â€” safest GI drug in pregnancy; high sodium content (~110-140 mg/dose)",
+   "new": "Non-systemic — safest GI drug in pregnancy; high sodium content (~110-140 mg/dose)"
+  },
+  {
+   "path": "/drugs/sodium-alginate/l3_systems/note",
+   "old": "Unique mechanism â€” targets regurgitation by physical barrier; no systemic absorption",
+   "new": "Unique mechanism — targets regurgitation by physical barrier; no systemic absorption"
+  },
+  {
+   "path": "/drugs/sodium-alginate/l4_clinical/ddi_burden",
+   "old": "None â€” no absorption, no CYP, no chelation",
+   "new": "None — no absorption, no CYP, no chelation"
+  },
+  {
+   "path": "/drugs/sucralfate/l1_binding/selectivity",
+   "old": "Topical â€” binds to positively charged proteins at ulcer base",
+   "new": "Topical — binds to positively charged proteins at ulcer base"
+  },
+  {
+   "path": "/drugs/sucralfate/l3_systems/acid_suppression_mechanism",
+   "old": "None â€” no acid suppression at any dose",
+   "new": "None — no acid suppression at any dose"
+  },
+  {
+   "path": "/drugs/sucralfate/l4_clinical/pregnancy_safety",
+   "old": "Category B (minimal systemic absorption â€” low risk)",
+   "new": "Category B (minimal systemic absorption — low risk)"
+  },
+  {
+   "path": "/drugs/sucralfate/l4_clinical/ddi_burden",
+   "old": "High â€” 166 interactions (binds oral drugs, separate by 2h before/6h after)",
+   "new": "High — 166 interactions (binds oral drugs, separate by 2h before/6h after)"
+  },
+  {
+   "path": "/drugs/naproxen/l2_pk/special",
+   "old": "Long tÂ½ permits twice-daily dosing",
+   "new": "Long t½ permits twice-daily dosing"
+  },
+  {
+   "path": "/drugs/naproxen/l3_systems/platelet_effect",
+   "old": "Reversible inhibition, duration ~tÂ½",
+   "new": "Reversible inhibition, duration ~t½"
+  },
+  {
+   "path": "/drugs/indomethacin/l1_binding/mechanism",
+   "old": "Potent non-selective COX inhibition with strong COX-1 preference; phospholipase Aâ‚‚ inhibition",
+   "new": "Potent non-selective COX inhibition with strong COX-1 preference; phospholipase A₂ inhibition"
+  },
+  {
+   "path": "/drugs/meloxicam/l2_pk/special",
+   "old": "Long tÂ½ enables once-daily dosing",
+   "new": "Long t½ enables once-daily dosing"
+  },
+  {
+   "path": "/drugs/piroxicam/l2_pk/special",
+   "old": "Ultra-long tÂ½ enables once-daily dosing; enterohepatic recirculation",
+   "new": "Ultra-long t½ enables once-daily dosing; enterohepatic recirculation"
+  },
+  {
+   "path": "/drugs/aspirin/l2_pk/special",
+   "old": "Low-dose antiplatelet vs high-dose analgesic; salicylate tÂ½ extends to 15-30h at high doses",
+   "new": "Low-dose antiplatelet vs high-dose analgesic; salicylate t½ extends to 15-30h at high doses"
+  },
+  {
+   "path": "/drugs/lisinopril/l1_binding/mechanism",
+   "old": "Competitive ACE inhibitor, blocks AngI â†’ AngII conversion",
+   "new": "Competitive ACE inhibitor, blocks AngI → AngII conversion"
+  },
+  {
+   "path": "/drugs/lisinopril/l2_pk/special",
+   "old": "Long ACE-binding half-life permits once-daily dosing despite short serum tÂ½",
+   "new": "Long ACE-binding half-life permits once-daily dosing despite short serum t½"
+  },
+  {
+   "path": "/drugs/losartan/l2_pk/metabolism",
+   "old": "CYP2C9, CYP3A4 (prodrug â†’ E-3174 active metabolite, tÂ½ 6-9h)",
+   "new": "CYP2C9, CYP3A4 (prodrug → E-3174 active metabolite, t½ 6-9h)"
+  },
+  {
+   "path": "/drugs/amlodipine/l2_pk/special",
+   "old": "Very long tÂ½ permits once-daily dosing; slow onset avoids reflex tachycardia",
+   "new": "Very long t½ permits once-daily dosing; slow onset avoids reflex tachycardia"
+  },
+  {
+   "path": "/drugs/metoprolol/l1_binding/mechanism",
+   "old": "Selective Î²1 blocker; reduces CO, HR, and renin release",
+   "new": "Selective β1 blocker; reduces CO, HR, and renin release"
+  },
+  {
+   "path": "/drugs/metoprolol/l1_binding/selectivity",
+   "old": "Î²1 >> Î²2 (dose-dependent loss of selectivity at high doses)",
+   "new": "β1 >> β2 (dose-dependent loss of selectivity at high doses)"
+  },
+  {
+   "path": "/drugs/hydrochlorothiazide/l2_pk/special",
+   "old": "Duration longer than tÂ½ suggests prolonged tissue binding to RBC CA",
+   "new": "Duration longer than t½ suggests prolonged tissue binding to RBC CA"
+  },
+  {
+   "path": "/drugs/chlorthalidone/l2_pk/special",
+   "old": "Very long tÂ½ due to extensive RBC partitioning; superior to HCTZ in ALLHAT trial",
+   "new": "Very long t½ due to extensive RBC partitioning; superior to HCTZ in ALLHAT trial"
+  },
+  {
+   "path": "/drugs/empagliflozin/l1_binding/mechanism",
+   "old": "SGLT2 inhibitor; blocks renal glucose reabsorption â†’ glycosuria",
+   "new": "SGLT2 inhibitor; blocks renal glucose reabsorption → glycosuria"
+  }
+ ]
+}
