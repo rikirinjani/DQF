@@ -39,8 +39,9 @@ Per `C:\Users\think\Project_v2\docs\MAC_MINI_GUIDE.md`, way B (user-approved, in
 
 - Folder `~/agent-work/dqf/` on `pts-mac-mini` (Tailscale 100.83.28.83): the api/ and rag-queries/ files the suites need at `6f84cd4`, plus `.venv` (33 MB, python3.12: fastapi, uvicorn, pydantic, requests) and `mac_gate_results.json`. No git repo, no secrets, nothing else of the Mac's touched.
 - Re-run: `cd ~/agent-work/dqf && ./.venv/bin/python run_gate.py` (recreate `run_gate.py`: 7 suites in a 4-thread pool, then the 704-query grid hash).
-- Result at `6f84cd4`: PASS, Darwin arm64 / Python 3.12.13, every suite identical to Kaggle v18, and **the 704-query grid hash matches Kaggle byte for byte** (`ff2b679e...`). The scoring engine is platform-independent.
-- **Finding:** `eligibility._load` returns `{}` for a missing file, so a missing `api/condition_map.json` silently empties `CONDITION_MAP` and the gate degrades to 24/36 instead of failing loudly. Worth making it fail closed, since the same silence would hit a deployment with an incomplete checkout.
+- Latest result at `85661f7`: PASS, 38/38 audit checks, grid hash identical to Kaggle v20.
+- First result at `6f84cd4`: PASS, Darwin arm64 / Python 3.12.13, every suite identical to Kaggle v18, and **the 704-query grid hash matches Kaggle byte for byte** (`ff2b679e...`). The scoring engine is platform-independent.
+- **Finding, now FIXED at `85661f7`:** `eligibility._load` returned `{}` for a missing file, so a missing `api/condition_map.json` silently emptied `CONDITION_MAP` and the gate degraded to 24/36 instead of failing loudly. It now raises `MissingGateData` for an absent file or an absent top-level section, and `server.py` does the same for `regimens.json`. See `VER-2026-12-23-DQF-FAIL-CLOSED-003`.
 - Files the suites need beyond api/*.py + the 4 data files: `api/condition_map.json`, `rag-queries/l3_query_templates.json`, `rag-queries/curation/migrate_typed_evidence.py`.
 
 ## 4. Tooling notes
