@@ -543,12 +543,23 @@ def test_points_higher_better_transform():
     An unknown transform name returns None, which would leave every drug
     unscored instead of failing, so the name is part of the contract.
     """
-    c = {"transform": "points_higher_better", "anchor": {"best": 2.0, "worst": 0.3}}
-    assert eligibility.transform({"value": 0.3}, c) == 0.0
+    c = {"transform": "points_higher_better", "anchor": {"best": 2.0, "worst": 0.0}}
+    assert eligibility.transform({"value": 0.0}, c) == 0.0
     assert eligibility.transform({"value": 2.0}, c) == 10.0
-    assert eligibility.transform({"value": 1.6}, c) == 7.6
-    # bounded outside the anchors, monotonic inside
-    assert eligibility.transform({"value": 0.1}, c) == 0.0
+    # D9: the floor is 0.0 (no placebo-adjusted effect), so the score is
+    # proportional to effect size and no drug scores 0 merely for being last in
+    # the current set -- which is what a range-normalised floor would do.
+    assert eligibility.transform({"value": 1.0}, c) == 5.0
+    assert eligibility.transform({"value": 0.3}, c) == 1.5
+    # the anchors this pins are the live ones
+    live = eligibility.REGISTRY["objectives"]["glycemic_control_a1c"]["evidence"]["anchor"]
+    assert live == {"best": 2.0, "worst": 0.0}, live
+    assert eligibility.transform({"value": 1.6}, c) == 8.0   # pioglitazone's arm
+    # bounded outside the anchors, monotonic inside. With the floor at 0.0 only
+    # a drug WORSE than placebo is below it; 0.1 is now a real low score, not a
+    # clamp, which is the point of the change.
+    assert eligibility.transform({"value": 0.1}, c) == 0.5
+    assert eligibility.transform({"value": -0.2}, c) == 0.0
     assert eligibility.transform({"value": 3.0}, c) == 10.0
     vals = [eligibility.transform({"value": v}, c) for v in (0.4, 0.8, 1.2, 1.6)]
     assert vals == sorted(vals), vals

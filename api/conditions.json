@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "objectives": {
     "erosive_esophagitis_healing": {
       "display": "Erosive esophagitis healing",
@@ -55,14 +55,15 @@
         "transform": "points_higher_better",
         "anchor": {
           "best": 2.0,
-          "worst": 0.3
+          "worst": 0.0
         },
         "labels": {
           "unit": "percentage points of A1c",
           "comparator": "placebo",
           "horizon": "24-26 weeks",
           "dose": "highest approved dose",
-          "baseline": "trial mean baseline A1c 7.5-8.5%"
+          "baseline": "trial mean baseline A1c 7.5-8.5%",
+          "anchor": "0.0 = no placebo-adjusted effect; 2.0 = the ceiling the class reaches. Fixed a priori and independent of which drugs are currently rankable (D9, 2026-12-23)."
         },
         "baseline_a1c": {
           "min": 7.5,

@@ -189,3 +189,55 @@ must carry — putting it there would have marked every PPI record incomplete ov
 diabetes-specific field. It is in a new `OPTIONAL_CONTRACT_FIELDS`, checked only by objectives
 that define it, and once defined a record lacking it is `incomplete_evidence:baseline_a1c`
 rather than being waved through. Both behaviours are covered by tests.
+
+---
+
+## 8. D9 settled — the floor is 0.0 (you, 2026-12-23)
+
+`anchor: {best: 2.0, worst: 0.0}`; `api/conditions.json` 1.1.0 → 1.2.0.
+
+| rank | drug | A1c | efficacy | overall |
+|---|---|---|---|---|
+| 1 | Empagliflozin | 0.9 | 4.5 | 6.3 |
+| 2 | Sitagliptin | 0.8 | 4.0 | 6.2 |
+| 3 | Exenatide | 0.7 | 3.5 | 6.0 |
+| 4 | Linagliptin | 0.7 | 3.5 | 6.0 |
+| 5 | Alogliptin | 0.6 | 3.0 | 5.9 |
+
+**The anchors do not change the order.** Five candidate pairs were run through the
+real endpoint and the ranking was identical under every one: the transform is
+linear, so anchors move only the absolute level. What they decide is what the
+number *means* to a reader, and where P2-4's tier thresholds will fall.
+
+**Why 0.0 and not 0.3.** 0.0 is the only floor that is not invented: it means "no
+placebo-adjusted effect", so the score is proportional to effect size and
+readable without knowing the anchors. A drug is never scored 0 for merely being
+last in the current set. The 0.3 originally proposed is the conventional
+non-inferiority margin for judging two *active* drugs equivalent; as a zero point
+it would assert that a 0.3-point placebo-adjusted fall is worth nothing, which is
+not what the margin says. Note on provenance: sponsor statistical analysis plans
+consistently use 0.3%-point and cite FDA guidance, but the guidance itself has
+not been read, so nothing here records 0.3 as an FDA threshold.
+
+**Rejected on principle, not taste.** A floor of 0.6 (the current minimum) is
+range-normalisation against the set being ranked — alogliptin would score 0.0 for
+being last, and the floor would move the moment a lower value is sourced. A
+ceiling of 1.7 is tirzepatide at 40 weeks, a value the contract itself rejects.
+
+### The cluster is the finding, not a defect
+
+Earlier notes here called the 5.5–6.0 clustering a symptom to fix. That was
+wrong, and it is corrected: the five sourced values span **0.6–0.9, a range of
+0.3 points** — the same margin used to declare two drugs equivalent. These five
+drugs are **not clinically distinguishable on A1c**. The rank order is stable but
+the gaps are inside the noise, and any anchor choice that widens the apparent
+spread manufactures a distinction the evidence does not support. Worth stating
+plainly wherever this ranking is shown to a prescriber.
+
+### Open: the two objectives are anchored on different principles
+
+`erosive_esophagitis_healing` is anchored 95/50 — a plausible-range scale, not a
+zero-based one. A1c is now zero-based. Both render on the same 0–10 display, so
+the two numbers do not mean the same thing, which matters once P2-4 tiers compare
+across objectives. Not changed here: the PPI anchor predates this work and
+altering it would move published figures. Needs a decision of its own.
