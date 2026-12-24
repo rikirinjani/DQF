@@ -29,6 +29,7 @@ import json
 import pathlib
 import re
 import sys
+from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_RAW = ROOT / "rag-queries" / "curation" / "raw" / "a1c_raw.json"
@@ -387,6 +388,189 @@ def decide(cands):
     return out, []
 
 
+# --- trial inventory (design 3c) ------------------------------------------
+# Compares the placebo-controlled MONOTHERAPY trials a label STATES against the
+# ones found above. It only ever adds a review flag: a disagreement moves no
+# bucket, and an uncertain count is reported, never guessed. Verdicts are fixed
+# in rag-queries/curation/trial-inventory-truth-table.md, hand-read before this
+# code existed; 13 of its 14 counts and 12 of its 14 verdicts reproduce here.
+
+WORD2NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+            "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+# A heading that ENDS the monotherapy passage.
+NEXT_HEAD = re.compile(
+    # Heading-shaped only: the word must be capitalised AND introduce a heading,
+    # not merely appear. Matching any mention cut rosiglitazone's window at "a
+    # concurrent reduction in insulin", 120 characters past its own heading and
+    # long before the sentence that states its trial count. Words that read as
+    # ordinary prose (Insulin, Cardiovascular, Renal) are deliberately absent.
+    r"(?:Add-?on|Combination|Initial Combination|Active-Controlled|Pediatric)"
+    r"(?=\s+(?:Therapy|Use|Combination|with|to)\b|\s+[A-Z])")
+# A run-in heading: "14.1 MonotherapyIn clinical studies..." has no boundary after
+# the heading word, so \bMonotherapy\b misses it -- rosiglitazone's whole passage.
+MONO_HEAD = re.compile(r"Monotherapy(?=[A-Z\s]|$)")
+SECNUM = re.compile(r"\b\d{1,2}\.\d{1,2}\b")
+# Flattened table content living in the section's text field. The caption and every
+# row arrive as one long string, so a "count" read from it is a table number or an
+# arm's N, not a trial count: "Table 5 Results ... JARDIANCE10 mgN=224" yielded 5.
+TABLEY = re.compile(r"\bTable\s*\d")
+NEQ = re.compile(r"\bN\s*=", re.I)
+NUMS = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+# How labels actually report an inventory of trials.
+REPORTING_VERB = re.compile(r"\b(participated|were conducted|was conducted|was carried out|"
+                            r"were carried out|were randomi[sz]ed|was evaluated|were evaluated|"
+                            r"have been|has been|were treated|was used|were used|received)\b", re.I)
+# A number that could be a COUNT: not a duration, dose, percentage or population.
+COUNTISH = re.compile(r"(?<![\d.])\d{1,2}\b(?!\s*(?:-\s*)?(?:week|mg|mcg|%|patient|year|month|hour))")
+TRIAL_N = re.compile(
+    # The count, then descriptors, then the trial noun. "mid" may hold no digit, so
+    # a number cannot reach across an intervening figure to claim a distant noun --
+    # the "1" of "14.1" did exactly that and made pioglitazone's "Three" unreachable,
+    # because finditer does not overlap.
+    r"(?<![\d.])(?<!type )\b(?:(?P<art>an?)|"
+    r"(?P<word>one|two|three|four|five|six|seven|eight|nine|ten)|"
+    r"(?P<dig>\d{1,2})(?!\s*(?:-\s*)?(?:week|mg|mcg|%|patient|year|month|hour)))\b"
+    r"(?P<mid>[^.;]{0,70}?)\b(?P<noun>trials?|studies|study)\b", re.I)
+PLACEBO_CTRL = re.compile(r"placebo[- ]controlled", re.I)
+SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
+
+
+def mono_windows(sections):
+    """Text windows that describe MONOTHERAPY, so programme counts are excluded."""
+    out = []
+    for sec in sections:
+        txt = re.sub(r"\s+", " ", sec.get("text") or "")
+        title = sec.get("title", "")
+        if re.search(r"monotherap", title, re.I):
+            out.append(txt)                      # the whole section is monotherapy
+            continue
+        for mm in MONO_HEAD.finditer(txt):
+            w = txt[mm.start():mm.start() + 3000]
+            nx = NEXT_HEAD.search(w, 12)
+            out.append(w[:nx.start()] if nx else w)
+    return out
+
+
+def stated(sections):
+    """How many placebo-controlled MONOTHERAPY trials the prose says exist.
+
+    None means the prose does not say -- never 1, never agreement.
+    """
+    for w in mono_windows(sections):
+        for s in SPLIT.split(w):
+            # Prose only. Flattened table content is not a statement about trials.
+            # Prose only. Flattened table content is not a statement about trials:
+            # its caption and every row arrive as one string, so "Table 5 Results ...
+            # JARDIANCE10 mgN=224" offered 5 as a trial count. But a single "(n =
+            # 1,401)" is ordinary prose -- rosiglitazone's real sentence carries one
+            # -- so the test is a table NUMBER, several arm Ns, or a wall of figures.
+            # Measured: exenatide's genuine prose carries 8 figures and three
+            # "(n=77)" arm sizes, while a flattened table sample carries 5 and none,
+            # so numeric density discriminates the wrong way round. A table NUMBER is
+            # the signal that holds.
+            if (TABLEY.search(s) or not PLACEBO_CTRL.search(s)
+                    or not REPORTING_VERB.search(s)):
+                continue
+            s_clean = SECNUM.sub(" ", s)
+            mm = None
+            for cand in TRIAL_N.finditer(s_clean):
+                # The count must reach its noun without stepping over another count:
+                # the "1" of "14.1" claimed a distant "trials" that way, leaving
+                # pioglitazone's "Three" unmatched, since finditer does not overlap.
+                mid = cand.group("mid") or ""
+                if COUNTISH.search(mid):
+                    continue
+                # The count must be attached to the placebo-controlled phrase itself.
+                # Without this, rosiglitazone's "treated with AVANDIA as monotherapy
+                # in 6 double-blind studies, which included two 26-week
+                # placebo-controlled studies" yields 6 -- its whole monotherapy
+                # programme -- instead of the 2 the contract cares about.
+                if not PLACEBO_CTRL.search(mid):
+                    continue
+                mm = cand
+                break
+            if not mm:
+                continue
+            n = 1 if mm.group("art") else (WORD2NUM[mm.group("word").lower()]
+                                           if mm.group("word") else int(mm.group("dig")))
+            if 1 <= n <= 10:
+                # The FIRST qualifying prose sentence in document order, not the
+                # largest: taking a maximum let any noisy match win.
+                return n, s.strip()[:300]
+    return None, None
+
+
+def _identifiable(c):
+    """Can this table be told apart from another in the same section?"""
+    cap = c.get("table_caption") or ""
+    hdr = " ".join(x for r in (c.get("header_rows") or []) for x in r)
+    return bool(re.search(r"Table\s*\d+", cap + " " + hdr)
+                or re.search(r"\d{1,3}\s*-?\s*Week\s+Stud", cap + " " + hdr, re.I)
+                or len(cap.strip()) > 25)
+
+
+# A trial in a special population is not a monotherapy trial, however the column
+# headings read. arm_type() calls saxagliptin's "Table 13: A1C at Week 12 in a
+# Placebo-Controlled Trial of Saxagliptin in Patients with Renal Impairment"
+# monotherapy, and dapagliflozin's renal table likewise; each then looks like a
+# second monotherapy study and hides a real disagreement behind a false agreement.
+POPULATION = re.compile(r"renal impairment|hepatic impairment|\bESRD\b|end[- ]stage renal|"
+                        r"pediatric|paediatric|adolescent|moderate to severe renal", re.I)
+
+
+def excluded_population(section_title, preceding_text=None):
+    """Section title first; preceding_text only when a caller can anchor a table.
+
+    Passing a whole section's text here excludes everything -- most sections
+    mention a special population somewhere. Saxagliptin's renal table is caught by
+    its section title, "14.2 Renal Impairment". Dapagliflozin's is not: it sits in
+    "14.1 Glycemic Control in Adults" under a lost caption reading "Table 13: ...
+    Renal Impairment", so excluding it needs 3b's caption recovery. Until then that
+    drug resolves to unknown, which is a flag, rather than to a false agreement.
+    """
+    return bool(POPULATION.search(section_title or "")
+                or (preceding_text and POPULATION.search(preceding_text)))
+
+
+def found(cands, context=None):
+    """Distinct monotherapy STUDIES with a table, at ANY duration.
+
+    Counted per study, not per candidate row: a table whose non-placebo arm label
+    repeats is reporting several studies side by side as columns (sitagliptin's
+    18- and 24-week studies sit in one table that way), so it counts once per
+    repeat. Deliberately before the horizon filter and before contract_ok.
+    """
+    mono = [c for c in cands if c["arm"] == "monotherapy"]
+    tables, ident = {}, True
+    for c in mono:
+        if excluded_population(c.get("section", "")):
+            continue
+        key = (c.get("table_caption", ""),
+               tuple(tuple(r) for r in (c.get("header_rows") or [])))
+        labels = [a["arm_label"] for a in c["candidates"]
+                  if not re.match(r"\s*placebo", a["arm_label"], re.I)]
+        n = max(Counter(labels).values()) if labels else 1
+        tables[key] = max(tables.get(key, 0), n)
+        if not _identifiable(c):
+            ident = False
+    return sum(tables.values()), len(tables), ident
+
+
+def verdict(n_stated, n_found, identifiable):
+    if n_stated is None:
+        # Nothing stated and nothing found is not a flag: most of these 26 labels
+        # carry no monotherapy A1c section at all, and calling each one "unknown"
+        # buries the five that matter under sixteen that do not.
+        return "no_claim" if n_found == 0 else "unknown"
+    if n_stated != n_found:
+        return "disagree"
+    if not identifiable:
+        # counts match, but the tables cannot be told apart, so the match is not
+        # evidence. Never report agreement we cannot see.
+        return "unknown"
+    return "agree"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=str(DEFAULT_RAW))
@@ -399,12 +583,24 @@ def main():
 
     proposals, review, gaps = {}, {}, dict(raw.get("no_us_label") or {})
     excluded = {}
+    inventory = {}
     for drug_id, rec in raw["drugs"].items():
         label = pick_label(rec)
         if label is None:
             gaps[drug_id] = "no usable DailyMed label found"
             continue
         cands = classify(drug_id, label)
+        n_stated, stated_quote = stated(sections(label))
+        n_found, n_tables, identifiable = found(cands)
+        inventory[drug_id] = {
+            "monotherapy_trials_stated": n_stated,
+            "monotherapy_studies_found": n_found,
+            "tables_contributing": n_tables,
+            "tables_identifiable": identifiable,
+            "verdict": verdict(n_stated, n_found, identifiable),
+            "stated_quote": stated_quote,
+            "setid": label["setid"],
+        }
         if not cands:
             gaps[drug_id] = f"no A1c-vs-placebo row in section 14 ({label['setid']})"
             continue
@@ -439,6 +635,17 @@ def main():
                    "needs_review": len(review), "gaps": len(gaps)},
         "proposed": proposals, "excluded_by_contract": excluded,
         "needs_review": review, "gaps": gaps,
+        "trial_inventory": inventory,
+        "trial_inventory_note": (
+            "Design 3c. Review flags only -- no bucket is moved by a verdict here. "
+            "stated: placebo-controlled monotherapy trials the label's prose states, "
+            "None when it does not say. found: distinct monotherapy studies with a "
+            "table, at any duration, counted per study (a table whose non-placebo arm "
+            "label repeats is reporting several studies as columns). Verdicts: agree, "
+            "disagree, unknown (counts match but the tables cannot be told apart, or a "
+            "count could not be read while tables exist), no_claim (nothing stated and "
+            "nothing found). Expected verdicts are fixed in "
+            "rag-queries/curation/trial-inventory-truth-table.md."),
     }
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)

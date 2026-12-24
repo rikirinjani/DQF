@@ -169,7 +169,74 @@ renal-impairment table as a monotherapy study reaches the right verdict by the
 wrong route, and would mask the real one.
 
 The remaining twelve drugs of the 26 state no monotherapy trial and have no
-monotherapy table; they are `agree` at 0 and 0, and are not listed above.
+monotherapy table. Calling each of those `agree` overstates it — nothing was
+reconciled — so the extractor reports a fourth value, **`no_claim`**: nothing
+stated and nothing found. Without it, sixteen `unknown`s buried the five
+disagreements that matter.
+
+---
+
+## 5a. What the extractor achieved against this table
+
+Written after §1–§5 were fixed, and scored against them:
+
+| | |
+|---|---|
+| counts reproduced (stated and found both) | **13 / 14** |
+| verdicts reproduced | **12 / 14** |
+
+Across all 26 drugs: 5 `agree`, 5 `disagree`, 5 `unknown`, 11 `no_claim`.
+(24 entries, not 26 — two drugs have no usable US label and are gapped before the
+inventory runs.) Ten flagged for review.
+
+**Both misses fail safe, and both for one reason: a lost caption.**
+
+- **exenatide** — counts right (1 and 1), verdict `unknown` instead of `agree`. Its
+  table's caption is empty, so the extractor cannot show that the one table it
+  found *is* the one trial the prose states, and it will not claim an agreement it
+  cannot see.
+- **dapagliflozin** — `unknown` at 2 found instead of `disagree` at 1. Its
+  renal-impairment table is labelled monotherapy by `arm_type()`, and unlike
+  saxagliptin's — which sits in a section titled "14.2 Renal Impairment" and is
+  excluded on that — dapagliflozin's sits in "14.1 Glycemic Control in Adults"
+  under a caption the parse lost. Excluding it needs §3b.
+
+So **§3c cannot finish without §3b** for these two labels. That is a dependency the
+design did not state, and the reason the ordering argument that put §3c first is
+only half right: the inventory catches more on its own, but two of its verdicts
+stay provisional until captions are recovered.
+
+Neither miss produces a false agreement, which is the property that matters: the
+flag is raised in both cases, only with less information attached.
+
+### What the extractor got right that the first attempts did not
+
+Five corrections, each measured rather than reasoned:
+
+1. **"14.1" supplied the count.** The `1` of the section number matched as a digit
+   and consumed the span through "trials", so pioglitazone's "Three" was never
+   reachable — `finditer` does not overlap. Section numbers are now stripped and a
+   count may not reach its noun across another count.
+2. **"type 2 diabetes" supplied the count.** Empagliflozin read 2 for a label
+   stating one trial.
+3. **Flattened tables supplied the count.** `"Table 5 Results at Week 24 … N=224"`
+   read as five trials. Only a table *number* reliably marks that content —
+   measured, genuine prose carries *more* figures than the flattened samples (8
+   against 5), so numeric density discriminates the wrong way round.
+4. **A mention cut the window.** `NEXT_HEAD` matched "insulin" inside "a concurrent
+   reduction in insulin", ending rosiglitazone's passage 120 characters in, before
+   its count sentence. Heading words must now look like headings.
+5. **A programme count outranked the trial count.** Rosiglitazone's "6 double-blind
+   studies, which included two 26-week placebo-controlled studies" gave 6 until the
+   count was required to attach to the placebo-controlled phrase itself.
+
+### Negative control, four directions
+
+- *fires* — states 2 with one table → `disagree`; states 2 with none → `disagree`.
+- *does not fire* — states 1 with one table → `agree`; states 2 with two tables →
+  `agree`; states nothing with nothing → `no_claim`.
+- *programme counts* — "6 studies … two 26-week placebo-controlled" → 2, not 6.
+- *unparsed counts* — no count with a table present → `unknown`, never `agree`.
 
 ---
 

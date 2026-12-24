@@ -3729,5 +3729,224 @@
   "insulin-aspart": "no A1c-vs-placebo row in section 14 (1861fcee-7673-4afe-a206-08fa05c0add2)",
   "insulin-lispro": "no A1c-vs-placebo row in section 14 (c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f)",
   "insulin-degludec": "no A1c-vs-placebo row in section 14 (456c5e87-3dfd-46fa-8ac0-c6128d4c97c6)"
- }
+ },
+ "trial_inventory": {
+  "metformin": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "48846f1d-54df-479f-9f24-4c9adb1f8829"
+  },
+  "empagliflozin": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 1,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "agree",
+   "stated_quote": "Monotherapy A total of 986 patients with type 2 diabetes mellitus participated in a double-blind, placebo-controlled trial to evaluate the efficacy of JARDIANCE monotherapy.",
+   "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565"
+  },
+  "dapagliflozin": {
+   "monotherapy_trials_stated": 2,
+   "monotherapy_studies_found": 2,
+   "tables_contributing": 2,
+   "tables_identifiable": false,
+   "verdict": "unknown",
+   "stated_quote": "Monotherapy A total of 840 treatment-naive adult patients with inadequately controlled type 2 diabetes mellitus participated in 2 placebo-controlled trials to evaluate the safety and efficacy of monotherapy with dapagliflozin.",
+   "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d"
+  },
+  "canagliflozin": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "disagree",
+   "stated_quote": "Monotherapy A total of 584 adult patients with type 2 diabetes inadequately controlled on diet and exercise participated in a 26-week double-blind, placebo-controlled trial to evaluate the efficacy and safety of INVOKANA.",
+   "setid": "b9057d3b-b104-4f09-8a61-c61ef9d4a3f3"
+  },
+  "ertugliflozin": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 1,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "agree",
+   "stated_quote": "Monotherapy A total of 461 patients with type 2 diabetes mellitus inadequately controlled (HbA1c between 7% and 10.5%) on diet and exercise participated in a randomized, double-blind, multi-center, 26-week, placebo-controlled study (NCT01958671) to evaluate the efficacy and safety of STEGLATRO monot",
+   "setid": "e6f3e718-bb99-48f1-ab94-b9f0af05fed6"
+  },
+  "semaglutide": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 2,
+   "tables_contributing": 2,
+   "tables_identifiable": false,
+   "verdict": "unknown",
+   "stated_quote": null,
+   "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79"
+  },
+  "tirzepatide": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 3,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "unknown",
+   "stated_quote": null,
+   "setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+  },
+  "liraglutide": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "625ac780-70a9-41e4-a892-bcba0f803f1c"
+  },
+  "dulaglutide": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "463050bd-2b1c-40f5-b3c3-0a04bb433309"
+  },
+  "exenatide": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 1,
+   "tables_contributing": 1,
+   "tables_identifiable": false,
+   "verdict": "unknown",
+   "stated_quote": "14.1 Monotherapy In a randomized, double-blind, placebo-controlled trial of 24 weeks duration, exenatide 5 mcg BID (n=77), exenatide 10 mcg BID (n=78), or placebo BID (n=77) was used as monotherapy in patients with entry HbA1c ranging from 6.5% to 10%.",
+   "setid": "e6cb5c8f-e97f-4a6a-95a4-939fd2393949"
+  },
+  "sitagliptin": {
+   "monotherapy_trials_stated": 2,
+   "monotherapy_studies_found": 2,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "agree",
+   "stated_quote": "14.1 Monotherapy A total of 1262 patients with type 2 diabetes participated in two double-blind, placebo-controlled studies, one of 18-week and another of 24-week duration, to evaluate the efficacy and safety of JANUVIA monotherapy.",
+   "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01"
+  },
+  "saxagliptin": {
+   "monotherapy_trials_stated": 2,
+   "monotherapy_studies_found": 1,
+   "tables_contributing": 1,
+   "tables_identifiable": false,
+   "verdict": "disagree",
+   "stated_quote": "Monotherapy A total of 766 patients with type 2 diabetes mellitus inadequately controlled on diet and exercise (A1C ≥7% to ≤10%) participated in two 24-week, double-blind, placebo-controlled trials evaluating the efficacy and safety of saxagliptin monotherapy.",
+   "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f"
+  },
+  "linagliptin": {
+   "monotherapy_trials_stated": 2,
+   "monotherapy_studies_found": 2,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "agree",
+   "stated_quote": "Monotherapy A total of 730 patients with type 2 diabetes participated in 2 double-blind, placebo-controlled studies, one of 18 weeks’ and another of 24 weeks’ duration, to evaluate the efficacy and safety of linagliptin monotherapy.",
+   "setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9"
+  },
+  "alogliptin": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 1,
+   "tables_contributing": 1,
+   "tables_identifiable": true,
+   "verdict": "unknown",
+   "stated_quote": null,
+   "setid": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0"
+  },
+  "pioglitazone": {
+   "monotherapy_trials_stated": 3,
+   "monotherapy_studies_found": 3,
+   "tables_contributing": 3,
+   "tables_identifiable": true,
+   "verdict": "agree",
+   "stated_quote": "14.1 Monotherapy Three randomized, double-blind, placebo-controlled trials with durations from 16 to 26 weeks were conducted to evaluate the use of ACTOS as monotherapy in patients with type 2 diabetes.",
+   "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c"
+  },
+  "rosiglitazone": {
+   "monotherapy_trials_stated": 2,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "disagree",
+   "stated_quote": "Short-Term Clinical Studies A total of 2,315 patients with type 2 diabetes, previously treated with diet alone or antidiabetic medication(s), were treated with AVANDIA as monotherapy in 6 double-blind studies, which included two 26-week placebo-controlled studies, one 52-week glyburide-controlled st",
+   "setid": "ef14122b-7fff-45fa-b13b-0ea9e48bd57d"
+  },
+  "glimepiride": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "disagree",
+   "stated_quote": "Monotherapy A total of 304 patients with type 2 diabetes already treated with sulfonylurea therapy participated in a 14-week, multicenter, randomized, double-blind, placebo-controlled trial evaluating the safety and efficacy of glimepiride monotherapy.",
+   "setid": "9b74fbac-9e04-4927-9981-1e3dace89c6d"
+  },
+  "repaglinide": {
+   "monotherapy_trials_stated": 1,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "disagree",
+   "stated_quote": "14.1 Monotherapy Trials A double-blind, placebo-controlled trial was carried out in 362 patients treated for 24 weeks.",
+   "setid": "6ae28683-28cc-408e-90f9-6a3dddfc668d"
+  },
+  "acarbose": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "656769ee-e292-4950-83df-a38e6b1a9d6e"
+  },
+  "pramlintide": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "4aea30ff-eb0d-45c1-b114-3127966328ff"
+  },
+  "insulin-glargine": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "d5e07a0c-7e14-4756-9152-9fea485d654a"
+  },
+  "insulin-aspart": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "1861fcee-7673-4afe-a206-08fa05c0add2"
+  },
+  "insulin-lispro": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f"
+  },
+  "insulin-degludec": {
+   "monotherapy_trials_stated": null,
+   "monotherapy_studies_found": 0,
+   "tables_contributing": 0,
+   "tables_identifiable": true,
+   "verdict": "no_claim",
+   "stated_quote": null,
+   "setid": "456c5e87-3dfd-46fa-8ac0-c6128d4c97c6"
+  }
+ },
+ "trial_inventory_note": "Design 3c. Review flags only -- no bucket is moved by a verdict here. stated: placebo-controlled monotherapy trials the label's prose states, None when it does not say. found: distinct monotherapy studies with a table, at any duration, counted per study (a table whose non-placebo arm label repeats is reporting several studies as columns). Verdicts: agree, disagree, unknown (counts match but the tables cannot be told apart, or a count could not be read while tables exist), no_claim (nothing stated and nothing found). Expected verdicts are fixed in rag-queries/curation/trial-inventory-truth-table.md."
 }
