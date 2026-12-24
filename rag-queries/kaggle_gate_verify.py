@@ -132,6 +132,14 @@ for t in SUITES:
 # so a clean clone can re-derive the proposal and compare it to the committed one.
 # ---------------------------------------------------------------
 REPRO = "/tmp/a1c-repro.json"
+def _api_status():
+    return subprocess.run(["git", "-C", REPO_DIR, "status", "--porcelain", "--", "api/"],
+                          capture_output=True, text=True).stdout.strip()
+# Snapshot api/ BEFORE the run. Under PATCH_B64 the patch legitimately dirties
+# api/, so comparing against "" would fail the gate for the patch's own edits --
+# it did exactly that on v28. What this step may assert is only that the
+# classifier itself changed nothing, i.e. that api/ is the same either side.
+_api_before = _api_status()
 rc = subprocess.run([sys.executable, "rag-queries/curation/classify_a1c.py", "--out", REPRO],
                     cwd=REPO_DIR, capture_output=True, text=True, env=env)
 cls = {"rc": rc.returncode, "stdout_head": rc.stdout.splitlines()[:1],
@@ -149,14 +157,14 @@ if rc.returncode == 0:
     e = got["proposed"].get("ertugliflozin") or {}
     cls["ertugliflozin"] = {"value": e.get("proposed_value"), "weeks": e.get("horizon_weeks"),
                             "setid": e.get("setid"), "arms": len(e.get("arms") or [])}
-    cls["api_files_dirty"] = subprocess.run(
-        ["git", "-C", REPO_DIR, "status", "--porcelain", "--", "api/"],
-        capture_output=True, text=True).stdout.strip()
+    cls["api_before"] = _api_before
+    cls["api_after"] = _api_status()
+    cls["classifier_touched_api"] = cls["api_after"] != cls["api_before"]
     ok &= (cls["reproduces_committed_proposal"]
            and cls["ertugliflozin_bucket"] == "proposed"
            and cls["ertugliflozin"]["value"] == 0.7
            and cls["ertugliflozin"]["weeks"] == 26
-           and cls["api_files_dirty"] == "")
+           and not cls["classifier_touched_api"])
 else:
     ok = False
 RESULTS["classifier_repro"] = cls
