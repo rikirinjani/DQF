@@ -1,0 +1,198 @@
+# Trial inventory — the hand-read truth table
+
+**2026-12-24. Hand-read, before any extractor exists.** HEAD `bf195e9`.
+
+The inventory (design §3c) compares the placebo-controlled **monotherapy** trials a
+label *states* against the ones the classifier *finds*. An extractor that is
+written first and checked afterwards grades its own homework, so the counts below
+were read by hand from the harvest's own prose, with the quote that establishes
+each. The extractor must reproduce this table; where it cannot, it reports
+`unknown`, never a guess.
+
+Every quote below is verbatim from `rag-queries/curation/raw/a1c_raw.json`.
+
+---
+
+## 0. What the two columns mean
+
+**Stated** — placebo-controlled monotherapy trials the label's own section-14 prose
+says exist. Not the drug's whole programme: saxagliptin's *"4148 patients … in six,
+double-blind, controlled clinical trials"* and alogliptin's *"11 double-blind,
+placebo- or active-controlled"* are programme counts and are **not** this number.
+
+**Found** — distinct monotherapy studies the classifier can see a table for, **at
+any duration**, counted per study and not per candidate row. Deliberately *before*
+the horizon filter and before `contract_ok`: sitagliptin's 18-week study is real
+and accounted for even though D6 excludes it. Counting only horizon-passing studies
+would flag every label that reports one trial inside the window and one outside,
+which is the contract working, not a defect.
+
+A disagreement is a **review flag, never an edit**.
+
+---
+
+## 1. The table
+
+| drug | setid | stated | found | verdict | the quote that fixes "stated" |
+|---|---|---|---|---|---|
+| empagliflozin | `faf3dd6a` | 1 | 1 | **agree** | "participated in **a** double-blind, placebo-controlled trial to evaluate the efficacy of JARDIANCE monotherapy" |
+| ertugliflozin | `e6f3e718` | 1 | 1 | **agree** | "participated in **a** randomized, double-blind, multi-center, 26-week, placebo-controlled study (NCT01958671)" |
+| exenatide | `e6cb5c8f` | 1 | 1 | **agree** | "In **a** randomized, double-blind, placebo-controlled trial of 24 weeks duration" |
+| sitagliptin | `f85a48d0` | 2 | 2 | **agree** | "participated in **two** double-blind, placebo-controlled studies, one of 18-week and another of 24-week duration" |
+| linagliptin | `cbdbd4b2` | 2 | 2 | **agree** | "participated in **2** double-blind, placebo-controlled studies, one of 18 weeks' and another of 24 weeks' duration" |
+| pioglitazone | `d2ddc491` | 3 | 3 | **agree** *(only since `bf195e9`)* | "**Three** randomized, double-blind, placebo-controlled trials with durations from 16 to 26 weeks were conducted to evaluate the use of ACTOS as monotherapy" |
+| **saxagliptin** | `e286ffd4` | **2** | **1** | **DISAGREE** | "participated in **two** 24-week, double-blind, placebo-controlled trials evaluating the efficacy and safety of saxagliptin monotherapy" |
+| **dapagliflozin** | `91373924` | **2** | **1** | **DISAGREE** | "participated in **2** placebo-controlled trials to evaluate the safety and efficacy of monotherapy with dapagliflozin" |
+| **canagliflozin** | `b9057d3b` | **1** | **0** | **DISAGREE** | "participated in **a** 26-week double-blind, placebo-controlled trial to evaluate the efficacy and safety of INVOKANA" |
+| **repaglinide** | `6ae28683` | **1** | **0** | **DISAGREE** | "**A** double-blind, placebo-controlled trial was carried out in 362 patients treated for 24 weeks" |
+| **rosiglitazone** | `ef14122b` | **2** | **0** | **DISAGREE** | "**two** 26-week placebo-controlled studies" |
+| **glimepiride** | `9b74fbac` | **1** | **0** | **DISAGREE** | "participated in a 14-week, multicenter, randomized, double-blind, placebo-controlled trial evaluating the safety and efficacy of glimepiride monotherapy" |
+| alogliptin | `a3768c7e` | **unknown** | 1 | **unknown** | no prose count: the "Monotherapy" passage in this SPL is flattened table content. Only the caption says it, singular — "Glycemic Parameters at Week 26 in a Placebo-Controlled Monotherapy Trial of NESINA" |
+| metformin | `48846f1d` | **unknown** | 0 | **unknown** | no "Monotherapy" heading in this SPL at all |
+
+**Six** disagreements, two unknowns. **`unknown` is not agreement** and must never
+be collapsed into 1 — alogliptin is the case that would hide a miscount silently.
+
+> **Four of these counts were wrong in this document's first draft**, caught by
+> checking each against the classifier rather than by re-reading my own prose.
+> Glimepiride was `agree` and is `DISAGREE`: its label's Tables 3 and 4 are
+> flattened into the section text and the walked sections hold **no tables at all**,
+> so nothing is found. Sitagliptin and linagliptin looked like disagreements to a
+> table-identity count and are agreements, because both of their studies sit in one
+> table as separate columns (§4). Dapagliflozin counted 2 mechanically and is 1,
+> because `arm_type` labels its renal-impairment table "monotherapy" — the
+> disagreement stands, for a different reason than the count suggested.
+
+---
+
+## 2. The six disagreements are three different faults
+
+Worth separating, because today the proposal reports the last three identically as
+"gaps", which reads as a statement about the *label* when it is a statement about
+*our parse*.
+
+**(a) The label reports two trials and gives results for one.**
+`saxagliptin`, `dapagliflozin`. Both are in the typed store. Neither record's
+`value` is wrong; the store is simply silent about the other trial.
+
+**(b) The label reports a monotherapy trial whose table we lost.**
+`canagliflozin`: the harvest holds Tables 16 and 20 only, while the section text
+carries the heading *"Table 10: Results from 26-Week Placebo-Controlled Clinical
+Trial with INVOKANA as Monotherapy"*. The table is in the document and absent from
+the parse. Its gap reason — *"no monotherapy placebo-adjusted A1c table in section
+14; only add-on trials"* — **is false.**
+`rosiglitazone`: the whole label parsed to **zero** tables. Same class, worse.
+`glimepiride`: both walked sections hold zero tables while Tables 3 and 4 sit in
+the section text. Its gap is a parse, not an absence — and its trial is 14 weeks,
+so the contract would exclude it anyway once visible. The point is that the
+proposal cannot currently tell those two outcomes apart.
+
+**(c) The label reports a monotherapy trial with no table anywhere.**
+`repaglinide`: section "14.1 Monotherapy Trials" exists with 0 tables, and no
+`Table N:` heading for it appears in the text either. The result is prose-only and
+possibly not placebo-adjusted: *"HbA1c for the repaglinide-treated groups (1 and
+4 mg groups combined) at the end of the study was decreased compared to the
+placebo-treated group … by 2.1% and 1.7%, respectively"* — a within-group fall by
+prior-treatment stratum, not a placebo-adjusted difference. A genuine evidence gap,
+correctly bucketed, for the wrong stated reason.
+
+---
+
+## 3. The finding that needs a decision
+
+**Dapagliflozin is ranked, states two monotherapy trials, reports one, and its
+record does not say so.** The stored `caveat` reads in full:
+
+> "The label footnotes this cell: 'Sensitivity analyses yielded smaller estimates
+> of treatment difference with placebo.' No smaller estimate is given. Source is
+> the NDA holder's own SPL (AstraZeneca); an earlier draft of this record cited a
+> REMEDYREPACK repackaging of the same label."
+
+Nothing about a second trial. I checked this before the approval and wrote it in
+the pre-approval review — *"Two monotherapy trials exist (840 patients across 2) but
+only NCT00528372 is reported"* — and then did not carry it into the record. So the
+fact reached the review and not the data, and the approval was given without it.
+
+This is **not** the saxagliptin case. There, the label reported results for both
+trials and the store carried the higher one. Here the label reports results for one
+only, so there is no competing value to disclose or prefer. The record's value
+stands. What is missing is the disclosure, in a drug that is ranked third on
+efficacy.
+
+The fix is one sentence added to `caveat`, changing no value — but it is still an
+edit to `api/evidence.json`, so it is **proposed, not applied**:
+
+> The label states 840 patients participated in 2 placebo-controlled monotherapy
+> trials; it reports results for one of them (NCT00528372), which this record
+> cites. No placebo-adjusted A1c is given for the other.
+
+---
+
+## 4. A second finding, in two ranked records: D5 applied to the wrong axis
+
+Sitagliptin and linagliptin each report **two monotherapy studies inside one
+table**, as separate columns — 18 weeks and 24 weeks. The classifier reads that
+table as one study with several arms, and D5 ("highest approved dose arm") then
+takes `max` across columns that are *different studies*, not different doses.
+
+| drug | columns read | stored | which column is in horizon |
+|---|---|---|---|
+| sitagliptin | −0.6 and **−0.8** | **0.8** at 24 wk | the 24-week one, −0.8 |
+| linagliptin | −0.6 and **−0.7** | **0.7** at 24 wk | the 24-week one, −0.7 |
+
+**Both stored values are correct, and correct by coincidence.** In each case the
+in-horizon study happens to have the larger effect, so `max` lands on it. Had the
+18-week study shown the bigger fall, D5 would have taken an out-of-horizon study's
+value and stored it under a 24-week horizon, with a quote that reads correctly in
+isolation. Linagliptin's candidate even carries `weeks [18, 24]`, both durations,
+and still resolves to a single record.
+
+Nothing needs changing today. It belongs here because the inventory cannot be
+written without deciding it: a tool that counts studies per table has to know that
+columns are sometimes studies, and `arm_labels()` currently assumes they are arms.
+
+## 5. Expected verdicts, fixed before the extractor is written
+
+The extractor is correct when it reproduces §1 exactly: **agree** for
+empagliflozin, ertugliflozin, exenatide, sitagliptin, linagliptin and
+pioglitazone; **disagree** for saxagliptin, dapagliflozin, canagliflozin,
+glimepiride, repaglinide and rosiglitazone; **unknown** for alogliptin and
+metformin.
+
+Three of those are the real tests. Sitagliptin and linagliptin report two studies
+in one table, one outside the horizon: an extractor that counts "found" after the
+horizon filter flags both, and is wrong; one that counts tables rather than studies
+also flags both, and is wrong for a second reason (§4). Alogliptin has no prose
+count at all: an extractor that defaults a missing count to 1 calls it agreement,
+and is wrong. Dapagliflozin must disagree **at 1 found, not 2** — counting its
+renal-impairment table as a monotherapy study reaches the right verdict by the
+wrong route, and would mask the real one.
+
+The remaining twelve drugs of the 26 state no monotherapy trial and have no
+monotherapy table; they are `agree` at 0 and 0, and are not listed above.
+
+---
+
+## 6. Rules the extractor inherits
+
+1. **Over-flagging is correct behaviour.** A disagreement adds a review flag and
+   never removes one. An uncertain count resolves to `unknown`, which is itself a
+   flag, not to a number.
+2. **Scope "stated" to the monotherapy passage** — the run-in heading
+   "Monotherapy", or a section titled for it. Programme-level counts are excluded
+   by construction, not by hoping the regex misses them.
+3. **Never bind a bare number to a trial noun across a sentence.** The survey that
+   produced this table used `\b\d{1,2}\b`, which cannot match "986" and instead
+   matched "type 2" and "26-week"; its sentences were useful because they were read
+   by a person, not because the pattern worked. Reject digits followed by `-week`,
+   `mg`, `%` or `patients`.
+4. **Count "found" per study, not per candidate row.** Pioglitazone's twelve
+   candidates are six tables at two measures each.
+5. **Report both verdicts per trial** — whether it passes `decide()` and whether it
+   passes `contract_ok` — because they are different questions and this document's
+   own earlier drafts conflated them. Pioglitazone's two in-horizon trials pass
+   `decide()` and *both* fail `contract_ok` on baseline.
+6. **Land in two steps.** First a `trial_inventory` map in the proposal with the
+   buckets unchanged, so the gate's existing reproduction step covers it and the
+   false-flag rate can be read. Only then, with that rate seen, may a disagreement
+   move a drug's bucket.
