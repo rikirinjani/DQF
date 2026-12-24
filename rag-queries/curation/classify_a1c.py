@@ -518,18 +518,25 @@ POPULATION = re.compile(r"renal impairment|hepatic impairment|\bESRD\b|end[- ]st
                         r"pediatric|paediatric|adolescent|moderate to severe renal", re.I)
 
 
-def excluded_population(section_title, preceding_text=None):
-    """Section title first; preceding_text only when a caller can anchor a table.
+def excluded_population(section_title, caption=None):
+    """The section title and the table's OWN caption -- never a section's full text.
 
-    Passing a whole section's text here excludes everything -- most sections
-    mention a special population somewhere. Saxagliptin's renal table is caught by
-    its section title, "14.2 Renal Impairment". Dapagliflozin's is not: it sits in
-    "14.1 Glycemic Control in Adults" under a lost caption reading "Table 13: ...
-    Renal Impairment", so excluding it needs 3b's caption recovery. Until then that
-    drug resolves to unknown, which is a flag, rather than to a false agreement.
+    A whole section's text excludes everything, since most sections mention a
+    special population somewhere; measured, it dropped found to 0 for all 14 drugs.
+    A caption is as narrow as a title and names its own table's population, so it
+    is safe where free text is not.
+
+    Reading the caption is what catches dapagliflozin. Saxagliptin's renal table is
+    excluded by its section title, "14.2 Renal Impairment"; dapagliflozin's sits in
+    "14.1 Glycemic Control in Adults" and is named only by its caption, "Table 13:
+    ... and Renal Impairment (eGFR 45 to less than 60 mL/min)". I recorded that as
+    needing 3b's caption recovery. It does not: on the NDA holder's own label that
+    caption is PRESENT AND COMPLETE, and the title-only test counted a renal trial
+    as monotherapy anyway -- 2 found against 2 stated, a FALSE AGREE that cancels
+    the drug's flag. 3b would have handed arm_type() a caption it already had.
     """
     return bool(POPULATION.search(section_title or "")
-                or (preceding_text and POPULATION.search(preceding_text)))
+                or (caption and POPULATION.search(caption)))
 
 
 def found(cands, context=None):
@@ -543,7 +550,7 @@ def found(cands, context=None):
     mono = [c for c in cands if c["arm"] == "monotherapy"]
     tables, ident = {}, True
     for c in mono:
-        if excluded_population(c.get("section", "")):
+        if excluded_population(c.get("section", ""), c.get("table_caption", "")):
             continue
         key = (c.get("table_caption", ""),
                tuple(tuple(r) for r in (c.get("header_rows") or [])))

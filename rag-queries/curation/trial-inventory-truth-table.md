@@ -230,6 +230,53 @@ Five corrections, each measured rather than reasoned:
    studies, which included two 26-week placebo-controlled studies" gave 6 until the
    count was required to attach to the placebo-controlled phrase itself.
 
+### Correction: 3b was the wrong remedy for two of the three
+
+Written after the population filter was fixed, and it overturns what 5a says above.
+
+**exenatide never needed caption recovery.** Run on the NDA holder's own label
+(BYETTA, `53d03c03`) the extractor returns stated 1, found 1, identifiable **True** ->
+**agree**, matching this table's hand-read answer. Said precisely: nobody hand-read
+BYETTA — the exenatide row in section 1 was read from Amneal `e6cb5c8f` — so this is the
+extractor's result on an unread label, not a second hand reading. What makes it
+trustworthy is that the string section 1c records as living "in the section text only"
+is a proper caption here: `Table 7: Results of 24-Week Placebo-Controlled Trial of BYETTA
+used as Monotherapy`, against the same stated sentence. Same trial, same table; only the
+location of the heading differs. Its `unknown` is an artifact of which SPL
+`pick_label()` chooses, nothing more. `pick_label()` sorts on
+`(repackager, -effective)` — non-repackager, newest — so a generic filed last month
+outranks the brand label filed last year, and the generics are where the captions are
+missing: measured across the four drugs holding both kinds, brand labels lose **0 of 20**
+captions and generics **20 of 49 (40%)**. Saxagliptin's *cited* generic loses 9 of 10
+where its two sibling generics lose none.
+
+**dapagliflozin was never a caption problem at all.** On the NDA holder's label the
+caption is present and complete and reads `Table 13: Results at Week 24 of
+Placebo-Controlled Trial for FARXIGA in Adults with Type 2 Diabetes Mellitus and Renal
+Impairment (eGFR 45 to less than 60 mL/min)` — and the title-only population test counted
+it as monotherapy regardless, giving 2 found against 2 stated: a **false `agree`** that
+cancels the drug's flag. 3b would have handed `arm_type()` a caption it already had.
+Fixed by letting the filter read the table's own caption as well as its section title,
+which is narrower than a section's text and safe where that is not. Dapagliflozin on the
+brand label now returns stated 2, found 1 -> **`disagree`**, this table's answer.
+
+The fix changes the count on **three** labels in the harvest — the AstraZeneca SPL and
+the two repackaged FARXIGA copies, which carry the same Table 13 caption — so **one
+non-repackager** label, not one label. (I wrote "exactly one" first, having counted with
+repackagers skipped.) No verdict on a currently chosen label moves: the evidence for that
+is the regenerated proposal coming back unchanged, not an assumption about captions.
+
+It is a precondition rather than an improvement, and only a necessary one. The filter
+lives in `found()`; `arm_type()` still types Table 13 as monotherapy, and `classify()`
+still returns both tables. So this has to land *before* any change to which label is read
+— otherwise preferring the brand label publishes that false agreement — but it has not
+been shown sufficient. Which bucket dapagliflozin lands in on the brand label is a
+separate question, still unasked.
+
+**So of the three cases 5a attributes to 3b, it is the right tool for none** — exenatide
+needs a label, dapagliflozin needed this filter, and semaglutide's caption is not in this
+harvest. Whether 3b is worth building at all is now an open question, not a planned step.
+
 ### The two over-counts, chased
 
 Both were flagged `unknown` with more monotherapy studies than either label has.
@@ -253,13 +300,17 @@ baselines 8.4/8.4/8.3 and differences of −1.1 and −1.6. It is placebo-contro
 What it is not is monotherapy — the label's own overview states OZEMPIC was studied
 "as monotherapy and in combination with metformin, metformin and sulfonylureas,
 metformin and/or thiazolidinedione, and basal insulin", and its ITT arms of
-133/132/131 sum to the 397 of the basal-insulin add-on trial, at that trial's
-baseline. That identification is inference from the arm sizes, not a quoted caption,
+133/132/131 sum to 396. I first wrote 397 there, and worse, took it from a
+reviewer's recollection instead of adding the three numbers in front of me; neither
+figure identifies a trial on its own, and `basal insulin` appears in this harvest only
+in the overview sentence, so that trial's prose is not here either. What is established
+is that the table is placebo-controlled and is NOT the monotherapy trial. Its identity
+is unconfirmed. That reading is inference from the arm sizes, not a quoted caption,
 because **there is no caption to quote**: the table's own caption is empty, its
 numbers appear nowhere in the section text, and the text's `Table N` heads run
 3, 4, 5, 6, 7, then 9. So unlike dapagliflozin and exenatide, whose headings *are*
-in the text, caption recovery has nothing to work with here. Semaglutide stays
-`unknown`, correctly, and 3b will not change that.
+in the text, caption recovery has nothing to work with **in this harvest**. Semaglutide stays
+`unknown`, correctly, and 3b will not change that from what is here.
 
 The method error worth keeping: I "confirmed" the active-comparator reading by
 anchoring on a table row label that is identical in every table, so `find()` returned
