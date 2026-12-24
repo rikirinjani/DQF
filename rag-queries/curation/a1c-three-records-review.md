@@ -96,6 +96,17 @@ Worth noting this is the first concrete case where reading section prose changes
 *value* rather than just recovering a horizon — it strengthens the case for
 pending item 3.
 
+> **CORRECTION, 2026-12-24, after D11 was recorded.** The claim below and in §3
+> that both readings "satisfy the contract" is **false, and was never checked**.
+> Built as a record and run: the second trial's reading returns
+> `(False, 'incomplete_evidence:baseline_a1c')`. D10 constrains `baseline_a1c`,
+> the prose gives only the entry criterion "(A1C ≥7% to ≤10%)" — a recruitment
+> range, not a trial mean — and that trial has no table, so no `Baseline (mean)`
+> row either. **Table 4's −0.6 is saxagliptin's only contract-complete reading.**
+> The hold may still be right for other reasons; see
+> `prose-reader-design.md` §0, which sets out three ways forward. Saxagliptin
+> has NOT been un-held.
+
 ### D11 — hold saxagliptin for the prose work (you, 2026-12-24)
 
 > "Hold for prose work"

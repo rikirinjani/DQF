@@ -234,6 +234,9 @@ broken input with the same 5.0.
    with a 5 mg placebo-corrected A1c for each — Table 4 at −0.6 and a
    prose-only second trial at −0.4 (QAM) / −0.3 (QPM). Both satisfy the
    contract, so 0.6 is a choice the record did not disclose. Still open.
+   **CORRECTED 2026-12-24:** "both satisfy the contract" was never checked and is
+   false — the second reading fails `incomplete_evidence:baseline_a1c`, so −0.6 is
+   the only contract-complete reading. See `prose-reader-design.md` §0.
    See `rag-queries/curation/a1c-three-records-review.md`.
 2. ~~Apply classifier fix 1, not fix 2~~ — **DONE 2026-12-24**, on the user's word.
    Applied, then committed as `77aca33` (not pushed). `classify_a1c.py` +8/−0 (the diff
