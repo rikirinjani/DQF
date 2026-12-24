@@ -240,15 +240,17 @@ changes is a table that was being dropped.
 > Semaglutide's chosen label is missing the caption for its add-on table *and* the
 > heading for it. The correct phrasing throughout is "unrecoverable **from this
 > harvest**", and 2026-12-24 found out why that qualifier is load-bearing:
-> **`fetch_a1c_labels.py:143` stores `txt[:12000]`**, so every section's text is
-> truncated at 12,000 characters. Semaglutide's `14.1` is *exactly* 12,000 and ends
+> **`fetch_a1c_labels.py`'s `parse()` stored `txt[:12000]`**, so every section's text
+> was truncated at 12,000 characters. (It is now the `--max-chars` option, default
+> 12000; pass 0 for no cap.) Semaglutide's `14.1` is *exactly* 12,000 and ends
 > mid-word ("…imputed using multiple imputation bas"). Its heads run 3, 4, 5, 6, 7 —
 > the **9** I first reported came from a different section (`14.2`, the
 > cardiovascular trial), so the add-on table's heading is not demonstrably absent
 > from the label; it is simply **past the cut**.
 >
 > **45 sections across the harvest sit exactly on the cap, and 13 of the 26 drugs'
-> *chosen* labels are affected** — alogliptin, canagliflozin, dapagliflozin,
+> *chosen* labels are affected** — counted through `sections()`, the view the
+> classifier reads; the raw file holds 102 at-cap sections across 60 labels — — alogliptin, canagliflozin, dapagliflozin,
 > dulaglutide, empagliflozin, ertugliflozin, insulin-degludec, linagliptin,
 > liraglutide, rosiglitazone, saxagliptin, semaglutide, sitagliptin. This reaches
 > further than §3b: **`stated()` reads section text**, so a label whose "participated

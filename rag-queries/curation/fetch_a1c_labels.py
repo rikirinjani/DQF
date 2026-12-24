@@ -125,7 +125,24 @@ def tables_of(sec):
     return out
 
 
-def parse(setid):
+def parse(setid, max_chars=12000):
+    """max_chars caps each section's stored text; 0 means no cap.
+
+    The cap reaches "text" only. "tables" and "sentences" are built from the whole
+    section before it applies, which is what makes its cost measurable from a harvest
+    itself: in the one fetched 2026-12-23 at this default, 1,408 stored A1c sentences
+    and 304 stored table captions were absent from their own section's text, across 96
+    of its 340 sections -- every one of them a section sitting exactly on the cap.
+    Re-fetched at 0, none are absent. A label whose trial-count sentence falls past the
+    cut can therefore yield no count and land in no_claim for a reason that has nothing
+    to do with the label, so fetch with --max-chars 0 before concluding anything about
+    what a label does or does not say.
+
+    The default is kept so an existing harvest can be re-fetched on its own terms, not
+    because a re-run reproduces one: --max-labels and DailyMed's result order decide
+    which labels enter a harvest, and a re-run the next day replaced two of metformin's
+    four and moved pick_label's choice. The cap is reproducible; the label window is not.
+    """
     root = ET.fromstring(get(f"{BASE}/spls/{setid}.xml"))
     code = root.find("v:code", NS)
     title_el = root.find("v:title", NS)
@@ -140,7 +157,10 @@ def parse(setid):
             sents = [s for s in re.split(r"(?<=[.;])\s+", txt)
                      if A1C.search(s) and 15 < len(s) < 700]
             sections.append({"title": title, "sentences": sents[:60],
-                             "tables": tables_of(sec), "text": txt[:12000]})
+                             "tables": tables_of(sec),
+                             "text": txt if max_chars in (0, None) else txt[:max_chars],
+                             "text_truncated": bool(max_chars) and len(txt) > max_chars,
+                             "text_full_len": len(txt)})
     return {"rx": code is not None and code.get("code") == RX_CODE,
             "title": text_of(title_el) if title_el is not None else "",
             "effective": eff.get("value") if eff is not None else None,
@@ -158,6 +178,9 @@ def main():
     ap.add_argument("--out", default="a1c_raw.json")
     ap.add_argument("--only", help="comma-separated drug ids, for a re-run")
     ap.add_argument("--max-labels", type=int, default=4)
+    ap.add_argument("--max-chars", type=int, default=12000,
+                    help="cap on each section's stored text; 0 for no cap. "
+                         "See parse() for what the default costs and why it is kept.")
     args = ap.parse_args()
     todo = [d for d in DRUGS if not args.only or d[0] in args.only.split(",")]
 
@@ -185,7 +208,7 @@ def main():
                     continue
                 seen.add(setid)
                 try:
-                    p = parse(setid)
+                    p = parse(setid, args.max_chars)
                 except Exception as e:  # noqa: BLE001
                     rec["tried"].append({"setid": setid, "error": repr(e)})
                     continue
