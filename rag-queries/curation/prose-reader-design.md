@@ -197,6 +197,53 @@ changes is a table that was being dropped.
 
 ### 3b. Caption recovery — strict, and allowed to abstain
 
+> **AMENDED 2026-12-24, after e58865f. Read this before building any of it.**
+>
+> The premise below — that the captions are merely mislaid inside the document — is
+> true less often than I assumed, and where it is true a cheaper remedy usually
+> exists. Three measurements, all on the committed harvest:
+>
+> **1. Caption loss tracks the LABEL, not the parser.** Across the four drugs whose
+> harvest holds both a brand and a generic SPL, non-repackagers only:
+>
+> | | captions empty |
+> |---|---|
+> | brand (NDA holder) labels | **0 / 20** |
+> | generic labels | **20 / 49 (40%)** |
+>
+> `pick_label()` sorts on `(repackager, -effective)` — non-repackager, newest — so a
+> generic filed last month outranks the brand filed last year, and the generics are
+> where the captions go missing. Saxagliptin's *chosen* generic loses 9 of 10 where
+> its two sibling generics lose none. For those labels the caption is not lost at
+> all; we are reading the wrong document.
+>
+> **2. The premise has a hard counterexample.** Semaglutide's chosen label is missing
+> the caption for its add-on table *and* the heading for it: the section text's
+> `Table N` heads run 3, 4, 5, 6, 7, **9**, and the table's own arm sizes appear
+> nowhere in that text. There is nothing in the document for §3b to recover. The
+> correct phrasing throughout is "unrecoverable **from this harvest**".
+>
+> **3. Two of the three cases I built this for have other fixes.** Dapagliflozin was
+> never a caption problem: on the NDA holder's label the caption is present and
+> complete and reads `Table 13: … and Renal Impairment (eGFR 45 to less than 60
+> mL/min)`, and the population filter was simply not reading it — fixed in e58865f,
+> and §3b would have handed `arm_type()` a caption it already had. Exenatide on
+> BYETTA returns the hand-read verdict directly.
+>
+> **What this does NOT establish, and I nearly wrote that it did.** On the labels
+> `pick_label()` *currently* chooses, all three still come back `unknown` with
+> `identifiable=False`. §3b would fix that, and the population filter does not. So
+> §3b is not dead — it is **narrowed** to one case: a label whose caption is lost
+> from the caption field, present in the section text, and for which no better label
+> exists in the harvest. Nobody has counted that set.
+>
+> **So the order changes.** Measure that set first; then compare it against the far
+> cheaper change of teaching `pick_label()` to prefer the NDA holder. If the set is
+> small, §3b is not worth its 100%-precision bar. One caution if the label change
+> goes first: it must land *after* the population filter, which it now has, or
+> dapagliflozin's brand label publishes a false `agree` at 2 found against 2 stated —
+> the flag vanishing entirely. That ordering is the one thing here that is settled.
+
 The captions are not missing from the document. They sit in the section's `text`
 field as `Table N: …` headings, immediately before the flattened table content.
 The parser lost the association; the data is there, and it is tracked — so the
