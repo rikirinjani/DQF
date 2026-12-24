@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
@@ -325,7 +325,7 @@
         "quote": "−0.7p-value <0.0001 versus placebo. Sensitivity analyses yielded smaller estimates of treatment difference with placebo. (−1.0, −0.4)",
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
-        "caveat": "The label footnotes this cell: 'Sensitivity analyses yielded smaller estimates of treatment difference with placebo.' No smaller estimate is given. Source is the NDA holder's own SPL (AstraZeneca); an earlier draft of this record cited a REMEDYREPACK repackaging of the same label.",
+        "caveat": "The label footnotes this cell: 'Sensitivity analyses yielded smaller estimates of treatment difference with placebo.' No smaller estimate is given. Source is the NDA holder's own SPL (AstraZeneca); an earlier draft of this record cited a REMEDYREPACK repackaging of the same label. The label states that 840 treatment-naive patients participated in TWO placebo-controlled monotherapy trials and describes only one of them here (NCT00528372, 558 enrolled, 485 randomised); the second is counted but not reported, so no reading of it exists to rank or compare. Within the trial it does describe, this table covers the Main Cohort AM doses only -- 209 of the 485 randomised -- the evening (QPM) arms being randomised and counted but not reported in it.",
         "status": "label_sourced_contract_matched"
       }
     },
