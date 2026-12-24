@@ -203,25 +203,61 @@ changes is a table that was being dropped.
 > true less often than I assumed, and where it is true a cheaper remedy usually
 > exists. Three measurements, all on the committed harvest:
 >
-> **1. Caption loss tracks the LABEL, not the parser.** Across the four drugs whose
-> harvest holds both a brand and a generic SPL, non-repackagers only:
+> **1. Caption loss tracks the LABEL, not the parser.** `pick_label()` sorts on
+> `(repackager, -effective)` — non-repackager, newest — so the label in use is
+> whichever was filed most recently, and caption completeness is not a factor.
+> Saxagliptin's *chosen* generic loses 9 of 10 captions where its two sibling
+> generics lose none. For labels like that the caption is not lost at all; we are
+> reading the wrong document. **This much holds.** What does *not* hold is the
+> brand/generic story I originally told here — see the correction below.
 >
-> | | captions empty |
-> |---|---|
-> | brand (NDA holder) labels | **0 / 20** |
-> | generic labels | **20 / 49 (40%)** |
+> > **CORRECTED 2026-12-24 (workflow wf_91d26ef6-447, re-verified by hand).** This
+> > measurement first read "across the four drugs whose harvest holds both a brand
+> > and a generic SPL: brand 0/20, generic 20/49 (40%)". **That was a selection
+> > effect, and it pointed the remedy the wrong way.** The set excluded every brand
+> > label that loses captions. Saxagliptin supplied 9 of those 20 generic losses
+> > while holding *no* non-repackager brand SPL at all, so it was never one of "the
+> > drugs holding both"; and the two drugs that genuinely hold both and whose brand
+> > *does* lose captions were left out. Over all **five** drugs that actually hold
+> > both — alogliptin, dapagliflozin, exenatide, linagliptin, liraglutide:
+> >
+> > | | captions empty |
+> > |---|---|
+> > | brand (NDA holder) labels | **11 / 40 (28%)** |
+> > | generic labels | **17 / 44 (39%)** |
+> >
+> > The gap nearly vanishes, and **the single worst label in the harvest is an NDA
+> > holder's own**: `VICTOZA (LIRAGLUTIDE) INJECTION [NOVO NORDISK]` at **10/10**
+> > empty. `ACTOS [TAKEDA]` loses 9/9. So "prefer the NDA holder over a newer
+> > generic" is wrong exactly where it would bite: for liraglutide it would select
+> > VICTOZA (10/10) over the chosen Teva (3/3) *and* over Mylan (0/10); for
+> > alogliptin it would pin NESINA (1/10) over Padagis (0/9). The rule the data
+> > supports has no brand/generic term in it at all — **prefer the label that
+> > parses**. Keep the provenance question separate: it is about citing the right
+> > document, not about which one the parser can read.
 >
-> `pick_label()` sorts on `(repackager, -effective)` — non-repackager, newest — so a
-> generic filed last month outranks the brand filed last year, and the generics are
-> where the captions go missing. Saxagliptin's *chosen* generic loses 9 of 10 where
-> its two sibling generics lose none. For those labels the caption is not lost at
-> all; we are reading the wrong document.
+> **2. The premise has a hard counterexample — and the harvest is cutting the text.**
+> Semaglutide's chosen label is missing the caption for its add-on table *and* the
+> heading for it. The correct phrasing throughout is "unrecoverable **from this
+> harvest**", and 2026-12-24 found out why that qualifier is load-bearing:
+> **`fetch_a1c_labels.py:143` stores `txt[:12000]`**, so every section's text is
+> truncated at 12,000 characters. Semaglutide's `14.1` is *exactly* 12,000 and ends
+> mid-word ("…imputed using multiple imputation bas"). Its heads run 3, 4, 5, 6, 7 —
+> the **9** I first reported came from a different section (`14.2`, the
+> cardiovascular trial), so the add-on table's heading is not demonstrably absent
+> from the label; it is simply **past the cut**.
 >
-> **2. The premise has a hard counterexample.** Semaglutide's chosen label is missing
-> the caption for its add-on table *and* the heading for it: the section text's
-> `Table N` heads run 3, 4, 5, 6, 7, **9**, and the table's own arm sizes appear
-> nowhere in that text. There is nothing in the document for §3b to recover. The
-> correct phrasing throughout is "unrecoverable **from this harvest**".
+> **45 sections across the harvest sit exactly on the cap, and 13 of the 26 drugs'
+> *chosen* labels are affected** — alogliptin, canagliflozin, dapagliflozin,
+> dulaglutide, empagliflozin, ertugliflozin, insulin-degludec, linagliptin,
+> liraglutide, rosiglitazone, saxagliptin, semaglutide, sitagliptin. This reaches
+> further than §3b: **`stated()` reads section text**, so a label whose "participated
+> in N placebo-controlled trials" sentence falls past 12,000 characters yields no
+> count and lands in `no_claim` or `unknown` for a reason that has nothing to do with
+> the label. How many of the inventory's 11 `no_claim` verdicts that explains cannot
+> be told from the harvest — answering it needs a re-fetch at a higher cap and a
+> diff. **Nothing downstream should be trusted to distinguish "the label is silent"
+> from "the harvest cut it off" until that runs.**
 >
 > **3. Two of the three cases I built this for have other fixes.** Dapagliflozin was
 > never a caption problem: on the NDA holder's label the caption is present and
@@ -238,8 +274,16 @@ changes is a table that was being dropped.
 > exists in the harvest. Nobody has counted that set.
 >
 > **So the order changes.** Measure that set first; then compare it against the far
-> cheaper change of teaching `pick_label()` to prefer the NDA holder. If the set is
-> small, §3b is not worth its 100%-precision bar. One caution if the label change
+> cheaper change of teaching `pick_label()` to prefer a label whose captions survive.
+> If the set is small, §3b is not worth its 100%-precision bar. **But the two are not
+> substitutes** (corrected 2026-12-24): run on each claimed better sibling, switching
+> the label changes *nothing* for alogliptin (`unknown`→`unknown`, same proposed
+> value), pioglitazone (`agree`→`agree`, same bucket) and liraglutide
+> (`no_claim`→`no_claim`); and for dapagliflozin the two remedies actively disagree —
+> switching to FARXIGA gives `found` 2→1 and `unknown`→`disagree`, while recovering
+> the captions on the *chosen* Macleods label keeps `found=2`/`unknown` but turns a
+> `needs_review` into a proposed 0.7 @ 24 wk value. "§3b buys nothing" cannot be
+> inferred from "the label switch is cheaper"; they fix different things. One caution if the label change
 > goes first: it must land *after* the population filter, which it now has, or
 > dapagliflozin's brand label publishes a false `agree` at 2 found against 2 stated —
 > the flag vanishing entirely. That ordering is the one thing here that is settled.
