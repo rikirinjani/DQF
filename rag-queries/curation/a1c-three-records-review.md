@@ -104,8 +104,8 @@ pending item 3.
 > range, not a trial mean — and that trial has no table, so no `Baseline (mean)`
 > row either. **Table 4's −0.6 is saxagliptin's only contract-complete reading.**
 > The hold may still be right for other reasons; see
-> `prose-reader-design.md` §0, which sets out three ways forward. Saxagliptin
-> has NOT been un-held.
+> `prose-reader-design.md` §0, which set out three ways forward. **D12 below chose
+> the first of them the same day: entered at 0.6 in `8fce427`.**
 
 ### D12 — enter saxagliptin at −0.6 (you, 2026-12-24) — supersedes D11
 

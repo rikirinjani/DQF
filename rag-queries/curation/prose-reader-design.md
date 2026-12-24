@@ -33,11 +33,18 @@ Where the wrong claim is now written: the commit messages of `2f67ed4` and
 012 and 013. All of them need the correction; I have not edited the pushed commit
 messages and will not rewrite history for it.
 
+> **CLOSED, same day, by D12.** The user chose option 1: saxagliptin is entered at
+> 0.6 (commit `8fce427`), with the second trial and its non-rankability disclosed
+> in the record's own `caveat`. The three options below are kept as the reasoning
+> that produced that choice; they are no longer open. §6's first bullet is closed
+> with them. Everything else in this design stands unchanged — §1a and §3c have
+> nothing to do with saxagliptin.
+
 **What this does not settle.** The hold itself may still be right. The second
 trial is real, reported, and lower, and a store that silently carries −0.6 while
 the label also says −0.4 is still making a claim the label does not quite make.
 That is an argument about what the contract *should* require, not about what it
-currently accepts — and it is yours, not mine. **I have not un-held saxagliptin.**
+currently accepts — and it is yours, not mine. **I have not un-held saxagliptin** — superseded the same day; see the banner above.
 Three ways forward, for you to pick:
 
 1. **Enter −0.6 as contract-complete.** Defensible today: it is the only reading
@@ -78,6 +85,12 @@ matching runs.
 Across the harvest: **136 tables are dropped whose content differs from the one
 that claimed their key.** The first is `dapagliflozin 91373924`, two distinct
 16-row tables — the label at the centre of this whole thread.
+
+> **136 is provisional.** My count walks every `clinical_studies` entry, while the
+> classifier walks `sections()`, so a parent and child copy of one collision can be
+> counted twice. Re-count inside the real loop before proposing the fix, and report
+> separately how many of the dropped tables actually hold an A1c-versus-placebo
+> row — that second number is the one that matters, and it is not yet known.
 
 This is worse than the false negative that started all of it, because the
 candidate lists the classifier prints are *incomplete* and nothing says so. A
@@ -179,6 +192,13 @@ table claims it; abstain otherwise:
 | abstained | 534 |
 | **precision on accepted** | **99%** |
 
+> **Both error counts are lower bounds.** The comparison scores a 0.75 fuzzy ratio,
+> which rates "Table 7 … Week 26 … Add-on" against "Table 8 … Week 18 … Add-on" as a
+> match. So "2 wrong" and the naive variant's "71 wrong" are floors, not totals.
+> Re-run both requiring the table NUMBER to match exactly before relying on either
+> figure — §5's 100%-precision bar is defined against the strict comparison, not
+> this one.
+
 That is the usable shape: low recall, near-zero error, and silence where it cannot
 tell. Recall matters far less than precision here — an abstention sends a drug to
 `needs_review`, which is where it already is.
@@ -272,8 +292,8 @@ Before any of this is proposed for apply:
 
 ## 6. Open, for you
 
-- **§0 — which of the three ways forward for saxagliptin.** Everything else here
-  proceeds regardless.
+- ~~**§0 — which of the three ways forward for saxagliptin.**~~ **Closed by D12:**
+  entered at 0.6 in `8fce427`. Everything else here proceeds regardless, as stated.
 - **Does `dose_regimen: "highest approved dose arm"` mean the highest dose, or the
   highest dose *of the trial the record cites*?** Saxagliptin's second trial has a
   5 mg arm too; the question is live as soon as two trials are in scope.
