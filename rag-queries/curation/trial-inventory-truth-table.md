@@ -230,6 +230,43 @@ Five corrections, each measured rather than reasoned:
    studies, which included two 26-week placebo-controlled studies" gave 6 until the
    count was required to attach to the placebo-controlled phrase itself.
 
+### The two over-counts, chased
+
+Both were flagged `unknown` with more monotherapy studies than either label has.
+They turned out to be different things.
+
+**Tirzepatide's found=3 was a defect in this extractor.** Its Table 4 has three arms
+whose labels all parsed as empty strings — the header rows are footnote text — and
+the repeated-arm-label rule counted three blanks as three repeats. The rule was
+written for `JANUVIA 100 mg` appearing twice, which does mean two studies as
+columns; a *blank* repeated label means the header parse failed and says nothing at
+all. Blank and whitespace-only labels are now dropped before counting, which takes
+tirzepatide to 1. Checked against every drug: that is the only count that moves, and
+no verdict moves, since tirzepatide was already `unknown` on a missing prose count.
+An all-blank table is still asserted as one study, which the rule cannot actually
+see; no verdict depends on it today.
+
+**Semaglutide's found=2 is real, and NOT recoverable by 3b.** I first reported its
+second table as an active-comparator trial. That was wrong, and the candidate I had
+already printed contradicted it: the table has a **Placebo column**, 30 weeks,
+baselines 8.4/8.4/8.3 and differences of −1.1 and −1.6. It is placebo-controlled.
+What it is not is monotherapy — the label's own overview states OZEMPIC was studied
+"as monotherapy and in combination with metformin, metformin and sulfonylureas,
+metformin and/or thiazolidinedione, and basal insulin", and its ITT arms of
+133/132/131 sum to the 397 of the basal-insulin add-on trial, at that trial's
+baseline. That identification is inference from the arm sizes, not a quoted caption,
+because **there is no caption to quote**: the table's own caption is empty, its
+numbers appear nowhere in the section text, and the text's `Table N` heads run
+3, 4, 5, 6, 7, then 9. So unlike dapagliflozin and exenatide, whose headings *are*
+in the text, caption recovery has nothing to work with here. Semaglutide stays
+`unknown`, correctly, and 3b will not change that.
+
+The method error worth keeping: I "confirmed" the active-comparator reading by
+anchoring on a table row label that is identical in every table, so `find()` returned
+the same offset twice and printed the same passage twice, which I read as agreement.
+Then I dumped a table that was not the one in question. Anchor on the values that
+distinguish a table, never on a label it shares with its neighbours.
+
 ### Negative control, four directions
 
 - *fires* — states 2 with one table → `disagree`; states 2 with none → `disagree`.

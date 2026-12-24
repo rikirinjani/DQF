@@ -548,7 +548,11 @@ def found(cands, context=None):
         key = (c.get("table_caption", ""),
                tuple(tuple(r) for r in (c.get("header_rows") or [])))
         labels = [a["arm_label"] for a in c["candidates"]
-                  if not re.match(r"\s*placebo", a["arm_label"], re.I)]
+                  if a["arm_label"].strip()
+                  and not re.match(r"\s*placebo", a["arm_label"], re.I)]
+        # Blank labels are a failed header parse, not a repeated arm. Counting them
+        # as repeats made tirzepatide's single Table 4 -- whose three arm labels all
+        # came back empty -- look like three monotherapy studies.
         n = max(Counter(labels).values()) if labels else 1
         tables[key] = max(tables.get(key, 0), n)
         if not _identifiable(c):
