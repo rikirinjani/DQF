@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
@@ -356,6 +356,39 @@
           "coverage_pct": 95.0
         },
         "caveat": "Recovered by proposed classifier fix 1; the unpatched classifier reports this drug as a gap. Values agree between the hand reading and the patched classifier run."
+      }
+    },
+    "saxagliptin": {
+      "glycemic_control_a1c": {
+        "value": 0.6,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "baseline_a1c": 8.0,
+        "dose": "Saxagliptin 5 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+          "label": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+          "effective": "20261126",
+          "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus -- Monotherapy (the table's caption is empty on this SPL; the duration comes from the section prose, quoted in duration_quote)",
+          "trial_pmids": []
+        },
+        "uncertainty": {
+          "kind": "label_ci_95",
+          "low": 0.4,
+          "high": 0.9,
+          "n": 103
+        },
+        "value_kind": "label_table",
+        "quote": "Saxagliptin 5 mg N=106 | Hemoglobin A1C (%) N=103 | Baseline (mean) 8 | Difference from placebo (adjusted mean†): −0.6‡ | 95% Confidence Interval: (−0.9, −0.4)",
+        "duration_quote": "Monotherapy A total of 766 patients with type 2 diabetes mellitus inadequately controlled on diet and exercise (A1C ≥7% to ≤10%) participated in two 24-week, double-blind, placebo-controlled trials evaluating the efficacy and safety of saxagliptin monotherapy.",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "caveat": "The label reports TWO 24-week placebo-controlled monotherapy trials. This record is the tabulated one. The second is reported in section-14 prose only: 'mean placebo-corrected reductions of −0.4% and −0.3%' for 5 mg every morning and 5 mg every evening, 365 patients randomised. That reading is NOT contract-complete -- the prose gives only the entry criterion (A1C ≥7% to ≤10%), which is a recruitment range and not a trial mean, and the trial has no table, so there is no baseline_a1c and contract_ok returns incomplete_evidence:baseline_a1c. Entered at 0.6 on that basis (D12, user, 2026-12-24). Source is a current generic SPL, not the brand: the only Onglyza-branded SPL in the harvest is a repackaging dated 2012. The generic carries the identical monotherapy table. Dose names this label's own column heading ('Saxagliptin 5 mg'); an earlier draft wrote 'ONGLYZA 5 mg', which this label does not say.",
+        "status": "label_sourced_contract_matched"
       }
     }
   },

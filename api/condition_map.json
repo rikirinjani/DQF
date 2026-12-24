@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "objective": "erosive_esophagitis_healing",
   "map": {
     "omeprazole": {
@@ -63,6 +63,11 @@
       ]
     },
     "ertugliflozin": {
+      "objectives": [
+        "glycemic_control_a1c"
+      ]
+    },
+    "saxagliptin": {
       "objectives": [
         "glycemic_control_a1c"
       ]
@@ -137,7 +142,6 @@
     "rivaroxaban",
     "rosiglitazone",
     "rosuvastatin",
-    "saxagliptin",
     "semaglutide",
     "simvastatin",
     "sodium-alginate",

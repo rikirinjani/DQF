@@ -107,7 +107,29 @@ pending item 3.
 > `prose-reader-design.md` §0, which sets out three ways forward. Saxagliptin
 > has NOT been un-held.
 
-### D11 — hold saxagliptin for the prose work (you, 2026-12-24)
+### D12 — enter saxagliptin at −0.6 (you, 2026-12-24) — supersedes D11
+
+> "Enter −0.6"
+
+Taken after the §0 correction: −0.6 is the only contract-complete monotherapy
+reading the label offers, so entering it is not a choice between two valid
+readings. The second trial is disclosed in the record's own `caveat`, with its
+−0.4 / −0.3 figures and the reason it is not rankable
+(`incomplete_evidence:baseline_a1c`), so the store is honest about what the label
+says rather than silently carrying the higher number.
+
+Two things in the record differ from the proposal, neither being the value:
+`dose` now reads `Saxagliptin 5 mg`, the cited label's own column heading — the
+proposal said `ONGLYZA 5 mg`, which this generic SPL never says — and the caveat
+was rewritten from scratch rather than carrying drafting history into
+`api/evidence.json`.
+
+**D11 is superseded, not reversed on its merits.** The prose-reader work in
+`prose-reader-design.md` still stands on its own: §1a's 136 silently-dropped
+tables and §3c's trial inventory are independent of saxagliptin, and the
+inventory is what would have flagged this label on the first run.
+
+### D11 — hold saxagliptin for the prose work (you, 2026-12-24) — SUPERSEDED by D12
 
 > "Hold for prose work"
 

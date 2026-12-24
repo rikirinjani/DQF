@@ -237,6 +237,9 @@ broken input with the same 5.0.
    **CORRECTED 2026-12-24:** "both satisfy the contract" was never checked and is
    false — the second reading fails `incomplete_evidence:baseline_a1c`, so −0.6 is
    the only contract-complete reading. See `prose-reader-design.md` §0.
+   **CLOSED 2026-12-24 by D12:** saxagliptin entered at 0.6, with the second trial
+   and its non-rankability disclosed in the record's `caveat`. All three A1c
+   records are now in; `evidence.json` 1.5.0, nine A1c records.
    See `rag-queries/curation/a1c-three-records-review.md`.
 2. ~~Apply classifier fix 1, not fix 2~~ — **DONE 2026-12-24**, on the user's word.
    Applied, then committed as `77aca33` (not pushed). `classify_a1c.py` +8/−0 (the diff

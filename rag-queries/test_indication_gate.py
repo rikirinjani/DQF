@@ -623,7 +623,7 @@ def test_a1c_live_ranking_excludes_high_baseline():
     assert res["status"] == "ok"
     ranked = {r["drug"]["id"] for r in res["eligible_ranked"]}
     assert "pioglitazone" not in ranked
-    assert ranked == {"alogliptin", "dapagliflozin", "empagliflozin", "ertugliflozin", "exenatide", "linagliptin", "sitagliptin"}
+    assert ranked == {"alogliptin", "dapagliflozin", "empagliflozin", "ertugliflozin", "exenatide", "linagliptin", "saxagliptin", "sitagliptin"}
     reasons = {u["id"]: [r["rule"] for r in u["reasons"]] for u in res["eligible_unranked"]}
     assert reasons.get("pioglitazone") == ["contract_mismatch:baseline_a1c"], reasons
     # every ranked trial sits inside the band
