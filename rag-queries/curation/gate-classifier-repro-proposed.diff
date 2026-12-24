@@ -1,0 +1,46 @@
+--- a/rag-queries/kaggle_gate_verify.py
++++ b/rag-queries/kaggle_gate_verify.py
+@@ -117,6 +117,43 @@
+     ok &= r.returncode == 0
+     print(f"{t}: rc={r.returncode} | {RESULTS[t]['tail']}", flush=True)
+ 
++# ---------------------------------------------------------------
++# Classifier reproduction. THIS is the check that exercises 77aca33: none of the
++# seven suites imports classify_a1c.py and the legacy grid never reaches it, so
++# they would all be green with or without that fix. The raw harvest is tracked,
++# so a clean clone can re-derive the proposal and compare it to the committed one.
++# ---------------------------------------------------------------
++REPRO = "/tmp/a1c-repro.json"
++rc = subprocess.run([sys.executable, "rag-queries/curation/classify_a1c.py", "--out", REPRO],
++                    cwd=REPO_DIR, capture_output=True, text=True, env=env)
++cls = {"rc": rc.returncode, "stdout_head": rc.stdout.splitlines()[:1],
++       "stderr": rc.stderr[-400:] if rc.returncode else ""}
++if rc.returncode == 0:
++    with open(REPRO, encoding="utf-8") as f:
++        got = json.load(f)
++    with open(REPO_DIR + "/rag-queries/curation/a1c-proposal.json", encoding="utf-8") as f:
++        want = json.load(f)
++    cls["counts"] = got["counts"]
++    cls["reproduces_committed_proposal"] = got == want
++    cls["ertugliflozin_bucket"] = next(
++        (b for b in ("proposed", "excluded_by_contract", "needs_review", "gaps")
++         if "ertugliflozin" in got[b]), None)
++    e = got["proposed"].get("ertugliflozin") or {}
++    cls["ertugliflozin"] = {"value": e.get("proposed_value"), "weeks": e.get("horizon_weeks"),
++                            "setid": e.get("setid"), "arms": len(e.get("arms") or [])}
++    cls["api_files_dirty"] = subprocess.run(
++        ["git", "-C", REPO_DIR, "status", "--porcelain", "--", "api/"],
++        capture_output=True, text=True).stdout.strip()
++    ok &= (cls["reproduces_committed_proposal"]
++           and cls["ertugliflozin_bucket"] == "proposed"
++           and cls["ertugliflozin"]["value"] == 0.7
++           and cls["ertugliflozin"]["weeks"] == 26
++           and cls["api_files_dirty"] == "")
++else:
++    ok = False
++RESULTS["classifier_repro"] = cls
++print("classifier repro:", json.dumps(cls)[:400], flush=True)
++
+ SNAP = r'''
+ import asyncio, json, sys
+ sys.path.insert(0, "api")

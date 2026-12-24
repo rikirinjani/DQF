@@ -6,7 +6,8 @@
 # `kaggle kernels output rikirinjani/dqf-gate-verify-cpu -p <dir>`.
 #
 # Steps: clone @ EXPECTED_HEAD -> deps -> 704-query legacy grid -> optional patch
-# -> grid again -> 7 suites in parallel -> negative control on a pre-fix commit.
+# -> grid again -> 7 suites in parallel -> classifier reproduction -> negative
+# control on a pre-fix commit.
 # Output: /kaggle/working/gate_results.json
 #
 # READ THIS BEFORE TRUSTING grid_before == grid_after:
@@ -18,6 +19,13 @@
 #
 # The 704-query grid covers the LEGACY path only. It is NOT evidence about the
 # objective-scoped path (eligible_ranked / eligible_unranked / excluded).
+#
+# AND NEITHER THE GRID NOR THE SUITES REACH THE CURATION SCRIPTS. No suite imports
+# rag-queries/curation/*, so a green run says nothing about a change to one of them;
+# 77aca33 (the A1c classifier fix) would have passed this gate unchanged either way.
+# That is what the classifier-reproduction step below is for: it re-derives the
+# proposal from the TRACKED raw harvest and compares it to the committed file. Add a
+# step of the same shape for any other curation script a change touches.
 # ============================================================
 import json
 import os
@@ -116,6 +124,43 @@ for t in SUITES:
                   "fails": fails[:10], "stderr": (r.stderr or "")[-600:] if r.returncode else ""}
     ok &= r.returncode == 0
     print(f"{t}: rc={r.returncode} | {RESULTS[t]['tail']}", flush=True)
+
+# ---------------------------------------------------------------
+# Classifier reproduction. THIS is the check that exercises 77aca33: none of the
+# seven suites imports classify_a1c.py and the legacy grid never reaches it, so
+# they would all be green with or without that fix. The raw harvest is tracked,
+# so a clean clone can re-derive the proposal and compare it to the committed one.
+# ---------------------------------------------------------------
+REPRO = "/tmp/a1c-repro.json"
+rc = subprocess.run([sys.executable, "rag-queries/curation/classify_a1c.py", "--out", REPRO],
+                    cwd=REPO_DIR, capture_output=True, text=True, env=env)
+cls = {"rc": rc.returncode, "stdout_head": rc.stdout.splitlines()[:1],
+       "stderr": rc.stderr[-400:] if rc.returncode else ""}
+if rc.returncode == 0:
+    with open(REPRO, encoding="utf-8") as f:
+        got = json.load(f)
+    with open(REPO_DIR + "/rag-queries/curation/a1c-proposal.json", encoding="utf-8") as f:
+        want = json.load(f)
+    cls["counts"] = got["counts"]
+    cls["reproduces_committed_proposal"] = got == want
+    cls["ertugliflozin_bucket"] = next(
+        (b for b in ("proposed", "excluded_by_contract", "needs_review", "gaps")
+         if "ertugliflozin" in got[b]), None)
+    e = got["proposed"].get("ertugliflozin") or {}
+    cls["ertugliflozin"] = {"value": e.get("proposed_value"), "weeks": e.get("horizon_weeks"),
+                            "setid": e.get("setid"), "arms": len(e.get("arms") or [])}
+    cls["api_files_dirty"] = subprocess.run(
+        ["git", "-C", REPO_DIR, "status", "--porcelain", "--", "api/"],
+        capture_output=True, text=True).stdout.strip()
+    ok &= (cls["reproduces_committed_proposal"]
+           and cls["ertugliflozin_bucket"] == "proposed"
+           and cls["ertugliflozin"]["value"] == 0.7
+           and cls["ertugliflozin"]["weeks"] == 26
+           and cls["api_files_dirty"] == "")
+else:
+    ok = False
+RESULTS["classifier_repro"] = cls
+print("classifier repro:", json.dumps(cls)[:400], flush=True)
 
 SNAP = r'''
 import asyncio, json, sys
