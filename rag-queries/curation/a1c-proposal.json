@@ -8,9 +8,9 @@
  ],
  "horizon_decision": "D6 (user, 2026-12-23): keep 24-26 weeks strict; a drug whose only monotherapy trial is longer is excluded, not rescaled",
  "counts": {
-  "proposed": 7,
+  "proposed": 6,
   "excluded_by_contract": 2,
-  "needs_review": 2,
+  "needs_review": 3,
   "gaps": 17
  },
  "proposed": {
@@ -490,104 +490,6 @@
    "proposed_value": 0.6,
    "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
    "stored_value": 0.6
-  },
-  "pioglitazone": {
-   "drug": "pioglitazone",
-   "arm": "monotherapy",
-   "measure": "placebo_adjusted",
-   "weeks": [
-    26
-   ],
-   "weeks_from_row": [],
-   "columns_mapped": true,
-   "candidates": [
-    {
-     "value": -1.0,
-     "cell_index": 2,
-     "cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
-     "arm_label": "ACTOS 15 mg Once Daily",
-     "is_placebo_column": false,
-     "baseline_a1c": 10.2,
-     "study": "",
-     "study_weeks": []
-    },
-    {
-     "value": -1.0,
-     "cell_index": 3,
-     "cell": "-1.0 (-1.6, -0.4)",
-     "arm_label": "ACTOS 30 mg Once Daily",
-     "is_placebo_column": false,
-     "baseline_a1c": 10.2,
-     "study": "",
-     "study_weeks": []
-    },
-    {
-     "value": -1.6,
-     "cell_index": 4,
-     "cell": "-1.6 (-2.2, -1.0)",
-     "arm_label": "ACTOS 45 mg Once Daily",
-     "is_placebo_column": false,
-     "baseline_a1c": 10.3,
-     "study": "",
-     "study_weeks": []
-    }
-   ],
-   "table_caption": "",
-   "header_rows": [
-    [
-     "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlle"
-    ],
-    [
-     "",
-     "Placebo",
-     "ACTOS 15 mg Once Daily",
-     "ACTOS 30 mg Once Daily",
-     "ACTOS 45 mg Once Daily"
-    ],
-    [
-     "Total Population"
-    ]
-   ],
-   "quote_row": [
-    "Difference from placebo (adjusted mean)95% Confidence Interval",
-    "",
-    "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
-    "-1.0 (-1.6, -0.4)",
-    "-1.6 (-2.2, -1.0)"
-   ],
-   "section": "14.1 Monotherapy",
-   "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
-   "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
-   "effective": "20261215",
-   "repackager": false,
-   "status": "proposed",
-   "horizon_weeks": 26,
-   "arms": [
-    {
-     "dose": "ACTOS 15 mg Once Daily",
-     "value": 1.0,
-     "baseline_a1c": 10.2,
-     "sign_in_label": "negative",
-     "quote_cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)"
-    },
-    {
-     "dose": "ACTOS 30 mg Once Daily",
-     "value": 1.0,
-     "baseline_a1c": 10.2,
-     "sign_in_label": "negative",
-     "quote_cell": "-1.0 (-1.6, -0.4)"
-    },
-    {
-     "dose": "ACTOS 45 mg Once Daily",
-     "value": 1.6,
-     "baseline_a1c": 10.3,
-     "sign_in_label": "negative",
-     "quote_cell": "-1.6 (-2.2, -1.0)"
-    }
-   ],
-   "proposed_value": 1.6,
-   "dose_rule_applied": "highest approved dose arm (D5, user 2026-12-23)",
-   "stored_value": 0.9
   }
  },
  "excluded_by_contract": {
@@ -659,6 +561,70 @@
       "",
       "-1.2 [-1.5, -0.9]c",
       "-1.4 [-1.7, -1.1]c"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+     "label_title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+     "effective": "20260601",
+     "repackager": false
+    },
+    {
+     "drug": "semaglutide",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      30
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.1,
+       "cell_index": 2,
+       "cell": "-1.1 [-1.4, -0.8]c",
+       "arm_label": "OZEMPIC 0.5 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.6,
+       "cell_index": 3,
+       "cell": "-1.6 [-1.8, -1.3]c",
+       "arm_label": "OZEMPIC 1 mg",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.3,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "",
+       "Placebo",
+       "OZEMPIC 0.5 mg",
+       "OZEMPIC 1 mg"
+      ],
+      [
+       "Intent-to-Treat (ITT) Population (N)a",
+       "133",
+       "132",
+       "131"
+      ],
+      [
+       "HbA1c (%)",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebob [95% CI]",
+      "",
+      "-1.1 [-1.4, -0.8]c",
+      "-1.6 [-1.8, -1.3]c"
      ],
      "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
      "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
@@ -1953,6 +1919,130 @@
      "drug": "saxagliptin",
      "arm": "add_on",
      "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.6,
+       "cell_index": 1,
+       "cell": "−0.6",
+       "arm_label": "Saxagliptin 2.5 mg + Metformin HCl N=192",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "−0.7",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl N=191",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + Metformin HCl N=192",
+       "Saxagliptin 5 mg + Metformin HCl N=191",
+       "Placebo + Metformin HCl N=179"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=186",
+       "N=186",
+       "N=175"
+      ],
+      [
+       "Baseline (mean)",
+       "8.1",
+       "8.1",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.6",
+      "−0.7",
+      "+0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7‡",
+       "arm_label": "Saxagliptin 2.5 mg + Metformin HCl N=192",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "−0.8‡",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl N=191",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.1,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + Metformin HCl N=192",
+       "Saxagliptin 5 mg + Metformin HCl N=191",
+       "Placebo + Metformin HCl N=179"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=186",
+       "N=186",
+       "N=175"
+      ],
+      [
+       "Baseline (mean)",
+       "8.1",
+       "8.1",
+       "8.1"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.7‡",
+      "−0.8‡",
+      ""
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
      "weeks": [
       24
      ],
@@ -2079,6 +2169,598 @@
       "Difference from placebo (adjusted mean†)",
       "−0.4§",
       "−0.6‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "−0.5",
+       "arm_label": "Saxagliptin 2.5 mg + Glyburide 7.5 mg N=248",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "−0.6",
+       "arm_label": "Saxagliptin 5 mg + Glyburide 7.5 mg N=253",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.5,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 2.5 mg + Glyburide 7.5 mg N=248",
+       "Saxagliptin 5 mg + Glyburide 7.5 mg N=253",
+       "Placebo + Up-Titrated Glyburide N=267"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=246",
+       "N=250",
+       "N=264"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.5",
+       "8.4"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.5",
+      "−0.6",
+      "+0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -2.5,
+       "cell_index": 1,
+       "cell": "−2.5",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl N=320",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -2.0,
+       "cell_index": 2,
+       "cell": "−2",
+       "arm_label": "Placebo + Metformin HCl N=328",
+       "is_placebo_column": true,
+       "baseline_a1c": 9.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl N=320",
+       "Placebo + Metformin HCl N=328"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=306",
+       "N=313"
+      ],
+      [
+       "Baseline (mean)",
+       "9.4",
+       "9.4"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−2.5",
+      "−2"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.5,
+       "cell_index": 1,
+       "cell": "−0.5‡",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl N=320",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl N=320",
+       "Placebo + Metformin HCl N=328"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=306",
+       "N=313"
+      ],
+      [
+       "Baseline (mean)",
+       "9.4",
+       "9.4"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + metformin HCl (adjusted mean†)",
+      "−0.5‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7",
+       "arm_label": "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.7,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 2,
+       "cell": "−0.3",
+       "arm_label": "Placebo + Insulin (+/− Metformin) HCl) N=151",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.7,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "Placebo + Insulin (+/− Metformin) HCl) N=151"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=300",
+       "N=149"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.7",
+      "−0.3"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.4,
+       "cell_index": 1,
+       "cell": "−0.4‡",
+       "arm_label": "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.7,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "Placebo + Insulin (+/− Metformin) HCl) N=151"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=300",
+       "N=149"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.4‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -27.0,
+       "cell_index": 1,
+       "cell": "−27",
+       "arm_label": "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "is_placebo_column": false,
+       "baseline_a1c": 251.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -4.0,
+       "cell_index": 2,
+       "cell": "−4",
+       "arm_label": "Placebo + Insulin (+/− Metformin) HCl) N=151",
+       "is_placebo_column": true,
+       "baseline_a1c": 255.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "Placebo + Insulin (+/− Metformin) HCl) N=151"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=300",
+       "N=149"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−27",
+      "−4"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -23.0,
+       "cell_index": 1,
+       "cell": "−23§",
+       "arm_label": "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "is_placebo_column": false,
+       "baseline_a1c": 251.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Insulin (+/− Metformin) HCl) N=304",
+       "Placebo + Insulin (+/− Metformin) HCl) N=151"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=300",
+       "N=149"
+      ],
+      [
+       "Baseline (mean)",
+       "8.7",
+       "8.7"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−23§",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.1,
+       "cell_index": 2,
+       "cell": "−0.1",
+       "arm_label": "Placebo + Metformin HCl plus Sulfonylurea N=128",
+       "is_placebo_column": true,
+       "baseline_a1c": 8.2,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "Placebo + Metformin HCl plus Sulfonylurea N=128"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=127",
+       "N=127"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−0.7",
+      "−0.1"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 1,
+       "cell": "−0.7‡",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "is_placebo_column": false,
+       "baseline_a1c": 8.4,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "Placebo + Metformin HCl plus Sulfonylurea N=128"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=127",
+       "N=127"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−0.7‡",
+      "-"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -12.0,
+       "cell_index": 1,
+       "cell": "−12",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "is_placebo_column": false,
+       "baseline_a1c": 268.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": 5.0,
+       "cell_index": 2,
+       "cell": "5",
+       "arm_label": "Placebo + Metformin HCl plus Sulfonylurea N=128",
+       "is_placebo_column": true,
+       "baseline_a1c": 262.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "Placebo + Metformin HCl plus Sulfonylurea N=128"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=127",
+       "N=127"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted mean†)",
+      "−12",
+      "5"
+     ],
+     "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
+     "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
+     "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
+     "effective": "20261126",
+     "repackager": false
+    },
+    {
+     "drug": "saxagliptin",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -17.0,
+       "cell_index": 1,
+       "cell": "−17§",
+       "arm_label": "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "is_placebo_column": false,
+       "baseline_a1c": 268.0,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Efficacy Parameter",
+       "Saxagliptin 5 mg + Metformin HCl plus Sulfonylurea N=129",
+       "Placebo + Metformin HCl plus Sulfonylurea N=128"
+      ],
+      [
+       "Hemoglobin A1C (%)",
+       "N=127",
+       "N=127"
+      ],
+      [
+       "Baseline (mean)",
+       "8.4",
+       "8.2"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean†)",
+      "−17§",
       "-"
      ],
      "section": "14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus",
@@ -2287,6 +2969,743 @@
      "setid": "e286ffd4-c598-47fb-af06-2e15f7e6f99f",
      "label_title": "SAXAGLIPTIN TABLET, FILM COATED [GLENMARK PHARMACEUTICALS INC., USA]",
      "effective": "20261126",
+     "repackager": false
+    }
+   ]
+  },
+  "pioglitazone": {
+   "stored_value": 0.9,
+   "candidates": [
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.7,
+       "cell_index": 1,
+       "cell": "0.7",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 10.4,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 2,
+       "cell": "-0.3",
+       "arm_label": "ACTOS 15 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.3,
+       "cell_index": 3,
+       "cell": "-0.3",
+       "arm_label": "ACTOS 30 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.9,
+       "cell_index": 4,
+       "cell": "-0.9",
+       "arm_label": "ACTOS 45 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.3,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 15 mg Once Daily",
+       "ACTOS 30 mg Once Daily",
+       "ACTOS 45 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction)",
+      "0.7",
+      "-0.3",
+      "-0.3",
+      "-0.9"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      26
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.0,
+       "cell_index": 2,
+       "cell": "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+       "arm_label": "ACTOS 15 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.0,
+       "cell_index": 3,
+       "cell": "-1.0 (-1.6, -0.4)",
+       "arm_label": "ACTOS 30 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.2,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.6,
+       "cell_index": 4,
+       "cell": "-1.6 (-2.2, -1.0)",
+       "arm_label": "ACTOS 45 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.3,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 15 mg Once Daily",
+       "ACTOS 30 mg Once Daily",
+       "ACTOS 45 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean)95% Confidence Interval",
+      "",
+      "-1.0p ≤0.05 vs. placebo (-1.6, -0.4)",
+      "-1.0 (-1.6, -0.4)",
+      "-1.6 (-2.2, -1.0)"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.9,
+       "cell_index": 1,
+       "cell": "0.9",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 10.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6",
+       "arm_label": "ACTOS 30 mg Final dose in forced titration Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 3,
+       "cell": "-0.6",
+       "arm_label": "ACTOS 45 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 18. Glycemic Parameters in a 24-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 30 mg Final dose in forced titration Once Daily",
+       "ACTOS 45 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction)",
+      "0.9",
+      "-0.6",
+      "-0.6"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      24
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.5,
+       "cell_index": 2,
+       "cell": "-1.5p ≤0.05 vs. placebo (-2.0, -1.0)",
+       "arm_label": "ACTOS 30 mg Final dose in forced titration Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.5,
+       "cell_index": 3,
+       "cell": "-1.5 (-2.0, -1.0)",
+       "arm_label": "ACTOS 45 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 18. Glycemic Parameters in a 24-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 30 mg Final dose in forced titration Once Daily",
+       "ACTOS 45 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean)95% Confidence Interval",
+      "",
+      "-1.5p ≤0.05 vs. placebo (-2.0, -1.0)",
+      "-1.5 (-2.0, -1.0)"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "change_from_baseline",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.8,
+       "cell_index": 1,
+       "cell": "0.8",
+       "arm_label": "Placebo",
+       "is_placebo_column": true,
+       "baseline_a1c": 10.3,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6",
+       "arm_label": "ACTOS 30 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.5,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 19. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 30 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction )",
+      "0.8",
+      "-0.6"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "monotherapy",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -1.4,
+       "cell_index": 2,
+       "cell": "-1.4p ≤0.050 vs. placebo (-1.8, -0.9)",
+       "arm_label": "ACTOS 30 mg Once Daily",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.5,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 19. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo",
+       "ACTOS 30 mg Once Daily"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo (adjusted mean)95% Confidence Interval",
+      "",
+      "-1.4p ≤0.050 vs. placebo (-1.8, -0.9)"
+     ],
+     "section": "14.1 Monotherapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.1,
+       "cell_index": 1,
+       "cell": "0.1",
+       "arm_label": "Placebo + Sulfonylurea",
+       "is_placebo_column": true,
+       "baseline_a1c": 9.9,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8",
+       "arm_label": "ACTOS 15 mg + Sulfonylurea",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.2,
+       "cell_index": 3,
+       "cell": "-1.2",
+       "arm_label": "ACTOS 30 mg + Sulfonylurea",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 20. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Sulfonylurea",
+       "ACTOS 15 mg + Sulfonylurea",
+       "ACTOS 30 mg + Sulfonylurea"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction)",
+      "0.1",
+      "-0.8",
+      "-1.2"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.9,
+       "cell_index": 2,
+       "cell": "-0.9p≤0.05 vs. placebo + sulfonylurea (-1.2, -0.6)",
+       "arm_label": "ACTOS 15 mg + Sulfonylurea",
+       "is_placebo_column": false,
+       "baseline_a1c": 10.0,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.3,
+       "cell_index": 3,
+       "cell": "-1.3 (-1.6, -1.0)",
+       "arm_label": "ACTOS 30 mg + Sulfonylurea",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 20. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Sulfonylurea",
+       "ACTOS 15 mg + Sulfonylurea",
+       "ACTOS 30 mg + Sulfonylurea"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo +sulfonylurea (adjusted mean)95% Confidence Interval",
+      "",
+      "-0.9p≤0.05 vs. placebo + sulfonylurea (-1.2, -0.6)",
+      "-1.3 (-1.6, -1.0)"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": 0.2,
+       "cell_index": 1,
+       "cell": "0.2",
+       "arm_label": "Placebo + Metformin",
+       "is_placebo_column": true,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -0.6,
+       "cell_index": 2,
+       "cell": "-0.6",
+       "arm_label": "ACTOS 30 mg + Metformin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 22. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Metformin",
+       "ACTOS 30 mg + Metformin"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction)",
+      "0.2",
+      "-0.6"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.8,
+       "cell_index": 2,
+       "cell": "-0.8p≤0.05 vs. placebo + metformin (-1.2, -0.5)",
+       "arm_label": "ACTOS 30 mg + Metformin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.9,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 22. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Metformin",
+       "ACTOS 30 mg + Metformin"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + metformin (adjusted mean)95% Confidence Interval",
+      "",
+      "-0.8p≤0.05 vs. placebo + metformin (-1.2, -0.5)"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "change_from_baseline",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.3,
+       "cell_index": 1,
+       "cell": "-0.3",
+       "arm_label": "Placebo + Insulin",
+       "is_placebo_column": true,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.0,
+       "cell_index": 2,
+       "cell": "-1.0",
+       "arm_label": "ACTOS 15 mg + Insulin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.3,
+       "cell_index": 3,
+       "cell": "-1.3",
+       "arm_label": "ACTOS 30 mg + Insulin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 24. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Insulin",
+       "ACTOS 15 mg + Insulin",
+       "ACTOS 30 mg + Insulin"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Change from baseline (adjusted meanAdjusted for baseline, pooled center, and pooled center by treatment interaction)",
+      "-0.3",
+      "-1.0",
+      "-1.3"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
+     "repackager": false
+    },
+    {
+     "drug": "pioglitazone",
+     "arm": "add_on",
+     "measure": "placebo_adjusted",
+     "weeks": [
+      16
+     ],
+     "weeks_from_row": [],
+     "columns_mapped": true,
+     "candidates": [
+      {
+       "value": -0.7,
+       "cell_index": 2,
+       "cell": "-0.7p≤0.05 vs. placebo + insulin (-1.0, -0.5)",
+       "arm_label": "ACTOS 15 mg + Insulin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      },
+      {
+       "value": -1.0,
+       "cell_index": 3,
+       "cell": "-1.0 (-1.3, -0.7)",
+       "arm_label": "ACTOS 30 mg + Insulin",
+       "is_placebo_column": false,
+       "baseline_a1c": 9.8,
+       "study": "",
+       "study_weeks": []
+      }
+     ],
+     "table_caption": "",
+     "header_rows": [
+      [
+       "Table 24. Glycemic Parameters in a 16-Week Placebo-Controlle"
+      ],
+      [
+       "",
+       "Placebo + Insulin",
+       "ACTOS 15 mg + Insulin",
+       "ACTOS 30 mg + Insulin"
+      ],
+      [
+       "Total Population"
+      ]
+     ],
+     "quote_row": [
+      "Difference from placebo + Insulin (adjusted mean)95% Confidence Interval",
+      "",
+      "-0.7p≤0.05 vs. placebo + insulin (-1.0, -0.5)",
+      "-1.0 (-1.3, -0.7)"
+     ],
+     "section": "14.2 Combination Therapy",
+     "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
+     "label_title": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
+     "effective": "20261215",
      "repackager": false
     }
    ]

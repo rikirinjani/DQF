@@ -215,7 +215,18 @@ def classify(drug_id, label):
         stitle = sec.get("title", "")
         for tb in sec.get("tables") or []:
             cap = tb.get("caption", "")
-            key = (cap, len(tb.get("rows") or []))
+            # Key on the table's CONTENT, not its shape. (caption, row count)
+            # collapses to the row count alone when the caption is empty, which
+            # 27% of these tables are, so two different tables of equal length
+            # collided and the second was dropped before the placebo filter below
+            # ever saw it. Measured on the current harvest: 68 such drops, 27 of
+            # them tables carrying a placebo reference, and NOT ONE true
+            # duplicate -- sections() returns either the children or the parent,
+            # never both, so the repetition this guard was written for does not
+            # occur in what it guards. Comparing the rows themselves keeps the
+            # guard honest if a future harvest does repeat a table, and drops
+            # nothing that differs.
+            key = (cap, tuple(tuple(r) for r in (tb.get("rows") or [])))
             if key in seen:
                 continue
             seen.add(key)

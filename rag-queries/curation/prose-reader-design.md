@@ -82,22 +82,59 @@ The key exists because the parent section repeats its children's tables. But
 different tables of equal length collide and the second is discarded before any
 matching runs.
 
-Across the harvest: **136 tables are dropped whose content differs from the one
-that claimed their key.** The first is `dapagliflozin 91373924`, two distinct
-16-row tables — the label at the centre of this whole thread.
+**Re-counted inside the real loop (the provisional 136 was wrong).** Walking
+`sections()` exactly as `classify()` does, over the 534 tables it actually reaches:
 
-> **136 is provisional.** My count walks every `clinical_studies` entry, while the
-> classifier walks `sections()`, so a parent and child copy of one collision can be
-> counted twice. Re-count inside the real loop before proposing the fix, and report
-> separately how many of the dropped tables actually hold an A1c-versus-placebo
-> row — that second number is the one that matters, and it is not yet known.
+| | |
+|---|---|
+| dedup hits that are genuinely the same table | **0** |
+| dedup hits that discard a **different** table | **68** |
+| of those, carrying a placebo reference | **27** |
+| of those, no placebo reference (filtered out anyway) | 41 |
+
+136 double-counted: my first pass walked every `clinical_studies` entry, so a
+parent and child copy of one collision were tallied twice.
+
+**The zero is the finding.** The guard exists to suppress the parent section
+repeating its children's tables — and that repetition does not occur in what it
+guards, because `sections()` returns either the children or the parent, never
+both. Every one of its 68 hits discards a different table. The key is not merely
+too coarse; on this harvest it has no upside at all.
 
 This is worse than the false negative that started all of it, because the
 candidate lists the classifier prints are *incomplete* and nothing says so. A
 reviewer reading "16 candidates" cannot tell that others were never offered.
 
-**Fix:** key on content, e.g. `(caption, len(rows), hash of the first two rows)`,
-or dedup on the flattened row content directly.
+**Fix (written, verified, Kaggle v33 PASS):** key on `(caption, the rows
+themselves)` — a tuple of row tuples, so no hash and no collision risk, and no new
+import. It still collapses a table that genuinely repeats, and drops nothing that
+differs; both directions are covered by the negative control below.
+
+**What it caught on the first run — a second saxagliptin.** Pioglitazone moves
+`proposed` → `needs_review`, because the ACTOS label reports *three*
+placebo-controlled monotherapy trials and two satisfy the contract:
+
+| table | weeks | difference from placebo |
+|---|---|---|
+| Table 17 | 26 | −1.0 / −1.0 / −1.6 (15/30/45 mg) |
+| **Table 18** | **24** | **−1.5 / −1.5 — dropped by the old key** |
+| Table 19 | 16 | correctly excluded by D6 |
+
+The stored typed record cites Table 17 at 1.6 pp. Table 18 was discarded before
+the placebo filter ever saw it, so the classifier reported one pivotal result
+where the label states two — the §3c defect, in a record already in the store.
+No ranking moves: both trials' baselines are 10.2–10.8, outside D10's 7.5–8.5, so
+pioglitazone stays unranked on `contract_mismatch:baseline_a1c` either way.
+
+Saxagliptin goes 8 → 21 candidate tables with **0 qualifying either side**, so
+`8fce427` stands. Every other drug keeps its bucket and its single candidate.
+
+**Negative control, both directions** (the lesson from `6a3eaea`):
+
+- *Must fire:* reverting the fix gives 1 qualifying pioglitazone table, not 2.
+- *Must not over-fire:* on a synthetic label holding one table twice the new key
+  still yields 1 candidate; on two tables of equal shape with different values it
+  yields 2, where the old key yields 1.
 
 ### 1b. 287 tables have no caption at all
 
