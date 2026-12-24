@@ -227,7 +227,14 @@ broken input with the same 5.0.
 
 ## What needs you
 
-1. **Approve or reject the three A1c records** (§2).
+1. ~~Approve or reject the three A1c records~~ (§2) — **PARTLY DONE 2026-12-24.**
+   dapagliflozin and ertugliflozin approved and applied as `2f67ed4`
+   (`evidence.json` 1.4.0, `condition_map.json` 1.1.0, eight A1c records).
+   **Saxagliptin withheld**: its label reports two 24-week monotherapy trials
+   with a 5 mg placebo-corrected A1c for each — Table 4 at −0.6 and a
+   prose-only second trial at −0.4 (QAM) / −0.3 (QPM). Both satisfy the
+   contract, so 0.6 is a choice the record did not disclose. Still open.
+   See `rag-queries/curation/a1c-three-records-review.md`.
 2. ~~Apply classifier fix 1, not fix 2~~ — **DONE 2026-12-24**, on the user's word.
    Applied, then committed as `77aca33` (not pushed). `classify_a1c.py` +8/−0 (the diff
    as staged, unaltered) and the re-run regenerated the tracked
