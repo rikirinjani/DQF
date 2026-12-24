@@ -243,6 +243,9 @@ broken input with the same 5.0.
    Counts 6→7 proposed, 18→17 gaps.
 3. **Decide the horizon fallback** (§1): prose when the caption is empty, plus a
    monotherapy tie-break. The only change that would move the numbers.
+   **Promoted to blocker 2026-12-24 by D11** — saxagliptin is held for it. Scope
+   must include *reporting every* contract-matching monotherapy result found, not
+   only the first, or the two-trial problem recurs silently.
 4. **Decide IC-1/IC-1b/IC-2** (§5) — reversing a pinned intent; fix staged, and it
    closes IC-3 too.
 5. **IC-4 provenance string** (§5) — staged, no behaviour change.

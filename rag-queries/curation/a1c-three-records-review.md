@@ -96,6 +96,28 @@ Worth noting this is the first concrete case where reading section prose changes
 *value* rather than just recovering a horizon — it strengthens the case for
 pending item 3.
 
+### D11 — hold saxagliptin for the prose work (you, 2026-12-24)
+
+> "Hold for prose work"
+
+Saxagliptin stays out of the typed store until section-prose reading lands. The
+reasoning that follows from it: the second trial is only visible to a reader of
+the prose, so the tool that will surface it should be the one that enters it.
+Choosing −0.6 now would fix the higher of two contract-matching readings on the
+strength of its being in a table rather than on any evidential grounds.
+
+**This makes pending item 3 a blocker, not an improvement.** Before today it was
+a coverage gap — two sourced drugs kept out by an empty caption. It is now also
+the gate on a value already read and still unentered. Scope the prose work
+accordingly: it must report *every* contract-matching monotherapy result it
+finds, not just the first, or it will silently repeat this.
+
+Saxagliptin's present state: in `condition_map.unsupported_in_v1`, absent from
+`evidence.evidence`, legacy `endpoints.saxagliptin.a1c_reduction` untouched at
+0.6 `legacy_unsourced`. The two readings, for whoever picks this up:
+Table 4 **−0.6** (−0.9, −0.4), N=103/106, baseline 8.0; second trial
+**−0.4** 5 mg QAM and **−0.3** 5 mg QPM, 365 randomised, prose only.
+
 ## 4. Shape inconsistencies, if the records land
 
 The stored six share one 13-key shape and carry **no** `uncertainty`. The three
