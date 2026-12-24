@@ -136,7 +136,7 @@ def test_objective_evidence_p2_3():
     assert ev["esomeprazole"]["erosive_esophagitis_healing"]["value_kind"] == "dqf_derived_pool"
     assert ev["esomeprazole"]["erosive_esophagitis_healing"]["comparator"] == "active"
     # 1.3.0: P2-5 added a second objective's records (2026-12-23).
-    assert EVIDENCE["version"] == "1.3.0"
+    assert EVIDENCE["version"] == "1.4.0"
 
 
 def test_drugs_json_a1c_efficacy():

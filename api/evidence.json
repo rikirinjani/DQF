@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
@@ -294,6 +294,68 @@
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
         "status": "label_sourced_contract_matched"
+      }
+    },
+    "dapagliflozin": {
+      "glycemic_control_a1c": {
+        "value": 0.7,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 24,
+        "population": "type 2 diabetes, monotherapy",
+        "baseline_a1c": 8.0,
+        "dose": "FARXIGA 10 mg",
+        "source": {
+          "kind": "fda_label",
+          "system": "DailyMed SPL",
+          "setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+          "label": "FARXIGA (DAPAGLIFLOZIN) TABLET, FILM COATED [ASTRAZENECA PHARMACEUTICALS LP]",
+          "effective": "20260603",
+          "section": "Table 7: Results at Week 24 (LOCF) in a Placebo-Controlled Trial of FARXIGA Monotherapy in Adults with Type 2 Diabetes Mellitus (Main Cohort AM Doses)",
+          "trial_pmids": [],
+          "trial_registry": "NCT00528372"
+        },
+        "uncertainty": {
+          "kind": "label_ci_95",
+          "low": 0.4,
+          "high": 1.0,
+          "n": 70
+        },
+        "value_kind": "label_table",
+        "quote": "−0.7p-value <0.0001 versus placebo. Sensitivity analyses yielded smaller estimates of treatment difference with placebo. (−1.0, −0.4)",
+        "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
+        "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
+        "caveat": "The label footnotes this cell: 'Sensitivity analyses yielded smaller estimates of treatment difference with placebo.' No smaller estimate is given. Source is the NDA holder's own SPL (AstraZeneca); an earlier draft of this record cited a REMEDYREPACK repackaging of the same label.",
+        "status": "label_sourced_contract_matched"
+      }
+    },
+    "ertugliflozin": {
+      "glycemic_control_a1c": {
+        "value": 0.7,
+        "unit": "percentage_points",
+        "comparator": "placebo",
+        "horizon_weeks": 26,
+        "population": "type 2 diabetes, monotherapy",
+        "dose": "15 mg once daily",
+        "source": {
+          "setid": "e6f3e718-bb99-48f1-ab94-b9f0af05fed6",
+          "label": "STEGLATRO (ERTUGLIFLOZIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+          "effective": "20260603",
+          "section": "14 CLINICAL STUDIES -- Table 4 (tables sit on the parent section, not 14.1)"
+        },
+        "value_kind": "label_table",
+        "baseline_a1c": 8.4,
+        "quote": "Table 4: Results at Week 26 from a Placebo-Controlled Monotherapy Study of STEGLATRO in Patients with Type 2 D | Difference from placebo (LS mean, 95% CI): -0.7 (-0.9, -0.4)",
+        "derived_from": "DailyMed SPL section 14, Table 4, row 'Difference from placebo (LS mean, 95% CI)'",
+        "dose_rule": "D5 highest approved monotherapy dose (5 mg and 15 mg approved; 15 mg taken)",
+        "status": "label_sourced_contract_matched",
+        "uncertainty": {
+          "kind": "label_ci_95",
+          "low": 0.4,
+          "high": 0.9,
+          "coverage_pct": 95.0
+        },
+        "caveat": "Recovered by proposed classifier fix 1; the unpatched classifier reports this drug as a gap. Values agree between the hand reading and the patched classifier run."
       }
     }
   },
