@@ -403,8 +403,13 @@ PREG_CD_IDS = {
     "aspirin", "celecoxib", "diclofenac", "ibuprofen", "indomethacin",
     "ketorolac", "meloxicam", "metoprolol", "naproxen", "piroxicam",
 }
+# A stated restriction at severe, from the drug's own label. rabeprazole joined
+# on 2026-12-26: "Avoid use ... in patients with severe hepatic impairment"
+# (8.6), hand-adjudicated in label_sourcing_hepatic_mapped11. It is the only
+# gate change in that batch -- the other three PPIs became bare "caution".
 HEP_RESTRICTED_IDS = {
     "apixaban", "canagliflozin", "doxazosin", "edoxaban", "ertugliflozin",
+    "rabeprazole",
 }
 HEP_CI = {"atorvastatin", "rosuvastatin", "simvastatin", "pravastatin", "pitavastatin",
           "lovastatin", "carvedilol", "nebivolol", "methyldopa", "acarbose"}

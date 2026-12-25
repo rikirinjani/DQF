@@ -1,0 +1,432 @@
+{
+ "generated_by": "hand-adjudicated by reading the raw hepatic sections in label_safety_raw.json (2026-10-17 fetch, 56 drugs) and label_safety_seven_raw.json (2026-12-25 fetch, 7 drugs). No new network fetch: all 11 drugs' label text was already on disk.",
+ "status": "APPLIED 2026-12-26. The user approved the four hepatic corrections ('Apply the four', 2026-12-26) and they are now in api/drugs.json. alogliptin and dapagliflozin remain HELD -- not applied, not withdrawn. The five CONFIRMED drugs were not touched.",
+ "scope": "hepatic_safety for the 4 mapped drugs whose stored value their own label contradicts. Checked all 11 mapped drugs whose cell lacked a '(label)' tag; 5 were confirmed correct, 2 are held for your call. pregnancy_safety and lactation_safety are {'proposed': null} throughout so the applier skips them.",
+ "shape_note": "apply_label_safety.py's shape: proposals[drug][field]['proposed']. A skipped field must be {'proposed': null}, NOT a bare null -- the applier subscripts row[field]['proposed'] before testing for None, so a bare null raises TypeError. Verified by dry-run on the Mac.",
+ "why_this_batch": "hepatic_safety is one of only two hard-gate fields, and seven mapped drugs carry legacy values that no label check ever touched. Of the five drugs ranked for glycemic_control_a1c at severe impairment, two (empagliflozin, dapagliflozin) rest on such a value. See PROVENANCE_CORRECTION: an earlier claim of 'all five' was wrong.",
+ "VOCABULARY_GAP_FOUND": {
+  "statement": "There is NO label-tagged hepatic value meaning 'safe, and the label says so'. HEP_KNOWN's permissive members are the bare legacy 'safe' and 'caution'.",
+  "consequence": "Five of the eleven are CONFIRMED correct against their labels but cannot be marked as verified without adding a vocabulary value. They are left unchanged here rather than being tagged with a value that does not exist.",
+  "parallel": "Same shape as the pregnancy gap for 'human data reported, no association found' (QMS 035).",
+  "candidate_value_NOT_proposed_here": "'no dose adjustment required (label)' - would need to join HEP_KNOWN, which is a gate change and needs its own approval."
+ },
+ "proposals": {
+  "rabeprazole": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "severe impairment: not recommended (label)",
+    "label_quote": "There is no information in patients with severe hepatic impairment (Child-Pugh Class C). Avoid use of rabeprazole sodium delayed-release tablets in patients with severe hepatic impairment; however, if treatment is necessary, monitor patients for adverse reactions",
+    "section": "8.6 Hepatic Impairment",
+    "setid": "1855ccab-c377-4962-9225-3c5adc62e2bd",
+    "reasoning": "The label says AVOID at severe; the stored value says safe. The flattest contradiction in the batch.",
+    "independent_agreement": "The 2026-12-25 classifier run proposed this exact value from this exact quote under rule H2. Hand read and classifier agree.",
+    "semantic_fit_checked": "Four drugs already carry this value (doxazosin, canagliflozin, ertugliflozin, apixaban), all meaning a stated restriction at severe. Consistent.",
+    "gate_effect": "EXCLUDES at severe hepatic impairment (HEP_RESTRICTED). Measured: erosive_esophagitis_healing@severe eligible -> excluded.",
+    "judgement_call": "The only GATE change in this batch. The label's 'however, if treatment is necessary, monitor' is a conditional permission, so a reviewer could argue for 'no data in severe impairment (label)' (withhold) instead of excluding. Excluding is the conservative read, on the stage-1d principle that a stated restriction excludes: whether treatment is necessary is a prescriber's call, not the tool's. Flagged because it is arguable."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  },
+  "omeprazole": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "caution",
+    "label_quote": "In patients with hepatic impairment (Child-Pugh Class A, B, or C) exposure to omeprazole substantially increased compared to healthy subjects. Dosage reduction of omeprazole to 10 mg once daily is recommended for patients with hepatic impairment for maintenance of healing of EE",
+    "section": "8.6 Hepatic Impairment",
+    "setid": "0fb314cb-6291-422c-98ff-24d8449992f6",
+    "reasoning": "A stated dose reduction at ALL Child-Pugh classes, bioavailability roughly doubling. 'safe' (penalty 0, no concern line) is not what this label says.",
+    "independent_agreement": "Classifier proposed bare 'caution' under rule H4. Agrees.",
+    "gate_effect": "No gate change. Penalty rises from 0 to 2 at moderate/severe, which the measured grid shows as a 0.5-0.7 drop in `overall` and gains the 'Caution in hepatic impairment' concern line."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  },
+  "lansoprazole": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "caution",
+    "label_quote": "The recommended dosage is 15 mg orally daily in patients with severe liver impairment (Child-Pugh C)",
+    "section": "2.3 / 8.6 Hepatic Impairment",
+    "setid": "a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+    "reasoning": "The dose is halved at severe; AUC rises roughly 6-fold in compensated and 5-fold in decompensated cirrhosis.",
+    "independent_agreement": "Classifier proposed bare 'caution' under rule H4. Agrees.",
+    "gate_effect": "No gate change. Penalty rises from 0 to 2 at moderate/severe, which the measured grid shows as a 0.5-0.7 drop in `overall`, gains the concern line."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  },
+  "esomeprazole": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "caution",
+    "label_quote": "Dosage modification of esomeprazole magnesium is recommended for patients with severe hepatic impairment for the healing of EE ... A maximum dosage of 20 mg once daily is recommended for patients with severe liver impairment (Child-Pugh Class C)",
+    "section": "8.6 Hepatic Impairment + Dosage and Administration",
+    "setid": "1348fb0e-dcdc-475d-b394-f405dff00f36",
+    "reasoning": "A 20 mg cap at Child-Pugh C with AUC 2 to 3 times higher. The restriction names the healing of EE, which is the objective this drug is mapped to, so it bites on the mapped route.",
+    "CLASSIFIER_DISAGREES": "The classifier proposed 'safe' under rule H3 ('no dose adjustment'). It matched the clause 'In patients with mild to moderate liver impairment (Child-Pugh Classes A and B), no dosage adjustment is necessary' and missed the severe-impairment restriction in the same section. First-match-wins, the same failure shape as the P4 pregnancy boilerplate trap. This proposal follows the hand read.",
+    "gate_effect": "No gate change. Penalty rises from 0 to 2 at moderate/severe, which the measured grid shows as a 0.5-0.7 drop in `overall`, gains the concern line."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  }
+ },
+ "HELD_needs_your_decision": {
+  "dapagliflozin": {
+   "current": "safe",
+   "label_quote": "No dose adjustment is recommended for patients with mild, moderate, or severe hepatic impairment. However, the benefit-risk for the use of dapagliflozin in patients with severe hepatic impairment should be individually assessed since the safety and efficacy of dapagliflozin have not been specifically studied in this population",
+   "why_held": "The label grants and withholds in one breath: no dose adjustment needed, but not specifically studied at severe and benefit-risk to be assessed individually. 'caution - effect may be increased (label)' (AUC +67% at Child-Pugh C) and 'not studied in (severe) hepatic impairment (label)' (withhold) are both defensible, and they differ in gate effect. Not proposing either without your call.",
+   "stake": "dapagliflozin currently ranks 3rd for A1c at severe (overall 6.0). The withhold reading would remove it.",
+   "CLASSIFIER_DISAGREES": "The classifier proposed 'safe' under H3, matching 'No dose adjustment is recommended for patients with mild, moderate, or severe hepatic impairment' and missing the 'not been specifically studied in this population' clause in the same sentence. Same first-match failure as esomeprazole."
+  },
+  "alogliptin": {
+   "current": "caution",
+   "label_quote": "Alogliptin tablets have not been studied in patients with severe hepatic impairment (Child-Pugh Grade C). Use caution when administering alogliptin tablets to patients with liver disease",
+   "why_held": "Both halves are true: not studied at severe, AND a stated caution. The stored 'caution' is label-supported, so changing it is not a correction. Swapping in the not-studied value would drop the caution, lose the concern line, and RAISE the score at moderate from 5.3 to 5.6. Withdrawn from the proposals pending your call.",
+   "the_real_question": "Whether 'not studied at severe' should withhold even when the label also states a caution. That is a gate design question, not a data fix.",
+   "stake": "alogliptin ranks 5th for A1c at severe (overall 5.3) on a cell whose label says severe was never studied."
+  }
+ },
+ "CONFIRMED_correct_but_untaggable": {
+  "note": "Read against their labels, these five stored values are right. They are NOT changed here, because no label-tagged equivalent exists (see VOCABULARY_GAP_FOUND). Recording the adjudication so the next pass need not re-read them.",
+  "linagliptin": {
+   "stored": "safe",
+   "label_quote": "No dose adjustment is recommended for patients with hepatic impairment",
+   "verdict": "CORRECT. Severe (Child-Pugh C) had comparable AUC and about 23% lower Cmax than healthy subjects - the exposure does not rise at all."
+  },
+  "pantoprazole": {
+   "stored": "safe",
+   "label_quote": "these increases were no greater than those observed in CYP2C19 poor metabolizers, where no dosage adjustment is warranted",
+   "verdict": "CORRECT, with a caveat worth keeping: doses above 40 mg/day have not been studied in hepatically impaired patients.",
+   "evidence_caveat": "Same: 12.3 PK text only, no 8.x section captured."
+  },
+  "saxagliptin": {
+   "stored": "safe",
+   "label_quote": "These differences are not considered to be clinically meaningful.",
+   "verdict": "CORRECT as the label reads it, though AUC runs up to 77% higher across Child-Pugh A-C and the study used a 10 mg dose the label itself says is not an approved dosage.",
+   "evidence_caveat": "This verdict rests on section 12.3 Clinical Pharmacology PK text; no 8.x Use in Specific Populations hepatic section was captured for saxagliptin."
+  },
+  "empagliflozin": {
+   "stored": "safe",
+   "label_quote": "JARDIANCE may be used in patients with hepatic impairment",
+   "verdict": "CORRECT - an affirmative permission, the most permissive statement in the batch. Noted: AUC +75% and Cmax +48% at severe.",
+   "CLASSIFIER_DISAGREES": "The classifier returned 'not studied (unknown) (label)' under H5, which is its NO-RULE-MATCHED fall-through, not a reading of the label. It simply had no pattern for the permissive phrasing 'may be used'. So this is a classifier gap rather than a competing verdict, and 'CONFIRMED' stands on the label's explicit permission. Worth noting that applying H5 literally would withhold empagliflozin at severe and remove the current best option for A1c, which is why the gap matters."
+  },
+  "pioglitazone": {
+   "stored": "caution",
+   "label_quote": "In patients with abnormal liver tests, pioglitazone should be initiated with caution",
+   "verdict": "CORRECT, and the best-supported stored value in the batch: no dose adjustment is required, but 5.3 Hepatic Effects reports postmarketing fatal and non-fatal hepatic failure."
+  }
+ },
+ "SEPARATE_DEFECT_reported_not_fixed": {
+  "where": "api/server.py:308 and :762",
+  "what": "drug.get(\"hepatic_safety\", \"safe\") - an ABSENT hepatic field scores as safe with penalty 0.",
+  "why_it_matters": "A fail-open default of the same class as _norm_preg's 'C'. Six drugs have no hepatic_safety key at all (atenolol, terazosin, clonidine, hydralazine, vildagliptin, gliclazide). The hard gate treats absent as unknown and withholds, since stage 1c, so the gate is safe; it is the SCORE that silently reads absent as safe.",
+  "status": "Not part of this proposal."
+ },
+ "MEASURED_IMPACT": {
+  "note": "Measured for the REVISED four-drug proposal. All in-memory or write-then-restore on the Mac mini; api/drugs.json verified byte-identical afterwards.",
+  "probe_was_dead_on_the_first_run": "The first scoped probe called evaluate(drug, patient, objective) but the signature is evaluate(drug, objective, patient), so every cell returned 'excluded' and the diff compared 0 changes against 0 changes. A bucket-census assertion now fails the probe if every cell lands in one bucket. Same dead-evaluate trap as the stage-1d test earlier today.",
+  "scoped_route": {
+   "cells": "760 = 95 drugs x 2 objectives x 4 hepatic states",
+   "gate_changes": "1, intended, 0 more permissive: rabeprazole erosive_esophagitis_healing@severe eligible -> excluded.",
+   "a1c_at_severe": "UNCHANGED at 5 ranked, best option empagliflozin 6.3 -- re-measured on restored clean data. All four proposals are PPIs, which are not A1c drugs. An earlier draft of this file said 'still 4 ranked', which came from the withdrawn five-drug run that included alogliptin.",
+   "ee_at_severe": "status stays no_rankable; withheld 5 -> 4, excluded 90 -> 91."
+  },
+  "legacy_route_704_grid": {
+   "off_arm": "reproduces the pin 0cc9a07c2563289d EXACTLY; the restored arm reproduces it again",
+   "on_arm": "3e6c199ff950941d -- the grid WOULD need re-pinning on apply",
+   "newly_ranked": "0 (nothing became more permissive)",
+   "scores_that_ROSE": "0 -- the inversion the first draft introduced is gone",
+   "scores_that_FELL": "192 rows: esomeprazole 64, lansoprazole 64, omeprazole 64",
+   "dropped_from_ranked": "64 rows, all rabeprazole, from the severe-impairment exclusions"
+  },
+  "CORRECTION_to_an_earlier_claim_in_this_file": "The per-drug entries said the score 'drops by 2'. That is the raw penalty delta, not the published figure. The measured drop in `overall` is 0.5 to 0.7, because the penalty feeds a weighted composite rather than being subtracted from the printed score.",
+  "suites_against_the_proposed_data": "test_indication_gate 66/68; the other five rc=0. The two failures are test_legacy_hepatic_contraindicated_excluded and test_scoped_and_legacy_share_gate, both naming rabeprazole. They are the tests working: HEP_RESTRICTED_IDS is hard-coded by name precisely so a new restricted drug cannot slip in unnoticed.",
+  "suites_with_the_test_set_updated": "68/68, rc=0, with 'rabeprazole' added to HEP_RESTRICTED_IDS. Confirms the two earlier failures were the hard-coded set alone and nothing structural.",
+  "applier_dry_run": "Exactly 4 cell changes across 4 drugs, hepatic_safety only, each 'safe' -> the proposed value. api/drugs.json sha unchanged by the dry-run.",
+  "INCIDENT": {
+   "what_happened": "A verification script mutated api/drugs.json on the Mac mini and left it mutated: the write happened before the try block, and an assertion on an unrelated anchor string fired in between, so the finally that restores never ran. All four proposed values sat live in the Mac's working copy until caught.",
+   "how_it_was_caught": "The applier dry-run reported '0 cell changes', which is impossible for a correct proposal; the Mac's and the local sha then differed.",
+   "resolution": "Restored from the committed local copy. Mac and local both at bea5f594230e7ad4, matching HEAD; the four cells read 'safe' again. No commit, push or apply ever included it.",
+   "which_measurements_were_affected": "Only the first scoped re-measurement, which has been redone on clean data. The 704-grid run is provably clean because its OFF arm reproduced pin 0cc9a07c exactly, which mutated data could not do. The 68/68 run intentionally used mutated data plus the updated test set.",
+   "lesson": "Put the mutation INSIDE the try, or take the backup and register the restore before writing anything."
+  }
+ },
+ "UNINTENDED_SIDE_EFFECT_FOUND": {
+  "statement": "alogliptin's score at MODERATE hepatic impairment RISES from 5.3 to 5.6 under this proposal.",
+  "cause": "api/server.py:309-315 recognises only the three bare values. 'caution' draws penalty 2 at moderate/severe; every label-sourced string falls through to 'else: penalty = 1'. So replacing a bare 'caution' with a label-sourced value HALVES the penalty.",
+  "why_it_matters": "Label-sourcing a cautioned drug makes it score BETTER, which is backwards. The gate got stricter while the score got more permissive, in the same change. The '0 became more permissive' result above is about GATE buckets only and does not cover this.",
+  "scope_beyond_this_batch": "Structural: it applies to every label-sourced hepatic value, so the 12 already-applied cells have the same discount. Not caused by this proposal, only revealed by it.",
+  "RESOLVED_BY_REVISION": "No longer applies to this proposal: bare 'caution' draws penalty 2, and alogliptin is withdrawn. The underlying defect in server.py's chain is unchanged and still worth fixing, but this batch no longer triggers it.",
+  "second_consumer_also_affected": "server.py:765 (_generate_concerns) compares bare strings too: 'elif hep == \"caution\" and hepatic_function in (\"moderate\",\"severe\")'. Any label-sourced value loses the 'Caution in hepatic impairment' line entirely. So a label string both halves the penalty AND drops the warning. Option A would be one _norm_hep helper, beside _norm_lact, used at both sites; the penalty per value is a pharmacist's call, so this file proposes a table rather than choosing one.",
+  "scope_beyond_this_batch_CORRECTED": "The earlier claim that 'the 12 already-applied cells have the same discount' is NOT verified and is probably wrong: a272dfe filled nulls, and None also falls to the else branch with penalty 1, so those scores likely never moved. What is verified is only that every label-sourced string scores 1.",
+  "gate_is_safe_for_absent_fields_CORRECTED": "That claim holds at SEVERE only. Both hepatic rules return False below severe, so an absent hepatic field is not withheld at mild or moderate -- it scores as safe there via the default.",
+  "STATUS": "SUPERSEDED as to this batch by REVISION_2026-12-25_after_review. The server.py defect it describes is real and unfixed; the options and recommendation below applied to the withdrawn alogliptin change and are kept only for the record.",
+  "options_SUPERSEDED": [
+   "A - fix server.py's chain first so label values map onto penalties (caution-like -> 2, restricted -> 6, unknown -> handled by the gate), then apply the data on top",
+   "B - apply the data now and fix the chain as a separate change, accepting that alogliptin scores 5.6 at moderate in the interim",
+   "C - drop alogliptin from the batch and apply the other four"
+  ],
+  "recommendation_SUPERSEDED": "A. The scoring chain is the actual defect, the data is correct either way, and applying first means knowingly shipping a score that moves the wrong way.",
+  "STATUS_CORRECTED_2026-12-26": "Half of it does touch this batch after all. The score-RISES-backwards half is genuinely superseded: alogliptin was withdrawn, and bare 'caution' draws penalty 2. But the SECOND-CONSUMER half applies to rabeprazole right now. Measured: at mild and moderate its new label-tagged value misses every branch at api/server.py:308 and falls to 'else: penalty = 1', and api/server.py:765 prints nothing because it only speaks for bare 'caution'/'contraindicated'. So rabeprazole is silently downscored 7.7 -> 7.5 at mild and moderate with no concern line. The earlier 'SUPERSEDED as to this batch' was too broad."
+ },
+ "REVISION_2026-12-25_after_review": {
+  "what_changed": "Four of the five original proposals were revised or withdrawn. The first draft reused 'caution - effect may be increased (label)' for three PPIs. That string sits on warfarin ALONE, where 'effect' means the anticoagulant effect (INR) -- a pharmacodynamic claim, not 'exposure rises and the dose is capped'. No classifier rule emits it. Reusing it would have invented semantics, which is exactly what this file refused to do for the five confirmed-safe drugs.",
+  "resolution": "Use the bare 'caution', which is the hepatic field's own vocabulary for this and is what the classifier independently proposed for omeprazole and lansoprazole. Provenance lives in this file (setid, section, verbatim quote) rather than in the cell. Tagging the cell would need a new vocabulary value, which is a gate change.",
+  "consequence": "The scoring inversion disappears. Bare 'caution' draws penalty 2 at moderate/severe, keeps the 'Caution in hepatic impairment' concern line at server.py:765, and needs no vocabulary addition.",
+  "alogliptin_withdrawn": "The label says 'Use caution when administering alogliptin tablets to patients with liver disease', so the stored 'caution' IS label-supported. Swapping it for 'not studied in (severe) hepatic impairment (label)' would drop a stated caution, lose the concern line, and raise the score at moderate from 5.3 to 5.6. The not-studied-at-severe fact is real, but it argues for a gate-level change, not for weakening this cell."
+ },
+ "WHAT_APPLYING_THIS_REQUIRES": [
+  "[DONE] 1. api/drugs.json: 4 leaf changes, hepatic_safety only. Verified: git diff is 4 insertions / 4 deletions, nothing else.",
+  "[DONE] 2. rag-queries/test_indication_gate.py: 'rabeprazole' added to HEP_RESTRICTED_IDS.",
+  "[DONE] 3. run_gate2.py re-pinned 0cc9a07c -> 3e6c199f, with the OFF arm verified to reproduce 0cc9a07c exactly first. Gate verdict PASS, 9/9 suites rc=0, grid 704, classifier_repro reproduces the committed proposal, api_untouched true.",
+  "[DONE] 4. QMS record, pm1-trace, MemPalace note, crashlog, retrace.",
+  "[NOT DONE, still not proposed] 5. the server.py:308/765 chain fix, a separate change. Now has a measured victim in shipped data (rabeprazole at mild/moderate, above).",
+  "[NOT DONE, awaiting the user] 6. commit and push. 'Apply the four' approved the apply only."
+ ],
+ "PROVENANCE_CORRECTION": {
+  "what_I_got_wrong": "This batch was selected by testing whether hepatic_safety carried a '(label)' suffix, and the 11 without one were called 'not label-verified'. That test cannot tell 'never sourced' from 'sourced and written bare'.",
+  "the_evidence": "git show a272dfe -- api/drugs.json: that user-approved apply set 46 hepatic cells, and 40 of them are BARE (26 caution, 7 safe, 7 contraindicated). Only 6 carry a '(label)' suffix. Rules H3 and H4 emit bare 'safe' and 'caution' by design.",
+  "per_drug": {
+   "label_sourced_2026-10-17_written_bare": [
+    "alogliptin (None -> caution)",
+    "linagliptin (None -> safe)",
+    "pioglitazone (None -> caution)",
+    "saxagliptin (None -> safe)"
+   ],
+   "genuinely_legacy_never_label_checked": [
+    "dapagliflozin",
+    "empagliflozin",
+    "esomeprazole",
+    "lansoprazole",
+    "omeprazole",
+    "pantoprazole",
+    "rabeprazole"
+   ]
+  },
+  "consequence_for_the_claim_I_made_to_the_user": "I reported that all five drugs ranked for A1c at severe rest on hepatic cells that were never label-verified. That is wrong for three of the five: saxagliptin, linagliptin and alogliptin were label-sourced in October. Only empagliflozin and dapagliflozin carry genuinely unchecked legacy values. The honest version is 2 of 5, not 5 of 5.",
+  "consistency_check_this_gives_us": "All four REVISED proposals fall in the genuinely-legacy group, and three of the five drugs whose stored values I confirmed as correct (linagliptin, pioglitazone, saxagliptin) are ones where the label had already been read. Where someone had read the label, my hand read agreed with it.",
+  "precedent_for_applying_a_bare_value": "Established: 40 of 46 hepatic cells in that approved apply are bare. Using bare 'caution' here follows existing practice rather than inventing a compromise."
+ },
+ "LIMITS_OF_BARE_CAUTION_you_decide": {
+  "overshoot_at_mild_and_moderate": "Esomeprazole and lansoprazole both state NO dose adjustment at Child-Pugh A/B, but bare 'caution' draws penalty 2 at moderate and prints 'Caution in hepatic impairment' there. For those two the value is right at severe and stricter than the label at moderate. Omeprazole's label covers all three classes, so it fits exactly.",
+  "what_the_grid_cannot_tell_you": "run_gate2's 704-case grid has only hepatic_function normal and severe rows. The '0 rose, 192 fell' result therefore says nothing about mild or moderate.",
+  "the_alternative": "A new vocabulary value such as 'severe impairment: dose reduction required (label)' would separate 'careful everywhere' from 'capped at severe'. That is a gate change and would need its own approval.",
+  "rabeprazole_overshoots_too_MEASURED": "Its 8.6 section says, in as many words, 'No dosage adjustment is necessary in patients with mild to moderate hepatic impairment' (Child-Pugh A and B), then 'Avoid use ... in patients with severe hepatic impairment'. Before this apply its bare 'safe' matched that exactly below severe. After it, mild and moderate each take -1.0 safety / -0.2 overall with NO warning line. So for rabeprazole the apply fixes severe and overshoots mild/moderate, which the 704-grid cannot see because it has no mild or moderate rows. The severe gate (a stated 'avoid use') is far more consequential than 0.2 of score drift, so the apply still stands -- but this is the strongest case yet for the server.py:308/:765 chain fix.",
+  "mild_is_silent_for_all_four_MEASURED": "At hepatic_function='mild' all four drugs now take a penalty with no concern line: server.py:765 adds 'Caution in hepatic impairment' only at moderate and severe. omeprazole 7.0->6.7, lansoprazole 7.5->7.2, esomeprazole 7.6->7.3, rabeprazole 7.7->7.5. Pre-existing behaviour of _generate_concerns, not introduced here, but this apply is the first time it affects a PPI."
+ },
+ "APPLIED_2026-12-26": {
+  "approved_by": "user, 'Apply the four', 2026-12-26",
+  "applied_with": "python rag-queries/curation/apply_label_safety.py --evidence rag-queries/curation/label_sourcing_hepatic_mapped11_PROPOSED.json (this file, before it was renamed to _APPROVED)",
+  "evidence_file_sha256_at_apply": "21026c746e8b0cfa18456d61b5439178b6311f9b87dfe58b70517371615410e5",
+  "cells_changed": 4,
+  "drugs_json_sha256_LF": {
+   "before": "bea5f594230e7ad4 (= git blob at HEAD fe06e98)",
+   "after": "7c46b6029a418bf9"
+  },
+  "applier_quirk_found_and_corrected": "apply_label_safety.py writes with json.dump and no trailing newline, so it silently dropped the file's final byte (266245 -> 266244). Restored by hand so the diff is exactly the four cell lines, 4 insertions / 4 deletions and nothing else. Any future run of this applier has the same quirk.",
+  "test_pin_updated": "rag-queries/test_indication_gate.py: 'rabeprazole' added to HEP_RESTRICTED_IDS, with a comment giving its label quote. Needed by test_legacy_hepatic_contraindicated_excluded, test_scoped_and_legacy_share_gate and test_hepatic_restriction_is_severe_only.",
+  "grid_repinned": {
+   "where": "run_gate2.py on the Mac ONLY -- that file is still not version controlled",
+   "from": "0cc9a07c2563289df26da099fe1617b6604870480fb81690202be745740139c1",
+   "to": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "off_arm_reproduced_the_old_pin": true
+  },
+  "gate": {
+   "label": "HEPMAPPED11",
+   "synced_head": "843713b2b7932a09b6a16a48ceb356c5b595ce47",
+   "inputs": {
+    "harvest": "06bd48467095b80c8b2cede1e1719995c4f6ad2dcf0f94f4327cfcc1434e233d",
+    "harvest_bytes": 7019702,
+    "committed_proposal": "018f98da74d9a96ee1f66ffa1f7d71d978f1778940f8e72b43ea6858fc6d754f"
+   },
+   "suites": {
+    "rag-queries/test_indication_gate.py": {
+     "rc": 0,
+     "tail": "68/68 passed",
+     "stderr": ""
+    },
+    "rag-queries/test_scorer_hardening.py": {
+     "rc": 0,
+     "tail": "ALL CHECKS PASSED",
+     "stderr": ""
+    },
+    "rag-queries/test_anticoagulant_scorer.py": {
+     "rc": 0,
+     "tail": "ALL ANTICOAGULANT SCORER CHECKS PASSED",
+     "stderr": ""
+    },
+    "rag-queries/test_merge_lock.py": {
+     "rc": 0,
+     "tail": "8/8 passed",
+     "stderr": ""
+    },
+    "rag-queries/test_typed_evidence.py": {
+     "rc": 0,
+     "tail": "10/10 passed",
+     "stderr": ""
+    },
+    "rag-queries/test_caption_recovery.py": {
+     "rc": 0,
+     "tail": "all caption-recovery negative controls pass",
+     "stderr": ""
+    },
+    "rag-queries/validate_caption_recovery.py": {
+     "rc": 0,
+     "tail": "PASS: every placed caption matches the label's own, by number and by text",
+     "stderr": ""
+    },
+    "rag-queries/smoke_audit_fixes.py": {
+     "rc": 0,
+     "tail": "ALL 49 CHECKS PASSED",
+     "stderr": ""
+    },
+    "rag-queries/smoke_api_grid.py": {
+     "rc": 0,
+     "tail": "queries run: 352, failures: 0",
+     "stderr": ""
+    }
+   },
+   "grid": {
+    "queries": 704,
+    "sha256": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+    "matches_expected": true
+   },
+   "classifier_repro": {
+    "rc": 0,
+    "stderr": "",
+    "counts": {
+     "proposed": 8,
+     "excluded_by_contract": 2,
+     "needs_review": 1,
+     "gaps": 17
+    },
+    "reproduces_committed_proposal": true,
+    "generated_from": "a1c_raw.json",
+    "ertugliflozin_bucket": "proposed",
+    "ertugliflozin": {
+     "value": 0.7,
+     "weeks": 26,
+     "arms": 2
+    },
+    "metformin_inventory_setid": "0f251f2c-97f3-4048-84f2-81fea03685aa",
+    "api_untouched": true
+   },
+   "verdict": "PASS",
+   "platform": "Darwin arm64",
+   "python": "3.12.13"
+  },
+  "griddiff_704_legacy": {
+   "queries": {
+    "off": 704,
+    "on": 704
+   },
+   "off_sha": "0cc9a07c2563289df26da099fe1617b6604870480fb81690202be745740139c1",
+   "on_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "off_reproduces_pin": true,
+   "pin_off": "0cc9a07c2563289df26da099fe1617b6604870480fb81690202be745740139c1",
+   "diff_cases": 64,
+   "newly_ranked": [],
+   "scores_that_ROSE": [],
+   "score_drops": 192,
+   "dropped_from_ranked": 64,
+   "dropped_from_ranked_ids": [
+    "rabeprazole"
+   ],
+   "left_excluded": [],
+   "newly_excluded_n": 64,
+   "newly_excluded_ids": [
+    "rabeprazole"
+   ],
+   "exclusions_unexplained_by_a_restricted_value": [],
+   "movers": [
+    "esomeprazole",
+    "lansoprazole",
+    "omeprazole",
+    "rabeprazole"
+   ],
+   "hepatic_concern_line_GAINED": [
+    "esomeprazole",
+    "lansoprazole",
+    "omeprazole"
+   ],
+   "hepatic_concern_line_LOST": []
+  },
+  "mild_moderate_probe_the_grid_cannot_see": [
+   "=== hepatic_function = normal ===",
+   "  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}   <-- UNCHANGED",
+   "  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}   <-- UNCHANGED",
+   "  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}",
+   "                 ON  {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}   <-- UNCHANGED",
+   "  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}   <-- UNCHANGED",
+   "",
+   "=== hepatic_function = mild ===",
+   "  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.5, 'safety': 7.5, 'hep_concern': []}",
+   "  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 6.7, 'safety': 6.5, 'hep_concern': []}",
+   "  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}",
+   "                 ON  {'overall': 7.2, 'safety': 7.0, 'hep_concern': []}",
+   "  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.3, 'safety': 6.5, 'hep_concern': []}",
+   "",
+   "=== hepatic_function = moderate ===",
+   "  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.5, 'safety': 7.5, 'hep_concern': []}",
+   "  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 6.3, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}",
+   "  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}",
+   "                 ON  {'overall': 6.9, 'safety': 6.0, 'hep_concern': ['Caution in hepatic impairment']}",
+   "  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.0, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}",
+   "",
+   "=== hepatic_function = severe ===",
+   "  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}",
+   "                 ON  {'EXCLUDED': ['hepatic_restricted']}",
+   "  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 6.3, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}",
+   "  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}",
+   "                 ON  {'overall': 6.9, 'safety': 6.0, 'hep_concern': ['Caution in hepatic impairment']}",
+   "  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}",
+   "                 ON  {'overall': 7.0, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}",
+   ""
+  ],
+  "scoped_route_the_gate_never_reaches": {
+   "glycemic_control_a1c @ normal": "UNCHANGED, status=ok, 8 ranked, best empagliflozin 6.3",
+   "glycemic_control_a1c @ severe": "UNCHANGED, status=ok, 5 ranked, best empagliflozin 6.3",
+   "erosive_esophagitis_healing @ normal": "UNCHANGED, status=no_rankable",
+   "erosive_esophagitis_healing @ severe": "the ONLY scoped change in the whole apply: rabeprazole moves eligible_unranked -> excluded. status stays no_rankable.",
+   "probe_defect_caught": "the first run of scoped_check.py used objective id 'a1c_reduction', which does not exist, and both arms returned status=unsupported. It printed 'UNCHANGED' truthfully but vacuously. The real id is 'glycemic_control_a1c'. Same shape as the dead evaluate() probe of 2026-12-25: a probe that compares nothing to nothing still says 'no change'."
+  },
+  "verification_scripts": {
+   "note": "These live on the Mac at ~/agent-work/dqf/ and in this session's scratchpad, NOT in the repo. The griddiff.py cited by the earlier pin comments is already gone from the Mac, so this is a recurring loss.",
+   "files": [
+    "griddiff_hep11.py",
+    "hep_mildmod.py",
+    "scoped_check.py",
+    "run_gate2.py"
+   ],
+   "how_the_arms_are_swapped": "IN MEMORY: server.drugs is a plain module global that query_drugs reads (api/server.py:31), and api/eligibility.py loads conditions.json, condition_map.json and evidence.json only -- never drugs.json. So no file is written. This is the fix for the 2026-12-25 incident, where a file swap left api/drugs.json mutated because the write sat outside its try."
+  }
+ },
+ "PROVENANCE_OF_THE_FOUR_CELLS_found_at_apply": "Checked at apply time: none of the four PPIs appears in label_sourcing_safety_fields.json, the October 2026-10-17 batch of 54 drugs. So their hepatic_safety 'safe' was not classifier output that happened to be written bare -- it was the original hand-seeded value, and nobody had read these four labels before this batch. Running the default applier (no --evidence) after this apply reports 0 cell changes, so there is NO revert hazard: re-running the October batch will not push these four back to 'safe'."
+}
