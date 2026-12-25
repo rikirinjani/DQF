@@ -1,0 +1,140 @@
+# The six older stored A1c records — audit
+
+Design §5 item 4: *"An audit of the six older stored A1c records — alogliptin,
+empagliflozin, exenatide, linagliptin, pioglitazone, sitagliptin. They were
+entered before anyone asked 'does this label report more than one monotherapy
+trial?', and none has had the check dapagliflozin and ertugliflozin got. Run the
+inventory against them. This should happen before the implementation, not after:
+if it finds another saxagliptin, the design changes."*
+
+Run 2026-12-25 against the committed harvest and the classifier at `5ccedc7`.
+
+## Corrections this audit forces
+
+Three statements of mine were wrong. All three came from reading the wrong field.
+
+1. **"Four of the six disagree with their label-derived value."** Withdrawn.
+   That compared `api/drugs.json`'s `l4_clinical.a1c_efficacy` against the label.
+   The audited store is `api/evidence.json`, where every A1c record carries
+   `status: label_sourced_contract_matched` — and it **agrees with the classifier
+   on five of the six**. `l4_clinical.a1c_efficacy` is a stale summary field, and
+   `classify_a1c.py:820` reads it as `stored_value`, which is why every
+   "disagreement" this session reported was against the wrong number.
+
+2. **"Both new values await approval; nothing is written to `evidence.json`"** —
+   in commit `5ccedc7` and twice in session. Withdrawn. **dapagliflozin 0.7 @ 24 wk
+   and saxagliptin 0.6 @ 24 wk are already in `evidence.json`**, entered in
+   `2f67ed4`, `8fce427` and `bc74c17`. §3b changes no value in the store. What it
+   changes is that the classifier can now *reproduce* records that were entered by
+   hand — which is the actual result, and a better one than a new value.
+
+3. **"Pioglitazone proposed 1.6 against a stored 0.9"** — in `5ccedc7`, the design
+   doc, the classifier comment, the test comment, QMS 031 and MemPalace. Wrong at
+   both ends. **1.6 is Table 17's own 45 mg cell** (`-1.6 (-2.2, -1.0)`), and it is
+   what `evidence.json` holds as an approved, contract-matched record. The 0.9 is
+   the stale `l4_clinical` field. What rule 4 prevents is **the bucket move**, not a
+   wrong number — see the mechanism below.
+
+## Result
+
+| drug | `evidence.json` (audited) | `l4_clinical` (stale) | classifier today | inventory | in-horizon trials |
+|---|---|---|---|---|---|
+| alogliptin | 0.6 @ 26 wk | 0.6 | **0.6 @ 26** ✓ | **`unknown`** | 1 |
+| empagliflozin | 0.9 @ 24 wk | 0.8 `"10-25mg"` | **0.9 @ 24** ✓ | `agree` 1/1 | 1 |
+| exenatide | 0.7 @ 24 wk | 0.9 `"5-10mcg BID…"` | **0.7 @ 24** ✓ | `agree` 1/1 | 1 |
+| linagliptin | 0.7 @ 24 wk | 0.6 | **0.7 @ 24** ✓ | `agree` 2/2 | 1 |
+| pioglitazone | **1.6 @ 26 wk** | 0.9 | **`needs_review`** ✗ | `agree` 3/3 | **2** |
+| sitagliptin | 0.8 @ 24 wk | 0.6 | **0.8 @ 24** ✓ | `agree` 2/2 | 1 |
+
+**Item 4's own question — is there another saxagliptin among the six? — is
+answered: no new one.** The one that exists, pioglitazone, was already found by
+§3a and is already held in `needs_review`; design §1c records it as "a second
+saxagliptin" with the same three-table breakdown re-derived here. Five of the six
+labels report exactly as many in-horizon monotherapy trials as the classifier
+finds. Alogliptin's count could not be read at all, so for that one the question
+is **unanswered rather than answered yes** — see below.
+
+## pioglitazone — the one record the classifier will not reproduce
+
+The ACTOS label (`d2ddc491`, the same SPL `evidence.json` cites) reports three
+placebo-controlled monotherapy trials, and **two of them satisfy the contract**:
+
+| table | weeks | difference from placebo | in horizon |
+|---|---|---|---|
+| Table 17 | 26 | −1.0 / −1.0 / **−1.6** (15 / 30 / 45 mg) | yes |
+| Table 18 | 24 | −1.5 / **−1.5** (30 mg forced-titration / 45 mg) | **yes** |
+| Table 19 | 16 | −1.4 (30 mg) | no, D6 |
+
+`decide()` therefore returns `needs_review` on `len(good) > 1` — two tables
+qualify and choosing between them is not the classifier's call. That verdict is
+**correct**, and the stored 1.6 is **also** a correctly-read number. They are not
+in conflict about the value; they are in conflict about whether one trial or two
+is in scope. The record was entered from Table 17 alone.
+
+`evidence.json` cites this record's section as the bare `14.1 Monotherapy`.
+Today's `apply_a1c.py` provenance fix cannot repair it: pioglitazone's captions
+sit in `header_rows`, not in the caption element, so `cap_of()` returns nothing
+for them. Its provenance stays a section title until the caption is read out of
+the row.
+
+**D5 against the dose labels.** The code takes `max(value)` over the qualifying
+arms. In Table 17 that is the 45 mg arm at 1.6; in Table 18 the 45 mg arm is 1.5.
+The 45 mg arm — the highest approved dose — appears in **both** in-horizon trials
+at two different values, so D5 alone does not pick one. This is §6's open
+question, "highest approved dose, or highest dose *of the trial the record
+cites*", and pioglitazone is the case that makes it bite.
+
+## What rule 4 actually prevents
+
+Measured, not argued. With both halves of rule 4 switched off, every table in
+pioglitazone's section 14 takes the **previous** table's heading:
+
+| candidate | own heading | caption it is given | weeks it then reports |
+|---|---|---|---|
+| Table 17's | `Table 17 … 26-Week` | — | `[26]` |
+| Table 18's | `Table 18 … 24-Week` | **`Table 17 … 26-Week`** | `[16, 24, 26]` |
+| Table 19's | `Table 19 … 16-Week` | **`Table 18 … 24-Week`** | `[16, 24]` |
+
+Table 18's candidate now carries three durations with no spanning header to tell
+its columns apart, so `decide()` drops it on `len(c["weeks"]) != 1`. Table 17 is
+then the **only** qualifying table and the drug proposes 1.6 as though one trial
+were in scope. So the harm is not that 1.6 is wrong — it is right, and approved.
+The harm is that recovery would **undo §3a's finding** and convert a disclosed
+two-trial ambiguity back into a false single answer. Either half of rule 4
+prevents this; that is why a one-half ablation shows nothing.
+
+The rule-4 block in `validate_caption_recovery.py` was checked against the
+both-halves-off module and does fail there — `[('14.1 Monotherapy', [1, 2]),
+('14.2 Combination Therapy', [1, 2, 3, 4, 5])]` — so it is a real control and not
+one that passes by construction.
+
+## alogliptin — the one question the inventory did not answer
+
+Verdict `unknown`: `monotherapy_trials_stated: None`, one study found. The
+inventory could not read a trial count from the NESINA label's prose at all, so
+this is not a clean bill. The value agrees everywhere (0.6 @ 26 wk, `Table 3 …
+Week 26 … Monotherapy Trial of NESINA`, 25 mg arm, `-0.6p<0.01 … (-0.8, -0.3)`),
+and nothing suggests a second trial — but nothing rules one out either.
+
+Alogliptin also sits on the unresolved `pick_label()` tie (tied
+`(repackager, -effective)` keys, with `metformin` and `insulin-degludec`), so the
+label this was read from is not pinned. Both are open.
+
+## The two stores
+
+`evidence.json` is the audited record and is sound for all six. The stale field
+is `drugs.json`'s `l4_clinical.a1c_efficacy`, which disagrees with it for five of
+the six and which the classifier reports as `stored_value`.
+
+Three of the five stale values carry a **dose range** rather than a dose
+(`"10-25mg"`, `"5-10mcg BID / 2mg ER/week"`, `"15-45mg"`), so they were never
+single-arm readings under D5. Exenatide's 0.9 appears in **no column** of its
+24-week monotherapy table. Linagliptin's and sitagliptin's 0.6 each **equals** the
+first data column of a two-study table — the 18-week study, which `study_groups()`
+now excludes — but on this evidence that is a coincidence worth noting, not a
+demonstrated cause.
+
+**Nothing in `api/` is changed by this audit.** Which field the API serves, and
+whether `l4_clinical.a1c_efficacy` should be synced to `evidence.json` or retired,
+is a separate decision and needs approval — it is the cause of all three
+corrections at the top of this document, so it is worth settling.

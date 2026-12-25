@@ -209,7 +209,14 @@ def recover_captions(sec):
     # which also appears in the prose, so it is not unique -- and it therefore
     # abstained and let the NEXT table claim its heading. Every table in the section
     # then shifted by one: pioglitazone's 14.1 gave Table 17's heading to Table 18's
-    # data and proposed 1.6 where 0.9 is stored. So a self-captioned table claims
+    # data, so that candidate reported [16, 24, 26] and decide() dropped it for
+    # having several durations with no spanning header. Table 17 was then the only
+    # qualifying table and the drug proposed 1.6 as though ONE trial were in scope.
+    # The 1.6 is right -- it is Table 17's own 45 mg cell, and an approved
+    # evidence.json record -- but Table 18 (24 weeks, 45 mg at 1.5) satisfies the
+    # contract too, so needs_review is correct and the shift would undo 3a's
+    # finding. Measured in rag-queries/curation/a1c-store-audit.md. So a
+    # self-captioned table claims
     # the heading matching ITS OWN number, by number rather than by position, and
     # is then skipped -- the heading is consumed, and no one else can take it.
     # EVERY offset for a number, not the first. A label repeats a caption -- once as

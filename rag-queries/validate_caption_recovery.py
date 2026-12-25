@@ -125,7 +125,8 @@ def main():
     # caption into row[0][0] instead of the caption element. Such a table cannot be
     # anchored, so before rule 4 it abstained and the section's other tables shifted
     # onto its heading -- 14.1 gave Table 17's heading to Table 18's data and the drug
-    # proposed 1.6 against a stored 0.9. No synthetic reproduces this; the label does.
+    # silently drops Table 18 and the drug then proposes 1.6 as though one trial were in scope. The 1.6 is right; the bucket is not.
+    # No synthetic reproduces this; the label does.
     pio = raw["drugs"].get("pioglitazone")
     pio_fail = []
     if pio:

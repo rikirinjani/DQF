@@ -51,7 +51,7 @@ ABL_XREF = [('             if text[h.end():h.end() + 1] != ")"]', '             
 # and it is SKIPPED when captions are emitted. Either half alone prevents the
 # regression, so a one-half ablation shows no difference -- measured on the real
 # harvest, claim-off and skip-off each still give `proposed 8`, and only with both
-# off does pioglitazone return to `proposed 9` at 1.6 against a stored 0.9.
+# off does pioglitazone return to `proposed 9` -- see a1c-store-audit.md.
 ABL_SELFCAP = [('        if ti in self_captioned:\n'
                 '            for off in self_captioned[ti]:',
                 '        if False:\n'
@@ -206,7 +206,7 @@ print("recover_captions: a table whose own first row is its caption")
 # tables_of() sometimes parses the caption into a cell. Such a table cannot be
 # anchored -- its one long cell is the caption, which also appears in the prose --
 # so without rule 4 it abstains and the NEXT table claims its heading, shifting the
-# whole section by one. That is what proposed 1.6 against a stored 0.9.
+# whole section by one, which silently drops Table 18 and the drug then proposes 1.6 as though one trial were in scope.
 CAP17 = "Table 17. Glycemic Parameters in a 26-Week Placebo-Controlled Monotherapy Trial"
 SELFCAP = section(
     CAP17 + " "
@@ -227,8 +227,8 @@ check("and is not given the 26-week heading", "26-Week" in sc[1][0], False)
 # hand produced a section that behaved identically with the rule on and off, which
 # is no control at all. **Rule 4's control is therefore on the real label, in
 # rag-queries/validate_caption_recovery.py**, where the harvest is available: with
-# both halves of the rule off, pioglitazone returns to `proposed 9` at 1.6 against
-# a stored 0.9, and either half alone prevents it.
+# both halves of the rule off, pioglitazone returns to `proposed 9` -- it
+# silently drops Table 18 and the drug then proposes 1.6 as though one trial were in scope -- and either half alone prevents it.
 
 print("recover_captions: self-captioned table with its number mentioned twice")
 # by_number keeps the FIRST offset for a number. If a prose mention precedes the

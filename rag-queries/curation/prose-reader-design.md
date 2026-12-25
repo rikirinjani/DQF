@@ -261,8 +261,12 @@ changes is a table that was being dropped.
 >    is the caption and the caption also appears in the prose, so it abstained and
 >    **let the next table claim its heading**. Every table in the section then
 >    shifted by one: `14.1` gave Table 17's heading to Table 18's data, and the
->    drug proposed **1.6 where 0.9 is stored**. Caught by §5 item 1 — it was the
->    third drug to change bucket, which this section's acceptance list forbids.
+>    drug returned to `proposed`. The 1.6 itself is right — it is Table 17's own
+>    45 mg cell and an approved `evidence.json` record — but Table 18 (24 weeks,
+>    45 mg at 1.5) also satisfies the contract, so the correct verdict is
+>    `needs_review` and the shift would undo §3a's finding. Caught by §5 item 1 —
+>    it was the third drug to change bucket, which this section's acceptance list
+>    forbids. Full mechanism in `a1c-store-audit.md`.
 >
 > **The span question is answered, and not by picking a length.** This section
 > required a verbatim quote without saying where the quote ends, and the end
@@ -290,7 +294,7 @@ changes is a table that was being dropped.
 > | 1. unique anchor cells | **dapagliflozin and saxagliptin both leave `proposed`** |
 > | 2. strictly increasing placements | no value changes |
 > | 3. cross-reference rejection | no value changes; it removes garbage captions (`Table 4).`, 625 characters of running prose) |
-> | 4. self-captioned tables — **both halves** | **pioglitazone returns to `proposed` at 1.6 against a stored 0.9** |
+> | 4. self-captioned tables — **both halves** | **pioglitazone returns to `proposed`**, because Table 18's candidate inherits Table 17's caption, reports `[16, 24, 26]`, and is dropped — see `a1c-store-audit.md` |
 > | `decide()`'s population filter | **dapagliflozin leaves `proposed`** |
 >
 > Rule 4 is implemented twice over — the table claims its heading *and* is skipped
