@@ -260,7 +260,7 @@
           "setid": "d2ddc491-88a9-4063-9150-443b4fa4330c",
           "label": "ACTOS (PIOGLITAZONE) TABLET [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
           "effective": "20261215",
-          "section": "14.1 Monotherapy",
+          "section": "14.1 Monotherapy -- Table 17. Glycemic Parameters in a 26-Week Placebo-Controlled Dose-Ranging Monotherapy Trial",
           "trial_pmids": []
         },
         "value_kind": "label_table",
@@ -268,7 +268,9 @@
         "quote": "-1.6 (-2.2, -1.0)",
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
-        "status": "label_sourced_contract_matched"
+        "status": "label_sourced_contract_matched",
+        "caveat": "The ACTOS label reports THREE placebo-controlled monotherapy trials and TWO of them satisfy the contract. This record is Table 17, the 26-week dose-ranging trial (15/30/45 mg), whose 45 mg arm gives -1.6 (-2.2, -1.0). Table 18 is a 24-week forced-titration trial whose 45 mg arm gives -1.5 (-2.0, -1.0) and is also inside the 24-26 week horizon; Table 19 (16 weeks, -1.4) is excluded by D6. D5 ('highest approved dose arm') does not pick between the two, because the 45 mg arm appears in BOTH. Kept at Table 17's 1.6 (user, 2026-12-25) because that trial assigns 45 mg as a fixed dose, whereas Table 18's 45 mg is the endpoint of a forced titration and so is not a clean fixed-dose reading. The classifier therefore CANNOT reproduce this record: decide() returns needs_review on two qualifying tables, which is the correct verdict -- the disagreement is about how many trials are in scope, not about the value. Independently of all this the drug is UNRANKED under D10, its baseline A1c of 10.3 sitting outside the approved 7.5-8.5 band, so no published comparison turns on it. Two gaps left open: there is no uncertainty block, the (-2.2, -1.0) interval in the quote not having been entered and the table stating no per-arm n; and api/drugs.json's l4_clinical.a1c_efficacy still reads 0.9 with dose '15-45mg', which matches none of 1.6, 1.5 or 1.4 -- that field is stale and is what classify_a1c.py:820 reports as stored_value.",
+        "trial_inventory_note": "monotherapy_trials_stated 3, monotherapy_studies_found 3, verdict agree; 2 of the 3 are inside the horizon and this record is one of them"
       }
     },
     "sitagliptin": {

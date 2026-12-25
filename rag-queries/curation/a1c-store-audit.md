@@ -84,6 +84,48 @@ at two different values, so D5 alone does not pick one. This is §6's open
 question, "highest approved dose, or highest dose *of the trial the record
 cites*", and pioglitazone is the case that makes it bite.
 
+### D13 (user, 2026-12-25): keep Table 17's 1.6, disclose Table 18 — APPLIED
+
+The deciding fact is in the captions, which name the two trials' designs:
+
+| table | weeks | design | 45 mg arm |
+|---|---|---|---|
+| **Table 17** | 26 | **Dose-Ranging** (15 / 30 / 45 mg) | **−1.6 (−2.2, −1.0)** |
+| Table 18 | 24 | **Forced-Titration** | −1.5 (−2.0, −1.0) |
+| Table 19 | 16 | — | excluded by D6 |
+
+Table 17 assigns 45 mg as a **fixed dose**; Table 18's 45 mg is the **endpoint of a
+forced titration**, so it is not a clean fixed-dose reading and is the weaker basis
+for a dose-specific value. The record stays at 1.6.
+
+Applied to `api/evidence.json` the same day. The value, dose, horizon and status
+are untouched; what changed is 4 lines:
+
+- `source.section` now names the table — `14.1 Monotherapy -- Table 17. Glycemic
+  Parameters in a 26-Week Placebo-Controlled Dose-Ranging Monotherapy Trial` —
+  where it previously read the bare `14.1 Monotherapy` and so did not say which of
+  the three tables the record came from.
+- a `caveat` stating all three trials, which two satisfy the contract, why Table 17
+  was kept, that the classifier **cannot** reproduce the record and that
+  `needs_review` is nonetheless correct, and that D10 leaves the drug unranked.
+- a `trial_inventory_note` carrying the 3/3 `agree` verdict and that two of the
+  three are in-horizon.
+
+Verified after applying: `test_typed_evidence`, `test_indication_gate` and
+`test_scorer_hardening` all rc=0, and the gate PASSes (label `PIO`) with
+`api_untouched` still true — that check compares the `api/` tree before and after
+the *classifier* runs, so it does not conflict with a deliberate edit.
+
+**Two gaps left open deliberately**, both recorded in the caveat: the record has no
+`uncertainty` block, because the `(-2.2, -1.0)` interval has not been entered and
+the table states no per-arm n; and `drugs.json`'s stale `l4_clinical.a1c_efficacy`
+still reads 0.9, which is a separate decision (below).
+
+Two further facts, neither of which resolves it: the drug is **unranked** under
+D10 anyway (baseline A1c 10.3, outside the approved 7.5–8.5 band), so no published
+comparison moves either way; and the stale `l4_clinical` 0.9 matches **none** of
+1.6, 1.5 or 1.4, so it is not a third reading but an unrelated legacy number.
+
 ## What rule 4 actually prevents
 
 Measured, not argued. With both halves of rule 4 switched off, every table in
@@ -134,7 +176,8 @@ first data column of a two-study table — the 18-week study, which `study_group
 now excludes — but on this evidence that is a coincidence worth noting, not a
 demonstrated cause.
 
-**Nothing in `api/` is changed by this audit.** Which field the API serves, and
-whether `l4_clinical.a1c_efficacy` should be synced to `evidence.json` or retired,
-is a separate decision and needs approval — it is the cause of all three
-corrections at the top of this document, so it is worth settling.
+**The only `api/` change from this audit is pioglitazone's disclosure above**,
+which the user approved on 2026-12-25. No value moved. Which field the API serves,
+and whether `l4_clinical.a1c_efficacy` should be synced to `evidence.json` or
+retired, remains a separate decision and still needs approval — it is the cause of
+all three corrections at the top of this document, so it is worth settling.
