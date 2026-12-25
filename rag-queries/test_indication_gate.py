@@ -383,6 +383,29 @@ def test_legacy_never_recommends():
 # old-format labels still do. Hepatic: label contraindications (acute liver failure /
 # decompensated cirrhosis / active liver disease / severe impairment / cirrhosis).
 PREG_X = {"lovastatin", "warfarin"}
+# Stage 1d (2026-12-25): stated restrictions EXCLUDE as well. Hard-coded on
+# purpose -- deriving them from eligibility's own tables would only check the
+# tables against themselves.
+PREG_RESTRICTED_IDS = {
+    "apixaban", "atenolol", "atorvastatin", "canagliflozin", "candesartan",
+    "captopril", "dapagliflozin", "empagliflozin", "enalapril", "ertugliflozin",
+    "irbesartan", "lisinopril", "losartan", "olmesartan", "perindopril",
+    "pitavastatin", "pravastatin", "ramipril", "rosiglitazone", "rosuvastatin",
+    "simvastatin", "spironolactone", "telmisartan", "trandolapril", "valsartan",
+}
+# empagliflozin and dapagliflozin were label-sourced 2026-12-25 (user-approved):
+# bare "C" -> the same "avoid - not recommended in pregnancy or in 2nd/3rd
+# trimester (label)" string canagliflozin and ertugliflozin already carried. All
+# four SGLT2 inhibitors now behave alike, which is the point of that apply.
+# C/D: excluded in the THIRD trimester only, mirroring server._compute_safety.
+# Nine NSAIDs plus metoprolol.
+PREG_CD_IDS = {
+    "aspirin", "celecoxib", "diclofenac", "ibuprofen", "indomethacin",
+    "ketorolac", "meloxicam", "metoprolol", "naproxen", "piroxicam",
+}
+HEP_RESTRICTED_IDS = {
+    "apixaban", "canagliflozin", "doxazosin", "edoxaban", "ertugliflozin",
+}
 HEP_CI = {"atorvastatin", "rosuvastatin", "simvastatin", "pravastatin", "pitavastatin",
           "lovastatin", "carvedilol", "nebivolol", "methyldopa", "acarbose"}
 
@@ -398,21 +421,56 @@ def _rules(row):
 def test_legacy_no_patient_factors_unchanged():
     res = asyncio.run(server.query_drugs(_req()))
     assert res["excluded"] == [] and res["eligible_unranked"] == []
-    assert set(res["hard_gates_applied"]) == {"pregnancy_x", "hepatic_contraindicated"}
+    assert set(res["hard_gates_applied"]) == {
+        "pregnancy_x", "hepatic_contraindicated",
+        "pregnancy_restricted", "hepatic_restricted"}
 
 
 def test_legacy_pregnancy_x_excluded():
     res = asyncio.run(server.query_drugs(_req(pregnancy_status="third_trimester")))
-    assert _ids(res["excluded"]) == PREG_X
-    assert not (_ids(res["results"]) & PREG_X), "excluded drug was ranked"
-    assert len(res["results"]) + len(res["excluded"]) == 95
+    # Three sets, not one: category X, stated restrictions, and C/D in the
+    # third trimester. Before stage 1d only PREG_X was excluded, which left the
+    # ACE inhibitors, ARBs and statins ranked for a third-trimester patient.
+    assert _ids(res["excluded"]) == PREG_X | PREG_RESTRICTED_IDS | PREG_CD_IDS
+    assert not (_ids(res["results"]) & _ids(res["excluded"])), "excluded drug was ranked"
+    # the reason must name WHICH rule, so the audit trail distinguishes
+    # "contraindicated" from "advised against"
+    by_id = {r["id"]: r for r in res["excluded"]}
+    for i in PREG_X:
+        assert any(x["rule"] == "pregnancy_x" and x["state"] == "failed"
+                   for x in by_id[i]["reasons"]), i
+    for i in PREG_RESTRICTED_IDS | PREG_CD_IDS:
+        assert any(x["rule"] == "pregnancy_restricted" and x["state"] == "failed"
+                   for x in by_id[i]["reasons"]), i
+    # Three buckets, not two. Before the 2026-12-25 stage-1c fix no production
+    # rule could return unknown, so eligible_unranked was always empty and
+    # results + excluded happened to total 95. A drug whose pregnancy safety was
+    # never assessed now lands in the third bucket, so the invariant worth
+    # asserting is that every drug lands in exactly ONE of the three.
+    unranked = res.get("eligible_unranked") or []
+    assert len(res["results"]) + len(res["excluded"]) + len(unranked) == 95
+    buckets = [_ids(res["results"]), _ids(res["excluded"]), _ids(unranked)]
+    assert set.union(*buckets) == {d["id"] for d in server.drugs}
+    for i in range(len(buckets)):
+        for j in range(i + 1, len(buckets)):
+            assert not (buckets[i] & buckets[j]), (i, j, buckets[i] & buckets[j])
+    assert unranked, "no drug reached the unknown bucket in the legacy path"
+    # Either pregnancy rule may be the one that fired: category X, or a stated
+    # restriction. What must hold is that one of them did, and no OTHER rule
+    # family is responsible for a pregnancy-only query.
     for row in res["excluded"]:
-        assert "pregnancy_x" in _rules(row)
+        fired = _rules(row)
+        assert fired & {"pregnancy_x", "pregnancy_restricted"}, (row["id"], fired)
+        assert not (fired & {"hepatic_contraindicated", "hepatic_restricted"}), row["id"]
 
 
 def test_legacy_hepatic_contraindicated_excluded():
     res = asyncio.run(server.query_drugs(_req(hepatic_function="severe")))
-    assert _ids(res["excluded"]) == HEP_CI
+    assert _ids(res["excluded"]) == HEP_CI | HEP_RESTRICTED_IDS
+    _by = {r["id"]: r for r in res["excluded"]}
+    for i in HEP_RESTRICTED_IDS:
+        assert any(x["rule"] == "hepatic_restricted" and x["state"] == "failed"
+                   for x in _by[i]["reasons"]), i
     assert "omeprazole" in _ids(res["results"])
 
 
@@ -423,7 +481,11 @@ def test_legacy_hepatic_mild_moderate_not_excluded():
         res = asyncio.run(server.query_drugs(_req(hepatic_function=level)))
         assert res["excluded"] == [], f"{level}: {_ids(res['excluded'])}"
         ranked = {r["id"]: r for r in res["results"]}
-        assert HEP_CI <= set(ranked), level
+        # Stage 1d: the RESTRICTED drugs must also still be ranked at
+        # mild/moderate -- the severe-only early return is the whole point, and
+        # edoxaban's label says "moderate/severe" yet has no moderate gate.
+        assert HEP_CI | HEP_RESTRICTED_IDS <= set(ranked), (
+            level, (HEP_CI | HEP_RESTRICTED_IDS) - set(ranked))
         for i in HEP_CI:
             assert ranked[i]["scores"]["safety"] < base[i]["scores"]["safety"], (level, i)
         state, _ = eligibility.hard_gate(BY_ID["atorvastatin"],
@@ -441,8 +503,12 @@ def test_legacy_all_failures_reported():
 def test_legacy_class_filter_all_excluded_scoped_summary():
     res = asyncio.run(server.query_drugs(
         _req(drug_class="Statin", pregnancy_status="second_trimester")))
-    assert _ids(res["excluded"]) == {"lovastatin"}
-    assert len(res["results"]) == 5
+    # Stage 1d: lovastatin is category X, and the other five carry "avoid - may
+    # cause fetal harm; discontinue when pregnancy is recognized (label)", which
+    # applies in ANY trimester -- not just the third. So the whole class goes.
+    assert _ids(res["excluded"]) == {"lovastatin", "atorvastatin", "rosuvastatin",
+                                     "simvastatin", "pravastatin", "pitavastatin"}
+    assert res["results"] == []
     res = asyncio.run(server.query_drugs(_req(drug_class="Statin", hepatic_function="severe")))
     assert res["results"] == [] and len(res["excluded"]) == 6
     rule = {"id": "test_block", "applies": lambda drug, p: drug["class"] == "Statin"}
@@ -459,7 +525,12 @@ def test_legacy_class_filter_all_excluded_scoped_summary():
 def test_legacy_no_excluded_leakage():
     res = asyncio.run(server.query_drugs(
         _req(pregnancy_status="third_trimester", hepatic_function="severe")))
-    blocked_names = {BY_ID[i]["name"] for i in PREG_X | HEP_CI}
+    # Derive from what the gate ACTUALLY excluded for this patient, not from a
+    # frozen pair of sets: before stage 1d this named 12 drugs and silently
+    # skipped the 23 restricted ones, so a leak among them went unchecked.
+    blocked_names = {r["name"] for r in res["excluded"]}
+    assert len(blocked_names) > len(PREG_X | HEP_CI), (
+        "the excluded set shrank below the old hard-coded pair -- check the gate")
     text = res["summary"] + " ".join(
         " ".join(r["strengths"] + r["concerns"]) for r in res["results"])
     for name in blocked_names:
@@ -524,7 +595,9 @@ def test_scoped_and_legacy_share_gate():
     patient = _patient(pregnancy_status="third_trimester", hepatic_function="severe")
     for d in server.drugs:
         state, _ = eligibility.hard_gate(d, patient)
-        assert (state == "failed") == (d["id"] in PREG_X | HEP_CI), d["id"]
+        assert (state == "failed") == (
+            d["id"] in PREG_X | HEP_CI | PREG_RESTRICTED_IDS
+                      | PREG_CD_IDS | HEP_RESTRICTED_IDS), d["id"]
 
 
 def test_anchor_provisional_fails_closed():
@@ -730,6 +803,419 @@ def test_render_contract_both_paths():
     emitted = {x for pair in emitted for x in pair if x} | {"ok", "no_rankable", "no_eligible",
                                                             "unsupported", "objective_required"}
     assert emitted <= labelled, f"statuses with no UI label: {sorted(emitted - labelled)}"
+
+
+# --- stage 1c: unknown safety reaches the gate from SHIPPED data ------------
+# The pre-existing test_unknown_safety_withholds_ranking injects an artificial
+# rule returning None. That proves the dispatcher handles unknown when someone
+# supplies one; it does NOT prove a production rule ever produces one. Before
+# the 2026-12-25 fix no production rule could, so the invariant at the top of
+# eligibility.py was documentation only. These tests use real catalogue records
+# and real patients, with no injected rule.
+
+A1C = "glycemic_control_a1c"
+
+
+def test_production_rule_returns_unknown_for_not_studied_hepatic():
+    """sitagliptin's label says severe hepatic impairment was not studied.
+
+    Review C2 listed it as 'Ranked, safety 9.0'. A not-studied fact is unknown,
+    so it must withhold ranking rather than pass as safe.
+    """
+    drug = BY_ID["sitagliptin"]
+    assert drug["hepatic_safety"] == "not studied in (severe) hepatic impairment (label)"
+    res = eligibility._rule_hepatic_contraindicated(drug, _patient(hepatic_function="severe"))
+    assert res is None, f"production rule returned {res!r}, not unknown"
+    state, reasons = eligibility.evaluate(drug, A1C, _patient(hepatic_function="severe"))
+    assert state == "eligible_unranked", state
+    assert {r["rule"] for r in reasons} >= {"hepatic_contraindicated", "safety_unknown"}
+
+
+def test_production_rule_returns_unknown_for_insufficient_pregnancy_data():
+    """'insufficient human data' is an absent assessment, not FDA category C."""
+    drug = BY_ID["pioglitazone"]
+    assert drug["pregnancy_safety"] == "insufficient human data (label)"
+    res = eligibility._rule_pregnancy_x(drug, _patient(pregnancy_status="third_trimester"))
+    assert res is None, f"production rule returned {res!r}, not unknown"
+    state, _ = eligibility.evaluate(drug, A1C, _patient(pregnancy_status="third_trimester"))
+    assert state == "eligible_unranked", state
+
+
+def test_absent_safety_field_is_unknown_not_a_default():
+    """vildagliptin and gliclazide ship with all three safety fields null.
+
+    test_no_null_safety_fields_left exempts them from completeness; they must
+    still not pass the gate as though the facts were established.
+    """
+    for did in ("vildagliptin", "gliclazide"):
+        d = BY_ID[did]
+        assert d.get("pregnancy_safety") is None and d.get("hepatic_safety") is None
+        assert eligibility._rule_pregnancy_x(d, _patient(pregnancy_status="third_trimester")) is None, did
+        assert eligibility._rule_hepatic_contraindicated(
+            d, _patient(hepatic_function="severe")) is None, did
+
+
+def test_known_dispositions_are_unchanged():
+    """Only unknown changed. A category, a stated restriction and a stated
+    contraindication keep the disposition they had before the fix."""
+    cases = [
+        ("empagliflozin", "pregnancy_status", "pregnant", eligibility._rule_pregnancy_x, False),
+        ("warfarin", "pregnancy_status", "pregnant", eligibility._rule_pregnancy_x, True),
+    ]
+    for did, pkey, pval, rule, want in cases:
+        got = rule(BY_ID[did], _patient(**{pkey: pval}))
+        assert got is want, f"{did}: {got!r} != {want!r}"
+    # hepatic: 'safe' and 'caution' do not apply; 'contraindicated' does
+    sev = _patient(hepatic_function="severe")
+    byval = {}
+    for d in server.drugs:
+        byval.setdefault(d.get("hepatic_safety"), d)
+    for val, want in (("safe", False), ("caution", False), ("contraindicated", True)):
+        if val in byval:
+            got = eligibility._rule_hepatic_contraindicated(byval[val], sev)
+            assert got is want, f"hepatic_safety={val!r}: {got!r} != {want!r}"
+
+
+def test_safety_vocabulary_is_total():
+    """Every stored value must be classified explicitly.
+
+    Unlisted values fall to unknown, which is safe but silent. This test makes a
+    new string in drugs.json a visible failure instead.
+    """
+    missing = {"pregnancy_safety": set(), "hepatic_safety": set()}
+    for d in server.drugs:
+        pv = d.get("pregnancy_safety")
+        if pv not in eligibility.PREG_KNOWN and pv not in eligibility.PREG_UNKNOWN:
+            missing["pregnancy_safety"].add(repr(pv))
+        hv = d.get("hepatic_safety")
+        if hv not in eligibility.HEP_KNOWN and hv not in eligibility.HEP_UNKNOWN:
+            missing["hepatic_safety"].add(repr(hv))
+    assert not any(missing.values()), f"unclassified safety values: {missing}"
+    # the two sets must not overlap, or membership order would decide the answer
+    assert not (eligibility.PREG_KNOWN & eligibility.PREG_UNKNOWN)
+    assert not (eligibility.HEP_KNOWN & eligibility.HEP_UNKNOWN)
+
+
+def test_no_drug_is_eligible_while_a_rule_is_unknown():
+    """The property, not just the state: if EITHER hard rule returns None for a
+    patient, that drug must not come back eligible for any objective."""
+    objs = [A1C, OBJECTIVE]
+    conds = [dict(pregnancy_status="third_trimester"), dict(hepatic_function="severe"),
+             dict(pregnancy_status="third_trimester", hepatic_function="severe")]
+    seen, checked = set(), 0
+    for d in server.drugs:
+        for c in conds:
+            pat = _patient(**c)
+            unknown = [r["id"] for r in eligibility.HARD_RULES
+                       if r["applies"](d, pat) is None]
+            for o in objs:
+                state, reasons = eligibility.evaluate(d, o, pat)
+                seen.add(state)
+                assert state in ("eligible", "eligible_unranked", "excluded"), state
+                if unknown:
+                    checked += 1
+                    assert state != "eligible", (d["id"], o, c, unknown)
+                    if state == "eligible_unranked":
+                        rules = {x["rule"] for x in reasons}
+                        assert set(unknown) <= rules, (d["id"], unknown, rules)
+    assert checked, "no drug/patient pair had an unknown rule -- nothing was tested"
+    assert "eligible_unranked" in seen, "no row reached eligible_unranked"
+
+
+def test_scoped_query_withholds_without_imputing_scores():
+    """End to end: under third trimester + severe hepatic the scoped handler
+    answers without an exception, withheld candidates carry reasons and NO
+    score, and whatever stays ranked still carries a real number.
+
+    NOTE: three drugs remain ranked here, so this does not assert that no best
+    option is named. Whether a stated restriction ("avoid ...", "not
+    recommended") should also withhold is an open decision, not covered here.
+    """
+    req = QueryRequest(age=30, renal_function="normal", cv_risk="low", gi_risk="low",
+                       pain_type="none", drug_class="any", prioritize="balanced",
+                       pregnancy_status="third_trimester", lactation="no",
+                       hepatic_function="severe", objective=A1C)
+    res = server._query_scoped(req)
+    unranked = res["eligible_unranked"]
+    ranked = res["eligible_ranked"]
+    # Status is NOT pinned to "ok" here. It was, and that only held because
+    # empagliflozin and dapagliflozin were ranked on an unsourced bare "C"; once
+    # they were label-sourced (2026-12-25) nothing is rankable for this patient
+    # and the status is no_rankable. What must hold is the COUPLING -- "ok" means
+    # something is ranked, and no_rankable means nothing is.
+    assert res["status"] in ("ok", "no_rankable"), res["status"]
+    assert (res["status"] == "ok") == bool(ranked), (res["status"], len(ranked))
+    assert unranked, "nothing was withheld under third trimester + severe hepatic"
+    # a withheld candidate carries reasons and NO score -- never an imputed number
+    for r in unranked:
+        assert "scores" not in r and "overall" not in r, r["id"]
+        assert any(x["state"] == "unknown" for x in r["reasons"]), r["id"]
+    # sitagliptin and exenatide are withheld on hepatic; the dipeptidyl group on pregnancy
+    ids = {r["id"] for r in unranked}
+    assert {"sitagliptin", "exenatide", "pioglitazone"} <= ids, sorted(ids)
+    # whatever remains ranked must still carry a real score, not a placeholder.
+    # NOTE this loop is vacuous when nothing is ranked, which is now the case for
+    # THIS patient -- test_no_drug_is_eligible_while_a_rule_is_unknown covers the
+    # ranked-with-a-real-score property across every drug and risk state.
+    for r in ranked:
+        assert isinstance(r["overall"], (int, float)), r["id"]
+
+
+
+# --- stage 1d: a stated restriction EXCLUDES, and says which rule -----------
+
+def test_stated_restriction_excludes_not_withholds():
+    """"avoid" is a KNOWN fact. It must fail the gate, not land in unknown --
+    safety_unknown would be a false reason for a drug whose label is explicit.
+
+    Goes through hard_gate, NOT evaluate: most restricted drugs are mapped to
+    no objective, so evaluate returns excluded on objective_mismatch before a
+    safety rule ever runs, and the assertion would pass with the rules deleted.
+    The registry itself is covered by the ertugliflozin case below.
+    """
+    pat = _patient(pregnancy_status="third_trimester")
+    for i in ("enalapril", "atorvastatin", "lisinopril", "apixaban"):
+        assert eligibility._rule_pregnancy_restricted(BY_ID[i], pat) is True, i
+        state, reasons = eligibility.hard_gate(BY_ID[i], pat)
+        assert state == "failed", (i, state, reasons)
+        assert any(x["rule"] == "pregnancy_restricted" and x["state"] == "failed"
+                   for x in reasons), (i, reasons)
+        assert not any(x["rule"] == "safety_unknown" for x in reasons), i
+
+
+def test_restricted_rules_are_registered_in_hard_rules():
+    """The unit tests above call the rule functions directly, so they would
+    still pass if the rules were never registered. This asserts the wiring, end
+    to end, on the one restricted drug that IS mapped to an objective."""
+    ids = [r["id"] for r in eligibility.HARD_RULES]
+    assert "pregnancy_restricted" in ids and "hepatic_restricted" in ids, ids
+    assert A1C in eligibility.mapped_objectives("ertugliflozin"), \
+        "ertugliflozin is no longer mapped to A1c -- this test is then vacuous"
+    state, reasons = eligibility.evaluate(
+        BY_ID["ertugliflozin"], A1C, _patient(pregnancy_status="third_trimester"))
+    assert state == "excluded", (state, reasons)
+    assert any(x["rule"] == "pregnancy_restricted" for x in reasons), reasons
+    # and the hepatic twin, same drug, same route
+    state, reasons = eligibility.evaluate(
+        BY_ID["ertugliflozin"], A1C, _patient(hepatic_function="severe"))
+    assert state == "excluded", (state, reasons)
+    assert any(x["rule"] == "hepatic_restricted" for x in reasons), reasons
+
+
+def test_literal_D_and_avoid_string_behave_identically():
+    """lisinopril stores 'D'; enalapril stores the 'avoid - fetal toxicity'
+    string. Same class, same risk -- the gate must not split them on string
+    formatting. This is why the rule classifies per value instead of per
+    _norm_preg category."""
+    pat = _patient(pregnancy_status="third_trimester")
+    assert BY_ID["lisinopril"]["pregnancy_safety"] == "D"
+    assert "avoid" in BY_ID["enalapril"]["pregnancy_safety"]
+    assert (eligibility._rule_pregnancy_restricted(BY_ID["lisinopril"], pat)
+            is eligibility._rule_pregnancy_restricted(BY_ID["enalapril"], pat) is True)
+
+
+def test_apixaban_restriction_is_missed_by_category_normalisation():
+    """apixaban's 'not recommended (label)' normalises to C, so a rule written
+    against _norm_preg categories would rank it. The guard is that the stored
+    value is classified directly."""
+    assert eligibility._norm_preg(BY_ID["apixaban"]["pregnancy_safety"]) == "C"
+    assert eligibility._rule_pregnancy_restricted(
+        BY_ID["apixaban"], _patient(pregnancy_status="third_trimester")) is True
+
+
+def test_cd_excludes_in_third_trimester_only():
+    """C/D mirrors server._compute_safety, which penalises it by 6 at
+    third_trimester (ductus closure) and by 2 otherwise. So the ten C/D drugs
+    stay rankable in the first and second trimesters."""
+    for i in sorted(PREG_CD_IDS):
+        assert BY_ID[i]["pregnancy_safety"] == "C/D", i
+        third = eligibility._rule_pregnancy_restricted(
+            BY_ID[i], _patient(pregnancy_status="third_trimester"))
+        first = eligibility._rule_pregnancy_restricted(
+            BY_ID[i], _patient(pregnancy_status="first_trimester"))
+        assert third is True and first is False, (i, third, first)
+    # and not pregnant at all leaves every one of them alone
+    for i in sorted(PREG_CD_IDS):
+        assert eligibility._rule_pregnancy_restricted(BY_ID[i], _patient()) is False, i
+
+
+def test_hepatic_restriction_is_severe_only():
+    """The severe-only early return stays: mild/moderate remain score penalties
+    in server._compute_safety. NOTE edoxaban's label says "moderate/severe ...
+    not recommended" yet it is still ranked at MODERATE -- there is no moderate
+    gate, by design, and that is a known limit, not an oversight."""
+    for i in sorted(HEP_RESTRICTED_IDS):
+        assert eligibility._rule_hepatic_restricted(
+            BY_ID[i], _patient(hepatic_function="severe")) is True, i
+        for level in ("normal", "mild", "moderate"):
+            assert eligibility._rule_hepatic_restricted(
+                BY_ID[i], _patient(hepatic_function=level)) is False, (i, level)
+    assert "moderate/severe" in BY_ID["edoxaban"]["hepatic_safety"]
+
+
+def test_child_pugh_b_only_label_is_unknown_at_severe():
+    """dabigatran's label reports Child-Pugh B and says nothing about severe.
+    Silence about severe is unknown, not "no problem at severe"."""
+    raw = BY_ID["dabigatran"]["hepatic_safety"]
+    assert raw == "moderate (Child-Pugh B): no consistent change (label)"
+    assert raw in eligibility.HEP_UNKNOWN and raw not in eligibility.HEP_KNOWN
+    assert eligibility._rule_hepatic_contraindicated(
+        BY_ID["dabigatran"], _patient(hepatic_function="severe")) is None
+
+
+def test_safety_vocabulary_sets_are_disjoint_and_total():
+    """Three-way, not two: unknown, and within known, restricted vs not. Every
+    stored value must be classified, so a new string cannot land silently."""
+    E = eligibility
+    assert not (E.PREG_UNKNOWN & E.PREG_KNOWN)
+    assert not (E.HEP_UNKNOWN & E.HEP_KNOWN)
+    # restricted is a SUBSET of known -- a restriction is a known fact
+    assert E.PREG_RESTRICTED <= E.PREG_KNOWN, E.PREG_RESTRICTED - E.PREG_KNOWN
+    assert E.PREG_RESTRICTED_THIRD_TRI <= E.PREG_KNOWN
+    assert E.HEP_RESTRICTED <= E.HEP_KNOWN, E.HEP_RESTRICTED - E.HEP_KNOWN
+    assert not (E.PREG_RESTRICTED & E.PREG_RESTRICTED_THIRD_TRI)
+    for d in server.drugs:
+        pv, hv = d.get("pregnancy_safety"), d.get("hepatic_safety")
+        assert pv in E.PREG_UNKNOWN or pv in E.PREG_KNOWN, (d["id"], pv)
+        assert hv in E.HEP_UNKNOWN or hv in E.HEP_KNOWN, (d["id"], hv)
+
+
+def test_every_class_member_excluded_answers_without_a_best_option():
+    """Statin + third trimester now excludes all six. The legacy handler must
+    answer without an exception and must NOT name a best option."""
+    res = asyncio.run(server.query_drugs(
+        _req(drug_class="Statin", pregnancy_status="third_trimester")))
+    assert res["results"] == []
+    assert len(res["excluded"]) == 6
+    assert not res.get("eligible_unranked")
+    # "best_option" is NOT a response key -- grep server.py, it appears nowhere.
+    # The recommendation lives in the summary TEXT, so that is what must not
+    # name a winner. Asserting `"best_option" not in res` was vacuous.
+    summary = res.get("summary") or ""
+    assert summary, "no summary was produced for an all-excluded class"
+    assert "Best option" not in summary, summary
+    assert "No eligible option" in summary, summary
+
+
+def test_restriction_never_makes_a_drug_more_permissive():
+    """Stage 1d may only move a drug toward exclusion. For every drug and every
+    risk state, a drug the gate excludes must never also appear as ranked, and
+    a restricted drug must never come back eligible."""
+    conds = [dict(pregnancy_status=t) for t in
+             ("first_trimester", "second_trimester", "third_trimester")]
+    conds += [dict(hepatic_function="severe"),
+              dict(pregnancy_status="third_trimester", hepatic_function="severe")]
+    checked = 0
+    for d in server.drugs:
+        for c in conds:
+            pat = _patient(**c)
+            restricted = (eligibility._rule_pregnancy_restricted(d, pat) is True
+                          or eligibility._rule_hepatic_restricted(d, pat) is True)
+            # hard_gate, not evaluate: an unmapped drug is excluded on
+            # objective_mismatch regardless of safety, which would make this
+            # pass with the rules removed.
+            state, reasons = eligibility.hard_gate(d, pat)
+            if restricted:
+                checked += 1
+                assert state == "failed", (d["id"], c, state, reasons)
+    assert checked, "no drug was restricted under any condition -- nothing tested"
+
+
+
+# --- the no_rankable summary must name the RIGHT cause ----------------------
+# Regression guard for 2026-12-25: the summary said "lack compatible evidence"
+# for drugs withheld purely on safety. api/server.py:935 required the reasons to
+# be EXACTLY {noncomparable_evidence} for the precise wording and sent
+# everything else to one generic evidence sentence.
+
+def _scoped(objective, **patient):
+    base = dict(age=32, renal_function="normal", cv_risk="low", gi_risk="low",
+                pain_type="none", prioritize="balanced", pregnancy_status="not_pregnant",
+                lactation="no", hepatic_function="normal", objective=objective)
+    base.update(patient)
+    return server._query_scoped(server.QueryRequest(**base))
+
+
+def test_summary_names_safety_when_only_safety_withheld():
+    """The exact case that was wrong. Every unranked row here carries only
+    safety rules, so the summary must not blame the evidence."""
+    res = _scoped(A1C, pregnancy_status="third_trimester")
+    assert res["status"] == "no_rankable", res["status"]
+    rules = {r["rule"] for u in res["eligible_unranked"] for r in u["reasons"]}
+    safety_ids = {r["id"] for r in eligibility.HARD_RULES} | {"safety_unknown"}
+    assert rules and rules <= safety_ids, rules      # the premise of this test
+    summary = res["summary"]
+    assert "safety" in summary.lower(), summary
+    assert "compatible evidence" not in summary, summary
+    assert "cannot be compared" not in summary, summary
+
+
+def test_summary_still_names_evidence_when_only_evidence():
+    """Unchanged behaviour: the precise noncomparable wording must survive."""
+    res = _scoped(OBJECTIVE)
+    assert res["status"] == "no_rankable", res["status"]
+    rules = {r["rule"] for u in res["eligible_unranked"] for r in u["reasons"]}
+    assert rules == {"noncomparable_evidence"}, rules
+    assert "cannot be compared head to head" in res["summary"], res["summary"]
+    assert "safety" not in res["summary"].lower(), res["summary"]
+
+
+def test_summary_names_both_when_reasons_are_mixed():
+    """Mixed is unreachable from shipped data, so it is reached with an injected
+    hard rule -- the same device test_legacy_unknown_safety_withheld uses."""
+    rule = {"id": "test_mixed_summary",
+            "applies": lambda d, p: None if d["id"] == "omeprazole" else False}
+    eligibility.HARD_RULES.append(rule)
+    try:
+        res = _scoped(OBJECTIVE)
+    finally:
+        eligibility.HARD_RULES.remove(rule)
+    assert res["status"] == "no_rankable", res["status"]
+    rules = {r["rule"] for u in res["eligible_unranked"] for r in u["reasons"]}
+    assert "test_mixed_summary" in rules and "noncomparable_evidence" in rules, rules
+    summary = res["summary"]
+    assert "safety" in summary.lower() and "evidence" in summary.lower(), summary
+
+
+def test_summary_safety_side_is_derived_from_the_registry():
+    """A rule added to HARD_RULES must count as SAFETY without the summary code
+    being edited. The old code hard-coded one evidence id and defaulted
+    everything else to an evidence sentence, which is how a safety reason came to
+    be described as missing evidence."""
+    rule = {"id": "a_brand_new_rule_nobody_listed", "applies": lambda d, p: None}
+    eligibility.HARD_RULES.append(rule)
+    try:
+        res = _scoped(A1C)
+    finally:
+        eligibility.HARD_RULES.remove(rule)
+    # every drug is now safety-unknown, so nothing ranks and nothing is evidence-unranked
+    assert res["status"] == "no_rankable", res["status"]
+    rules = {r["rule"] for u in res["eligible_unranked"] for r in u["reasons"]}
+    assert "a_brand_new_rule_nobody_listed" in rules, rules
+    assert "safety" in res["summary"].lower(), res["summary"]
+    assert "compatible evidence" not in res["summary"], res["summary"]
+
+
+def test_summary_never_blames_evidence_for_a_safety_only_withholding():
+    """The property, across every objective and risk state: if the unranked rows
+    carry only safety reasons, the summary must not mention evidence."""
+    checked = 0
+    for obj in (A1C, OBJECTIVE):
+        for pat in (dict(pregnancy_status="third_trimester"),
+                    dict(pregnancy_status="first_trimester"),
+                    dict(hepatic_function="severe"),
+                    dict(pregnancy_status="third_trimester", hepatic_function="severe")):
+            res = _scoped(obj, **pat)
+            if res["status"] != "no_rankable":
+                continue
+            rules = {r["rule"] for u in res["eligible_unranked"] for r in u["reasons"]}
+            safety_ids = {r["id"] for r in eligibility.HARD_RULES} | {"safety_unknown"}
+            if rules and rules <= safety_ids:
+                checked += 1
+                low = res["summary"].lower()
+                assert "evidence" not in low, (obj, pat, res["summary"])
+                assert "safety" in low, (obj, pat, res["summary"])
+    assert checked, "no safety-only no_rankable case occurred -- nothing was tested"
 
 
 if __name__ == "__main__":

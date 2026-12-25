@@ -1,0 +1,266 @@
+{
+ "generated_by": "rag-queries/curation/classify_label_safety.py",
+ "kernel": "rikirinjani/dqf-label-safety-sourcing-cpu (v3 + v4 re-pick for glyburide, rosiglitazone, lovastatin)",
+ "status": "PROPOSED ONLY - no drugs.json changes until user approval",
+ "approval_gate": "Evidence file for user review (N6 pattern). Apply only after explicit APPROVED; statin pregnancy downgrade is a separate yes/no.",
+ "method": "Kaggle CPU kernel fetches DailyMed v2 SPL (Rx, single-entity, best section coverage among up to 8-10 candidates) -> section + whole-document sentence sweep -> ordered rules in this script; every value carries its deciding quote",
+ "review_flags": {
+  "statin_pregnancy_downgrade": {
+   "drugs": [
+    "atorvastatin",
+    "rosuvastatin",
+    "simvastatin",
+    "pravastatin",
+    "pitavastatin"
+   ],
+   "note": "Current labels no longer list pregnancy as a contraindication (8.1: 'Discontinue ... when pregnancy is recognized'; FDA 2021 statin class labeling change). Proposed value normalizes to D, so these 5 drugs would LEAVE the pregnancy_x hard gate (still -6 safety penalty)."
+  },
+  "lovastatin_label_lag": {
+   "drugs": [
+    "lovastatin"
+   ],
+   "note": "Every lovastatin label on DailyMed (10 checked, 2026) is old-format and still lists 'Pregnancy and lactation' under CONTRAINDICATIONS -> X, inconsistent with the other 5 statins. Proposed per label as found."
+  },
+  "stale_label": {
+   "drugs": [
+    "rosiglitazone",
+    "glyburide"
+   ],
+   "note": "Only label available: AVANDIA 2010-01-19 (rosiglitazone); glyburide single-entity label chosen is Teva 2015 old-format (newer generics share the same text)."
+  },
+  "pre_pllr_category_letter": {
+   "drugs": [
+    "glipizide",
+    "glyburide"
+   ],
+   "note": "Label states a letter category (C / B); proposed verbatim as the letter."
+  },
+  "not_in_dailymed": {
+   "drugs": [
+    "vildagliptin",
+    "gliclazide"
+   ],
+   "note": "Not US-approved; no DailyMed SPL. Fields stay null; needs EMA SmPC sourcing round."
+  },
+  "hepatic_label_silent": {
+   "drugs": [
+    "atenolol",
+    "terazosin",
+    "clonidine",
+    "hydralazine"
+   ],
+   "note": "No hepatic impairment guidance found in label text; hepatic_safety stays null."
+  },
+  "ace_inhibitor_hepatic_basis": {
+   "drugs": [
+    "enalapril",
+    "ramipril",
+    "perindopril",
+    "captopril"
+   ],
+   "note": "hepatic 'caution' rests on the class idiosyncratic hepatic-failure warning (discontinue if jaundice), not on impairment dosing (ramipril also cites raised exposure)."
+  },
+  "new_hepatic_hard_gate": {
+   "drugs": [
+    "lovastatin",
+    "carvedilol",
+    "nebivolol",
+    "methyldopa",
+    "acarbose",
+    "rosuvastatin",
+    "pravastatin"
+   ],
+   "note": "rosuvastatin/pravastatin: current labels list acute liver failure / decompensated cirrhosis (stored values were caution/safe). Label contraindication is specific (active liver disease / severe impairment / cirrhosis) but the current hepatic_contraindicated rule fires on ANY non-normal hepatic_function, including mild - see the open hepatic-rule policy item."
+  }
+ },
+ "gate_impact": {
+  "pregnancy_x": {
+   "enter": [],
+   "leave": []
+  },
+  "hepatic_contraindicated": {
+   "enter": [],
+   "leave": []
+  }
+ },
+ "sources": {
+  "omeprazole": {
+   "setid": "0fb314cb-6291-422c-98ff-24d8449992f6",
+   "title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+   "effective": "20261218"
+  },
+  "esomeprazole": {
+   "setid": "1348fb0e-dcdc-475d-b394-f405dff00f36",
+   "title": "ESOMEPRAZOLE MAGNESIUM CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+   "effective": "20261218"
+  },
+  "pantoprazole": {
+   "setid": "fbd035d0-529c-6033-e053-6294a90abf07",
+   "title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [QPHARMA INC]",
+   "effective": "20261111"
+  },
+  "lansoprazole": {
+   "setid": "a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+   "title": "LANSOPRAZOLE CAPSULE, DELAYED RELEASE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+   "effective": "20261125"
+  },
+  "rabeprazole": {
+   "setid": "1855ccab-c377-4962-9225-3c5adc62e2bd",
+   "title": "RABEPRAZOLE SODIUM TABLET, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+   "effective": "20261218"
+  },
+  "empagliflozin": {
+   "setid": "5777b8a8-ada6-4950-8548-43a1de11f075",
+   "title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]",
+   "effective": "20261201"
+  },
+  "dapagliflozin": {
+   "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+   "title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+   "effective": "20261211"
+  }
+ },
+ "gaps": [],
+ "proposals": {
+  "omeprazole": {
+   "pregnancy_safety": {
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with omeprazole in pregnant women.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "caution - benefit/risk statement only (label)",
+    "rule": "L3 benefit/risk only",
+    "quote": "The developmental and health benefits of breastfeeding should be considered along with the mother's clinical need for omeprazole and any potential adverse effects on the breastfed infant from omeprazole or from the underlying maternal condition.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "caution",
+    "rule": "H4 dose reduction / monitoring / increased exposure",
+    "quote": "Reduce the dosage to 10 mg once daily for patients with hepatic impairment (Child Pugh Class A, B, or C) and Asian patients (8.6, 8.7) 2.1 Recommended Adult Dosage Regimen by Indication Table 1 shows the recommended dosage of omeprazole delayed-release capsules in adult patients by indication.",
+    "section": "hepatic_any"
+   }
+  },
+  "esomeprazole": {
+   "pregnancy_safety": {
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with esomeprazole in pregnant women.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "caution - benefit/risk statement only (label)",
+    "rule": "L3 benefit/risk only",
+    "quote": "The developmental and health benefits of breastfeeding should be considered along with the mother’s clinical need for esomeprazole magnesium and any potential adverse effects on the breastfed infant from esomeprazole magnesium or from the underlying maternal condition.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "safe",
+    "rule": "H3 no dose adjustment",
+    "quote": "In patients with mild to moderate liver impairment (Child-Pugh Classes A and B), no dosage adjustment is necessary.",
+    "section": "hepatic"
+   }
+  },
+  "pantoprazole": {
+   "pregnancy_safety": {
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "caution - unknown excretion/infant effect (label)",
+    "rule": "L4 unknown",
+    "quote": "There are no data on pantoprazole effects on milk production.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "safe",
+    "rule": "H3 no dose adjustment",
+    "quote": "Although serum half-life values increased to 7-9 hours and AUC values increased by 5- to 7-fold in hepatic-impaired patients, these increases were no greater than those observed in CYP2C19 poor metabolizers, where no dosage adjustment is warranted.",
+    "section": "hepatic"
+   }
+  },
+  "lansoprazole": {
+   "pregnancy_safety": {
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "The estimated background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "caution - unknown excretion/infant effect (label)",
+    "rule": "L4 unknown",
+    "quote": "8.2 Lactation Risk Summary There is no information regarding the presence of lansoprazole in human milk, the effects on the breastfed infant, or the effects on milk production.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "caution",
+    "rule": "H4 dose reduction / monitoring / increased exposure",
+    "quote": "2 DOSAGE AND ADMINISTRATION Recommended Dosage: See full prescribing information for complete dosing information for lansoprazole delayed-release capsules by indication and age group and dosage adjustment in patients with severe hepatic impairment.",
+    "section": "hepatic_any"
+   }
+  },
+  "rabeprazole": {
+   "pregnancy_safety": {
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "The background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "caution - see label (label)",
+    "rule": "L5 lactation text, no rule matched",
+    "quote": "8.2 Lactation Risk Summary Lactation studies have not been conducted to assess the presence of rabeprazole in human milk, the effects of rabeprazole on the breastfed infant, or the effects of rabeprazole on milk production.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "severe impairment: not recommended (label)",
+    "rule": "H2 not recommended",
+    "quote": "Avoid use of rabeprazole sodium delayed-release tablets in patients with severe hepatic impairment;",
+    "section": "hepatic"
+   }
+  },
+  "empagliflozin": {
+   "pregnancy_safety": {
+    "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "rule": "P2b explicit not-recommended / avoid in pregnancy",
+    "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because of the potential for serious adverse reactions in a breastfed infant, including the potential for empagliflozin to affect postnatal renal development, advise patients that use of JARDIANCE is not recommended while breastfeeding.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "not studied (unknown) (label)",
+    "rule": "H5 hepatic text, no rule matched",
+    "quote": "8.7 Hepatic Impairment JARDIANCE may be used in patients with hepatic impairment [see Clinical Pharmacology (12.3)].",
+    "section": "hepatic"
+   }
+  },
+  "dapagliflozin": {
+   "pregnancy_safety": {
+    "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "rule": "P2b explicit not-recommended / avoid in pregnancy",
+    "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because of the potential for serious adverse reactions in breastfed infants, advise women that use of dapagliflozin is not recommended while breastfeeding.",
+    "section": "lactation"
+   },
+   "hepatic_safety": {
+    "proposed": "safe",
+    "rule": "H3 no dose adjustment",
+    "quote": "8.7 Hepatic Impairment No dose adjustment is recommended for patients with mild, moderate, or severe hepatic impairment.",
+    "section": "hepatic"
+   }
+  }
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "record": "label-sourcing the pregnancy field for the 7 MAPPED drugs that still hold a bare letter code",
+ "status": "SPLIT AFTER REVIEW. 2 of the 7 are PROPOSED for approval; 5 are HELD because the classifier's value is not supported by the label text. No drugs.json change either way.",
+ "requested": "User 2026-12-25, verbatim: 'Propose the seven.'",
+ "date": "2026-12-25",
+ "scope": {
+  "field": "pregnancy_safety ONLY, as asked. The classifier also produced lactation_safety and hepatic_safety for these drugs; those are recorded under also_found_not_proposed and are NOT part of this proposal.",
+  "why_these_seven": "36 of 95 drugs still hold a bare FDA letter code with no '(label)' tag, untouched by a272dfe, which filled NULLs. Seven of the 36 are mapped to an objective, so they are the ones that actually decide a recommendation.",
+  "the_other_29": "unmapped; they affect only the legacy route. A separate pass.",
+  "narrowed_after_reading_the_raw_labels": "The first draft proposed all seven. Reading sections.pregnancy in full showed the five PPI values rest on a classifier artifact, so they were pulled. Only the two SGLT2 values are put forward for approval."
+ },
+ "method": {
+  "same_as": "a272dfe (user-approved 2026-10-17). Fetcher rag-queries/curation/kaggle_label_safety_sourcing.py, classifier rag-queries/curation/classify_label_safety.py, both unmodified in substance.",
+  "deviation": "Run on the Mac mini rather than Kaggle (7 drugs, public DailyMed v2 API, no secrets). The fetcher's DRUGS list and output path were changed in a COPY; the repo copies were not edited.",
+  "every_value_carries_its_deciding_label_sentence_verbatim": true
+ },
+ "headline_finding": {
+  "sglt2_asymmetry_was_pure_provenance": "empagliflozin and dapagliflozin resolve to the SAME string canagliflozin and ertugliflozin already carry: 'avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)'. All four SGLT2 inhibitors have the same label language and the same animal-renal rationale. The only reason the first two were RANKED for a third-trimester patient, and the other two EXCLUDED, is that the first two had never been label-sourced.",
+  "ppis_are_not_category_B": "Four of the five PPIs store a bare 'B'. Their current labels carry no such category -- they state there are no adequate and well-controlled studies in pregnant women, which is 'insufficient human data (label)' and therefore UNKNOWN. The stored 'B' asserted a safety finding the label does not make."
+ },
+ "gate_impact_recomputed": {
+  "WARNING": "classify_label_safety.py's own gate_impact field reports {} for both rules and is STALE: it was written before stage 1d and knows only pregnancy_x and hepatic_contraindicated. It does not know pregnancy_restricted, which is the rule empagliflozin and dapagliflozin would hit. The impact below was recomputed against the current four HARD_RULES.",
+  "per_drug": {
+   "omeprazole": {
+    "third_trimester": "eligible -> eligible_unranked",
+    "first_trimester": "eligible -> eligible_unranked"
+   },
+   "esomeprazole": {
+    "third_trimester": "eligible -> eligible_unranked",
+    "first_trimester": "eligible -> eligible_unranked"
+   },
+   "pantoprazole": {
+    "third_trimester": "eligible -> eligible_unranked",
+    "first_trimester": "eligible -> eligible_unranked"
+   },
+   "lansoprazole": {
+    "third_trimester": "eligible -> eligible_unranked",
+    "first_trimester": "eligible -> eligible_unranked"
+   },
+   "rabeprazole": {
+    "third_trimester": "eligible -> eligible_unranked",
+    "first_trimester": "eligible -> eligible_unranked"
+   },
+   "empagliflozin": {
+    "third_trimester": "eligible -> excluded",
+    "first_trimester": "eligible -> excluded"
+   },
+   "dapagliflozin": {
+    "third_trimester": "eligible -> excluded",
+    "first_trimester": "eligible -> excluded"
+   }
+  }
+ },
+ "measured_consequence_if_applied": {
+  "method": "server._query_scoped on a third-trimester patient, values patched IN MEMORY only; drugs.json verified untouched on disk afterwards.",
+  "glycemic_control_a1c": {
+   "before": "status=ok, ranked=[empagliflozin, dapagliflozin], summary names 'Best option ... Empagliflozin (overall 5.5/10)'",
+   "after": "status=no_rankable, ranked=[], summary 'No rankable option for glycemic control (A1c): eligible drugs lack compatible evidence in the evaluated catalogue.' excluded 87 -> 89",
+   "READ_THIS": "Applying this REMOVES a recommendation DQF currently makes. That is the point: the catalogue has nothing it can safely rank for glycemic control in the third trimester, and the present answer only exists because two records were never sourced."
+  },
+  "erosive_esophagitis_healing": {
+   "CORRECTED": "The earlier 'IDENTICAL, no user-visible change' was wrong -- it compared bucket counts, not text. api/server.py:935 uses the precise summary ONLY when the unranked reasons are EXACTLY {noncomparable_evidence}. Adding a safety reason makes the set larger, so it falls through to the generic branch.",
+   "before": "'No ranking for erosive esophagitis healing: the eligible drugs' efficacy figures come from different trials that cannot be compared head to head.'",
+   "after": "'No rankable option for erosive esophagitis healing: eligible drugs lack compatible evidence in the evaluated catalogue.'",
+   "note": "The replacement is WORSE: drugs withheld partly on safety get described as lacking compatible evidence. Arguably server.py:934-942 should name safety when a safety rule is among the reasons. Noted, not changed.",
+   "moot_for_now": "This only applies if the five PPIs are applied, and they are HELD."
+  }
+ },
+ "proposals": {
+  "omeprazole": {
+   "field": "pregnancy_safety",
+   "stored": "C",
+   "proposed": "insufficient human data (label)",
+   "rule": "P4 limited/no human data",
+   "section": "pregnancy",
+   "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with omeprazole in pregnant women.",
+   "source": {
+    "setid": "0fb314cb-6291-422c-98ff-24d8449992f6",
+    "title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "classifies_as": "unknown"
+  },
+  "esomeprazole": {
+   "field": "pregnancy_safety",
+   "stored": "B",
+   "proposed": "insufficient human data (label)",
+   "rule": "P4 limited/no human data",
+   "section": "pregnancy",
+   "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with esomeprazole in pregnant women.",
+   "source": {
+    "setid": "1348fb0e-dcdc-475d-b394-f405dff00f36",
+    "title": "ESOMEPRAZOLE MAGNESIUM CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "classifies_as": "unknown"
+  },
+  "pantoprazole": {
+   "field": "pregnancy_safety",
+   "stored": "B",
+   "proposed": "insufficient human data (label)",
+   "rule": "P4 limited/no human data",
+   "section": "pregnancy",
+   "quote": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown.",
+   "source": {
+    "setid": "fbd035d0-529c-6033-e053-6294a90abf07",
+    "title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [QPHARMA INC]",
+    "effective": "20261111"
+   },
+   "classifies_as": "unknown"
+  },
+  "lansoprazole": {
+   "field": "pregnancy_safety",
+   "stored": "B",
+   "proposed": "insufficient human data (label)",
+   "rule": "P4 limited/no human data",
+   "section": "pregnancy",
+   "quote": "The estimated background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+   "source": {
+    "setid": "a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+    "title": "LANSOPRAZOLE CAPSULE, DELAYED RELEASE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+    "effective": "20261125"
+   },
+   "classifies_as": "unknown"
+  },
+  "rabeprazole": {
+   "field": "pregnancy_safety",
+   "stored": "B",
+   "proposed": "insufficient human data (label)",
+   "rule": "P4 limited/no human data",
+   "section": "pregnancy",
+   "quote": "The background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+   "source": {
+    "setid": "1855ccab-c377-4962-9225-3c5adc62e2bd",
+    "title": "RABEPRAZOLE SODIUM TABLET, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "classifies_as": "unknown"
+  },
+  "empagliflozin": {
+   "field": "pregnancy_safety",
+   "stored": "C",
+   "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+   "rule": "P2b explicit not-recommended / avoid in pregnancy",
+   "section": "pregnancy",
+   "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy.",
+   "source": {
+    "setid": "5777b8a8-ada6-4950-8548-43a1de11f075",
+    "title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]",
+    "effective": "20261201"
+   },
+   "classifies_as": "restricted"
+  },
+  "dapagliflozin": {
+   "field": "pregnancy_safety",
+   "stored": "C",
+   "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+   "rule": "P2b explicit not-recommended / avoid in pregnancy",
+   "section": "pregnancy",
+   "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy.",
+   "source": {
+    "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+    "title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+    "effective": "20261211"
+   },
+   "classifies_as": "restricted"
+  }
+ },
+ "also_found_not_proposed": {
+  "note": "Produced by the same classifier run, NOT part of this proposal. Listed so the scope decision is informed. Two would reach a hard rule: rabeprazole's hepatic value is in HEP_RESTRICTED (excluded at severe) and empagliflozin's is in HEP_UNKNOWN (withheld at severe).",
+  "values": {
+   "omeprazole": {
+    "lactation_safety": "caution - benefit/risk statement only (label)",
+    "hepatic_safety": "caution"
+   },
+   "esomeprazole": {
+    "lactation_safety": "caution - benefit/risk statement only (label)",
+    "hepatic_safety": "safe"
+   },
+   "pantoprazole": {
+    "lactation_safety": "caution - unknown excretion/infant effect (label)",
+    "hepatic_safety": "safe"
+   },
+   "lansoprazole": {
+    "lactation_safety": "caution - unknown excretion/infant effect (label)",
+    "hepatic_safety": "caution"
+   },
+   "rabeprazole": {
+    "lactation_safety": "caution - see label (label)",
+    "hepatic_safety": "severe impairment: not recommended (label)"
+   },
+   "empagliflozin": {
+    "lactation_safety": "avoid - breastfeeding not recommended (label)",
+    "hepatic_safety": "not studied (unknown) (label)"
+   },
+   "dapagliflozin": {
+    "lactation_safety": "avoid - breastfeeding not recommended (label)",
+    "hepatic_safety": "safe"
+   }
+  },
+  "lactation_reaches_no_rule": "There is still NO lactation hard rule at all, so every lactation value above is inert at the gate."
+ },
+ "apply_with": {
+  "CORRECTED": "rag-queries/curation/apply_label_safety.py does NOT work on this file. It hard-codes EVIDENCE = label_sourcing_safety_fields.json, and it iterates row[field]['proposed'] over all three FIELDS. This file's proposals are a flat dict per drug, so it would raise KeyError; and label_sourcing_seven_RAW_CLASSIFIER.json, which IS in the applier's shape, carries all 21 cells (7 drugs x 3 fields) and would apply lactation and hepatic too -- beyond what is being approved.",
+  "actual_path_on_approval": "Write a pregnancy-only evidence file in the applier's shape containing just empagliflozin and dapagliflozin, with lactation_safety and hepatic_safety set to null (the applier skips nulls), then point the applier at it. Dry-run first; it backs up to rag-queries/l3_output/_backups/."
+ },
+ "not_done": [
+  "Nothing applied.",
+  "Nothing committed.",
+  "No data changed.",
+  "The 5 PPIs are held, not rejected.",
+  "The other 29 bare-code drugs untouched.",
+  "The 7-drug boilerplate defect is reported, not fixed."
+ ],
+ "review_flags": {
+  "first_trimester_is_STRICTER_than_the_label": {
+   "drugs": [
+    "empagliflozin",
+    "dapagliflozin"
+   ],
+   "note": "The label sentence says 'not recommended during the SECOND AND THIRD trimesters'. It says nothing against the first. But the stored string is the merged 'avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)', and stage 1d puts that whole string in PREG_RESTRICTED, which excludes in ANY pregnancy. So applying this excludes empagliflozin and dapagliflozin in the FIRST trimester too, which these quotes do not support.",
+   "already_true_of": "canagliflozin, ertugliflozin, spironolactone, rosiglitazone -- the four that already carry the string. This proposal would extend that over-strictness from 4 drugs to 6, two of them mapped.",
+   "the_cleaner_fix": "Split the merged string, or add a PREG_RESTRICTED_SECOND_THIRD set beside PREG_RESTRICTED_THIRD_TRI so '2nd/3rd' means what it says. That is a rule change, separate from this data proposal, and it would also relax the four existing drugs in the first trimester.",
+   "decision_needed": "Approve as-is (conservative, over-strict in the first trimester), or hold this until the string is split."
+  },
+  "ppi_B_to_unknown_is_a_downgrade_in_certainty": {
+   "drugs": [
+    "esomeprazole",
+    "pantoprazole",
+    "lansoprazole",
+    "rabeprazole"
+   ],
+   "note": "Stored 'B' is a positive safety assertion. The proposal replaces it with unknown, which withholds rather than excludes. Nothing becomes more permissive, but four drugs stop being rankable for any pregnant patient. omeprazole moves from 'C' to the same unknown."
+  }
+ },
+ "reproducibility": {
+  "raw_label_fetch": "rag-queries/curation/label_safety_seven_raw.json (590,925 bytes, 7/7 found)",
+  "classifier_output_verbatim": "rag-queries/curation/label_sourcing_seven_RAW_CLASSIFIER.json -- the untouched classifier result, including its STALE gate_impact, kept so the staleness is auditable.",
+  "setids_and_label_dates": {
+   "omeprazole": {
+    "setid": "0fb314cb-6291-422c-98ff-24d8449992f6",
+    "title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "esomeprazole": {
+    "setid": "1348fb0e-dcdc-475d-b394-f405dff00f36",
+    "title": "ESOMEPRAZOLE MAGNESIUM CAPSULE, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "pantoprazole": {
+    "setid": "fbd035d0-529c-6033-e053-6294a90abf07",
+    "title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [QPHARMA INC]",
+    "effective": "20261111"
+   },
+   "lansoprazole": {
+    "setid": "a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+    "title": "LANSOPRAZOLE CAPSULE, DELAYED RELEASE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+    "effective": "20261125"
+   },
+   "rabeprazole": {
+    "setid": "1855ccab-c377-4962-9225-3c5adc62e2bd",
+    "title": "RABEPRAZOLE SODIUM TABLET, DELAYED RELEASE [PREFERRED PHARMACEUTICALS INC.]",
+    "effective": "20261218"
+   },
+   "empagliflozin": {
+    "setid": "5777b8a8-ada6-4950-8548-43a1de11f075",
+    "title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]",
+    "effective": "20261201"
+   },
+   "dapagliflozin": {
+    "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+    "title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+    "effective": "20261211"
+   }
+  }
+ },
+ "PROPOSED_FOR_APPROVAL": {
+  "drugs": [
+   "empagliflozin",
+   "dapagliflozin"
+  ],
+  "value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "from": {
+   "empagliflozin": "C",
+   "dapagliflozin": "C"
+  },
+  "evidence": "All four SGLT2 inhibitors carry the SAME label sentence, word for word, and the same rule (P2b) fired on each:",
+  "quotes": {
+   "empagliflozin (PROPOSED)": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy.",
+   "dapagliflozin (PROPOSED)": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy.",
+   "canagliflozin (already stored)": "8.1 Pregnancy Risk Summary Based on juvenile animal data showing adverse renal effects, INVOKANA is not recommended during the second and third trimesters of pregnancy.",
+   "ertugliflozin (already stored)": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, STEGLATRO is not recommended during the second and third trimesters of pregnancy."
+  },
+  "effect": "Both move eligible -> excluded in pregnancy. Third-trimester glycemic_control_a1c goes from status=ok with 'Best option ... Empagliflozin (overall 5.5/10)' to status=no_rankable with nothing ranked."
+ },
+ "HELD_not_proposed": {
+  "drugs": [
+   "omeprazole",
+   "esomeprazole",
+   "pantoprazole",
+   "lansoprazole",
+   "rabeprazole"
+  ],
+  "classifier_said": "insufficient human data (label)  [rule P4 limited/no human data]",
+  "why_held": "P4's pattern ends in a bare '|unknown', which matches the stock PLLR sentence 'The estimated background risk of major birth defects and miscarriage for the indicated population is unknown'. That sentence describes the POPULATION's baseline risk, not the drug's data, and appears in essentially every modern label. first() returns the FIRST matching sentence, so the boilerplate can win before a later sentence reporting real human data is ever read.",
+  "what_the_labels_actually_say": {
+   "omeprazole": "'Available epidemiologic data fail to demonstrate an increased risk of major congenital malformations or other adverse pregnancy outcomes with first trimester omeprazole use.' Plus a Swedish Medical Birth Registry cohort of 955 infants.",
+   "esomeprazole": "Same epidemiologic data (it is the S-isomer of omeprazole), same registry cohort.",
+   "pantoprazole": "'Available data from published observational studies did not demonstrate an association of major malformations or other adverse pregnancy outcomes with pantoprazole.'",
+   "lansoprazole": "'Available data from published observational studies overall do not indicate an association of adverse pregnancy outcomes with lansoprazole treatment.' Plus a Danish cohort of 794 live births, RR 1.04 (95% CI 0.25-4.21).",
+   "rabeprazole": "DIFFERENT: 'There are no available human data on rabeprazole sodium delayed-release tablets use in pregnant women to inform the drug associated risk.' The VALUE is correct here; only the selected quote was the boilerplate."
+  },
+  "the_real_problem": "The value vocabulary has NO entry for 'human data reported, no association found'. The rule ladder goes P3 (fetal harm) -> P4 (insufficient) -> P4c (letter) -> P5 (no restriction), so a reassuring human-data label has nowhere correct to land. Filing these four as UNKNOWN would withhold drugs whose labels report reassuring human evidence -- the same error as the one stage 1c fixed, inverted.",
+  "recommendation": "Hold all five. Add a vocabulary value for reassuring human data and re-run, or adjudicate these four by hand. rabeprazole can go in a later batch on its correct first sentence."
+ },
+ "SEPARATE_FINDING_in_already_applied_data": {
+  "statement": "The same P4 boilerplate match is already in drugs.json, applied by a272dfe. SEVEN of the 29 drugs carrying 'insufficient human data (label)' got it from the background-risk boilerplate, not from a statement about the drug.",
+  "drugs": [
+   "clonidine",
+   "diltiazem",
+   "glimepiride",
+   "insulin-aspart",
+   "insulin-degludec",
+   "insulin-lispro",
+   "pramlintide"
+  ],
+  "why_it_matters_now": "Stage 1c made that value WITHHOLD. So these seven stopped being rankable for any pregnant patient on the strength of a sentence about population baseline risk.",
+  "the_insulins_are_the_clear_case": {
+   "insulin-aspart": "'Available information from published RANDOMIZED CONTROLLED TRIALS with insulin aspart products use during the second trimester of pregnancy have not reported an association with insulin aspart products and major birth defects or adverse maternal or fetal outcomes.'",
+   "insulin-lispro": "'Published studies with insulin lispro used during pregnancy have not reported an association between insulin lispro and the induction of major birth defects, miscarriage, or adverse maternal or fetal outcomes.'",
+   "conclusion": "Both labels report positive human evidence of NO association. Insulin is standard of care in pregnancy. 'Insulin withheld for a pregnant patient' is a classifier artifact, not a label finding."
+  },
+  "correction_to_record_034": "VER-2026-12-25-...-034 called 'insufficient human data (label)' a faithful transcription of what the label says. True for 22 of the 29; NOT true for these 7.",
+  "status": "REPORTED ONLY. No data changed. Fixing it is a separate proposal."
+ },
+ "if_approved_also_update": [
+  "test_indication_gate.py: PREG_RESTRICTED_IDS is hard-coded and would need empagliflozin and dapagliflozin added; test_legacy_pregnancy_x_excluded's bucket arithmetic depends on it.",
+  "run_gate2.py's EXPECTED_GRID moves again (the grid iterates third_trimester)."
+ ]
+}

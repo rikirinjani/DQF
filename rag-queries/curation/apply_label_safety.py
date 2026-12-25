@@ -9,7 +9,13 @@ Only proposals with a non-null value are written; null proposals (label silent /
 not in DailyMed) leave the stored value untouched, and so do stored values that are
 already label-sourced narratives ending in "(label)" (only warfarin, from E1). A pre-apply backup goes to
 rag-queries/l3_output/_backups/ (repo convention), written the same way as merge_l3.
-Run: python rag-queries/curation/apply_label_safety.py [--dry-run]
+Run: python rag-queries/curation/apply_label_safety.py [--dry-run] [--evidence FILE]
+
+--evidence applies a later, separately-approved batch in the same shape. Added
+2026-12-25 for label_sourcing_sglt2_pregnancy_APPROVED.json (empagliflozin and
+dapagliflozin pregnancy only); the default is unchanged, so re-running this with
+no arguments still reproduces the 2026-10-17 apply exactly. Fields a batch does
+not approve are null in its file and are skipped, as null always has been.
 """
 import json
 import shutil
@@ -24,9 +30,13 @@ BACKUP_DIR = ROOT / "rag-queries" / "l3_output" / "_backups"
 FIELDS = ("pregnancy_safety", "lactation_safety", "hepatic_safety")
 
 
-def main(dry_run=False):
+def main(dry_run=False, evidence=None):
     data = json.load(open(DRUGS, encoding="utf-8"))
-    ev = json.load(open(EVIDENCE, encoding="utf-8"))
+    ev_path = Path(evidence) if evidence else EVIDENCE
+    if not ev_path.is_absolute():
+        ev_path = (ROOT / ev_path) if not ev_path.exists() else ev_path
+    print(f"evidence: {ev_path}")
+    ev = json.load(open(ev_path, encoding="utf-8"))
     by_id = {d["id"]: d for d in data["drugs"]}
     changes = []
     for drug_id, row in ev["proposals"].items():
@@ -57,4 +67,7 @@ def main(dry_run=False):
 
 
 if __name__ == "__main__":
-    main(dry_run="--dry-run" in sys.argv)
+    _ev = None
+    if "--evidence" in sys.argv:
+        _ev = sys.argv[sys.argv.index("--evidence") + 1]
+    main(dry_run="--dry-run" in sys.argv, evidence=_ev)

@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "l3_claim_schema.json",
+  "title": "L3 claim store (PROPOSED - not wired to api/)",
+  "description": "One record per systems-response CLAIM, not one field per drug. Replaces nothing yet. See l3-claim-store-design.md.",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "drugs"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1.0-proposed"
+    },
+    "status": {
+      "const": "PROPOSED"
+    },
+    "drugs": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/drug_entry"
+      }
+    }
+  },
+  "definitions": {
+    "drug_entry": {
+      "type": "object",
+      "required": [
+        "drug_id",
+        "claims",
+        "chains",
+        "l3_content_present"
+      ],
+      "properties": {
+        "drug_id": {
+          "type": "string"
+        },
+        "l3_content_present": {
+          "type": "boolean",
+          "description": "false means this drug has no systems-response claims in the repo. Its l3_systems fields may be clinical outcomes filed at the wrong level; list them in misfiled_as_l3."
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/claim"
+          }
+        },
+        "chains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/chain"
+          }
+        },
+        "outcome_typed_dims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "l3_systems keys on this drug whose quantity is a clinical outcome. Whether they are MISFILED is a user decision, not this schema's verdict: several are in merge_l3.py's locked set as adjudicated L3 dims."
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "subject",
+        "predicate",
+        "object",
+        "direction",
+        "magnitude",
+        "source",
+        "origin"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "object",
+          "required": [
+            "drug_id",
+            "moiety"
+          ],
+          "properties": {
+            "drug_id": {
+              "type": "string"
+            },
+            "moiety": {
+              "enum": [
+                "parent",
+                "metabolite"
+              ],
+              "description": "Active metabolites get their own claims (framework-ontology.md L1 rule)."
+            },
+            "metabolite_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "predicate": {
+          "enum": [
+            "engages",
+            "inhibits",
+            "activates",
+            "suppresses",
+            "spares",
+            "penetrates",
+            "accumulates_in",
+            "no_effect_on"
+          ],
+          "description": "engages records target engagement with NO established direction -- use it when the source is a bare keyword hit. no_effect_on records a STUDIED negative; it is not the same as an absent claim, and the derived view must not collapse the two."
+        },
+        "object": {
+          "$ref": "#/definitions/entity"
+        },
+        "tissue": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/entity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direction": {
+          "enum": [
+            "increase",
+            "decrease",
+            "none",
+            "unknown"
+          ],
+          "description": "Direction of the effect on the object. 'none' pairs with no_effect_on."
+        },
+        "magnitude": {
+          "$ref": "#/definitions/magnitude"
+        },
+        "species": {
+          "enum": [
+            "human",
+            "rodent",
+            "in_vitro",
+            "unknown"
+          ]
+        },
+        "concentration_context": {
+          "enum": [
+            "therapeutic",
+            "supratherapeutic",
+            "unknown"
+          ],
+          "description": "framework-ontology.md requires flagging whether an effect occurs at therapeutic concentration."
+        },
+        "consequence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "independent_of": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "origin": {
+          "enum": [
+            "expert_prose",
+            "pipeline_extraction",
+            "pipeline_superseded",
+            "unknown"
+          ],
+          "description": "pipeline_superseded marks a value kept by merge_l3.py's keep-expert branch that actually came from an earlier pipeline run, not a human."
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "kind",
+        "label",
+        "ontology",
+        "ontology_id",
+        "resolved"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "target",
+            "pathway",
+            "tissue_compartment",
+            "process",
+            "cell_type"
+          ],
+          "description": "The validator rejects a label whose form does not match its declared kind."
+        },
+        "label": {
+          "type": "string"
+        },
+        "ontology": {
+          "enum": [
+            "IUPHAR_BPS",
+            "REACTOME",
+            "GO",
+            "UBERON",
+            "CHEBI",
+            null
+          ]
+        },
+        "ontology_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "false means the ID was not looked up. No ID is ever written from memory."
+        }
+      }
+    },
+    "magnitude": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "duration_h",
+            "ratio",
+            "percent",
+            "qualitative",
+            "none_reported"
+          ]
+        },
+        "low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "qualifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verbatim_sourced",
+            "retrieved_unverified",
+            "cited_not_in_repo",
+            "unsourced"
+          ],
+          "description": "verbatim_sourced: a PMID AND a verbatim quote from an archived record. retrieved_unverified: the PMID is in this repo's retrieval output for a related query, but no quote ties it to THIS claim (extract_l3.py caps text at 512 chars, so retrieval is not support). cited_not_in_repo: a PMID is cited in prose with no retrieval record here. unsourced: a prose claim with no PMID."
+        },
+        "pmid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieval_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prose_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "required": [
+        "chain_id",
+        "steps"
+      ],
+      "description": "A causal chain is EDGES between existing records, never copies of their values. Copying is limitations.md section 6 double counting.",
+      "properties": {
+        "chain_id": {
+          "type": "string"
+        },
+        "narrative": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "level"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "l1",
+                  "l3",
+                  "l4"
+                ]
+              },
+              "drug_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Key in that level's existing record in api/drugs.json. The validator resolves it."
+              },
+              "claim_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "For level l3: a claim_id in this store."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

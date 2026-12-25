@@ -73,10 +73,135 @@ def _norm_preg(raw):
     return "C"
 
 
+# --- safety-assessment completeness (stage 1c) ------------------------------
+# The hard rules below are TOTAL classifiers: every stored value maps to applies
+# (True), does not apply (False) or unknown (None), and anything not in the
+# vocabulary is unknown. Before this, a missing field became a definite value --
+# _norm_preg turned None into "C" and `None == "contraindicated"` was False --
+# so neither rule could ever return None and the dispatcher's unknown branch was
+# unreachable from shipped data. The invariant at the top of this module was
+# therefore documentation only. Adversarial review C2, 2026-12-25.
+#
+# Membership is EXACT, never substring: "not contraindicated" once matched
+# "contraindicated" and imposed a teratogen penalty on drugs whose label denies
+# one. Every value in api/drugs.json must appear in one of these sets;
+# test_safety_vocabulary_is_total enforces that, so a new string cannot land on
+# the unknown default unnoticed.
+
+# Values asserting the assessment was never made. Unknown, not safe.
+PREG_UNKNOWN = {
+    None,
+    "insufficient human data (label)",
+    "insufficient data (label)",
+    "limited data (label)",
+}
+# Values carrying a disposition -- a category, a stated restriction or a stated
+# caution. A stated restriction is a decision, not an absence, so these keep the
+# disposition they had before this change.
+PREG_KNOWN = {
+    "A", "B", "C", "C/D", "D", "X",
+    "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+    "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+    "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "contraindicated in pregnancy (label)",
+    "contraindicated (except mechanical heart valves) (label)",
+    "caution - obstetric hemorrhage risk (label)",
+    "caution - mechanical valve thrombosis risk (label)",
+    "use if clearly needed (label)",
+    "not recommended (label)",
+}
+
+HEP_UNKNOWN = {
+    None,
+    "not studied in (severe) hepatic impairment (label)",
+    "no data in severe impairment (label)",
+    "not studied (unknown) (label)",
+    # Says nothing about SEVERE, only that Child-Pugh B showed no consistent
+    # change (dabigatran). Treating silence about severe as "no problem at
+    # severe" is the same imputation this module exists to refuse.
+    "moderate (Child-Pugh B): no consistent change (label)",
+}
+HEP_KNOWN = {
+    "safe",
+    "caution",
+    "contraindicated",
+    "caution - effect may be increased (label)",
+    "severe impairment: not recommended (label)",
+    "moderate/severe impairment: not recommended (label)",
+}
+
+
+# --- stated restrictions (stage 1d) -----------------------------------------
+# A label that says "avoid" or "not recommended" states a KNOWN fact, so these
+# EXCLUDE rather than withhold: safety_unknown would be a false reason. They are
+# separate rules with their own ids, so the audit trail distinguishes "advised
+# against" from "contraindicated" -- query-tool.html prints rule ids verbatim.
+#
+# Before this, _norm_preg mapped "avoid ..." to D and _rule_pregnancy_x excluded
+# only on X, so 20 drugs whose label says avoid -- the ACE inhibitors, the ARBs
+# and the statins -- were still RANKED for a third-trimester patient while drugs
+# whose safety was merely never assessed were withheld. The gate was stricter on
+# silence than on a stated prohibition. User decision 2026-12-25: "Yes,
+# complete it." Adversarial review C3.
+#
+# Classified per stored value, NOT through _norm_preg: apixaban's "not
+# recommended (label)" normalises to C, so a category test would miss it, and
+# literal "D" (lisinopril, losartan) must behave like the "avoid" strings or the
+# same class splits on string formatting alone.
+
+PREG_RESTRICTED = {
+    "D",
+    "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+    "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+    "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "not recommended (label)",
+}
+# Severe in the third trimester only, mirroring server._compute_safety, which
+# penalises C/D by 6 at third_trimester (ductus arteriosus closure) and by 2
+# otherwise. The ten drugs carrying C/D -- nine NSAIDs plus metoprolol -- stay
+# rankable earlier in pregnancy, exactly as they are now.
+PREG_RESTRICTED_THIRD_TRI = {"C/D"}
+
+HEP_RESTRICTED = {
+    "severe impairment: not recommended (label)",
+    "moderate/severe impairment: not recommended (label)",
+}
+
+
+def _rule_pregnancy_restricted(drug, patient):
+    """The label advises against use in pregnancy (distinct from category X)."""
+    status = patient.get("pregnancy_status", "not_pregnant")
+    if status == "not_pregnant":
+        return False
+    raw = drug.get("pregnancy_safety")
+    if raw in PREG_UNKNOWN or raw not in PREG_KNOWN:
+        return None
+    if raw in PREG_RESTRICTED:
+        # NOTE: "...or in 2nd/3rd trimester" also excludes in the FIRST
+        # trimester. That is the conservative reading of a merged string; the
+        # four drugs carrying it are spironolactone, canagliflozin,
+        # ertugliflozin and rosiglitazone.
+        return True
+    return raw in PREG_RESTRICTED_THIRD_TRI and status == "third_trimester"
+
+
+def _rule_hepatic_restricted(drug, patient):
+    """The label advises against use in severe hepatic impairment."""
+    if patient.get("hepatic_function", "normal") != "severe":
+        return False
+    raw = drug.get("hepatic_safety")
+    if raw in HEP_UNKNOWN or raw not in HEP_KNOWN:
+        return None
+    return raw in HEP_RESTRICTED
+
+
 def _rule_pregnancy_x(drug, patient):
     if patient.get("pregnancy_status", "not_pregnant") == "not_pregnant":
         return False
-    return _norm_preg(drug.get("pregnancy_safety")) == "X"
+    raw = drug.get("pregnancy_safety")
+    if raw in PREG_UNKNOWN or raw not in PREG_KNOWN:
+        return None
+    return _norm_preg(raw) == "X"
 
 
 def _rule_hepatic_contraindicated(drug, patient):
@@ -86,13 +211,18 @@ def _rule_hepatic_contraindicated(drug, patient):
     # until an active_liver_disease input exists (design F06, Phase 3).
     if patient.get("hepatic_function", "normal") != "severe":
         return False
-    return drug.get("hepatic_safety") == "contraindicated"
+    raw = drug.get("hepatic_safety")
+    if raw in HEP_UNKNOWN or raw not in HEP_KNOWN:
+        return None
+    return raw == "contraindicated"
 
 
 # Each rule returns True (applies -> exclude), False (does not apply), or None (unknown).
 HARD_RULES = [
     {"id": "pregnancy_x", "applies": _rule_pregnancy_x},
     {"id": "hepatic_contraindicated", "applies": _rule_hepatic_contraindicated},
+    {"id": "pregnancy_restricted", "applies": _rule_pregnancy_restricted},
+    {"id": "hepatic_restricted", "applies": _rule_hepatic_restricted},
 ]
 
 

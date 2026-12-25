@@ -1,0 +1,541 @@
+{
+  "version": "0.1.0-proposed",
+  "status": "PROPOSED",
+  "_note": "Worked instances for three drugs. Every claim is grounded in a file in this repo; no PMID or ontology ID is written from memory. Nothing here is wired to api/.",
+  "drugs": {
+    "ibuprofen": {
+      "drug_id": "ibuprofen",
+      "l3_content_present": true,
+      "claims": [
+        {
+          "claim_id": "ibuprofen-cox-inhibition-plasma",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "inhibits",
+          "object": {
+            "kind": "target",
+            "label": "COX",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "plasma",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "duration_h",
+            "low": 4,
+            "high": 6,
+            "qualifier": "matches t-half plus/minus dosing interval"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": null,
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/ibuprofen.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-cox-inhibition-synovial",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "inhibits",
+          "object": {
+            "kind": "target",
+            "label": "COX",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "synovial fluid",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "duration_h",
+            "low": 8,
+            "high": 12,
+            "qualifier": "slower equilibration in and out of joint space"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": null,
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/ibuprofen.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-platelet-cox1-thromboxane",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "inhibits",
+          "object": {
+            "kind": "target",
+            "label": "COX-1",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "cell_type",
+            "label": "platelet",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "duration_h",
+            "low": 2,
+            "high": 2,
+            "qualifier": "reversible; platelet function returns by next dose, unlike aspirin"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "transient thromboxane suppression",
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/ibuprofen.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-lipoxygenase-no-effect",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "no_effect_on",
+          "object": {
+            "kind": "pathway",
+            "label": "lipoxygenase pathway",
+            "ontology": "REACTOME",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": null,
+          "direction": "none",
+          "magnitude": {
+            "kind": "none_reported",
+            "low": null,
+            "high": null,
+            "qualifier": "stated as differentiating versus some other NSAIDs"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": null,
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/ibuprofen.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-asic1a-inhibition",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "inhibits",
+          "object": {
+            "kind": "target",
+            "label": "ASIC1a",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": null,
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "qualitative",
+            "low": null,
+            "high": null,
+            "qualifier": "allosteric"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "reduced acidosis-induced pain",
+          "independent_of": [
+            "prostaglandin pathway"
+          ],
+          "source": {
+            "status": "cited_not_in_repo",
+            "pmid": "28949138",
+            "quote": null,
+            "retrieval_file": "rag-queries/l3_output/ibuprofen/ibuprofen_asic1a_analgesic_anti_inflammatory_role.json",
+            "prose_file": "profiles/ibuprofen.md",
+            "_note": "Both ASIC1a retrieval files hold result: {'error': ...} -- the retrieval ERRORED rather than returning nothing. The PMID appears in CONCLUSION.md, methodology/evidence-hierarchy.md, profiles/ibuprofen.md and rag-queries/README.md, but in no retrieval record and not in rag-queries/raw/."
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-synovial-penetration",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "penetrates",
+          "object": {
+            "kind": "tissue_compartment",
+            "label": "synovial fluid",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "synovial fluid",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "increase",
+          "magnitude": {
+            "kind": "ratio",
+            "low": 0.5,
+            "high": 0.5,
+            "qualifier": "synovial to plasma; penetrates well despite high protein binding"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": null,
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/ibuprofen.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "ibuprofen-trpv1-offtarget",
+          "subject": {
+            "drug_id": "ibuprofen",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "engages",
+          "object": {
+            "kind": "target",
+            "label": "TRPV1",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": null,
+          "direction": "unknown",
+          "magnitude": {
+            "kind": "none_reported",
+            "low": null,
+            "high": null,
+            "qualifier": null
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": null,
+          "independent_of": [],
+          "source": {
+            "status": "retrieved_unverified",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": "rag-queries/l3_output_backup_pre_eutils/ibuprofen_l3_profile.json",
+            "prose_file": null
+          },
+          "origin": "pipeline_superseded",
+          "_note": "Present in drugs.json as 'Trpv1'. The current pipeline run returns off_targets: []; the pre-eutils backup holds ['Trpv1','Wasabi']. Kept by merge_l3.py's keep-expert branch, so an earlier run's output now sits under the current run's PMIDs. The sibling 'Wasabi' entry is TRPA1 under a nickname and is deliberately NOT carried here as a separate target. Predicate is 'engages' with direction 'unknown': the only basis is a bare keyword hit, so inhibition would be invented."
+        }
+      ],
+      "chains": [],
+      "outcome_typed_dims": []
+    },
+    "celecoxib": {
+      "drug_id": "celecoxib",
+      "l3_content_present": true,
+      "claims": [
+        {
+          "claim_id": "celecoxib-cox1-spared-gi",
+          "subject": {
+            "drug_id": "celecoxib",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "spares",
+          "object": {
+            "kind": "target",
+            "label": "COX-1",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "gastrointestinal mucosa",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "none",
+          "magnitude": {
+            "kind": "qualitative",
+            "low": null,
+            "high": null,
+            "qualifier": "yes"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "preserved PGE2, less ulceration",
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/celecoxib.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "celecoxib-cox1-spared-platelet",
+          "subject": {
+            "drug_id": "celecoxib",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "spares",
+          "object": {
+            "kind": "target",
+            "label": "COX-1",
+            "ontology": "IUPHAR_BPS",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "cell_type",
+            "label": "platelet",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "none",
+          "magnitude": {
+            "kind": "qualitative",
+            "low": null,
+            "high": null,
+            "qualifier": "yes"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "no effect on thromboxane A2, normal platelet aggregation",
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/celecoxib.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "celecoxib-pgi2-suppression-endothelium",
+          "subject": {
+            "drug_id": "celecoxib",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "suppresses",
+          "object": {
+            "kind": "pathway",
+            "label": "prostacyclin (PGI2) synthesis",
+            "ontology": "REACTOME",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "endothelium",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "qualitative",
+            "low": null,
+            "high": null,
+            "qualifier": "inhibited"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "suppresses vasoprotective prostacyclin, pro-thrombotic",
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/celecoxib.md"
+          },
+          "origin": "expert_prose"
+        },
+        {
+          "claim_id": "celecoxib-renal-partial-sparing",
+          "subject": {
+            "drug_id": "celecoxib",
+            "moiety": "parent",
+            "metabolite_name": null
+          },
+          "predicate": "inhibits",
+          "object": {
+            "kind": "pathway",
+            "label": "renal PGE2 synthesis",
+            "ontology": "REACTOME",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "tissue": {
+            "kind": "tissue_compartment",
+            "label": "kidney",
+            "ontology": "UBERON",
+            "ontology_id": null,
+            "resolved": false
+          },
+          "direction": "decrease",
+          "magnitude": {
+            "kind": "qualitative",
+            "low": null,
+            "high": null,
+            "qualifier": "partially sparing"
+          },
+          "species": "unknown",
+          "concentration_context": "unknown",
+          "consequence": "potential fluid retention",
+          "independent_of": [],
+          "source": {
+            "status": "unsourced",
+            "pmid": null,
+            "quote": null,
+            "retrieval_file": null,
+            "prose_file": "profiles/celecoxib.md"
+          },
+          "origin": "expert_prose"
+        }
+      ],
+      "chains": [
+        {
+          "chain_id": "celecoxib-coxib-paradox",
+          "narrative": "The same molecular feature drives both the advantage and the harm. Steps REFERENCE the L1 and L4 records; their values are not copied here.",
+          "steps": [
+            {
+              "level": "l1",
+              "drug_id": "celecoxib",
+              "key": "selectivity",
+              "claim_id": null
+            },
+            {
+              "level": "l3",
+              "drug_id": "celecoxib",
+              "key": null,
+              "claim_id": "celecoxib-cox1-spared-gi"
+            },
+            {
+              "level": "l4",
+              "drug_id": "celecoxib",
+              "key": "nnh_gi",
+              "claim_id": null
+            }
+          ]
+        },
+        {
+          "chain_id": "celecoxib-cv-risk-path",
+          "narrative": "COX-2 selectivity suppresses endothelial PGI2 without the platelet TXA2 counterweight.",
+          "steps": [
+            {
+              "level": "l1",
+              "drug_id": "celecoxib",
+              "key": "selectivity",
+              "claim_id": null
+            },
+            {
+              "level": "l3",
+              "drug_id": "celecoxib",
+              "key": null,
+              "claim_id": "celecoxib-pgi2-suppression-endothelium"
+            },
+            {
+              "level": "l3",
+              "drug_id": "celecoxib",
+              "key": null,
+              "claim_id": "celecoxib-cox1-spared-platelet"
+            },
+            {
+              "level": "l4",
+              "drug_id": "celecoxib",
+              "key": "nnh_cv",
+              "claim_id": null
+            }
+          ]
+        }
+      ],
+      "outcome_typed_dims": []
+    },
+    "empagliflozin": {
+      "drug_id": "empagliflozin",
+      "l3_content_present": false,
+      "claims": [],
+      "chains": [],
+      "_note": "No systems-response CLAIM for this drug anywhere in the repo. Its profiles-diabetes/empagliflozin.md L3 section is a table of the l3_systems scores themselves, basis 'auto-extracted by the L3 pipeline (evidence pool 25 PMIDs, relevance gate pass)'. The dims in outcome_typed_dims name clinical-outcome quantities, which framework-ontology.md places at L4 -- but five of the six are in merge_l3.py's locked set as N6.1-N6.4 adjudicated L3 dims, so calling them misfiled is a user decision, not this file's. An empty claims array is still the right representation: the store must not invent mechanism where the repo holds none.",
+      "outcome_typed_dims": [
+        "a1c_reduction",
+        "cv_outcome_benefit",
+        "renal_benefit",
+        "gi_tolerability",
+        "hypoglycemia_risk",
+        "weight_effect"
+      ]
+    }
+  }
+}

@@ -932,14 +932,44 @@ def _query_scoped(req):
         summary = (f"Best option among ranked candidates for {label} in the evaluated "
                    f"catalogue: {best['name']} (overall {best['overall']}/10).")
     elif status == "no_rankable":
-        rules = {r.get("rule") for u in res["eligible_unranked"] for r in u.get("reasons", [])}
-        if rules == {"noncomparable_evidence"}:
-            summary = (f"No ranking for {label}: the eligible drugs' efficacy figures "
-                       f"come from different trials that cannot be compared head to head. "
-                       f"Each eligible drug is listed below with its reason.")
+        # Why nothing could be ranked is SAFETY or EVIDENCE or both, and the
+        # sentence must not name the wrong one. Before 2026-12-25 the precise
+        # wording required the reasons to be EXACTLY {noncomparable_evidence};
+        # anything else fell to a generic line that said the drugs "lack
+        # compatible evidence". After the SGLT2 pregnancy apply, a pregnant
+        # patient's A1c query produced six rows carrying ONLY safety rules and
+        # was told its evidence was incomparable.
+        #
+        # The safety side is DERIVED from the hard-rule registry, not listed
+        # here, so a rule added to eligibility.HARD_RULES cannot silently land on
+        # the evidence side. The evidence side is open-ended by design --
+        # contract_ok returns field-suffixed ids such as "contract_mismatch:dose"
+        # -- so it is whatever is not a safety reason.
+        rules = {r.get("rule") for u in res["eligible_unranked"]
+                 for r in u.get("reasons", [])} - {None}
+        safety_ids = {r["id"] for r in eligibility.HARD_RULES} | {"safety_unknown"}
+        safety = rules & safety_ids
+        evidence = rules - safety_ids
+        noncomparable = evidence == {"noncomparable_evidence"}
+        if evidence and not safety:
+            if noncomparable:
+                summary = (f"No ranking for {label}: the eligible drugs' efficacy figures "
+                           f"come from different trials that cannot be compared head to head. "
+                           f"Each eligible drug is listed below with its reason.")
+            else:
+                summary = (f"No rankable option for {label}: eligible drugs lack compatible "
+                           f"evidence in the evaluated catalogue.")
+        elif safety and not evidence:
+            summary = (f"No rankable option for {label}: every eligible drug has unknown or "
+                       f"restricted safety for this patient, so none can be ranked. Each is "
+                       f"listed below with the rule that withheld it.")
+        elif safety and evidence:
+            summary = (f"No rankable option for {label}: some eligible drugs have unknown or "
+                       f"restricted safety for this patient and the rest lack compatible "
+                       f"evidence. Each is listed below with its reason.")
         else:
-            summary = (f"No rankable option for {label}: eligible drugs lack compatible "
-                       f"evidence in the evaluated catalogue.")
+            # eligible_unranked empty, or every reason carried no rule id
+            summary = (f"No rankable option for {label} in the evaluated catalogue.")
     else:
         summary = (f"No eligible option found for {label} in the evaluated "
                    f"catalogue/filter.")

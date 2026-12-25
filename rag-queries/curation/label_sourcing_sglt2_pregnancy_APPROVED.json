@@ -1,0 +1,61 @@
+{
+ "generated_by": "hand-built from label_sourcing_seven_RAW_CLASSIFIER.json, scoped to the approved subset",
+ "status": "APPROVED 2026-12-25 - user, verbatim: 'Approve the two'",
+ "approval_gate": "Approved: pregnancy_safety for empagliflozin and dapagliflozin ONLY. The five PPIs were HELD (classifier fired on PLLR boilerplate); lactation and hepatic for all seven were NOT approved and are null here so apply_label_safety.py skips them.",
+ "evidence": "rag-queries/curation/label_sourcing_seven_mapped.json",
+ "shape_note": "Deliberately in apply_label_safety.py's shape: proposals[drug][field]['proposed'].",
+ "sources": {
+  "empagliflozin": {
+   "setid": "5777b8a8-ada6-4950-8548-43a1de11f075",
+   "title": "JARDIANCE (EMPAGLIFLOZIN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]",
+   "effective": "20261201"
+  },
+  "dapagliflozin": {
+   "setid": "91373924-66dc-4277-aaf2-8536e81a0e4d",
+   "title": "DAPAGLIFLOZIN TABLET [MACLEODS PHARMACEUTICALS LIMITED]",
+   "effective": "20261211"
+  }
+ },
+ "proposals": {
+  "empagliflozin": {
+   "pregnancy_safety": {
+    "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "rule": "P2b explicit not-recommended / avoid in pregnancy",
+    "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": null,
+    "rule": "not approved in this batch",
+    "quote": null,
+    "section": null
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not approved in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "dapagliflozin": {
+   "pregnancy_safety": {
+    "proposed": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "rule": "P2b explicit not-recommended / avoid in pregnancy",
+    "quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy.",
+    "section": "pregnancy"
+   },
+   "lactation_safety": {
+    "proposed": null,
+    "rule": "not approved in this batch",
+    "quote": null,
+    "section": null
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not approved in this batch",
+    "quote": null,
+    "section": null
+   }
+  }
+ }
+}
