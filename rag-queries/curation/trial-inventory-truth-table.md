@@ -48,7 +48,7 @@ A disagreement is a **review flag, never an edit**.
 | **rosiglitazone** | `ef14122b` | **2** | **0** | **DISAGREE** | "**two** 26-week placebo-controlled studies" |
 | **glimepiride** | `9b74fbac` | **1** | **0** | **DISAGREE** | "participated in a 14-week, multicenter, randomized, double-blind, placebo-controlled trial evaluating the safety and efficacy of glimepiride monotherapy" |
 | alogliptin | `a3768c7e` | **unknown** | 1 | **unknown** | no prose count: the "Monotherapy" passage in this SPL is flattened table content. Only the caption says it, singular — "Glycemic Parameters at Week 26 in a Placebo-Controlled Monotherapy Trial of NESINA" |
-| metformin | `48846f1d` | **unknown** | 0 | **unknown** | no "Monotherapy" heading in this SPL at all |
+| metformin | `0f251f2c` | **unknown** | 0 | **unknown** | no "Monotherapy" heading in this SPL at all |
 
 **Six** disagreements, two unknowns. **`unknown` is not agreement** and must never
 be collapsed into 1 — alogliptin is the case that would hide a miscount silently.

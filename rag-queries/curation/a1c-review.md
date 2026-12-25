@@ -1,6 +1,9 @@
 # P2-5 Diabetes A1c — review sheet
 
-Source: DailyMed section 14 (`raw/a1c_raw.json`, fetched 2026-12-23 on the Mac mini).
+Source: DailyMed section 14 (`raw/a1c_raw.json`, re-fetched 2026-12-24 with no text cap,
+on Kaggle). The 2026-12-23 harvest cut every section at 12,000 characters; that cost it
+1,408 A1c sentences and 304 table captions and changed no reading, and metformin's cited
+SPL moved with the re-fetch because DailyMed's label window had turned over.
 Contract D2: placebo-adjusted change from baseline, monotherapy, absolute percentage points.
 **D6 (you, 2026-12-23): the 24–26 week horizon stays strict.** A drug whose only monotherapy
 trial runs longer is excluded and says so, rather than being rescaled or compared across horizons.
@@ -112,7 +115,7 @@ the 704-query grid hash is unchanged.
 | insulin-glargine | no A1c-vs-placebo row in section 14 (d5e07a0c-7e14-4756-9152-9fea485d654a) |
 | insulin-lispro | no A1c-vs-placebo row in section 14 (c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f) |
 | liraglutide | no A1c-vs-placebo row in section 14 (625ac780-70a9-41e4-a892-bcba0f803f1c) |
-| metformin | no A1c-vs-placebo row in section 14 (48846f1d-54df-479f-9f24-4c9adb1f8829) |
+| metformin | no A1c-vs-placebo row in section 14 (0f251f2c-97f3-4048-84f2-81fea03685aa) |
 | pramlintide | no A1c-vs-placebo row in section 14 (4aea30ff-eb0d-45c1-b114-3127966328ff) |
 | repaglinide | no A1c-vs-placebo row in section 14 (6ae28683-28cc-408e-90f9-6a3dddfc668d) |
 | rosiglitazone | no A1c-vs-placebo row in section 14 (ef14122b-7fff-45fa-b13b-0ea9e48bd57d) |
