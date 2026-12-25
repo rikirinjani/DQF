@@ -45,7 +45,18 @@ A1C_ROW = re.compile(r"hba1c|\ba1c\b|h(?:a)?emoglobin\s+a1c", re.I)
 # left empagliflozin's Week 24 monotherapy table with no duration at all.
 # Both orders, and a trailing footnote marker must not hide the number:
 # "Change at Week 30b" is 30 weeks, but \b after the digits refuses the "b".
-WEEKS = re.compile(r"(\d{1,3})(?!\d)\s*-?\s*weeks?\b|\bweeks?\s*(\d{1,3})(?!\d)", re.I)
+# A boundary is required BEFORE the digits, not only after. Without the lookbehind
+# an inlined footnote that runs a sample size into a duration -- "...n=136" glued to
+# "24-week trial:" as "13624-week" -- matched its last three digits and yielded a
+# 624-week trial. Caption recovery (3b) reads the label's running text, where that
+# gluing is normal, so the guard is load-bearing rather than theoretical. With the
+# lookbehind "13624-week" matches nothing at all, which sends the candidate to
+# review for having no duration instead of giving it a fabricated one.
+WEEKS = re.compile(r"(?<![\d.])(\d{1,3})(?!\d)\s*-?\s*weeks?\b|\bweeks?\s*(?<![\d.])(\d{1,3})(?!\d)", re.I)
+# Longest trial in these labels is 260 weeks (5 years). Anything past that is a
+# parse artifact, and 3b requires such a candidate to FAIL to review rather than
+# have the bad duration silently dropped.
+WEEK_MAX = 260
 # A value in percentage points: -0.8, −0.8, 0.8. The bracketed CI that follows is
 # kept in the quote but never read as a value.
 VALUE = re.compile(r"[-−–]?\d+\.\d+")
@@ -90,6 +101,182 @@ def sections(label):
     if children and not any(s.get("tables") for s in children):
         return secs
     return children or secs
+
+
+# ---------------------------------------------------------------------------
+# Caption recovery (design section 3b).
+#
+# 27% of these tables carry no caption in their own table element, because the
+# label writes the caption as a heading in the section's running text instead.
+# The flattened section text reads
+#     ... <heading> <caption text> <header cells> <body cells> ...
+# so a missing caption is recoverable, and section 5 requires 100% precision on
+# the captioned tables before it may be used on the uncaptioned ones.
+#
+# Measured on the uncapped harvest of 2026-12-24, over the 394 captioned tables
+# sections() exposes: 366 accepted, 366 with the right table number, 0 wrong,
+# and every one of the 366 recovered spans equals its stored caption EXACTLY.
+# The four rules below are what make that true; earlier attempts that
+# skipped them silently relabelled combination tables as monotherapy, which is
+# the error this whole section exists to prevent.
+TABLE_HEAD = re.compile(r"Table\s*(\d+)\s*[.:]?\s*", re.I)
+
+
+def _anchor_cells(sec):
+    """Cells usable to place a table: long, and unique in the section text.
+
+    Uniqueness must be against the TEXT, not against the section's stored
+    tables. tables_of() (fetch_a1c_labels.py:116) keeps a table only if A1C matches
+    its cells or its caption, so canagliflozin's
+    14.1 stores one table against 30,785 characters holding ten tables' content;
+    every cell there is trivially unique among stored tables, and a shared row
+    label ("Percent of patients achieving HbA1c <7% ...") then anchored it at the
+    FIRST table in the text -- recovering "Table 10 ... as Monotherapy" for its
+    combination Table 16.
+    """
+    text = sec.get("text") or ""
+    return {c for tb in (sec.get("tables") or [])
+            for r in (tb.get("rows") or []) for c in r
+            if c and len(c) > 12 and text.count(c) == 1}
+
+
+def _grid_start(text, start, tb):
+    """Where the table's grid begins, i.e. where its caption ends.
+
+    The first header cell alone is not enough: "Placebo" matches
+    "Placebo-Controlled" inside the caption itself, which truncated 9 of 366
+    captions. The grid starts where the first header cell is followed
+    IMMEDIATELY by the second -- the order the cells were flattened in.
+    """
+    cells = []
+    for r in (tb.get("rows") or [])[:3]:
+        cells += [c.strip() for c in r if c and c.strip()]
+        if len(cells) >= 2:
+            break
+    if not cells:
+        return None
+    if len(cells) < 2:
+        i = text.find(cells[0], start)
+        return i if i > start else None
+    h0, h1 = cells[0], cells[1]
+    i = start
+    while True:
+        i = text.find(h0, i)
+        if i == -1:
+            return None
+        j = text.find(h1, i + len(h0))
+        if j != -1 and j - (i + len(h0)) <= 3:
+            return i if i > start else None
+        i += 1
+
+
+def recover_captions(sec):
+    """{table index: (caption, character offset)} for uncaptioned tables.
+
+    The offset is part of the contract: section 3b requires a recovered caption to
+    be a verbatim quote a reviewer can go and check in the label's own text.
+
+    Strict: a heading is accepted only when exactly one placed table claims it,
+    and a table is placed only at a strictly increasing offset. Abstaining is
+    cheap -- it leaves a drug in needs_review, which is where it already is --
+    and a wrong caption is not, because it renames a trial.
+    """
+    text = sec.get("text") or ""
+    tables = sec.get("tables") or []
+    if not text or not tables:
+        return {}
+    # A cross-reference in running prose -- "(see Table 7)" -- is not a heading.
+    # The giveaway is the closing parenthesis: a caption heading is followed by its
+    # own title text, never by ")". Without this, pioglitazone recovered
+    # "Table 25). The mean daily insulin dose at baseline in both treatment
+    # groups was approximately 70 units. ..." as a caption, 625 characters of
+    # running prose, and glimepiride recovered the bare string "Table 4).".
+    #
+    # Length is NOT the test, and a bound would be wrong: these labels write
+    # captions up to 975 characters themselves -- ertugliflozin's carry their
+    # footnotes inside the caption element -- and 106 of the 394 stored captions
+    # run past 200. Rejecting long spans would throw away real captions while
+    # keeping "Table 4).".
+    heads = [{"offset": h.start(), "number": int(h.group(1))}
+             for h in TABLE_HEAD.finditer(text)
+             if text[h.end():h.end() + 1] != ")"]
+    if not heads:
+        return {}
+    # A table whose own first row IS its caption ("Table 17. Glycemic Parameters in
+    # a 26-Week ... Monotherapy Trial" as row[0][0]) is self-captioned: the label
+    # wrote the caption, the parser just put it in a cell instead of the caption
+    # element. Such a table cannot be anchored -- its one long cell is the caption,
+    # which also appears in the prose, so it is not unique -- and it therefore
+    # abstained and let the NEXT table claim its heading. Every table in the section
+    # then shifted by one: pioglitazone's 14.1 gave Table 17's heading to Table 18's
+    # data and proposed 1.6 where 0.9 is stored. So a self-captioned table claims
+    # the heading matching ITS OWN number, by number rather than by position, and
+    # is then skipped -- the heading is consumed, and no one else can take it.
+    # EVERY offset for a number, not the first. A label repeats a caption -- once as
+    # the heading and again inside the flattened table -- and may also mention the
+    # number in prose. Keying a self-captioned table's claim on the first offset
+    # while positional claims use the NEAREST left the two unable to contest each
+    # other: measured, a following table then took "Table 17" from a section whose
+    # Table 17 was self-captioned, which is worse than abstaining. So a
+    # self-captioned table claims every occurrence of its own number, and any
+    # positional claimant on any of them contests it and both fall silent.
+    by_number = {}
+    for h in heads:
+        by_number.setdefault(h["number"], []).append(h["offset"])
+    self_captioned = {}
+    for ti, tb in enumerate(tables):
+        for r in (tb.get("rows") or [])[:1]:
+            for c in r:
+                mt = TABLE_HEAD.match((c or "").strip())
+                if mt and int(mt.group(1)) in by_number:
+                    self_captioned[ti] = by_number[int(mt.group(1))]
+                    break
+            if ti in self_captioned:
+                break
+
+    uniq = _anchor_cells(sec)
+    claims, last = {}, -1
+    for ti, tb in enumerate(tables):
+        if ti in self_captioned:
+            for off in self_captioned[ti]:
+                claims.setdefault(off, []).append((ti, tb))
+            last = max(last, max(self_captioned[ti]))
+            continue
+        cells = [c for r in (tb.get("rows") or []) for c in r
+                 if c and len(c) > 12 and c in uniq]
+        hits = [i for c in sorted(cells, key=len, reverse=True)[:12]
+                if (i := text.find(c)) != -1]
+        pos = min(hits) if hits else None
+        if pos is None or pos <= last:
+            continue                      # unplaceable, or out of order
+        last = pos
+        prior = [h for h in heads if h["offset"] < pos]
+        if not prior:
+            continue
+        claims.setdefault(max(prior, key=lambda x: x["offset"])["offset"], []).append((ti, tb))
+    out = {}
+    for off, lst in claims.items():
+        if len(lst) != 1:
+            continue                      # contested heading: abstain
+        ti, tb = lst[0]
+        if (tb.get("caption") or "").strip() or ti in self_captioned:
+            continue                      # it has its own caption; leave it
+        end = _grid_start(text, off, tb)
+        if end is None:
+            continue
+        cap = text[off:end].strip()
+        if cap:
+            out[ti] = (cap, off)
+    return out
+
+
+def cap_of(c):
+    """A candidate's effective caption: its own, else the recovered one.
+
+    table_caption always holds what the LABEL wrote, so a reader can tell a
+    quoted caption from a recovered one; caption_source says which this is.
+    """
+    return c.get("table_caption") or c.get("caption_recovered") or ""
 
 
 OTHER_DRUG = re.compile(
@@ -141,6 +328,17 @@ def durations(*texts):
     for t in texts:
         for a, b in WEEKS.findall(t or ""):
             out.append(int(a or b))
+    return sorted({n for n in out if 1 <= n <= WEEK_MAX})
+
+
+def durations_rejected(*texts):
+    """Week numbers these texts name that are outside the plausible range."""
+    out = []
+    for t in texts:
+        for a, b in WEEKS.findall(t or ""):
+            n = int(a or b)
+            if not 1 <= n <= WEEK_MAX:
+                out.append(n)
     return sorted(set(out))
 
 
@@ -214,8 +412,11 @@ def classify(drug_id, label):
     out, seen = [], set()
     for sec in sections(label):
         stitle = sec.get("title", "")
-        for tb in sec.get("tables") or []:
-            cap = tb.get("caption", "")
+        recovered = recover_captions(sec)
+        for ti, tb in enumerate(sec.get("tables") or []):
+            stored = tb.get("caption", "")
+            rec, rec_off = recovered.get(ti, ("", None))
+            cap = stored or rec          # effective caption, for reading only
             # Key on the table's CONTENT, not its shape. (caption, row count)
             # collapses to the row count alone when the caption is empty, which
             # 27% of these tables are, so two different tables of equal length
@@ -241,6 +442,7 @@ def classify(drug_id, label):
             # a table to a duration that belongs to a different study.
             row_labels = " ".join(r[0] for r in (tb.get("rows") or []) if r)
             weeks = durations(cap, stitle, row_labels)
+            weeks_bad = durations_rejected(cap, stitle, row_labels)
             header = [r for r in (tb.get("rows") or [])[:3]]
             arm = arm_type(stitle, cap, header, drug_id)
             block = None
@@ -297,7 +499,11 @@ def classify(drug_id, label):
                     "weeks_from_row": row_weeks,
                     "columns_mapped": bool(cols),
                     "candidates": vals,
-                    "table_caption": cap[:300],
+                    "table_caption": stored[:300],
+                    "caption_recovered": rec[:300],
+                    "caption_source": "label" if stored else ("recovered" if rec else "none"),
+                    "caption_offset": rec_off if rec else None,
+                    "weeks_rejected": weeks_bad,
                     "header_rows": [[c[:60] for c in r] for r in header],
                     "quote_row": [c[:200] for c in cells],
                     "section": stitle,
@@ -321,6 +527,22 @@ def decide(cands):
     good = []
     for c in cands:
         if c["measure"] != "placebo_adjusted" or c["arm"] != "monotherapy":
+            continue
+        # A trial in a special population is not a monotherapy trial. found()
+        # has always excluded these; decide() did not, and the two disagreeing
+        # is how a renal-impairment table reaches a published value. It was
+        # unreachable only because the tables concerned carried no caption to
+        # be excluded by -- dapagliflozin's renal Table 13 is named ONLY in its
+        # caption, its section being "14.1 Glycemic Control in Adults". Caption
+        # recovery supplies exactly that caption, so this filter is a
+        # precondition for recovery, not a separate cleanup: without it,
+        # recovery gives dapagliflozin a second qualifying "monotherapy" study
+        # and the drug is held in needs_review by the renal trial itself.
+        if excluded_population(c.get("section", ""), cap_of(c)):
+            continue
+        if c.get("weeks_rejected"):
+            # A duration outside 1-260 means the text this was read from is
+            # garbled; the rest of what it says is not trustworthy either.
             continue
         weeks = [w for w in c["weeks"] if HORIZON[0] <= w <= HORIZON[1]]
         if not weeks or not c["columns_mapped"]:
@@ -502,7 +724,7 @@ def stated(sections):
 
 def _identifiable(c):
     """Can this table be told apart from another in the same section?"""
-    cap = c.get("table_caption") or ""
+    cap = cap_of(c)
     hdr = " ".join(x for r in (c.get("header_rows") or []) for x in r)
     return bool(re.search(r"Table\s*\d+", cap + " " + hdr)
                 or re.search(r"\d{1,3}\s*-?\s*Week\s+Stud", cap + " " + hdr, re.I)
@@ -529,11 +751,17 @@ def excluded_population(section_title, caption=None):
     Reading the caption is what catches dapagliflozin. Saxagliptin's renal table is
     excluded by its section title, "14.2 Renal Impairment"; dapagliflozin's sits in
     "14.1 Glycemic Control in Adults" and is named only by its caption, "Table 13:
-    ... and Renal Impairment (eGFR 45 to less than 60 mL/min)". I recorded that as
-    needing 3b's caption recovery. It does not: on the NDA holder's own label that
-    caption is PRESENT AND COMPLETE, and the title-only test counted a renal trial
-    as monotherapy anyway -- 2 found against 2 stated, a FALSE AGREE that cancels
-    the drug's flag. 3b would have handed arm_type() a caption it already had.
+    ... and Renal Impairment (eGFR 45 to less than 60 mL/min)". The title-only test
+    counted that renal trial as monotherapy -- 2 found against 2 stated, a FALSE
+    AGREE that cancelled the drug's flag.
+
+    An earlier note here said caption recovery was not needed for this, because on
+    the NDA holder's own label the caption is present and complete. That is true of
+    the NDA holder's label and NOT of the one pick_label() chooses: on the Macleods
+    label the renal table carries no caption at all, so before recover_captions()
+    this filter had nothing to read and the renal trial counted as monotherapy
+    anyway. Recovery is what supplies that caption, and decide() consults this
+    filter only since recovery existed to make it reachable.
     """
     return bool(POPULATION.search(section_title or "")
                 or (caption and POPULATION.search(caption)))
@@ -550,9 +778,9 @@ def found(cands, context=None):
     mono = [c for c in cands if c["arm"] == "monotherapy"]
     tables, ident = {}, True
     for c in mono:
-        if excluded_population(c.get("section", ""), c.get("table_caption", "")):
+        if excluded_population(c.get("section", ""), cap_of(c)):
             continue
-        key = (c.get("table_caption", ""),
+        key = (cap_of(c),
                tuple(tuple(r) for r in (c.get("header_rows") or [])))
         labels = [a["arm_label"] for a in c["candidates"]
                   if a["arm_label"].strip()
@@ -665,7 +893,7 @@ def main():
     for d, c in sorted(proposals.items()):
         print(f"  {d:18}{c['stored_value']!s:>6} -> {c['proposed_value']:<6} "
               f"{c['horizon_weeks']}wk  {len(c['arms'])} arm(s)  "
-              f"{(c['table_caption'] or c['section'])[:52]}")
+              f"{(cap_of(c) or c['section'])[:52]}")
     for d, c in sorted(excluded.items()):
         print(f"  EXCL   {d}: label reports {c['weeks_in_label']} weeks, horizon {HORIZON}")
     for d in sorted(review):

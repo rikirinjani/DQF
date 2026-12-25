@@ -89,6 +89,8 @@ SUITES = [
     "rag-queries/test_anticoagulant_scorer.py",
     "rag-queries/test_merge_lock.py",
     "rag-queries/test_typed_evidence.py",
+           "rag-queries/test_caption_recovery.py",
+           "rag-queries/validate_caption_recovery.py",
     "rag-queries/smoke_audit_fixes.py",
     "rag-queries/smoke_api_grid.py",
 ]

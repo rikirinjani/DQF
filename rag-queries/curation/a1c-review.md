@@ -43,21 +43,45 @@ These are the two strongest drugs in the class, and under D6 neither can be rank
 The gate will report them as `contract_mismatch:horizon_weeks` and the UI will list them under
 "Eligible, not ranked" with that reason — visible, not silently dropped.
 
-## 3. Still open — two drugs, same question
+## 3. Proposed 2026-12-25 — both drugs, from the label's own caption
 
-| drug | stored | label value (monotherapy vs placebo) | what is missing |
+| drug | stored | proposed | from |
 |---|---|---|---|
-| dapagliflozin | 0.7 | 0.3, 0.5, 0.7 | the table states no week anywhere |
-| saxagliptin | 0.6 | 0.4, 0.6 | the table states no week anywhere |
+| dapagliflozin | 0.7 | **0.7 @ 24 wk** | `Table 7: Results at Week 24 (LOCF*) in a Placebo-Controlled Trial of Dapagliflozin Monotherapy` |
+| saxagliptin | 0.6 | **0.6 @ 24 wk** | `Table 4: Glycemic Parameters at Week 24 in a Placebo-Controlled Trial of Saxagliptin Monotherapy` |
 
-For both, the value is unambiguous but the table never names its trial length, and the section
-prose describes several trials at once — so tying this table to a duration is a judgement, not a
-parse. If you can confirm both monotherapy trials ran 24 weeks, dapagliflozin becomes 0.7 and
-saxagliptin 0.6 (its 2.5 mg and 5 mg arms agree), and section 1 grows to eight.
+**Neither is settled: both await approval, and neither is in `evidence.json`.** What changed is
+where the week comes from.
+
+This said: "the table states no week anywhere ... If you can confirm both monotherapy trials ran
+24 weeks, dapagliflozin becomes 0.7 and saxagliptin 0.6, and section 1 grows to eight." It did,
+and **no external confirmation was needed** — the week was in the label the whole time. Both
+tables carry no caption in their own table element, because these labels write the caption as a
+heading in the section's running text. §3b's caption recovery, built 2026-12-25, reads it back:
+366 of 366 recovered captions on the captioned validation set are byte-identical to the stored
+caption, so the week these two tables "never name" is quoted from the label, with the character
+offset it was read at. With both added, section 1's six values become **eight** —
+its table above still lists the original six, which were not re-derived here.
+
+The judgement this section worried about was therefore never required. What WAS required is
+`decide()` consulting `excluded_population()`: dapagliflozin's renal `Table 13` is named only in
+its caption, so recovery hands it a caption too, and without the filter it qualifies as a second
+monotherapy study and holds the drug in `needs_review` — blocked by the renal trial rather than
+by any missing week.
+
+**Not yet in `evidence.json`.** Both values are in the proposal awaiting approval; dapagliflozin's
+matches its stored value and saxagliptin's matches the figure entered under D12 from a different
+label, so neither changes a published number — they source one.
+
+**And both still carry the inventory verdict `disagree`**, which approval does not clear: each
+label's prose states **two** monotherapy trials and only **one** table is found. Sourcing the week
+does not find the missing trial. The value is quoted from the label; the drug's trial inventory is
+still short a study, and that flag stands.
 
 ## 4. D5 — dose: settled
 
 **D5 (you, 2026-12-23): the highest approved dose arm.** That is what the six values above use,
+and what dapagliflozin's and saxagliptin's proposed values use too,
 and it is why pioglitazone reads 1.6 (45 mg) rather than 1.0, empagliflozin 0.9 (25 mg) rather
 than 0.7, and exenatide 0.7 (10 mcg) rather than 0.5. Each record stores the dose it used, so the
 basis is auditable per drug.

@@ -60,7 +60,16 @@ def record(drug_id, c, status):
             "setid": c["setid"],
             "label": c["label_title"][:80],
             "effective": c["effective"],
-            "section": (c["table_caption"] or c["section"])[:120],
+            # table_caption holds what the LABEL's table element wrote, and is empty
+            # for a table whose caption 3b recovered from the section's running
+            # text -- which is the case for dapagliflozin, exenatide and
+            # saxagliptin. Reading it alone would have recorded the section TITLE
+            # as each of those values' provenance and dropped the caption that
+            # states the week the value is filed under.
+            "section": (c.get("table_caption") or c.get("caption_recovered")
+                        or c["section"])[:120],
+            "section_source": c.get("caption_source", "label"),
+            "section_offset": c.get("caption_offset"),
             "trial_pmids": [],
         },
         "value_kind": "label_table",

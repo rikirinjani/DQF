@@ -209,6 +209,33 @@ stay provisional until captions are recovered.
 Neither miss produces a false agreement, which is the property that matters: the
 flag is raised in both cases, only with less information attached.
 
+> **RESOLVED 2026-12-25 — §3b built, and both misses closed exactly as predicted.**
+>
+> | | before | now |
+> |---|---|---|
+> | **exenatide** | `unknown`, 1 and 1 | **`agree`**, 1 and 1, `tables_identifiable` true |
+> | **dapagliflozin** | `unknown` at 2 found | **`disagree`** at 1 found, `tables_identifiable` true |
+>
+> Recovery reads exenatide's caption back from the section's running text
+> (`Table 7: Results of 24-Week Placebo-Controlled Trial of Exenatide used as
+> Monotherapy`), so the extractor can now show that the one table it found is the
+> one trial the prose states. Dapagliflozin's renal table likewise gets its caption
+> (`Table 13: … and Renal Impairment (eGFR 45 to less than 60 …)`), and
+> `excluded_population()` drops it, taking `found` from 2 to 1.
+>
+> The second half needed a change this page did not anticipate: **`decide()` was not
+> consulting `excluded_population()` at all** — it was called at one site, inside
+> `found()`, so it set the inventory verdict and nothing else. Handing the renal
+> table a caption therefore fixed the *verdict* while making the same table qualify
+> as a second monotherapy study in `decide()`, which held dapagliflozin in
+> `needs_review`. With the filter in both places, `Table 7` stands alone and the
+> drug proposes **0.7 @ 24 wk — its stored value**. Saxagliptin likewise moves to
+> `proposed` at **0.6 @ 24 wk**.
+>
+> So the dependency ran deeper than "§3c needs §3b": §3b in turn needed the
+> population filter in `decide()`, or it would have made this page's dapagliflozin
+> verdict right and the drug's value wrong at the same time.
+
 ### What the extractor got right that the first attempts did not
 
 Five corrections, each measured rather than reasoned:

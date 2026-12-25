@@ -1,0 +1,77 @@
+{
+ "generated_from": "a1c_raw.json",
+ "validation_set": "captioned tables visible through sections() -- NOT raw clinical_studies, where the parent repeats each child's tables",
+ "counts": {
+  "captioned": 394,
+  "uncaptioned": 144,
+  "accepted": 366,
+  "number_correct": 366,
+  "text_exact": 366,
+  "recovered_on_uncaptioned": 111,
+  "abstained": 28
+ },
+ "number_precision": 1.0,
+ "text_exact_rate": 1.0,
+ "recovered_caption_length": {
+  "n": 111,
+  "min": 58,
+  "median": 149,
+  "max": 274,
+  "over_200_chars": 13,
+  "histogram_by_50": {
+   "50": 11,
+   "100": 45,
+   "150": 42,
+   "200": 9,
+   "250": 4
+  }
+ },
+ "wrong_number": [],
+ "text_differs": [],
+ "per_drug": {
+  "alogliptin": {
+   "abstained": 1
+  },
+  "dapagliflozin": {
+   "recovered": 7
+  },
+  "dulaglutide": {
+   "abstained": 2
+  },
+  "empagliflozin": {
+   "abstained": 8
+  },
+  "ertugliflozin": {
+   "abstained": 1
+  },
+  "exenatide": {
+   "recovered": 4
+  },
+  "insulin-aspart": {
+   "recovered": 15
+  },
+  "insulin-degludec": {
+   "recovered": 36
+  },
+  "liraglutide": {
+   "recovered": 12
+  },
+  "metformin": {
+   "recovered": 2
+  },
+  "repaglinide": {
+   "recovered": 2,
+   "abstained": 6
+  },
+  "saxagliptin": {
+   "abstained": 2,
+   "recovered": 9
+  },
+  "semaglutide": {
+   "recovered": 24
+  },
+  "sitagliptin": {
+   "abstained": 8
+  }
+ }
+}
