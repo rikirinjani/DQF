@@ -140,18 +140,52 @@ def test_objective_evidence_p2_3():
 
 
 def test_drugs_json_a1c_efficacy():
-    """P2-1: Diabetes A1c has its own l4_clinical.a1c_efficacy, equal to the typed
-    record; nnt_bp_control stays as a legacy alias until Phase 3 (D4)."""
+    """P2-1: Diabetes A1c has its own l4_clinical.a1c_efficacy; nnt_bp_control stays
+    a legacy alias until Phase 3 (D4).
+
+    What the field must equal changed on 2026-12-25 (user: "Sync it to evidence").
+    It was pinned to the legacy endpoint for all 28. It is now pinned to the
+    AUDITED record where one exists, and to the legacy endpoint only where none
+    does. The audit in a1c-store-audit.md is why: the field disagreed with the
+    audited store for five of the nine audited drugs, and classify_a1c.py reports
+    it as stored_value, so every proposal was diffed against an unaudited number.
+
+    The legacy endpoint itself is NOT the audited value and must not become it --
+    test_values_equal_legacy_source and test_migration_idempotent pin it to
+    drugs.json's root, and test_all_legacy_unsourced pins its status. So for the
+    synced drugs this field and the endpoint now legitimately DIFFER.
+    """
     diabetes = [d for d in DRUGS if d["class"] == "Diabetes"]
     assert len(diabetes) == 28, len(diabetes)
+    audited = {k: v["glycemic_control_a1c"] for k, v in EVIDENCE["evidence"].items()
+               if "glycemic_control_a1c" in v}
+    assert audited, "no audited A1c records -- this test would assert nothing"
+    seen_audited = seen_legacy = 0
     for d in diabetes:
         l4 = d["l4_clinical"]
         assert "a1c_reduction" in l4["nnt_bp_control"], d["id"]
         assert "a1c_reduction" not in l4, d["id"]
-        typed = EVIDENCE["endpoints"][d["id"]]["a1c_reduction"]
-        assert l4["a1c_efficacy"] == {"value": typed["value"], "unit": "percentage_points",
-                                      "dose": typed["dose"]}, d["id"]
-        assert type(l4["a1c_efficacy"]["value"]) is type(typed["value"]), d["id"]
+        au = audited.get(d["id"])
+        if au is not None:
+            want = {"value": au["value"], "unit": "percentage_points", "dose": au["dose"]}
+            seen_audited += 1
+        else:
+            typed = EVIDENCE["endpoints"][d["id"]]["a1c_reduction"]
+            want = {"value": typed["value"], "unit": "percentage_points",
+                    "dose": typed["dose"]}
+            seen_legacy += 1
+        assert l4["a1c_efficacy"] == want, (d["id"], l4["a1c_efficacy"], want)
+        assert type(l4["a1c_efficacy"]["value"]) is type(want["value"]), d["id"]
+    # Both branches must actually be exercised, or this test silently degrades
+    # into checking only one rule -- the failure mode that put three dead
+    # controls in test_caption_recovery.py.
+    assert seen_audited == len(audited), (seen_audited, len(audited))
+    assert seen_legacy == 28 - len(audited), (seen_legacy, 28 - len(audited))
+    # And the two rules must be distinguishable: if every audited value equalled
+    # its legacy endpoint, the audited branch would prove nothing.
+    differ = [k for k, v in audited.items()
+              if v["value"] != EVIDENCE["endpoints"][k]["a1c_reduction"]["value"]]
+    assert differ, "no audited value differs from its legacy endpoint"
     assert not any("a1c_efficacy" in d["l4_clinical"] for d in DRUGS
                    if d["class"] != "Diabetes")
 

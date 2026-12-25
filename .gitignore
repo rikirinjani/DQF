@@ -17,3 +17,7 @@ Thumbs.db
 # Temp / scratch
 *.log
 .tmp/
+
+# Apply-script backups of api/*.json (apply_a1c.py, sync_a1c_legacy.py).
+# Never tracked: they are byte copies of files git already has in history.
+rag-queries/curation/backups/

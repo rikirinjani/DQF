@@ -18,7 +18,7 @@ Three statements of mine were wrong. All three came from reading the wrong field
    The audited store is `api/evidence.json`, where every A1c record carries
    `status: label_sourced_contract_matched` — and it **agrees with the classifier
    on five of the six**. `l4_clinical.a1c_efficacy` is a stale summary field, and
-   `classify_a1c.py:820` reads it as `stored_value`, which is why every
+   `classify_a1c.py:827` reads it as `stored_value`, which is why every
    "disagreement" this session reported was against the wrong number.
 
 2. **"Both new values await approval; nothing is written to `evidence.json`"** —
@@ -119,7 +119,7 @@ the *classifier* runs, so it does not conflict with a deliberate edit.
 **Two gaps left open deliberately**, both recorded in the caveat: the record has no
 `uncertainty` block, because the `(-2.2, -1.0)` interval has not been entered and
 the table states no per-arm n; and `drugs.json`'s stale `l4_clinical.a1c_efficacy`
-still reads 0.9, which is a separate decision (below).
+read 0.9 when this record was written, which the sync below has since settled.
 
 Two further facts, neither of which resolves it: the drug is **unranked** under
 D10 anyway (baseline A1c 10.3, outside the approved 7.5–8.5 band), so no published
@@ -176,8 +176,49 @@ first data column of a two-study table — the 18-week study, which `study_group
 now excludes — but on this evidence that is a coincidence worth noting, not a
 demonstrated cause.
 
-**The only `api/` change from this audit is pioglitazone's disclosure above**,
-which the user approved on 2026-12-25. No value moved. Which field the API serves,
-and whether `l4_clinical.a1c_efficacy` should be synced to `evidence.json` or
-retired, remains a separate decision and still needs approval — it is the cause of
-all three corrections at the top of this document, so it is worth settling.
+### Synced 2026-12-25 (user: "Sync it to evidence")
+
+`l4_clinical.a1c_efficacy` now takes the audited value and dose for all nine
+audited drugs — five by value (empagliflozin 0.8→0.9, exenatide 0.9→0.7,
+linagliptin 0.6→0.7, pioglitazone 0.9→1.6, sitagliptin 0.6→0.8) and four by dose
+only, where a range gave way to the single arm the value actually comes from.
+`stored_value` therefore now equals `proposed_value` for every drug that showed a
+spurious diff, and pioglitazone's `needs_review` is visibly about trial count
+rather than value.
+
+**Scope was narrowed after a first attempt failed.** An A1c number lives in four
+places, not two:
+
+| where | role | synced? |
+|---|---|---|
+| `evidence[d].glycemic_control_a1c` | the audited record | source of truth |
+| `drugs.json l4_clinical.a1c_efficacy` | summary field, read as `stored_value` | **yes** |
+| `endpoints[d].a1c_reduction` | frozen P2-1 migration snapshot | **no, by design** |
+| `l4_clinical.nnt_bp_control.a1c_reduction` | the legacy root it derives from | **no, by design** |
+
+The first attempt rewrote `endpoints` to carry the audited provenance and broke
+four tests: `test_all_legacy_unsourced` pins every endpoint to
+`status: legacy_unsourced` with `source`/`comparator`/`horizon_weeks`/`population`
+null, `test_values_equal_legacy_source` pins its value and dose to the legacy
+root, and `test_migration_idempotent` asserts `build_endpoints(DRUGS) ==
+ENDPOINTS` — the endpoint store is a *pure function of `drugs.json`'s root*. Those
+records describe where the **migration** got its numbers, which is still the
+legacy root; re-stamping them would have made them claim a provenance they do not
+have. Moving the root instead would regenerate them with audited values still
+stamped `legacy_unsourced`, which is the same error one level down.
+
+So the two legacy entries stay byte-identical and **now differ from
+`a1c_efficacy` for the five synced drugs, deliberately**.
+`test_drugs_json_a1c_efficacy` was amended to match: the field equals the audited
+record where one exists and the legacy endpoint only where none does, with
+assertions that both branches are exercised and that the two rules are
+distinguishable — without the last one, the audited branch would prove nothing if
+every audited value happened to equal its endpoint.
+
+Nothing reads either legacy entry: `api/eligibility.py:57` loads only the
+`("evidence",)` branch and line 169 reads the audited record, and a grep of
+`api/*.py` finds no reader of `nnt_bp_control` or `a1c_reduction` at all — they
+appear only in `l4_schema_map.json`'s own schema audit. **Whether to move the
+legacy root remains open**, and on that evidence it would change no ranking; it
+is a question about what the frozen migration record should mean, not about
+numbers.
