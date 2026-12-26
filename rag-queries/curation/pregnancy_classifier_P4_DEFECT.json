@@ -1,0 +1,442 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item A",
+ "status": "PROPOSED 2026-12-26. Awaiting user approval. NOTHING APPLIED.",
+ "title": "The 29 'insufficient human data (label)' cells trace to one classifier rule defect",
+ "scope": "You approved examining the 29 drugs carrying 'insufficient human data (label)'. Hand-reading all 29 found the pattern; running the classifier itself found the cause. What follows is a CODE defect in rag-queries/curation/classify_label_safety.py plus the 22 cell values its correction changes. No download; everything from the on-disk corpus.",
+ "ROOT_CAUSE": {
+  "where": "rag-queries/curation/classify_label_safety.py, classify_pregnancy(), rules P4 and P4c",
+  "defect_1_P4_fires_on_boilerplate": "P4's pattern ended in the bare alternative `unknown`. The stock PLLR paragraph -- 'The estimated background risk of major birth defects and miscarriage for the indicated population is unknown' -- appears in nearly every modern label and says nothing about the drug. So P4 matched almost unconditionally.",
+  "defect_2_P4_misses_the_real_phrasings": "The same pattern did NOT match the phrasings modern PLLR labels actually use: 'are not sufficient to determine/inform' (no `insufficient` token) and 'no available human data on X' (the old pattern required (adequate|available) to be followed immediately by (studies|data), so the word 'human' in between defeated it). It also required 'well-controlled' with a hyphen, so 'no adequate and well controlled studies' missed.",
+  "defect_3_P4c_is_shadowed": "P4c, the explicit 'Pregnancy Category X' rule, sat BELOW P4. A pre-PLLR label that states its category has given a verdict, but P4 fired first on the boilerplate, so the stated letter was never read. acarbose ('Pregnancy Category B'), hydralazine, propranolol, terazosin and verapamil ('Pregnancy Category C') all lost their letter.",
+  "THE_PROOF": "For rabeprazole and pramlintide the OLD rule returns the RIGHT VALUE with the WRONG QUOTE. rabeprazole's recorded evidence is 'The background risk of major birth defects and miscarriage for the indicated populations are unknown' -- pure boilerplate -- while the sentence that actually supports the value is 'There are no available human data on rabeprazole ... to inform the drug associated risk'. pramlintide's old quote is 'The estimated background risk of miscarriage for the indicated population is unknown'; its real sentence names SYMLIN. The values were right by luck and the evidence was stock text. That is [[label-classifier-boilerplate-trap]] demonstrated at the source, and it is why a stored value cannot be trusted on the strength of its recorded quote."
+ },
+ "THE_FIX": {
+  "file": "a patched copy lives at tools-unversioned/classify_patched.py; the committed classifier is UNTOUCHED",
+  "1_reorder": "P4c (explicit category) moves ABOVE P4.",
+  "2_rewrite_P4": "match the real phrasings -- `insufficient`, `(are|is|were) not sufficient`, `limited (available )?data`, `no (adequate|available)[\\w\\s]{0,24}(studies|data)`, `no (human|clinical) data`, `not been established` -- DROP the bare `unknown`, and exclude the stock background-risk sentence outright so a 'limited' or 'insufficient' inside IT cannot carry the match.",
+  "3_add_P4b_BELOW_P4": "an explicit 'should be used during pregnancy only if the benefit justifies' instruction is a verdict where the label gives no risk summary. It goes BELOW P4, not above: dulaglutide and exenatide carry both, and their risk summary is the finding.",
+  "effect_on_the_29": "12 of the 29 are CONFIRMED by the fixed chain, with corrected provenance for several. 17 change. The fixed chain and my independent hand reading of all 29 agree on 11 of those 12 -- the one difference is acarbose, where I accepted its absence sentence and the fix prefers the category its label also states.",
+  "CONFIRMED_12": [
+   "alogliptin",
+   "carvedilol",
+   "doxazosin",
+   "dulaglutide",
+   "exenatide",
+   "linagliptin",
+   "nebivolol",
+   "pioglitazone",
+   "pramlintide",
+   "repaglinide",
+   "saxagliptin",
+   "sitagliptin"
+  ]
+ },
+ "PROPOSED_CELLS": {
+  "_count": 22,
+  "_read_this": "Each carries the rule that produced it and the label sentence it quotes. Grouped so you can approve a subset. Values marked (*) also change the pregnancy PENALTY, not just the bucket.",
+  "A_stated_category_restored_P4c": {
+   "acarbose": {
+    "stored": "insufficient human data (label)",
+    "proposed": "B",
+    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+    "quote": "Pregnancy Teratogenic Effects: Pregnancy Category B.",
+    "quote_the_OLD_rule_used": "The safety of acarbose tablets in pregnant women has not been established."
+   },
+   "hydralazine": {
+    "stored": "insufficient human data (label)",
+    "proposed": "C",
+    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+    "quote": "Pregnancy Teratogenic Effects Pregnancy Category C Animal studies indicate that hydrALAZINE is teratogenic in mice at 20 to 30 times the maximum daily human dose of 200 to 300 mg and possibly in rabbits at 10 to 15 times the maximum daily human dose, but that it is nonteratogenic in rats.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   },
+   "propranolol": {
+    "stored": "insufficient human data (label)",
+    "proposed": "C",
+    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+    "quote": "Pregnancy Pregnancy Category C In a series of reproductive and developmental toxicology studies, propranolol was given to rats by gavage or in the diet throughout pregnancy and lactation.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   },
+   "terazosin": {
+    "stored": "insufficient human data (label)",
+    "proposed": "C",
+    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+    "quote": "Pregnancy Teratogenic Effects : Pregnancy Category C Terazosin capsules were not teratogenic in either rats or rabbits when administered at oral doses up to 280 and 60 times, respectively, the maximum recommended human dose.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women and the safety of terazosin in pregnancy has not been established."
+   },
+   "verapamil": {
+    "stored": "insufficient human data (label)",
+    "proposed": "C",
+    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+    "quote": "Pregnancy: Pregnancy Category C.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   }
+  },
+  "B_explicit_benefit_justifies_instruction_P4b": {
+   "bisoprolol": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P4b explicit benefit-justifies instruction",
+    "quote": "Bisoprolol fumarate should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   },
+   "furosemide": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P4b explicit benefit-justifies instruction",
+    "quote": "Furosemide should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   },
+   "liraglutide": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P4b explicit benefit-justifies instruction",
+    "quote": "Liraglutide injection should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
+    "quote_the_OLD_rule_used": "It is unknown whether liraglutide injection causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans, as the human relevance of liraglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions (5.1) and Nonclinical Toxicology (13.1)]."
+   },
+   "methyldopa": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P4b explicit benefit-justifies instruction",
+    "quote": "Because animal reproduction studies are not always predictive of human response, methyldopa should be used during pregnancy only if clearly needed.",
+    "quote_the_OLD_rule_used": "There are, however, no adequate and well-controlled studies in pregnant women in the first trimester of pregnancy."
+   },
+   "nifedipine": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P4b explicit benefit-justifies instruction",
+    "quote": "PROCARDIA XL Extended Release Tablets should be used during pregnancy only if the potential benefit justifies the potential risk.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   }
+  },
+  "C_pregnancy_text_present_no_restriction_P5": {
+   "clonidine": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Pregnancy Exposure Registry There is a pregnancy exposure registry that monitors pregnancy outcomes in women exposed to ADHD medications, including clonidine hydrochloride extended-release tablets, during pregnancy.",
+    "quote_the_OLD_rule_used": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown."
+   },
+   "diltiazem": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary The available data from the published literature over decades of use with diltiazem during pregnancy have not identified a drug associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
+    "quote_the_OLD_rule_used": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown."
+   },
+   "felodipine": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "Pregnancy Teratogenic Effects Studies in pregnant rabbits administered doses of 0.46, 1.2, 2.3 and 4.6 mg/kg/day (from 0.8 to 8 times1 the maximum recommended human dose on a mg/m2 basis) showed digital anomalies consisting of reduction in size and degree of ossification of the terminal phalanges in the fetuses.",
+    "quote_the_OLD_rule_used": "There are no adequate and well-controlled studies in pregnant women."
+   },
+   "glimepiride": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Available data from a small number of published studies and postmarketing experience with Glimepiride use in pregnancy over decades have not identified any drug associated risks for major birth defects, miscarriage, or adverse maternal outcomes.",
+    "quote_the_OLD_rule_used": "The estimated background risk of miscarriage for the indicated population is unknown."
+   },
+   "insulin-aspart": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Available information from published randomized controlled trials with insulin aspart products use during the second trimester of pregnancy have not reported an association with insulin aspart products and major birth defects or adverse maternal or fetal outcomes [see Data].",
+    "quote_the_OLD_rule_used": "The estimated background risk of miscarriage for the indicated population is unknown."
+   },
+   "insulin-degludec": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Available data from one unpublished trial and the published literature with Insulin Degludec use during pregnancy have not identified a drug-associated risk of major birth defects, miscarriage, or other adverse maternal or fetal outcomes.",
+    "quote_the_OLD_rule_used": "The estimated background risk of miscarriage for the indicated population is unknown."
+   },
+   "insulin-lispro": {
+    "stored": "insufficient human data (label)",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Published studies with insulin lispro used during pregnancy have not reported an association between insulin lispro and the induction of major birth defects, miscarriage, or adverse maternal or fetal outcomes (see Data).",
+    "quote_the_OLD_rule_used": "The estimated background risk of miscarriage for the indicated population is unknown."
+   }
+  },
+  "D_the_PPIs_currently_bare_letter_codes": {
+   "esomeprazole": {
+    "stored": "B",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with esomeprazole in pregnant women.",
+    "quote_the_OLD_rule_used": null
+   },
+   "lansoprazole": {
+    "stored": "B",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Available data from published observational studies overall do not indicate an association of adverse pregnancy outcomes with lansoprazole treatment (see Data).",
+    "quote_the_OLD_rule_used": "The estimated background risk of major birth defects and miscarriage for the indicated populations are unknown."
+   },
+   "omeprazole": {
+    "stored": "C",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with omeprazole in pregnant women.",
+    "quote_the_OLD_rule_used": null
+   },
+   "pantoprazole": {
+    "stored": "B",
+    "proposed": "use if clearly needed (label)",
+    "rule": "P5 pregnancy section present, no restriction",
+    "quote": "8.1 Pregnancy Risk Summary Available data from published observational studies did not demonstrate an association of major malformations or other adverse pregnancy outcomes with pantoprazole.",
+    "quote_the_OLD_rule_used": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown."
+   }
+  },
+  "E_the_one_that_gets_STRICTER": {
+   "indapamide": {
+    "stored": "use if clearly needed (label)",
+    "proposed": "insufficient human data (label)",
+    "rule": "P4 limited/no human data",
+    "quote": "There are, however, no adequate and well controlled studies in pregnant women.",
+    "quote_the_OLD_rule_used": "Usage in Pregnancy The routine use of diuretics in an otherwise healthy woman is inappropriate and exposes mother and fetus to unnecessary hazard (see PRECAUTIONS )."
+   }
+  }
+ },
+ "READ_THIS_BEFORE_APPROVING": {
+  "the_batch_is_mostly_permissive": "51 of the 54 bucket transitions are WITHHELD -> RANKED. Seventeen drugs become rankable for a pregnant patient. That is by far the largest relaxation proposed in any batch, and it is the first thing to weigh.",
+  "but_it_is_not_silent": "every one of them lands with the concern line 'Pregnancy caution -- limited safety data' and a penalty of 3 (safety 10 -> 7). Measured on a ranked bisoprolol, nifedipine, verapamil and propranolol: overall 5.2, safety 7.0, concern present. They move from invisible to visible-with-a-warning, not to looking safe.",
+  "clinical_sanity_check_NOT_evidence": "methyldopa, nifedipine, hydralazine and propranolol are the agents actually used for hypertension in pregnancy, and DQF currently withholds all four while ranking nothing in their place. That is a reason to look hard at this batch, but the evidence for each cell is its label sentence, quoted above -- not the clinical observation.",
+  "the_four_PPIs_get_STRICTER_not_looser": "esomeprazole, lansoprazole and pantoprazole go from bare 'B' (penalty 1) to a value normalising to C (penalty 3), so their scores FALL 0.5-0.7 at every trimester. This also answers the vocabulary gap those four were held on in label_sourcing_pregnancy_ondisk7: P5's 'use if clearly needed (label)' is the classifier's own designed slot for 'pregnancy text present, nothing restrictive'. omeprazole, stored 'C', changes bucket and score not at all -- pure provenance.",
+  "indapamide_moves_the_other_way": "its label says 'There are, however, no adequate and well controlled studies in pregnant women' -- which the old pattern missed only because it demanded a hyphen in 'well-controlled'. Under the fix indapamide becomes WITHHELD. Its stored 'use if clearly needed' came from P5 by default, not from a reading.",
+  "rabeprazole_cross_check": "the fixed chain independently returns 'insufficient human data (label)' for rabeprazole, which is exactly what label_sourcing_pregnancy_ondisk7 proposes by hand. Two routes, same answer."
+ },
+ "MEASURED_2026-12-26": {
+  "how": "measure_pllr22.py on the Mac; drugs.json swapped IN MEMORY, no file written, no rule patched, restored in a finally.",
+  "cells_applied": 22,
+  "gate_grid": {
+   "queries": 704,
+   "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "on_sha": "f56f832318273cbe495468ee364849331519b1e938a15d7fd5aa47bf8ad79205",
+   "off_reproduces_the_live_pin": true,
+   "rows_differing": 128,
+   "PIN_WOULD_MOVE": true
+  },
+  "bucket_transitions": {
+   "WITHHELD->RANKED": 51,
+   "RANKED->WITHHELD": 3
+  },
+  "scores_moved": {
+   "n": 9,
+   "ROSE": 0,
+   "FELL": 9,
+   "detail": {
+    "first_trimester|esomeprazole": [
+     7.3,
+     6.8
+    ],
+    "first_trimester|lansoprazole": [
+     7.2,
+     6.6
+    ],
+    "first_trimester|pantoprazole": [
+     7.7,
+     7.0
+    ],
+    "second_trimester|esomeprazole": [
+     7.3,
+     6.8
+    ],
+    "second_trimester|lansoprazole": [
+     7.2,
+     6.6
+    ],
+    "second_trimester|pantoprazole": [
+     7.7,
+     7.0
+    ],
+    "third_trimester|esomeprazole": [
+     7.3,
+     6.8
+    ],
+    "third_trimester|lansoprazole": [
+     7.2,
+     6.6
+    ],
+    "third_trimester|pantoprazole": [
+     7.7,
+     7.0
+    ]
+   }
+  },
+  "not_pregnant_unchanged": true,
+  "per_cell_normalisation": {
+   "omeprazole": {
+    "from": "C",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "esomeprazole": {
+    "from": "B",
+    "to": "use if clearly needed (label)",
+    "norm_from": "B",
+    "norm_to": "C"
+   },
+   "pantoprazole": {
+    "from": "B",
+    "to": "use if clearly needed (label)",
+    "norm_from": "B",
+    "norm_to": "C"
+   },
+   "lansoprazole": {
+    "from": "B",
+    "to": "use if clearly needed (label)",
+    "norm_from": "B",
+    "norm_to": "C"
+   },
+   "nifedipine": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "felodipine": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "diltiazem": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "verapamil": {
+    "from": "insufficient human data (label)",
+    "to": "C",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "bisoprolol": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "propranolol": {
+    "from": "insufficient human data (label)",
+    "to": "C",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "furosemide": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "indapamide": {
+    "from": "use if clearly needed (label)",
+    "to": "insufficient human data (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "terazosin": {
+    "from": "insufficient human data (label)",
+    "to": "C",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "clonidine": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "hydralazine": {
+    "from": "insufficient human data (label)",
+    "to": "C",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "methyldopa": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "liraglutide": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "glimepiride": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "insulin-aspart": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "insulin-lispro": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "insulin-degludec": {
+    "from": "insufficient human data (label)",
+    "to": "use if clearly needed (label)",
+    "norm_from": "C",
+    "norm_to": "C"
+   },
+   "acarbose": {
+    "from": "insufficient human data (label)",
+    "to": "B",
+    "norm_from": "C",
+    "norm_to": "B"
+   }
+  }
+ },
+ "WHAT_APPLYING_THIS_WOULD_REQUIRE": [
+  "1. rag-queries/curation/classify_label_safety.py: the rule fix itself. A CODE change with no runtime effect (the classifier writes a PROPOSED file, it does not touch drugs.json), so it can land independently of the cells below.",
+  "2. api/drugs.json: up to 22 cells, pregnancy_safety only. Approvable in the five groups above.",
+  "3. rag-queries/test_indication_gate.py: nothing currently pins which drugs are pregnancy-WITHHELD, so 17 drugs changing bucket would pass the suite untested. A test is needed, not optional.",
+  "4. Re-pin run_gate2.py: 3e6c199f -> f56f8323 (128 of 704 rows differ).",
+  "5. QMS record, pm1-trace, MemPalace note, crashlog, retrace."
+ ],
+ "MY_OWN_WRONG_TURNS_on_this_item": [
+  "A first version of the fix put P4b ABOVE P4. That shadowed the genuine risk summaries of dulaglutide and exenatide, turning two correct cells into 'use if clearly needed'. Caught by reading the diff rather than the intent; P4b now sits below P4.",
+  "That same first version left P4's pattern broad, so it still missed 'are not sufficient' and 'no available human data' -- which is how I noticed defect 2 at all.",
+  "I had hand-classified clonidine, diltiazem, glimepiride, the three insulins and repaglinide as a group needing a NEW vocabulary value for 'data exist and are reassuring'. The classifier's own P5 already has the slot. The hold was unnecessary.",
+  "My hand grep for the benefit-justifies clause used a narrower pattern than the label wording and reported methyldopa as having none. It has one, verbatim: 'methyldopa should be used during pregnancy only if clearly needed'. The mechanical pass caught what the hand pass missed."
+ ],
+ "SCOPED_ROUTE_MEASUREMENT_2026-12-26": {
+  "_why_this_was_missing": "measure_pllr22.py never set QueryRequest.objective, so the 22-cell measurement covered the legacy route only. The scoped route is where the SGLT2 first-trimester change showed up when the legacy route showed nothing, so leaving it unmeasured was a real gap.",
+  "the_question": "six of the 22 cells are Diabetes drugs -- acarbose, glimepiride, insulin-aspart, insulin-degludec, insulin-lispro, liraglutide -- all six carry an l4_clinical.a1c_efficacy record, and all six move from a value the gate reads as UNKNOWN to one it reads as KNOWN and unrestricted. Would the apply create DQF's first A1c recommendation for a pregnant patient?",
+  "the_baseline_measured_first": "across all 256 distinct scoped A1c states, the route returns ok in exactly the 64 not_pregnant states and no_rankable in all 192 pregnancy states -- 64 per trimester. DQF currently recommends NOTHING for A1c to any pregnant patient, at any renal or hepatic level, in any trimester. Measured, not inferred.",
+  "THE_ANSWER_no": {
+   "states_that_become_rankable": 0,
+   "status_off": {
+    "ok": 64,
+    "no_rankable": 192
+   },
+   "status_on": {
+    "ok": 64,
+    "no_rankable": 192
+   },
+   "drugs_newly_ranked": "none",
+   "_so": "the apply does not change the scoped A1c route at all, in any pregnancy state."
+  },
+  "WHY_not_and_this_is_the_useful_part": {
+   "1_the_six_are_not_rankable_for_A1c_even_when_NOT_pregnant": "the eight drugs ranked in the not_pregnant states are empagliflozin, sitagliptin, saxagliptin, dapagliflozin, ertugliflozin, exenatide, linagliptin and alogliptin. acarbose, glimepiride, the three insulins and liraglutide are not among them -- they are excluded by objective_mismatch in BOTH arms. Carrying an l4_clinical.a1c_efficacy field is not the same as satisfying the objective's evidence contract. So the cells this apply changes belong to drugs the A1c objective never ranks, pregnant or not.",
+   "2_the_drugs_that_ARE_ranked_keep_their_values": "in a pregnancy state the eligible set -- exenatide, sitagliptin, saxagliptin, linagliptin, alogliptin, pioglitazone -- is withheld with reasons [pregnancy_x: unknown, pregnancy_restricted: unknown, safety_unknown: unknown]. Those six are exactly the CONFIRMED carriers that the fixed classifier agrees should keep 'insufficient human data (label)'. The apply deliberately does not touch them, so nothing about their withholding changes.",
+   "3_which_means_the_no_rankable_is_CORRECT": "DQF gives no A1c recommendation in pregnancy because the pregnancy data for the drugs it can rank is genuinely absent from their labels, and the gate withholds rather than ranks on unknown. That is commit fe06e98 -- the safety-gate unknown fix -- doing exactly what it was approved to do. It is the clearest demonstration of that fix's value found so far, and it is worth keeping in mind before any proposal that would relax an unknown into a rankable state."
+  },
+  "bearing_on_the_approval": "this REMOVES a risk from the 22-cell apply rather than adding one. The legacy measurement already showed 51 withheld->ranked transitions and 9 scores falling; the scoped route adds nothing on top. The apply cannot create a pregnancy A1c recommendation, so it cannot put a pregnant patient in front of a drug the evidence does not support.",
+  "script": "tools-unversioned/measure_pllr22_scoped.py"
+ }
+}

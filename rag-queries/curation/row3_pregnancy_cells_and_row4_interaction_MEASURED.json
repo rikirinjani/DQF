@@ -1,0 +1,37 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run (5h, 08:51-)",
+ "status": "MEASUREMENT -- answers decision-sheet row 3. My 'rows 3 and 4 empty the PPI class' claim is WITHDRAWN: it rested on arms nobody offered. Nothing applied.",
+ "title": "Row 3's two pregnancy proposals take different gate paths, and -- measured against row 4's actual option -- the two rows do not interact",
+ "WHAT_ROW_3_PROPOSES": {
+  "glyburide": "'B' -> 'not recommended (label)'. Label: 'Glyburide is not recommended for use in pregnancy or for use in pediatric patients', alongside a Category B teratogenicity paragraph. setid a56f100f-0f42-4188-81ab-04644b824040.",
+  "rabeprazole": "'B' -> 'insufficient human data (label)'. Label 8.1: 'There are no available human data on rabeprazole sodium delayed-release tablets use in pregnant women to inform the drug associated risk.' setid 1855ccab-c377-4962-9225-3c5adc62e2bd. The only one of five PPIs whose label states there are NO human data."
+ },
+ "THE_VOCABULARY_DECIDES_THE_OUTCOME_and_the_two_differ": {
+  "'not recommended (label)'": "in PREG_KNOWN = True, in PREG_RESTRICTED = True  -> a KNOWN RESTRICTED state",
+  "'insufficient human data (label)'": "CORRECTED. I first wrote 'in PREG_KNOWN = False, in PREG_RESTRICTED = False -> an UNKNOWN state', implying it fell outside the vocabulary. It is in PREG_UNKNOWN, explicitly, alongside None, 'insufficient data (label)' and 'limited data (label)'. My membership test covered only two of the four pregnancy collections because the enumeration that would have shown the fourth crashed on a None. So rabeprazole becomes a KNOWN-UNKNOWN -- an enumerated state the gate is designed to withhold -- not an unrecognised string. The measured outcome is unchanged; its description was wrong.",
+  "consequence_CORRECTED": "applying glyburide's proposal EXCLUDES it (the value is in PREG_RESTRICTED); applying rabeprazole's WITHHOLDS it (the value is in PREG_UNKNOWN). Both are enumerated, deliberate vocabulary states. I previously added that the difference was 'about the vocabulary rather than about the labels' -- that is withdrawn too: the two labels genuinely say different things. Glyburide's says the drug 'is not recommended for use in pregnancy'; rabeprazole's says 'there are no available human data'. Different statements, different states, correctly distinguished."
+ },
+ "MEASURED": {
+  "_method": "legacy route, age 32, pain none, cv low, gi low, normal renal/hepatic, lactation no, balanced. Diabetes class for glyburide, PPI for rabeprazole. In-memory copy restored in a finally with an identity assertion.",
+  "glyburide not_pregnant": "stored rank 21/28 overall 6.1 safety 10.0  ->  proposed IDENTICAL (axis inert)",
+  "glyburide first_trimester": "stored rank  3/6 overall 5.8 safety 9.0   ->  proposed EXCLUDED [pregnancy_restricted: failed]",
+  "glyburide third_trimester": "stored rank  3/6 overall 5.8 safety 9.0   ->  proposed EXCLUDED [pregnancy_restricted: failed]",
+  "rabeprazole not_pregnant": "stored rank  2/5 overall 7.7 safety 8.5   ->  proposed IDENTICAL (axis inert)",
+  "rabeprazole first_trimester": "stored rank  2/5 overall 7.5 safety 7.5   ->  proposed ELIGIBLE_UNRANKED [pregnancy_x: unknown, pregnancy_restricted: unknown, safety_unknown: unknown]",
+  "rabeprazole third_trimester": "stored rank  2/5 overall 7.5 safety 7.5   ->  proposed ELIGIBLE_UNRANKED, same three"
+ },
+ "THE_INTERACTION_WITH_ROW_4_measured": {
+  "_TWO_WITHDRAWALS": "first I costed this against 'set the four letterless cells to unknown' -- an arm run 1 had already withdrawn -- and reported 0 of 5 PPIs. Then I costed option A at two placements, KNOWN-only and KNOWN+RESTRICTED, and reported that the second empties the class. The held block's option A says 'add a vocabulary value ... in PREG_KNOWN'. There is no RESTRICTED placement on offer. Both figures described options nobody proposed.",
+  "_and_a_scope_error": "I also put the new value on all four letterless PPIs. The held block records esomeprazole and omeprazole as no_advisory_sentence: true -- the value 'advise of potential fetal harm (label)' describes LANSOPRAZOLE and PANTOPRAZOLE, whose labels carry 'Advise pregnant women of the potential risk'. Two drugs, not four.",
+  "_method": "PPI class, first_trimester, age 32, pain none, cv low, gi low, normal renal/hepatic, lactation no, balanced. The new value added to PREG_KNOWN only and the set restored in a finally.",
+  "how_the_new_value_grades": "_norm_preg('advise of potential fetal harm (label)') -> 'C'. It contains no 'avoid', 'contraindicated' or 'high risk' substring, so it takes the default.",
+  "baseline": "5 ranked. pantoprazole 7.7 (safety 7.5, no pregnancy concern), rabeprazole 7.5 (7.5, none), esomeprazole 7.3 (6.5, none), lansoprazole 7.2 (7.0, none), omeprazole 6.1 (4.5, 'Pregnancy caution - limited safety data').",
+  "option A on the two advisory-sentence labels": "5 ranked, 0 withheld. rabeprazole 7.5, esomeprazole 7.3, pantoprazole 7.0 (safety 7.5 -> 5.5, CONCERN NOW SHOWN), lansoprazole 6.6 (7.0 -> 5.0, CONCERN NOW SHOWN), omeprazole 6.1 (unchanged, concern retained).",
+  "option A (two) + row 3": "4 ranked, 1 withheld (rabeprazole). esomeprazole 7.3, pantoprazole 7.0, lansoprazole 6.6, omeprazole 6.1.",
+  "THE_CONCLUSION_rows_3_and_4_DO_NOT_INTERACT": "under row 4's actual option, at its actual scope, nothing is withheld and nothing is excluded. Adding row 3 withholds exactly one drug -- the same one it withholds on its own. There is no combination of the offered options that empties the PPI class. The two rows can be decided independently.",
+  "AND_OPTION_A_IS_THE_FIX_FOR_THE_ANTI_CORRELATION": "ppi_pregnancy_letter_codes_FINDING.json records that DQF's pregnancy warning runs opposite to the labels: lansoprazole and pantoprazole labels tell a prescriber to advise of potential fetal harm and DQF shows no warning, while omeprazole has no advisory sentence and is the only one warned about. Measured here: option A puts the warning on exactly those two, at a cost of 2.0 safety points and 0.6-0.7 overall each, withholding nothing and excluding nothing. That is the anti-correlation corrected, cheaply."
+ },
+ "RECOMMENDATION": "take row 4 option A at two-drug scope -- it is the measured fix for the anti-correlation and costs no drug its place. Decide row 3 separately on its own merits; it withholds rabeprazole either way, as an enumerated PREG_UNKNOWN state.",
+ "fix_scope": "nothing applied. Both cells remain as stored.",
+ "related": "label_sourcing_pregnancy_ondisk7_PROPOSED.json, ppi_pregnancy_letter_codes_FINDING.json, pregnancy_first_trimester_DEFECT.json"
+}

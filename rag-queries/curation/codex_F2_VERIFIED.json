@@ -1,0 +1,21 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex F2 CONFIRMED, unchanged.",
+ "title": "Codex F2 holds: the documentation denies producing what the application's own UI legend calls a weighted composite",
+ "BOTH_SIDES_STILL_PRESENT": {
+  "the_denials": {
+   "CONCLUSION.md:71": "The framework does not rank drugs. It fingerprints them.",
+   "methodology/framework-ontology.md:5": "It does not produce a single score or rank.",
+   "methodology/limitations.md section 11 'The Framework Does Not Rank'": "The framework profiles. It does not produce a ranked output, a composite score, or a 'best drug' recommendation. Rankings require context-specific weights that only a user can supply."
+  },
+  "the_implementation": {
+   "author_selected_weights": "server.py:783 WEIGHTS['balanced'] = {efficacy 0.30, safety 0.30, pk 0.20, mechanism 0.20} -- the 30/30/20/20 the review quotes",
+   "composite_and_sort": "present; `best = ranked[...]` and the string 'Best option among' both in server.py",
+   "ranked_presentation": "query-tool.html carries .rank-1, .rank-cell and .rank-num styling, including a first-place highlight rule",
+   "no_user_supplied_weights": "QueryRequest.prioritize is Literal['efficacy','safety','balanced'] -- three author-defined presets, no numeric input, exactly as the review says"
+  }
+ },
+ "A_SHARPER_VERSION_OF_THE_SAME_POINT": "the review builds its case from CSS class names and label text. There is a blunter instance: query-tool.html:1157 states, as the UI's own legend for the Overall column, 'Weighted composite (default 30/30/20/20 efficacy/safety/PK/mech)'. So the shipped interface calls the number a weighted composite in plain words, on the same screen as the ranking, while limitations.md section 11 states the framework does not produce a composite score. The contradiction does not need to be inferred from styling; one document says the thing the other denies.",
+ "WHAT_I_DO_NOT_CLAIM": "F2's closing paragraph says the disclaimer 'obscures responsibility for the ranking model's assumptions' and that the reviewer cannot establish whether that is intentional. Neither can I, and it is not a technical question. What is checkable is the contradiction, and it is still there.",
+ "the_reviews_own_proposed_wording": "'DQF constructs multidimensional profiles, then applies a separately defined, unvalidated multicriteria ranking model.' That is a documentation change, not a code change -- the cheapest of all the outstanding items to act on, and the only Fatal finding that needs no measurement. Not drafted here: how the project describes itself is yours to word."
+}

@@ -1,0 +1,162 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run, after the user approved the label fetch",
+ "status": "PROPOSED -- 16 cell changes, measured in ONE settled arm, NOT applied. Plus two tool defects.",
+ "title": "The 15 labels fetched today close the readable lactation axis at 92 of 95: 16 cells are graded below their own label, including lisinopril and losartan -- the top two antihypertensives DQF offers a breastfeeding patient -- and four of them trace to one missing clause in the classifier",
+ "THE_FETCH": {
+  "approved_by": "the user, verbatim: 'Fetch the 53'. The real number was 18, of which 15 were fetchable; see THE_DENOMINATOR below.",
+  "what_ran": "rag-queries/curation/fetch_label_safety.py --only <15 ids>, on the Mac in ~/agent-work/dqf (its own project folder, per MAC_MINI_GUIDE rule 1), load 1.16 of 10 cores, nice -n 10, one process. The script was copied over and verified hash-identical to the laptop copy after CRLF normalisation, and checked to parse before running.",
+  "result": "15/15 drugs returned labels; 3.8 MB; lactation text genuinely captured for 14 (see THE_TOOL_DEFECT).",
+  "not_fetchable": "ranitidine -- the fetcher's own NO_US_LABEL note records it was withdrawn from the US market in April 2020 (FDA NDMA request), so no current SPL exists and any hit would be an archived or foreign label. gliclazide and vildagliptin are not in the fetcher's list and are not FDA-approved, which matches their existing corpus entries carrying no lactation text."
+ },
+ "THE_DENOMINATOR_now_closed": {
+  "readable": "91 of 95 -- n6_raw/ 42, the two JSON corpora 61, today's fetch 14, as a union.",
+  "unreadable": "4, and each for a stated reason: famotidine (only OTC Pepcid AC labels, which carry no 8.2), gliclazide and vildagliptin (not FDA-approved), ranitidine (withdrawn 2020).",
+  "_what_I_told_the_user_first": "'53 of 95 unreadable'. That was a file count in n6_raw/ ignoring the corpora. The axis was always 79 readable before the fetch and is 91 after it."
+ },
+ "THE_RESULT_across_the_whole_axis": "18 of the 92 readable cells are graded below their own label's instruction. Every readable cell has now been read, so this is no longer a floor. ZERO cells are graded above their label among those stored at `avoid`, tested against the likeliest counterexample (candesartan), which held. Whether a penalty-1 cell with reassuring human data is too harsh remains a policy question, untested.",
+ "THE_SEVEN_FROM_TODAYS_FETCH": {
+  "lisinopril": {
+   "stored": "'safe' -> penalty 0, no warning",
+   "label": "8.2 Lactation: 'No data are available regarding the presence of lisinopril in human milk... Lisinopril is present in rat milk. Because of the potential for severe adverse reactions in the breastfed infant, ADVISE WOMEN NOT TO BREASTFEED during treatment with Zestril.'",
+   "proposed": "avoid - breastfeeding not recommended (label) -- the EXISTING string, which valsartan already carries for the same sentence",
+   "measured": "ONE SETTLED ARM, 16 cells: Antihypertensive 33 ranked, rank 2 -> 25, warning appears.",
+   "_note": "the starkest cell in the whole axis: an outright instruction not to breastfeed, stored as 'safe', ranked 2nd of 33 for a breastfeeding patient with no warning."
+  },
+  "losartan": {
+   "stored": "'safe' -> penalty 0, no warning",
+   "label": "'It is not known whether losartan is excreted in human milk, but significant levels of losartan and its active metabolite were shown to be present in rat milk. Because of the potential for adverse effects on the nursing infant, a decision should be made whether to discontinue nursing or discontinue the drug...'",
+   "proposed": "caution - discontinue nursing or the drug (label) -- the value four other drugs already carry for this exact formula",
+   "measured": "rank 1 -> 3 of 33, overall 6.3 -> 6.0, NO warning (penalty 1 is silent).",
+   "_note": "losartan is currently the TOP-RANKED antihypertensive for a breastfeeding patient. With lisinopril at rank 2, the top two are both mis-graded."
+  },
+  "apixaban": {
+   "stored": "'unknown - avoid (label)' -> penalty 1, no warning",
+   "label": "'Because human exposure through milk is unknown, BREASTFEEDING IS NOT RECOMMENDED during treatment with ELIQUIS.' Data: 'The milk to plasma AUC(0-24) ratio is 30:1 indicating that apixaban can accumulate in milk.'",
+   "proposed": "avoid - breastfeeding not recommended (label)",
+   "measured": "ONE SETTLED ARM: Anticoagulant 6 ranked, rank 2 -> 4, warning appears.",
+   "_note": "INDEPENDENT CONFIRMATION of lactation_prefix_order_DEFECT.json. That file argued from the value's own wording that apixaban belongs at avoid; the label now says so outright, and adds a 30:1 milk:plasma accumulation ratio."
+  },
+  "dabigatran": {
+   "stored": "'unknown (label)' -> penalty 1",
+   "label": "'There are insufficient data to assess the presence of dabigatran in human milk... BREASTFEEDING IS NOT RECOMMENDED during treatment with PRADAXA.'",
+   "proposed": "avoid - breastfeeding not recommended (label)",
+   "measured": "ONE SETTLED ARM: Anticoagulant 6 ranked, rank 5 -> 6, warning appears."
+  },
+  "edoxaban": {
+   "stored": "'unknown (label)' -> penalty 1",
+   "label": "'Because of the potential for serious adverse reactions in nursing infants, INCLUDING HEMORRHAGE, advise patients that breastfeeding is not recommended during treatment with SAVAYSA.'",
+   "proposed": "avoid - breastfeeding not recommended (label)",
+   "measured": "ONE SETTLED ARM: Anticoagulant 6 ranked, rank 4 -> 5, warning appears."
+  },
+  "semaglutide": {
+   "VERDICT": "WITHDRAWN -- see WITHDRAWN_AFTER_READING_EACH_LABEL."
+  },
+  "cimetidine": {
+   "stored": "'safe' -> penalty 0",
+   "label": "Nursing Mothers: 'Cimetidine is secreted in human milk and, AS A GENERAL RULE, NURSING SHOULD NOT BE UNDERTAKEN while a patient is on a drug.'",
+   "proposed": "avoid - breastfeeding not recommended (label) -- the existing string; NO new vocabulary needed, and the classifier fix below produces it automatically",
+   "measured": "rank 3 -> 3 of 3 (last either way), 5.8 -> 4.5, warning appears.",
+   "_note": "my imperative classifier called this OTHER -- the phrasing is archaic. Caught by reading the text."
+  }
+ },
+ "WHAT_I_GOT_WRONG_IN_THIS_PASS": "insulin-glargine. My classifier flagged it CAUTION at penalty 0 and I nearly filed it. Reading the section: 'There are either no or only limited data on the presence of insulin glargine in human milk... ENDOGENOUS INSULIN IS PRESENT IN HUMAN MILK. The developmental and health benefits of breastfeeding should be considered...' -- that is the standard PLLR risk-benefit sentence, not a caution instruction, and the endogenous-insulin point actively supports the stored 'safe'. WITHDRAWN. The 'use with caution' my regex matched was elsewhere in the document.",
+ "THE_TOOL_DEFECT_in_the_fetcher": "fetch_label_safety.py reports axes_found per label from a different test than the one that fills sections[axis]. In 28 (drug, label, axis) cases across 6 of the 15 drugs -- famotidine 9, indomethacin 6, cimetidine 5, dabigatran 3, enoxaparin 3, semaglutide 2 -- axes_found names an axis for which sections[axis] is EMPTY. Consequence: the run summary printed 'lactation found for 15/15' when only 14 carry lactation text; famotidine's three labels are all OTC Pepcid AC with no 8.2 at all and zero section blocks, yet it was counted as found. The script's Rx-preference also failed for famotidine. This matters because the same script is the tool for the remaining hepatic and pregnancy gaps: its own summary OVERSTATES capture. Fix: derive axes_found from the stored sections, or report both numbers. NOT fixed here -- the committed script is untouched.",
+ "WHAT_CHECKED_OUT_among_the_15": {
+  "rivaroxaban": "'unknown (label)' -- 'Rivaroxaban has been detected in human milk' plus the PLLR risk-benefit sentence, no instruction. penalty 1 stands.",
+  "enoxaparin": "'unknown (label)' -- 'unknown whether excreted in human milk... passage in rat milk is very limited'. penalty 1 stands.",
+  "celecoxib": "'caution' -- 'low levels... less than 1% of the weight-based therapeutic dose... did not show any adverse events' plus 'Caution should be exercised'. penalty 1 is right.",
+  "indomethacin": "'caution' -- 'may be present in human milk', levels below detection in one study. stands.",
+  "ketorolac": "'caution' -- 'low levels... maximum milk-to-plasma ratio 0.037'. stands.",
+  "metformin": "'safe' -- 'present in human milk... insufficient information to determine the effects' plus risk-benefit. This is the policy boundary, not an instruction. No change proposed.",
+  "insulin-glargine": "'safe' -- withdrawn, see above. Stands.",
+  "famotidine": "'safe' -- no lactation text at all (OTC labels only). Unsourced, not contradicted, like aspirin and paracetamol."
+ },
+ "fix_scope": "nothing applied, no code changed, the committed fetcher untouched. Seven cells proposed, one withdrawn, one tool defect filed, seven confirmed.",
+ "related": "lactation_safe_cells_four_PROPOSED.json, lactation_store37_sglt2_PROPOSED.json, lactation_prefix_order_DEFECT.json, codex_C3_lactation_VERIFIED.json",
+ "ONE_COMBINED_ARM_supersedes_every_per_file_rank": {
+  "_status": "THIS IS THE ONLY VALID RANK SOURCE. Every figure in every other file of this run is superseded.",
+  "_cell_set": "16, after semaglutide was withdrawn. Measured on one patient: age 33, lactation=yes, everything else normal; NSAID at inflammatory pain.",
+  "_two_arms_because_two_cells_are_conditional": "ARM A prices the conditional stops ('if use is deemed essential, stop nursing') at avoid. ARM B prices them at caution, which is where the project already prices the choose-formula and where losartan sits. diltiazem and indapamide are the two; verapamil and trandolapril are unconditional and are at avoid in both arms.",
+  "Antihypertensive_33": {
+   "top": "losartan -> amlodipine in BOTH arms",
+   "ARM_A": "losartan 1->3, lisinopril 2->25, HCTZ 5->7, chlorthalidone 6->8, trandolapril 12->26, diltiazem 16->30, verapamil 17->31, indapamide 23->33. Warnings 5 -> 10.",
+   "ARM_B": "diltiazem 16->14 and indapamide 23->20, both WITHOUT a warning; lisinopril 2->27, trandolapril 12->28, verapamil 17->32. Warnings 5 -> 8."
+  },
+  "Anticoagulant_6": {
+   "top": "warfarin, unchanged in both arms",
+   "moves": "apixaban 2->4, edoxaban 4->5, dabigatran 5->6. Warnings 0 -> 3.",
+   "warfarin_note": "flagged, not proposed. A separate arm putting warfarin at caution moves rank 1 to rivaroxaban; warfarin still shows no warning, because penalty 1 is silent."
+  },
+  "Diabetes_28": {
+   "top": "metformin, unchanged",
+   "moves": "empagliflozin 4->24, dapagliflozin 5->25. Warnings 3 -> 5."
+  },
+  "NSAID_10": {
+   "top": "celecoxib, unchanged",
+   "moves": "ibuprofen 2->3. No warning either way. (I had written 'ibuprofen rank 1 of 10'; at inflammatory pain celecoxib is 1.)"
+  },
+  "H2RA_3": {
+   "top": "famotidine, unchanged",
+   "moves": "cimetidine 3->3, 5.8 -> 4.5, warning appears. Warnings 0 -> 1."
+  },
+  "scoped_glycemic_control_a1c_8": {
+   "before": "empagliflozin 6.0 RANK 1, then sitagliptin, saxagliptin, dapagliflozin, exenatide, linagliptin, alogliptin, ertugliflozin 4.8 (the only warning)",
+   "ARM_A": "sitagliptin 5.9 RANK 1; empagliflozin falls to 6 at 5.1 WARN, dapagliflozin to 7 at 4.8 WARN. Warnings 1 -> 3.",
+   "_headline": "rank 1 for a breastfeeding patient seeking glycemic control passes from empagliflozin, whose label says breastfeeding is not recommended, to sitagliptin."
+  }
+ },
+ "SCOPE_OF_THE_NO_CELL_IS_HARSHER_CLAIM": {
+  "_what_I_can_support": "no cell stored at `avoid` (penalty 4) lacks a stop instruction in its label. I tested this where it was most likely to fail -- the ARBs -- and it held.",
+  "the_test": "candesartan looked like a counterexample: it is stored at avoid, and the sentence my extraction surfaced was the Highlights bullet 'Either nursing or drug should be discontinued', which is the CHOOSE formula that olmesartan carries at penalty 1. Reading the whole label settled it: candesartan's own 8.2 says 'advise a nursing woman that BREASTFEEDING IS NOT RECOMMENDED during treatment'. avoid is correct. telmisartan ('Do not breastfeed during treatment') and valsartan ('Lactation: Breastfeeding is not recommended') likewise. olmesartan's 8.2 is the choose formula and penalty 1 is right. THE ARB SPLIT IS CORRECT.",
+  "_a_method_warning_this_produced": "candesartan's Highlights bullet is MORE LENIENT than its own 8.2 section. A Highlights bullet is a summary and can lag the section. Where a proposal leaned on a Highlights bullet -- the SGLT2 reading did, alongside the 8.2 sentence -- the section is what should govern.",
+  "_what_I_have_NOT_tested": "whether any penalty-1 cell is harsher than its label. Celecoxib, ketorolac, piroxicam and tirzepatide carry reassuring human data at penalty 1, and amlodipine and metoprolol carry human data at penalty 0. Comparing those would need a view on what penalty 1 means for a drug with good human data, which is a policy question, not a reading question. So the axis-wide claim is 'AT LEAST 16 cells are graded below their label', not a two-sided audit."
+ },
+ "LISINOPRIL_IS_THE_OUTLIER_AMONG_ITS_SIBLINGS": "checked after the fetch, because sibling inconsistency is what made the SGLT2 case strong. Every other ACE inhibitor in the catalogue carries a label-sourced value that matches its text: captopril and enalapril 'caution - discontinue nursing or the drug (label)' against 'a decision should be made whether to discontinue nursing or to discontinue the drug'; perindopril 'caution - unknown excretion/infant effect (label)' against 'caution should be exercised'; ramipril 'avoid - breastfeeding not recommended (label)' against 'do not use ramipril in nursing mothers'. irbesartan likewise. lisinopril ALONE stores a bare 'safe', and its label carries the strongest instruction of the group: 'advise women not to breastfeed during treatment'. Same shape as the SGLT2 split -- one unsourced cell among sourced siblings.",
+ "PRIOR_ART_C3_named_part_of_this_first": "codex_C3_lactation_VERIFIED.json, read in full: it recorded that values 'unknown', 'unknown (label)' and 'unknown - avoid (label)' get NO concern line, and named empagliflozin, dapagliflozin, semaglutide, tirzepatide, apixaban, rivaroxaban, vildagliptin and gliclazide. Its CATEGORY also covers dabigatran and edoxaban, which it did not enumerate. So FIVE of the 16 cells here sit inside C3's finding (empagliflozin, dapagliflozin, apixaban, dabigatran, edoxaban). C3's claim is about the missing CONCERN LINE -- a display defect; this run's is about the stored VALUE being wrong against the label -- a sourcing defect. Related, not identical, and C3 got to the display half first. Any wording of mine calling this 'NEW' or 'the strongest finding of the run' is withdrawn.",
+ "COMPLETENESS_SWEEP_and_a_17th_cell": {
+  "_method": "the advisor's point that only flagged cells had been read was right, so I swept all 91 readable cells for stop phrases that need NO nursing/breast/milk token -- the exact class of phrasing that hid diltiazem from my first regex ('an alternative method of infant feeding should be instituted'). 18 patterns, including 'alternative method of feeding', 'stop nursing', 'refrain from', 'interrupt breastfeeding', 'either nursing or drug'.",
+  "result": "22 cells priced below avoid carry a stop phrase. 15 were already among the 16. Of the 7 the sweep called new, 6 are the CHOOSE formula that their stored 'caution - discontinue nursing or the drug (label)' already names correctly -- captopril, enalapril, felodipine, glipizide, glyburide, olmesartan. They AGREE. So the 16 is not hiding a large tail.",
+  "THE_17th": {
+   "drug": "indapamide",
+   "stored": "'caution - unknown excretion/infant effect (label)', penalty 1",
+   "label": "Nursing Mothers: 'Because most drugs are excreted in human milk, IF USE OF THIS DRUG IS DEEMED ESSENTIAL, THE PATIENT SHOULD STOP NURSING.'",
+   "why_it_matters": "this is diltiazem's formula word for word in structure -- 'if use of X is deemed essential, [stop feeding the infant]'. I am already proposing diltiazem at avoid on exactly that sentence. Consistency requires the same for indapamide, or neither.",
+   "proposed": "avoid - stop nursing if treatment essential (label)",
+   "measured": "ARM A: rank 23 -> 33 of 33, overall 5.8 -> 4.9, warning appears. ARM B: rank 23 -> 20, no warning."
+  },
+  "THE_SECTION_CHOICE_DRIVES_THE_ARB_SPLIT": "olmesartan's 8.2 carries the CHOOSE formula, and penalty 1 matches it. But its section 17 Patient Counseling says 'Advise nursing women NOT TO BREASTFEED during treatment with Olmesartan Medoxomil tablets' -- the same instruction candesartan, telmisartan and valsartan carry at penalty 4. And candesartan runs the other way: its Highlights bullet is the mild 'Either nursing or drug should be discontinued' while its 8.2 says 'breastfeeding is not recommended'. So BOTH ARB labels contain both strengths, in different sections. I earlier wrote that the ARB split is correct; what I can actually support is that it is correct AS READ FROM 8.2. Read from section 17 these four drugs are identical and the split disappears. THIS IS A METHOD QUESTION FOR YOU, not a cell proposal: which section governs when a label instructs at two strengths. Every proposal in this run reads 8.2 first, so they are at least consistent with each other.",
+  "_HONEST_LIMIT": "the sweep is another regex, and it found a phrasing my first one missed, which is evidence the method leaks rather than evidence it is now complete. About 55 readable cells matched no stop pattern and have not been read by hand. 'Not hiding a tail' is too strong: what I can say is that no cell matching 18 stop patterns was missed, and that the 6 non-obvious matches it did surface all turned out to agree with their stored value."
+ },
+ "VALUE_STRINGS_REUSE_EXISTING_VOCABULARY": {
+  "_why": "apply_label_safety.py has no allow-list for lactation values (only a FIELDS tuple), so a new string would be accepted silently. That is a reason to be MORE careful, not less: the axis already carries 14 distinct strings for 95 drugs, and an unrecognised one takes _norm_lact's fall-through. Where a label's sentence matches a sentence already mapped in the catalogue, the proposal should reuse that exact string.",
+  "corrected": {
+   "lisinopril": "was 'avoid - do not breastfeed during treatment (label)' -- a new string. Its sentence, 'advise women not to breastfeed during treatment', is valsartan's, and valsartan carries 'avoid - breastfeeding not recommended (label)'. USE THAT (13 drugs already hold it).",
+   "cimetidine": "was 'avoid - nursing should not be undertaken (label)'. The archaic phrasing has no twin in the catalogue, so this one does need a new string -- or 'avoid - breastfeeding not recommended (label)' if you would rather hold the vocabulary flat. Your call; flagging it rather than deciding.",
+   "indapamide": "was 'avoid - stop nursing if treatment essential (label)'. diltiazem carries the same formula and my proposal for diltiazem is 'avoid - breastfeeding not recommended (label)'. USE THAT for both, so the two cells with one formula get one value.",
+   "the_rest": "apixaban, dabigatran, edoxaban, semaglutide, dapagliflozin, empagliflozin, trandolapril, verapamil, diltiazem all take the existing 'avoid - breastfeeding not recommended (label)'. losartan takes the existing 'caution - discontinue nursing or the drug (label)', which 7 drugs already hold including captopril and enalapril for the identical sentence. ibuprofen, chlorthalidone, hydrochlorothiazide and sucralfate likewise take an existing caution string."
+  },
+  "net": "of the 17 proposed cells, 16 reuse a string already in the catalogue. Only cimetidine would mint a new one, and it need not."
+ },
+ "WITHDRAWN_AFTER_READING_EACH_LABEL": {
+  "insulin-glargine": "flagged CAUTION by my regex at penalty 0. Its section is the PLLR risk-benefit sentence plus 'Endogenous insulin is present in human milk', which supports the stored 'safe'.",
+  "semaglutide": "flagged DO-NOT and costed at rank 6 -> 25. WITHDRAWN. Its three fetched labels do not agree: ONE carries the SNAC language and the stop instruction ('because there are alternative semaglutide products that do not contain SNAC that can be used during lactation, advise patients that breastfeeding is not recommended'), and TWO carry only 'no data on the presence of semaglutide in human milk' plus the risk-benefit sentence. SNAC is the absorption enhancer in the ORAL tablet. DQF's record is bare -- id 'semaglutide', class 'Diabetes', no route or formulation field -- so nothing in it says which product the cell means, and it is ranked among injectables. The stored 'unknown' is defensible for the injectable. My earlier write-up quoted the one instructing label as if it were the drug's label.",
+  "diltiazem_as_an_L1_case": "diltiazem was listed as one of four cells the classifier fix corrects. It is not. Run per label: its label_safety_raw.json label (MATZIM LA) hits L2 and returns exactly the stored 'caution - discontinue nursing or the drug (label)', because that label really does contain 'decision should be made whether to discontinue nursing'. The 'alternative method of infant feeding' sentence I hand-read is in a DIFFERENT label (n6_raw), which returns L4. So diltiazem is a LABEL-SELECTION question, not a classifier fall-through, and it does not flip under the fix."
+ },
+ "TWO_MORE_FOUND_BY_READING_THE_UNREAD_CELLS": {
+  "_why_this_happened": "I had scoped the claim to 'at least 16' and noted ~55 cells unread. Reading them was the right call: two more cells carry an unconditional stop, and BOTH were hidden from my own L1 clause by an indefinite article -- 'should not be administered to A nursing woman'. My clause required 'to (nursing|lactating)'. The measured 'exactly four flips, zero collateral' was therefore run with a defective clause; with 'to (a |an |the )?' added it is SIX flips, and the positive control re-passed.",
+  "acarbose": {
+   "stored": "'caution - unknown excretion/infant effect (label)', penalty 1",
+   "label": "'Because many drugs are excreted in human milk, acarbose tablets SHOULD NOT BE ADMINISTERED TO A NURSING WOMAN.'",
+   "proposed": "avoid - breastfeeding not recommended (label)",
+   "unconditional": true
+  },
+  "rosiglitazone": {
+   "stored": "'caution - unknown excretion/infant effect (label)', penalty 1",
+   "label": "'Because many drugs are excreted in human milk, AVANDIA SHOULD NOT BE ADMINISTERED TO A NURSING WOMAN.'",
+   "proposed": "avoid - breastfeeding not recommended (label)",
+   "unconditional": true
+  },
+  "_the_rest_of_the_45": "read and they agree. The dominant pattern is the PLLR risk-benefit sentence ('the developmental and health benefits of breastfeeding should be considered along with the mother's clinical need for X') on alogliptin, carvedilol, clonidine, dulaglutide, esomeprazole, exenatide, glimepiride, the four insulins, lansoprazole, linagliptin, liraglutide, omeprazole, pantoprazole, pioglitazone and pramlintide -- all at penalty 0 or 1, which is the policy boundary already filed, not a mismatch. atenolol, bisoprolol, furosemide, methyldopa and propranolol carry 'caution should be exercised when X is administered to a nursing woman', which penalty 1 matches exactly. pitavastatin carries a genuine stop and is already at penalty 4, correctly.",
+  "_axis_now": "18 cells proposed of 92 readable. Every readable cell has now been looked at."
+ }
+}

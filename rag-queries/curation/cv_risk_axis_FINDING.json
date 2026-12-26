@@ -1,0 +1,33 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "FINDING -- measured, not proposed. No fix offered; the remedy is a product decision.",
+ "title": "cv_risk is a three-valued input with two-valued behaviour: 'high' is byte-identical to 'moderate' everywhere",
+ "how_I_found_it": "noticed in passing while costing D2 -- indomethacin's cells were identical at cv_risk moderate and high. The review does not raise it. I checked whether it generalises rather than leaving it as a one-drug curiosity.",
+ "MEASURED": {
+  "method": "full query responses hashed (sha256 over sorted JSON, echoed `query` block removed), age 55, gi_risk low, normal renal/hepatic, not pregnant, balanced. 11 classes x 3 pain types = 33 cells, each at cv_risk low / moderate / high.",
+  "FIRST_PASS_WAS_PARTLY_VACUOUS": "I first reported 'moderate == high in 33 of 33'. That count includes cells where cv_risk does nothing at all, where the equality is trivially true. Corrected by tallying the real denominator:",
+  "cells_where_cv_risk_has_ANY_effect (low != moderate)": 18,
+  "cells_where_cv_risk_is_inert_entirely (low == moderate)": "15 -- PPI, H2RA, Antacid, Alginate and Mucosal Protectant at all three pain types",
+  "of_those_18_live_cells_moderate_equals_high_in": 18,
+  "the_non_vacuous_claim": "in EVERY cell where cv_risk changes the answer at all -- 18 of 18, spanning any, NSAID, Statin, Anticoagulant, Antihypertensive and Diabetes at all three pain types -- 'high' returns a byte-identical response to 'moderate'."
+ },
+ "THE_CAUSE_IS_EXPLICIT_IN_THE_CODE": {
+  "_correction": "I first said 'all four reads'. An unpiped grep over api/*.py shows SIX behavioural reads, not four. The substance is unchanged: none of them distinguishes high from moderate.",
+  "four_that_group_moderate_and_high_together": [
+   "server.py:187  _compute_efficacy:   if cv_risk in (\"moderate\", \"high\")",
+   "server.py:254  _compute_safety:     if drug[\"class\"] == \"NSAID\" and cv_risk in (\"moderate\", \"high\")",
+   "server.py:502  _compute_mechanism:  elif cv_risk in (\"moderate\", \"high\")",
+   "server.py:672  _generate_concerns:  if cv >= 2 and cv_risk in (\"moderate\", \"high\")"
+  ],
+  "two_that_test_low_instead": [
+   "server.py:500  _compute_mechanism:  if pain_type and pain_type != \"none\" and cv_risk == \"low\"",
+   "server.py:680  _generate_concerns:  if drug[\"class\"] == \"Statin\" and pain_type and pain_type != \"none\" and cv_risk == \"low\""
+  ],
+  "the_type": "server.py:50  cv_risk: Literal[\"low\", \"moderate\", \"high\"] -- three values accepted, two implemented."
+ },
+ "WHY_IT_MATTERS_differently_from_the_other_axis_findings": "the renal and hepatic findings are about data that the engine reads inconsistently. This one is about an INPUT the engine advertises and does not use. It is the least dangerous of the three -- nothing is scored wrongly, the answer at 'high' is simply the 'moderate' answer -- and the most clearly a design question: either high should carry a larger penalty than moderate, or the input should offer two values rather than three.",
+ "AN_HONEST_CONSEQUENCE_FOR_MY_OWN_GATE_PROPOSAL": "the live 704-query grid varies cv only over ('moderate','low'), which I had listed as a coverage gap. Given this measurement it is NOT a gap: those two values span the entire discriminating range of the axis, and adding cv_risk='high' to an extended grid would add queries with zero discriminating power. One of the gate extension's proposed axes is worth less than I claimed, and I would rather say so than let the extension look broader than it is.",
+ "fix_scope": "either a scoring change (make 'high' do something) or a schema change (drop it). Both are product decisions. Not proposed, not applied. If 'high' is given its own branch, the gate pin will move -- I have not costed that, because the size of the new penalty is the thing that would determine it.",
+ "related": "renal_axis_AUDIT.json, hepatic_scoring_chain_OPTIONS.json, gate_extension_PROPOSED.json",
+ "IT_IS_USER_FACING_verified": "api/query-tool.html:1014-1019 renders <label for=\"cvRisk\">Cardiovascular Risk</label> with <option value=\"low\">Low</option>, <option value=\"moderate\" selected>Moderate</option> and <option value=\"high\">High</option>, and line 1243 posts cv_risk: $('cvRisk').value. So the choice is offered, Moderate is the default, and picking High returns the default's answer."
+}

@@ -1,0 +1,153 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26. Produced BY the corrected classifier, not by hand.",
+ "status": "APPLIED and CONFIRMED 2026-12-26 22:35. Sequence: user answered 'L1 fix first' to a question offering the classifier fix or the 18 cell changes; I applied the fix AND the six cells it produces, flagged that writing cells was my reading rather than the literal approval, and asked whether to keep or back out. User, verbatim: 'Keep them'. The six cells stand as approved.",
+ "what_was_approved": "the L1 classifier fix and the cells it corrects. classify_lactation's L1 rule was widened by six clauses to catch conditional, substitution and pre-PLLR stop instructions. Run against HEAD's classifier over all 92 readable drugs it flips EXACTLY these six and nothing else.",
+ "method": "values are the corrected classifier's own output. FIVE of the six -- acarbose, indapamide, rosiglitazone, trandolapril, verapamil -- are reproducible from the repo: run the classifier's own main() on rag-queries/curation/label_safety_raw.json with HEAD's version and the edited version and diff the proposals; the result is exactly those five lactation cells and nothing else, no pregnancy or hepatic drift. Both outputs are preserved in tools-unversioned/ as l1_entrypoint_output_head.json and l1_entrypoint_output_edited.json.",
+ "shape_note": "apply_label_safety.py's shape: proposals[drug][field]['proposed'].",
+ "supersedes_label_note": "five of the six stored values end in '(label)', which apply_label_safety.py normally KEEPS on the grounds that an earlier label-sourced adjudication is at least as specific. That rationale is false here: those values are the output of the very rule just corrected. A per-cell 'supersedes_label' marker was added to the script for exactly this case; it is absent from every earlier batch, so the 2026-10-17 apply still reproduces unchanged.",
+ "proposals": {
+  "acarbose": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Because many drugs are excreted in human milk, acarbose tablets should not be administered to a nursing woman.",
+    "section": "lactation",
+    "replaces": "caution - unknown excretion/infant effect (label)",
+    "supersedes_label": true
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "cimetidine": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Nursing Mothers Cimetidine is secreted in human milk and, as a general rule, nursing should not be undertaken while a patient is on a drug.",
+    "section": "lactation",
+    "replaces": "safe",
+    "supersedes_label": false
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "indapamide": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Because most drugs are excreted in human milk, if use of this drug is deemed essential, the patient should stop nursing.",
+    "section": "lactation",
+    "replaces": "caution - unknown excretion/infant effect (label)",
+    "supersedes_label": true
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "rosiglitazone": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Because many drugs are excreted in human milk, AVANDIA should not be administered to a nursing woman.",
+    "section": "lactation",
+    "replaces": "caution - unknown excretion/infant effect (label)",
+    "supersedes_label": true
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "trandolapril": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Trandolapril should not be administered to nursing mothers.",
+    "section": "lactation",
+    "replaces": "caution - see label (label)",
+    "supersedes_label": true
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  },
+  "verapamil": {
+   "pregnancy_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   },
+   "lactation_safety": {
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended (after the 2026-12-26 L1 widening)",
+    "quote": "Because of the potential for adverse reactions in nursing infants from verapamil, nursing should be discontinued while verapamil is administered.",
+    "section": "lactation",
+    "replaces": "caution - excreted in human milk (label)",
+    "supersedes_label": true
+   },
+   "hepatic_safety": {
+    "proposed": null,
+    "rule": "not in this batch",
+    "quote": null,
+    "section": null
+   }
+  }
+ },
+ "which_clause_fired": {
+  "_why_this_matters": "the user was told 'six clauses flip six cells'. Measured per clause, three did the work, one is redundant and two fired on nothing.",
+  "clause_1_nursing_should_not_be_undertaken_or_be_discontinued": "2 flips -- cimetidine, verapamil",
+  "clause_2_should_be_discontinued_while_X_is_administered": "0 flips of its own; it co-matches verapamil, which clause 1 already catches. REDUNDANT.",
+  "clause_3_alternative_method_of_infant_feeding": "0 flips. Its only target in the catalogue is diltiazem, and that sentence never reaches any pattern -- see THE_SECOND_DEFECT.",
+  "clause_4_should_not_be_administered_to_a_nursing": "3 flips -- acarbose, rosiglitazone, trandolapril. The workhorse.",
+  "clause_5_patient_should_stop_nursing": "1 flip -- indapamide",
+  "clause_6_do_not_use_or_administer_nursing": "0 flips, and near-duplicate of L1's pre-existing 'do not use .{0,40}nursing'."
+ },
+ "THE_SECOND_DEFECT_found_while_verifying_the_first": "sentences() splits on (?<=[.;])\\s+ and keeps only pieces with 10 < len < 600. diltiazem's 'If use of diltiazem is deemed essential, an alternative method of infant feeding should be instituted.' is followed by a long run of SPL markup containing no '. ', so the piece it lands in is 1,623 characters and is DROPPED BEFORE ANY PATTERN IS TESTED. No L1 clause, however written, can see it. This also qualifies the 'zero collateral across 92 drugs' claim: the comparison cannot observe text the length filter discards, in either version, so it bounds collateral only within the text that survives the filter. NOT FIXED -- it is a separate defect and needs its own approval. Note it is partly an artifact of the n6_raw store holding whole documents; the JSON corpora hold extracted sections, where the same sentence may split cleanly.",
+ "cimetidine_is_NOT_repo_reproducible": "unchanged by the confirmation and still true: cimetidine's label is in label_safety_gap15_raw.json, whose shape the committed classifier cannot read (labels[] with nested section dicts vs the flat [{'text': ...}] that sentences() expects). Its value came through tools-unversioned/l1_measure_adapter.py, which normalises the shape and then calls the committed classify_lactation unchanged. The logic is the classifier's; the plumbing is mine. Reconciling the fetcher's output shape with the classifier's reader would make it reproducible from the repo alone."
+}

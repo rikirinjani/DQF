@@ -1,0 +1,1337 @@
+{
+ "title": "Options paper: the bare-string hepatic chain at api/server.py:308 and :765",
+ "status": "OPTIONS ONLY, 2026-12-26. NOTHING CHANGED. api/server.py was not edited in either tree -- both consumers were WRAPPED so they see a bare-equivalent value and the real scoring code then runs unchanged. The GATE is untouched in every arm: it reads the raw value through api/eligibility.py, which is why no option moves a single bucket in 704 cases.",
+ "the_decision_is_yours": "What penalty each stored hepatic value should draw is a dosing judgement, not a code decision. This paper measures the candidates; it does not pick one.",
+ "the_defect": {
+  "where": "api/server.py:307-317 (_compute_safety) and 760-766 (_generate_concerns)",
+  "what": "Both compare BARE strings. Any value outside {safe, caution, contraindicated} falls to 'else: penalty = 1' in the first and prints nothing in the second. So a label-sourced narrative value is scored as vaguely-worse-than-safe with no reason shown -- strictly less informative than the bare value it replaced.",
+  "who_pays": {
+   "n": 19,
+   "ids": [
+    "apixaban",
+    "atenolol",
+    "canagliflozin",
+    "clonidine",
+    "dabigatran",
+    "doxazosin",
+    "edoxaban",
+    "enoxaparin",
+    "ertugliflozin",
+    "exenatide",
+    "gliclazide",
+    "hydralazine",
+    "pramlintide",
+    "rabeprazole",
+    "rivaroxaban",
+    "sitagliptin",
+    "terazosin",
+    "vildagliptin",
+    "warfarin"
+   ]
+  },
+  "the_precedent_already_in_the_file": "_norm_lact in the SAME file already solves this for lactation_safety. Its docstring: 'Unknown/null/missing safety data -> caution, never a silent safe.' The hepatic field simply never got the same treatment. Option A is that function's logic applied to hepatic.",
+  "observed_live_twice": "rabeprazole (applied in d98bc3a) and valsartan (proposed in label_sourcing_hepatic_T2_PROPOSED.json) each lose 1.0 safety at mild AND moderate with no explanation, against labels that say in as many words that no dose adjustment is necessary at those levels."
+ },
+ "FINDING_the_gate_cannot_see_this_decision": {
+  "statement": "All three candidate tables produce the IDENTICAL 704-grid hash 416cb903ddcc52ed, identical score movements and identical concern-line changes. The pinned surface cannot tell them apart.",
+  "why": "The grid has only hepatic_function normal and severe. At normal the whole hepatic block is skipped. At severe the six restricted drugs are already EXCLUDED by the gate and never reach scoring, and the unknown-valued drugs are WITHHELD -- so the only affected drug still scored at severe is warfarin, whose value is in HEP_KNOWN. All three options treat warfarin the same. The cases that distinguish them are mild and moderate, which the grid does not contain.",
+  "consequence": "Any of these three could ship and run_gate2.py would report PASS with the same hash. Extending the grid to mild/moderate would move the pin and needs its own approval, but without it this whole decision is unpinned."
+ },
+ "the_decision_in_one_sentence": "All three options agree on the 13 unknown-valued drugs (caution, penalty 2 at moderate, with the concern line). They differ ONLY on the six drugs whose label restricts them at severe alone -- apixaban, canagliflozin, doxazosin, edoxaban, ertugliflozin, rabeprazole -- and only at mild and moderate. The question is: should a drug whose label restricts it only at severe be penalised at mild and moderate?",
+ "options": {
+  "status_quo": {
+   "rule": "narrative and None -> penalty 1, no concern line",
+   "the_six_at_mild_and_moderate": "safety 9.0, no line",
+   "verdict": "Silently downscores every one of the 19 by exactly 1.0 and explains nothing. It is also the only option under which sourcing a label makes a cell LESS faithful than leaving it bare, which inverts the incentive to do the work."
+  },
+  "A_mirror_norm_lact": {
+   "rule": "anything not in {safe, caution, contraindicated} -> 'caution'",
+   "the_six_at_mild_and_moderate": "mild 9.0 no line; moderate 8.0 WITH the line",
+   "pros": [
+    "Identical in shape to _norm_lact, so the two fields finally agree.",
+    "Never more permissive than today: no score rises anywhere.",
+    "Fail-safe. A value nobody has classified gets a caution, not a pass.",
+    "Smallest diff: one helper, two call sites."
+   ],
+   "cons": [
+    "Keeps penalising the six at mild and moderate, where their labels say no adjustment is necessary. rabeprazole would still pay its 0.2.",
+    "At mild it still shows no line, because :765 speaks only at moderate and severe -- so 'silently downscored at mild' survives for all 19."
+   ]
+  },
+  "B_gate_deferred": {
+   "rule": "restricted values -> 'safe' below the level they restrict, letting the GATE own that level; unknown and None -> 'caution'",
+   "the_six_at_mild_and_moderate": "10.0, no line, i.e. no penalty at all -- except edoxaban, whose value says 'moderate/severe', so it is 10.0 at mild and 8.0 WITH the line at moderate",
+   "pros": [
+    "The only option faithful to what those six labels actually say.",
+    "The only one that would have left rabeprazole alone at mild and moderate, which is the defect reported yesterday.",
+    "Respects the value's own wording rather than flattening it: edoxaban is treated differently from the severe-only five, correctly."
+   ],
+   "cons": [
+    "The ONLY option that RAISES scores relative to today: 9.0 -> 10.0 for five drugs at mild and moderate. More permissive, by design.",
+    "Puts the entire restriction on the gate. If the gate's severe-only early return were ever changed or bypassed, the score would silently read 'safe' with nothing to catch it -- whereas A degrades to a caution.",
+    "Needs the value's text parsed for WHICH level it restricts, so a new vocabulary string must be taught to the helper or it defaults wrongly."
+   ]
+  },
+  "C_strict": {
+   "rule": "restricted -> 'contraindicated'; unknown and None -> 'caution'",
+   "the_six_at_mild_and_moderate": "mild 7.0 WITH the line; moderate 4.0 WITH the line",
+   "verdict": "Not recommended. A 6-point penalty at moderate for a drug whose label permits normal dosing at moderate is a bigger misstatement than the one being fixed, and it would print 'Contraindicated in liver disease' for a drug that is not. Included to bound the range."
+  }
+ },
+ "measured": {
+  "how": "chain_options.py on the Mac, 704-query grid x 4 arms plus all four hepatic levels",
+  "baseline_bucket_census_ranked_unranked_excluded": [
+   6688,
+   2368,
+   3104
+  ],
+  "per_option_on_the_704_grid": {
+   "status_quo": {
+    "grid_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+    "note": "baseline"
+   },
+   "A_mirror_norm_lact": {
+    "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+    "differs_from_baseline": true,
+    "scores_that_ROSE": 0,
+    "scores_that_FELL": 32,
+    "cases_where_a_BUCKET_moved": 0,
+    "concern_line_GAINED": [
+     "warfarin"
+    ],
+    "concern_line_LOST": []
+   },
+   "B_gate_deferred": {
+    "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+    "differs_from_baseline": true,
+    "scores_that_ROSE": 0,
+    "scores_that_FELL": 32,
+    "cases_where_a_BUCKET_moved": 0,
+    "concern_line_GAINED": [
+     "warfarin"
+    ],
+    "concern_line_LOST": []
+   },
+   "C_strict": {
+    "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+    "differs_from_baseline": true,
+    "scores_that_ROSE": 0,
+    "scores_that_FELL": 32,
+    "cases_where_a_BUCKET_moved": 0,
+    "concern_line_GAINED": [
+     "warfarin"
+    ],
+    "concern_line_LOST": []
+   }
+  },
+  "per_drug_per_level_safety_scores": {
+   "status_quo": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     },
+     "severe": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    }
+   },
+   "A_mirror_norm_lact": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   },
+   "B_gate_deferred": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   },
+   "C_strict": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   }
+  },
+  "bucket_moves_in_any_arm": 0,
+  "scores_that_rose_on_the_grid_in_any_arm": 0
+ },
+ "if_you_pick_one": [
+  "1. Add a _norm_hep helper beside _norm_lact in api/server.py, used at BOTH :308 and :765.",
+  "2. Leave api/eligibility.py alone. The gate already classifies these values exactly and must stay the single source of the hard verdict.",
+  "3. Consider whether :765 should also speak at MILD. Under every option including the status quo, all 19 drugs are penalised at mild with nothing shown.",
+  "4. Extend run_gate2.py's grid to mild and moderate, or this decision stays unpinned. That moves the pin and needs its own approval.",
+  "5. Re-pin, with the OFF arm verified to reproduce 3e6c199f first."
+ ],
+ "not_addressed_here": [
+  "The 5 statins store bare 'contraindicated' while their labels contraindicate only 'acute liver failure or decompensated cirrhosis'. At MILD that draws penalty 3 and prints 'Contraindicated in liver disease' for a patient the label does not cover. That is the same single-value-per-drug limit seen from the other end, and no option above touches it.",
+  "spironolactone, which its label INDICATES for cirrhotic edema while requiring hospital initiation in cirrhosis with ascites. No vocabulary value can express that."
+ ],
+ "ADDENDUM_2026-12-26_the_full_penalty_table": {
+  "_why": "Added during the 5-hour run while checking whether the five statins' bare 'contraindicated' over-applies at mild. It does not over-apply by accident -- see the statin note below -- but tabulating every value against every level made the structural problem sharper than the original options paper put it.",
+  "the_table": {
+   "_columns": "value -> n drugs -> penalty at mild / moderate / severe -> gate action at severe",
+   "caution": {
+    "n": 43,
+    "mild": 1,
+    "moderate": 2,
+    "severe": 2,
+    "gate": "ok"
+   },
+   "safe": {
+    "n": 23,
+    "mild": 0,
+    "moderate": 0,
+    "severe": 0,
+    "gate": "ok"
+   },
+   "contraindicated": {
+    "n": 10,
+    "mild": 3,
+    "moderate": 6,
+    "severe": 6,
+    "gate": "EXCLUDE"
+   },
+   "None": {
+    "n": 6,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "withhold"
+   },
+   "severe impairment: not recommended (label)": {
+    "n": 5,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "EXCLUDE"
+   },
+   "not studied in (severe) hepatic impairment (label)": {
+    "n": 3,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "withhold"
+   },
+   "caution - effect may be increased (label)": {
+    "n": 1,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "ok"
+   },
+   "moderate (Child-Pugh B): no consistent change (label)": {
+    "n": 1,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "withhold"
+   },
+   "moderate/severe impairment: not recommended (label)": {
+    "n": 1,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "EXCLUDE"
+   },
+   "no data in severe impairment (label)": {
+    "n": 1,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "withhold"
+   },
+   "not studied (unknown) (label)": {
+    "n": 1,
+    "mild": 1,
+    "moderate": 1,
+    "severe": 1,
+    "gate": "withhold"
+   }
+  },
+  "what_the_table_shows": {
+   "1_only_three_values_are_graded": "'caution', 'safe' and 'contraindicated' are the only values whose penalty varies with the level. The SEVEN narrative '(label)' values, carried by 13 drugs, take a flat 1 at mild, moderate AND severe; so do the 6 drugs whose value is None. 19 of 95 drugs therefore have a penalty that does not respond to the patient's liver at all. The chain at server.py:308 compares bare strings, so every narrative value falls to the generic else.",
+   "2_the_asymmetry_is_backwards": "at MILD, a statin takes penalty 3 because its value is the bare word 'contraindicated', while rabeprazole takes 1 because its value is 'severe impairment: not recommended (label)'. But the statin labels contraindicate only 'acute liver failure or decompensated cirrhosis' -- read today, all six -- whereas rabeprazole's label restricts ALL severe impairment. The NARROWER restriction draws three times the penalty at a level neither label mentions, purely because one value is a bare string and the other carries a suffix. This is the same mechanism as [[hepatic-label-value-scores-worse]], seen from the other side: there, sourcing a cell COST it 0.2; here, never sourcing a cell costs it 2 penalty points.",
+   "3_a_reassuring_value_is_penalised_like_an_absent_one": "dabigatran's 'moderate (Child-Pugh B): no consistent change (label)' READS as a positive finding. I have not confirmed that against the label: dabigatran is one of the 32 drugs with no raw text on disk, so the only evidence is the stored string's own wording. Taking the string at face value, it takes exactly the same flat 1 as 'no data in severe impairment (label)' and 'not studied (unknown) (label)', which are declarations of ignorance. Three opposite epistemic states, one penalty -- but see the caveat before acting on it.",
+   "4_gate_and_score_disagree_about_which_values_are_serious": "sorted by severe-level penalty the order is contraindicated 6, caution 2, every narrative value 1, safe 0. Sorted by what the gate does at severe it is: contraindicated and the three restricted narratives EXCLUDE, five narratives and None withhold, caution and safe pass. The two orderings barely agree. At severe the gate's verdict wins (an excluded drug is not scored), so the disagreement is invisible there and shows up only at mild and moderate -- which the pinned grid does not sample."
+  },
+  "the_statin_question_ANSWERED_not_a_defect": "The handoff listed 'the 5 statins' bare contraindicated over-applying at mild' as an outstanding item. Checked today and it is a DOCUMENTED design decision, not an oversight. api/eligibility.py's _rule_hepatic_contraindicated carries the comment: 'Severe only: the label contraindications behind hepatic_safety name severe states (acute liver failure, decompensated cirrhosis, active liver disease, severe impairment). Mild/moderate stay penalties in server._compute_safety until an active_liver_disease input exists (design F06, Phase 3).' The labels confirm the premise: FIVE of the six -- atorvastatin, rosuvastatin, simvastatin, pravastatin and pitavastatin -- contraindicate 'Acute liver failure or decompensated cirrhosis'. LOVASTATIN READS DIFFERENTLY: its CONTRAINDICATIONS says 'Active liver disease or unexplained transaminase elevations'. The comment anticipates exactly that difference by naming both states, so the design holds; but 'all six say acute liver failure' would have been wrong and an earlier draft of this file said it. None of those states is mild impairment, so the mild penalty of 3 is a deliberate stand-in for an input DQF does not have.",
+  "what_this_changes_about_the_options": "Nothing about A, B or C as stated -- they still differ only in how the restricted and unknown narratives behave at mild and moderate. But the table adds a fourth consideration none of them covers: a value like dabigatran's, which REPORTS A MEASUREMENT at moderate, arguably deserves a penalty BELOW the generic 1 rather than equal to it. If you pick an option, say whether 'no consistent change (label)' should be treated as evidence of safety at that level or merely as not-a-restriction.",
+  "CORRECTION_the_six_None_drugs_take_0_not_1": {
+   "what_I_got_wrong": "the table above lists 'None' with n=6 and a penalty of 1 at every level, and the summary said 19 of 95 drugs have a penalty that does not respond to the patient's liver. The penalty figure is wrong. Those six drugs -- atenolol, terazosin, clonidine, hydralazine, vildagliptin, gliclazide -- do not hold a null value: they have NO hepatic_safety KEY AT ALL. I counted them with `d.get('hepatic_safety') is None`, which cannot tell an absent key from a null one. Zero drugs hold an explicit null.",
+   "why_it_matters": "server.py scores with drug.get('hepatic_safety', 'safe'). With the key absent that default returns 'safe', so these six take penalty 0 at every level, not 1. They are scored as though a label had affirmatively cleared them for liver disease. The correct reading of the table is 13 drugs on a flat penalty of 1, and 6 more on a free pass.",
+   "THE_ASYMMETRY_THIS_EXPOSES": "api/eligibility.py reads the same field with drug.get('hepatic_safety') and no default, getting None, which is in HEP_UNKNOWN -- so the GATE withholds these six at severe impairment. The two layers disagree about the same missing data: the gate treats absence as unknown and fails CLOSED, while the scorer treats absence as safe and fails OPEN. At mild and moderate, where the gate does not act, the fail-open side is all that remains: no penalty and no concern line, from no evidence whatsoever. That is the opposite of the 'fail closed' decision taken for the safety gate in commit fe06e98, and it survives in the scorer.",
+   "how_it_was_found": "not by inspection -- by a hash that would not reconcile. A harness wrapper wrote d['hepatic_safety'] = drug.get('hepatic_safety'), which ADDED the key as null to those six records and moved them from penalty 0 to penalty 1, changing the extended-grid hash of the status-quo arm. Chasing the discrepancy rather than accepting it is what surfaced the asymmetry.",
+   "bearing_on_the_options": "none of A, B or C addresses this, because all three are written in terms of the VALUE and these records have no value to map. Whichever option you pick, decide separately whether a missing hepatic_safety key should score as safe (today) or as unknown (which the gate already assumes). MEASURED -- see below.",
+   "MEASURED_2026-12-26_making_the_scorer_agree_with_the_gate": {
+    "the_change": "server.py's drug.get('hepatic_safety', 'safe') loses its default, so an absent key scores as unknown (penalty 1) instead of safe (penalty 0). One word. The six drugs are given an explicit null for SCORING only; eligibility already sees None for them, so the gate is unaffected by construction.",
+    "controls": {
+     "off_reproduces_live_pin": true,
+     "off_reproduces_extended_baseline": true
+    },
+    "cells_changed": 12,
+    "by_level": {
+     "normal": [],
+     "mild": [
+      "atenolol",
+      "clonidine",
+      "gliclazide",
+      "hydralazine",
+      "terazosin",
+      "vildagliptin"
+     ],
+     "moderate": [
+      "atenolol",
+      "clonidine",
+      "gliclazide",
+      "hydralazine",
+      "terazosin",
+      "vildagliptin"
+     ],
+     "severe": []
+    },
+    "effect_per_cell": "safety 10.0 -> 9.0, overall 6.1 -> 5.8",
+    "normal_and_severe_untouched": "normal takes no hepatic penalty at all, and at severe the gate already withholds all six, so the score there is moot. The change bites only at mild and moderate -- precisely where the gate is silent.",
+    "still_no_concern_line": "in neither arm does a liver concern appear for these six, because the concern branch speaks only from moderate and these drugs carry no value for it to describe. So the change makes the penalty honest without making it visible. The silent-downscore problem this whole file is about applies to it too.",
+    "pin_704": {
+     "off": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+     "on": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+     "MOVES": false
+    },
+    "extended_grid": {
+     "off": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+     "on": "ba61216a0acfd10a94a70dff8d6da6126026797f197058a12581eb4cb19dfe71",
+     "MOVES": true
+    },
+    "FIFTH_INSTANCE_OF_GATE_BLINDNESS": "the 704 pin does not move; the extended grid does. After the hepatic concern-line gap, the unpinned scoped route, the pregnancy first/second-trimester gap and edoxaban at moderate, this is the fifth change this session that the live pin cannot see. It is also unplanned corroboration of the extension proposal: nobody designed this test for that purpose.",
+    "a_closing_note_on_how_this_was_found": "the ON hash here, ba61216a0acfd10a, is byte for byte the hash my faulty sensitivity wrapper produced before I fixed it. The wrapper was accidentally performing exactly this change. That is the diagnosis confirmed from the other direction, and it is why the discrepancy was worth chasing instead of explaining away."
+   }
+  }
+ },
+ "WORKED_EXAMPLE_2026-12-26_the_T3_held_cells": {
+  "_why_here_and_not_in_its_own_file": "I first wrote this up as a separate 'sharpest finding of the run'. A control showed it is the unrecognised-string behaviour this file's own addendum already documents, applied to two real cells. It belongs here as a worked example, not as a discovery. The file I wrote has been deleted rather than left to overstate itself.",
+  "the_cells": "captopril and enalapril both store 'caution' on nothing but ACE-inhibitor drug-induced-liver-injury boilerplate -- a syndrome the drug can cause in a HEALTHY liver -- and neither label's section 4 mentions the liver. label_sourcing_hepatic_T3_REVIEWED.json held them for your decision on that axis mismatch.",
+  "MEASURED_enalapril_legacy_Antihypertensive_route_age_60": {
+   "mild | 'caution'": "rank 12, safety 9.0, no hepatic concern",
+   "mild | 'unknown'": "rank 12, safety 9.0, no hepatic concern",
+   "mild | 'zzz_nonsense_value' (CONTROL)": "rank 12, safety 9.0 -- IDENTICAL to 'unknown'",
+   "mild | 'safe'": "rank 1, safety 10.0",
+   "mild | key deleted": "rank 1, safety 10.0 -- identical to 'safe'",
+   "moderate | 'caution'": "rank 13, safety 8.0, concern 'Caution in hepatic impairment' SHOWN",
+   "moderate | 'unknown'": "rank 11, safety 9.0, NO concern",
+   "moderate | 'zzz_nonsense_value' (CONTROL)": "rank 11, safety 9.0 -- IDENTICAL to 'unknown'",
+   "moderate | 'safe' or key deleted": "rank 1, safety 10.0, no concern",
+   "severe | 'unknown' or key deleted": "WITHHELD [hepatic_contraindicated, hepatic_restricted, safety_unknown all unknown]"
+  },
+  "WHAT_THE_CONTROL_ESTABLISHES": "'unknown' is NOT specially graded. A deliberately meaningless string scores exactly the same, so this is the flat penalty 1 for an UNRECOGNISED value that this file already documents -- not a judgement about the word 'unknown'. And 'safe' is identical to an absent key, confirming drug.get('hepatic_safety','safe').",
+  "THE_EFFECT_THAT_MATTERS_and_it_is_at_moderate_only": "at MODERATE impairment a recognised 'caution' takes penalty 2 (safety 8.0) and prints a hepatic concern, while any unrecognised value takes penalty 1 (safety 9.0) and prints NONE. So replacing 'caution' with anything the scorer does not recognise -- including an honest 'unknown' -- improves the score AND removes the warning. At MILD there is no such ladder: caution, unknown and nonsense all give 9.0. My first draft said 'strict ladder' across both levels; that is false at mild.",
+  "the_1st_of_33_figure": "deleting enalapril's field ranks it 1st of 33 at moderate. The top rows, printed: 1. enalapril overall 6.3 safety 10.0, 2. olmesartan overall 6.3 safety 10.0, 3. lisinopril 6.1, 4. hydrochlorothiazide 6.1. So it IS a tie with olmesartan, broken by catalogue order per F1 -- 'joint best available score', not a unique winner.",
+  "RECOMMENDATION_for_the_T3_cells": "HOLD captopril and enalapril until this file's penalty-table decision (A/B/C plus the absent-key question) is settled. Correcting a mis-sourced 'caution' to an unrecognised value today would raise both drugs' rank at moderate and delete their hepatic warning. Which table you choose determines whether that correction is right or harmful, so the cells should not move first.",
+  "THE_HELD_BLOCKS_OWN_OPTIONS": "label_sourcing_hepatic_T3_REVIEWED.json already lists three: A leave both at 'caution' and record that the label does not support it; B treat the silence as unknown, which withholds both at severe; C re-harvest from a reference-listed label. My measurement bears on B: at SEVERE, B withholds, which is defensible. At MODERATE, B would raise both drugs' rank (13 -> 11 for enalapril) and DELETE their hepatic concern line. The held block already warns that a downgrade here 'would be permissive'; the numbers show exactly how. So A (or C) over B, and in either case not before this file's penalty table is settled."
+ }
+}

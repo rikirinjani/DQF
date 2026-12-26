@@ -1,0 +1,86 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "PROPOSED -- NOT APPLIED. The largest single unsourced efficacy claim in the catalogue.",
+ "title": "D2: indomethacin holds the catalogue's best pain NNT with no source, and at the lowest-risk arm it prints safety 10.0 with zero concerns",
+ "finding_origin": "Codex review section III (D2), verified by the workflow, re-measured and extended by me.",
+ "WHAT_IS_STORED": {
+  "api/drugs.json l4_clinical.nnt_50_pain_relief": {
+   "value": 1.8,
+   "ci_95": "1.4-2.5",
+   "dose": "50mg"
+  },
+  "api/evidence.json endpoints.indomethacin.nnt_50_pain_relief": {
+   "endpoint": "nnt_50_pain_relief",
+   "value": 1.8,
+   "unit": "nnt",
+   "direction": "lower_better",
+   "comparator": null,
+   "horizon_weeks": null,
+   "population": null,
+   "dose": "50mg",
+   "source": null,
+   "uncertainty": {
+    "kind": "ci_95",
+    "low": 1.4,
+    "high": 2.5,
+    "raw": "1.4-2.5"
+   },
+   "derived_from": "api/drugs.json l4_clinical.nnt_50_pain_relief",
+   "status": "legacy_unsourced",
+   "_note": "printed from the file myself; the unsupported CI is promoted into the typed uncertainty schema as kind ci_95, the same pattern as D1 and D5."
+  },
+  "context": "1.8 is the best NNT in the catalogue. Next best is ketorolac at 2.2; ibuprofen and celecoxib store 2.5.",
+  "no_source_exists_anywhere": "verified by me: `ls profiles/` returns exactly celecoxib.md, diclofenac.md, ibuprofen.md, paracetamol.md -- no indomethacin profile exists; and `git log -S '\"value\": 1.8' -- api/drugs.json` returns only 556acdb, the initial commit. The value has never been touched since the repository began."
+ },
+ "WHAT_I_MEASURED": {
+  "method": "legacy NSAID route, balanced, age 45, acute pain, normal renal/hepatic, not pregnant; in-memory deep copy restored in a finally with an identity assertion.",
+  "the_review_s_own_arm_reproduced_exactly": "at cv_risk=low, gi_risk=low: rank 3/10, overall 8.0, efficacy 10.0, safety 10.0, concerns []. That is the review's block verbatim.",
+  "THE_CLAMP_HEADROOM": {
+   "1.8 (stored)": "efficacy 10.0",
+   "2.4": "efficacy 10.0 -- still clamped",
+   "2.5": "efficacy 9.8",
+   "3.0": "efficacy 8.5",
+   "4.0": "efficacy 6.0",
+   "null": "efficacy 6.0",
+   "_so": "the headroom ends at 2.4. Any correction to 2.5 or worse DOES move the score, and nulling the value drops overall from 7.4 to 6.2 at my arm (8.0 to 6.8 at the review's). This REFUTES the workflow's own stage-1 consequence, which said 'no plausible correction short of a real source changes the displayed 10.0' -- a claim that contradicted its own stated fix of nulling the value. Its challenge agent caught it; I reproduced the refutation independently."
+  },
+  "EFFICACY_IS_10.0_IN_EVERY_ARM_I_TRIED": "across cv_risk low/moderate/high x gi_risk low/high, efficacy is 10.0 in all six. CAVEAT added after review: those two axes probably never feed efficacy, so that sweep is weak evidence on its own. The load-bearing measurement is the value sweep at fixed arm, which DOES move efficacy (10.0 / 10.0 / 9.8 / 8.5 / 6.0 / 6.0 for 1.8 / 2.4 / 2.5 / 3.0 / 4.0 / null) and shows the clamp.",
+  "the_zero_concerns_is_arm_specific": "concerns are [] only at cv=low/gi=low. At gi=high it prints 'GI risk', at cv>=moderate 'CV risk'. So the review's 'prints zero concerns' is true of the arm it ran, not of every arm -- worth stating precisely, because the honest version is still bad: at the arm a low-risk patient matches, a drug carrying nnh_gi 15 and renal_risk 3 is shown at safety 10.0 with nothing flagged.",
+  "A_SMALL_EXTRA_FINDING": "cv_risk='high' produced output identical to cv_risk='moderate' in every indomethacin cell. I CHECKED whether that generalises rather than leaving it unchecked: it does, in 33 of 33 class x pain-type cells, because all four reads of cv_risk in server.py test `in (\"moderate\",\"high\")`. Written up separately in cv_risk_axis_FINDING.json.",
+  "a_correction_to_the_workflow": "stage 1 called indomethacin's nnh_gi 15 'the class's worst stored GI harm'. It is not -- ketorolac stores 12. I verified both: indomethacin 15 (CI 8-30), ketorolac 12 (CI 5-25), ibuprofen 50, celecoxib 150. Indomethacin is second-worst."
+ },
+ "THE_REAL_PROBLEM_IS_STRUCTURAL": "status 'legacy_unsourced' blocks ranking on the objective-scoped route but the legacy NSAID route scores the drug anyway. So the project's own 'unsourced evidence cannot rank' rule is enforced on one route and not the other -- the same split this run documented for the safety gate. Nulling one value treats the symptom.",
+ "THE_OPTIONS_your_call": {
+  "A_null_the_value": "MEASURED at all three pain types (see above): rank drops to 9/10 in every arm, overall falls 1.2 to 1.6, efficacy lands on 6.0 / 2.0 / 5.0. The scorer falls back to a DOCUMENTED class-median nnt of 4.0 (server.py:163) rather than withholding, so this replaces an unsupported best-in-class claim with a documented class-median one. An improvement; not a withholding.",
+  "B_source_it": "requires a label fetch, which is still awaiting your approval, and indomethacin has no raw text on disk.",
+  "C_make_legacy_unsourced_block_the_legacy_route_too": "the structural fix. COUNTED, after review: ALL TEN of the ten drugs with class 'NSAID' carry a legacy_unsourced endpoint record -- ibuprofen, diclofenac, celecoxib, paracetamol, naproxen, indomethacin, meloxicam, piroxicam, ketorolac, aspirin -- and NONE carries any other status. So this is not a tightening of the NSAID route, it is the removal of it: the legacy route would return nothing for the entire class. That is a bigger decision than a gate change, and it points the same way as C6, which argues the legacy route should not be recommending at all. It needs a gate re-pin.",
+  "my_recommendation": "A, and more firmly than before now that pain_type='none' is measured: the unsourced 1.8 currently ranks indomethacin FIRST of ten NSAIDs in the default pain state. C remains the only option that genuinely withholds, and at up to 272/704 rows it is a product decision rather than a correction."
+ },
+ "OPTION_C_COSTED_ON_THE_LIVE_GATE_GRID": {
+  "_measured": "2026-12-26 07:52, read-only, against the 704-query grid run_gate2.py pins at 3e6c199f.",
+  "rows_in_the_pinned_grid": 704,
+  "rows_with_drug_class_NSAID": "64 (9.1% of the pin)",
+  "those_cells_today": "all 64 non-empty -- between 1 and 10 ranked drugs each. Every one of the ten NSAIDs appears ranked in at least one of them. (An earlier wording, 'all ten NSAIDs appear ranked somewhere in them', was ambiguous between that and the stronger claim that all ten appear in every cell, which is false.)",
+  "what_option_C_would_do": "empty 208 of the 704 pinned rows outright and thin another 64 -- 272 touched in all, 38.6% of the pin. Four whole classes lose every ranked drug on the legacy route.",
+  "how_to_read_that": "this is not an argument against option C -- returning nothing may be the honest answer for classes whose every efficacy number is uncited, and it is what C6 argues for. It is a decisive argument against applying it as a data fix. At 38.6% of the pin and four classes, it is a decision about what the legacy route IS.",
+  "what_I_did_NOT_do": "I did not implement the rule. Costing it this way -- counting what the route returns today in the cells the rule would empty -- needs no speculative implementation, and avoids pinning a number to a version of the change you have not specified.",
+  "CORRECTION_my_first_count_was_a_floor": "I first counted only the 64 rows whose drug_class is 'NSAID' and reported that as the cost. That was badly low: the 'any'-class rows rank these drugs too, and the legacy_unsourced status is not confined to NSAIDs.",
+  "THE_REAL_SCOPE": "ALL 77 drugs in evidence.json's `endpoints` container carry legacy_unsourced. Not most -- all. Zero carry any other status. By class: Antihypertensive 33/33, Diabetes 28/28, NSAID 10/10, Statin 6/6. So option C withholds every drug in four entire classes, not one class.",
+  "MEASURED_ON_THE_704_GRID": {
+   "rows emptied outright (every ranked drug is legacy_unsourced)": "208 (29.5%)",
+   "rows that lose some ranked drugs": 64,
+   "rows unaffected": 432,
+   "total touched": "272 of 704 (38.6%)"
+  },
+  "WHAT_THE_272_ASSUMES": "it assumes the rule blocks a DRUG that holds any legacy_unsourced endpoint record. Measured caveat: 9 of the 77 endpoint drugs -- alogliptin, dapagliflozin, empagliflozin, ertugliflozin, exenatide, linagliptin, pioglitazone, saxagliptin, sitagliptin -- ALSO hold a sourced record in the `evidence` container. Under a per-RECORD rule those nine keep their A1c evidence and only their legacy endpoint is blocked; under a per-DRUG rule they are withheld outright. So 272 of 704 is the UPPER BOUND, for the per-drug reading. The five PPIs sit in `evidence` only and have no endpoint record, so they are untouched either way."
+ },
+ "MEASURED_at_all_three_pain_types": {
+  "_why": "I costed option A at acute only and wrote 'overall -1.2'. Run across all three, the cost is larger and the arithmetic differs per arm.",
+  "pain=acute": "stored 1.8: rank 3/10, overall 8.0, efficacy 10.0  ->  null: rank 9/10, overall 6.8, efficacy 6.0   (-1.2)",
+  "pain=inflammatory": "stored 1.8: rank 4/10, overall 6.8, efficacy  7.5  ->  null: rank 9/10, overall 5.2, efficacy 2.0   (-1.6)",
+  "pain=none": "stored 1.8: rank 1/10, overall 8.0, efficacy 10.0  ->  null: rank 9/10, overall 6.5, efficacy 5.0   (-1.5)",
+  "THE_ONE_THAT_MATTERS_MOST": "at pain_type='none' the unsourced 1.8 makes indomethacin the TOP-RANKED NSAID of ten. That is the catalogue's single largest unsourced efficacy claim sitting at rank 1 in the default pain state.",
+  "the_fallback_is_not_a_constant": "nulling gives efficacy 6.0 / 2.0 / 5.0 across the three arms for indomethacin, and 6.0 / 5.0 / 5.0 for celecoxib. So the documented nnt=4.0 fallback combines with other per-drug L4 fields and the pain-type branch -- it is NOT a flat neutral value, and my earlier 'imputes 6.0' generalised one arm of one drug."
+ },
+ "A_SMALL_EXTRA_FINDING": "cv_risk='high' produced output identical to cv_risk='moderate' in every indomethacin cell. Followed up and measured properly: across 11 classes x 3 pain types, cv_risk changes the response at all in 18 of 33 cells, and in ALL 18 'high' is byte-identical to 'moderate'. Six behavioural reads in server.py, none distinguishing them. See cv_risk_axis_FINDING.json."
+}

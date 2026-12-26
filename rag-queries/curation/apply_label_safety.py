@@ -46,11 +46,17 @@ def main(dry_run=False, evidence=None):
             if new is None or drug.get(field) == new:
                 continue
             cur = drug.get(field)
-            if isinstance(cur, str) and cur.endswith("(label)"):
+            if isinstance(cur, str) and cur.endswith("(label)") and not row[field].get("supersedes_label"):
                 # earlier label-sourced adjudication (E1/N6) is kept: it is at
                 # least as specific (e.g. warfarin "except mechanical heart valves")
                 print(f"KEEP {drug_id:16s} {field:17s} {cur!r} (proposed {new!r})")
                 continue
+            if isinstance(cur, str) and cur.endswith("(label)"):
+                # supersedes_label: the stored value is itself the output of a
+                # classifier rule since found defective, so it is NOT more
+                # specific. Set per cell, never globally; absent in every batch
+                # before 2026-12-26, so earlier applies are unaffected.
+                print(f"SUPERSEDE {drug_id:16s} {field:17s} {cur!r} -> {new!r}")
             changes.append((drug_id, field, drug.get(field), new))
             drug[field] = new
     for c in changes:

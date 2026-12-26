@@ -1,0 +1,51 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex C1 CONFIRMED on everything checkable from disk.",
+ "title": "Codex C1 reproduces: one dose-reduction string per drug, three indications per drug, shipped through /api/drugs",
+ "THE_STRINGS_ARE_VERBATIM": {
+  "apixaban": "2.5 mg BID if >=2 of: age >=80, weight <=60 kg, CrCl 15-30; 50% reduction with combined P-gp + strong CYP3A4 inhibitors (label)",
+  "edoxaban": "30 mg once daily if CrCl 15-50 mL/min, or weight <=60 kg, or P-gp inhibitor (label)",
+  "enoxaparin": "Adjust in severe renal impairment (CrCl <30): 1 mg/kg once daily (label)",
+  "_all_three_match_the_review_character_for_character": true
+ },
+ "THE_ONTOLOGY_FAILURE_IS_PROVABLE_WITHOUT_ANY_LABEL": {
+  "_this_is_the_part_I_can_settle_myself": "the review calls this 'an ontology failure with a direct medication-error pathway' and argues it from the labels. It does not need them. Each record asserts its OWN multiple indications, in l4_clinical.indications, and carries exactly ONE dose_reduction_criteria string:",
+  "apixaban": {
+   "indications": [
+    "Stroke prevention in non-valvular AF",
+    "VTE treatment/prophylaxis",
+    "Post hip/knee replacement prophylaxis"
+   ],
+   "dose_rules": 1
+  },
+  "edoxaban": {
+   "indications": [
+    "Stroke prevention in non-valvular AF",
+    "VTE treatment"
+   ],
+   "dose_rules": 1
+  },
+  "enoxaparin": {
+   "indications": [
+    "VTE prophylaxis",
+    "VTE treatment",
+    "Acute coronary syndrome"
+   ],
+   "dose_rules": 1
+  },
+  "the_argument": "a single drug-level string cannot express a rule that differs by indication, and each of these records states on its own that it covers two or three indications. Whatever any label says, the data model cannot represent indication-specific dosing. That is a schema fact, verifiable from drugs.json alone.",
+  "the_arithmetic_that_follows": "enoxaparin's stored rule applied to a 70 kg patient gives 1 mg/kg = 70 mg once daily, and the record says it covers VTE PROPHYLAXIS as well as treatment. A prophylaxis patient and a treatment patient cannot both be right at 70 mg."
+ },
+ "IT_IS_SHIPPED": "server.py:796 @app.get('/api/drugs') -> get_drugs() returns the full drugs.json payload, so dose_reduction_criteria reaches any API consumer regardless of whether the objective-scoped ranking supports anticoagulants. The review's framing sentence -- 'These are shipped L4 fields exposed through /api/drugs' -- is correct.",
+ "WHAT_I_CANNOT_VERIFY_HERE_and_am_not_asserting": "the review's specific LABEL claims: that the US NVAF apixaban criterion is serum creatinine >=1.5 mg/dL rather than CrCl 15-30; that the label advises AVOIDING combined strong CYP3A4/P-gp inhibitors for patients already on 2.5 mg BID rather than halving; that SAVAYSA distinguishes NVAF from DVT/PE and restricts NVAF use above CrCl 95; and that the LOVENOX severe-renal prophylaxis regimen is 30 mg daily. Apixaban, edoxaban and enoxaparin are ALL among the 32 drugs with no raw label text on disk, and I have not been approved to fetch any. Those four claims are the review's, verified by it against DailyMed, and NOT re-verified by me. I flag this rather than let a confident write-up imply I checked them.",
+ "what_that_leaves": "the structural finding stands on disk evidence alone and is the more consequential half: even if every clinical detail in those strings were right today, the schema cannot keep them right across indications. The clinical details are the review's to defend, and it says it verified them against the labels.",
+ "fix_scope": "a schema change -- dose rules keyed by indication -- plus a re-sourcing pass over at least these three drugs. Larger than any cell change pending, and it needs the label fetch that is still awaiting your approval. Not started.",
+ "note": "this is the third finding this run in which edoxaban is the sharpest case, after its hepatic moderate restriction and its sitting exactly on the renal 50 boundary. If you approve a label fetch for any single drug, edoxaban returns the most.",
+ "HOW_I_CHECKED_FOR_LABEL_TEXT_and_a_probe_I_had_to_redo": {
+  "my_first_probe_was_schema_blind": "I searched label_sourcing_*.json for records keyed drug/dim/quotes and reported 'quotes=0'. Those files do not use those keys -- they use cell / drug / dimension / label{setid,url} / status / section / numbers_found / note. 'quotes=0' meant 'no key by that name', not 'no quotes'. Redone.",
+  "what_the_records_actually_hold": "apixaban, edoxaban and enoxaparin DO appear in label_sourcing_e1.json and label_sourcing_n6_batch2a.json, with real DailyMed setids and URLs -- but for gi_bleeding_risk and monitoring_burden, NOT for dosing. No dosing quote for any of the three exists in those files.",
+  "no_raw_text_for_any_of_the_three": "rag-queries/curation/n6_raw/ holds 42 drug texts; none is apixaban, edoxaban or enoxaparin. I listed the directory rather than testing one filename.",
+  "the_adjudication_files_paraphrase_rather_than_quote": "anticoagulant_adjudication.json and anticoagulant_rescore.json contain the string 'CrCl 15-30', but inside DQF's own `basis` field ('dose reduction only at CrCl 15-30 (label)') -- a paraphrase, not a quoted section. '1 mg/kg once daily' and 'serum creatinine' are ABSENT from both, and serum creatinine is precisely the criterion the review says the US apixaban label uses.",
+  "conclusion_unchanged": "the review's four specific LABEL claims remain unverifiable from this repository, and my 'not re-verified' paragraph stands -- but it now rests on a directory listing and four string searches rather than on a probe that could not see the answer."
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run (5h, 08:51-)",
+ "status": "PROPOSED -- six cell changes in two groups, measured, NOT applied. Plus a policy question that is yours to settle.",
+ "title": "All 42 lactation cells with label text, read at SECTION level: every disagreement runs one way, toward leniency -- and the four bare 'safe' cells are v1 seed values no label pass ever touched",
+ "METHOD_and_why_the_earlier_drafts_were_withdrawn": {
+  "what_I_did_wrong_three_times": "draft 1 read 6 drugs and generalised. Draft 2 claimed '4 of 12' (a FILE count; 'safe' is 23 stored, 15 readable) and '3 null antacids' (they store 'safe' -- D.get(stem) failed silently on underscore-vs-hyphen ids). Draft 3 said 'all 42 read in full' when 36 of them had gone through a keyword filter and a [:3] or [:4] slice.",
+  "what_this_draft_does": "extracts each label's WHOLE lactation/nursing section -- by LOINC code 34080-2 / 77290-5, by <title>, and for 11 untagged labels by text anchor -- writes all 42 to a file, and classifies each by its strongest INSTRUCTION. No keyword filter, no slice.",
+  "the_classifier_was_wrong_too_and_was_fixed": "my first imperative regex called nebivolol, repaglinide and ertugliflozin 'data-only', which would have made them look too HARSH. Their sections actually say 'not recommended during nursing', 'not recommended for use when breastfeeding' and 'not recommended while breastfeeding'. Pattern widened and re-derived. All 8 avoid cells are correct."
+ },
+ "THE_DERIVED_TABLE": {
+  "_sums_let_to_fall_out_not_asserted": "42 cells. By the label's own instruction, AS HAND-READ: DO-NOT 10, CHOOSE 6, CAUTION 4, DATA-ONLY 16, no section 5, risk-benefit only 1. (My regex's own tally was DO-NOT 8 / DATA-ONLY 18; verapamil and diltiazem sit in DATA-ONLY there because neither stop sentence contains a nursing/breast/milk token -- 'nursing should be discontinued while verapamil is administered' and 'an alternative method of infant feeding should be instituted'. The hand-read figures are the real ones.) By stored penalty: 15 at 0, 19 at 1, 8 at 4.",
+  "_whole_catalogue_normalisation": "Counter(_norm_lact) over all 95 = {safe: 24, caution: 57, avoid: 14}. My earlier '41 stored cells across four values' is withdrawn: the caution tier is 57.",
+  "group_A_instruction_graded_below_itself": "6 cells -- see THE_SIX_PROPOSED.",
+  "group_B_policy_boundary": "5 cells -- see THE_POLICY_QUESTION.",
+  "group_C_agree": "25 cells, including all 8 avoid.",
+  "group_D_no_instruction_to_compare": "6 -- aspirin, paracetamol, aluminum-magnesium-hydroxide, calcium-carbonate, sodium-alginate (no lactation section at all) and naproxen (PLLR risk-benefit sentence only).",
+  "_check": "6 + 5 + 25 + 6 = 42. My earlier line read '6 + 5 + 23 + 6 = 40, plus verapamil and diltiazem counted in group A = 42', which double-counted them: they are already two of group A's six. The agree group is 25."
+ },
+ "EVERY_DISAGREEMENT_RUNS_ONE_WAY": "this is the finding, and it replaces my 'the errors run both ways, so it is consistency not a safety slant'. That claim rested entirely on diltiazem, and diltiazem was an artifact of my own regex: its NURSING MOTHERS section ends 'If use of diltiazem is deemed essential, an alternative method of infant feeding should be instituted' -- a sentence with no nursing/breast/milk token in it, so my pattern never printed it. Read at section level, NOT ONE of the 42 cells is harsher than its label. Every disagreement is lenient.",
+ "THE_SIX_PROPOSED": {
+  "group_A1_labels_that_say_STOP_stored_at_penalty_1": {
+   "_the_rule_being_applied": "the same choose-versus-do-not rule that makes the ARB penalty gap earned. If 'advise a nursing woman that breastfeeding is not recommended' justifies penalty 4 for candesartan, then an instruction to stop also justifies it here.",
+   "verapamil": {
+    "stored": "caution - excreted in human milk (label)",
+    "label": "'Verapamil is excreted in human milk. Because of the potential for adverse reactions in nursing infants from verapamil, nursing should be discontinued while verapamil is administered.'",
+    "measured_at_avoid": "Antihypertensive, lactation='yes': rank 17 -> 32 of 33, overall 5.8 -> 4.9, and the breastfeeding concern APPEARS (False -> True)."
+   },
+   "diltiazem": {
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "label": "'Diltiazem is excreted in human milk. One report suggests that concentrations in breast milk may approximate serum levels. If use of diltiazem is deemed essential, an alternative method of infant feeding should be instituted.'",
+    "measured_at_avoid": "rank 16 -> 32 of 33, overall 5.8 -> 4.9, concern False -> True.",
+    "_note": "I previously filed diltiazem as too HARSH. That was backwards and is withdrawn."
+   },
+   "_correction_to_my_own_words": "I wrote 'no scoring change either way' for verapamil. Wrong: at avoid it is penalty 4, a 15-place drop and a new concern line."
+  },
+  "group_A2_instruction_bearing_labels_stored_as_bare_safe": {
+   "chlorthalidone": "'...a decision should be made whether to discontinue nursing or to discontinue the drug' -> caution - discontinue nursing or the drug (label)",
+   "hydrochlorothiazide": "same sentence naming hydrochlorothiazide -> same value",
+   "ibuprofen": "'...a decision should be made whether to discontinue nursing or discontinue the drug' -> same value",
+   "sucralfate": "'Because many drugs are excreted in human milk, caution should be exercised when sucralfate is administered to a nursing woman' -> caution - unknown excretion/infant effect (label). This sentence and terazosin's differ only in the drug name and human/breast; terazosin stores the proposed value.",
+   "measured_WITH_ALL_FOUR_APPLIED_AT_ONCE": "my earlier figures were single-edit, which put both diuretics at rank 9 -- impossible together. Applied together (lactation='yes', age 30, cv low, gi low, normal renal/hepatic, balanced; pain acute for NSAID, none for the others): ibuprofen rank 1 -> 2 of 10 (8.1 -> 7.8); hydrochlorothiazide 5 -> 8 of 33 (6.1 -> 5.8); chlorthalidone 6 -> 9 of 33 (6.1 -> 5.8); sucralfate 1 -> 1 of 1 (7.3 -> 7.0). No concern line appears for any of them -- penalty 1 is silent."
+  }
+ },
+ "WHERE_THE_BARE_SAFE_CAME_FROM_git_blame_not_the_string": "all four bare 'safe' cells trace to ONE commit: 556acdb, 2026-07-31, 'DQF: drug quantification framework v1' -- the original seed. They are pre-label hand-seeded values that no sourcing pass ever revisited. That is exactly why no label_sourcing_* file covers them: those passes wrote the (label)-suffixed cells they fetched, and these four kept their v1 values. So the proposal is not 'the label contradicts the cell' -- a bare 'safe' makes no label claim at all. It SWAPS AN UNSOURCED v1 SEED FOR THE LABEL'S OWN INSTRUCTION, and which source should govern is your call, not mine. (My earlier 'no sourcing file ever adjudicated lactation_safety' is too strong and is narrowed: the classifier pass plainly did adjudicate the (label)-suffixed cells. The accurate claim is that none covers these four, and git blame says why.)",
+ "THE_POLICY_QUESTION_that_is_yours": "5 cells carry a no-human-data label and are stored bare 'safe' at penalty 0: amlodipine (RID 4.2%, no adverse effects observed), metoprolol (present in milk, no adverse reactions identified, monitoring advised for slow metabolisers), esomeprazole, lansoprazole, pantoprazole. Meanwhile 35 cells whose VALUE states no-data all sit at penalty 1. So the same epistemic state is priced at 0 on five drugs and 1 on thirty-five. I am NOT proposing a change: whether absent human data should cost anything is the same question fe06e98 answered for pregnancy and hepatic, and it is a policy decision, not a reading error. I am recording that the catalogue currently answers it both ways. CORRECTION after a prior-art check: three of these five are NOT an open policy question. label_sourcing_seven_mapped.json already holds drafted, label-derived lactation values for esomeprazole and omeprazole ('caution - benefit/risk statement only (label)') and for lansoprazole and pantoprazole ('caution - unknown excretion/infant effect (label)'), produced by the same classifier run as the approved SGLT2 pregnancy batch and scoped out of it. They are PENDING APPROVAL. That leaves only amlodipine and metoprolol in the policy space, and both of those carry human data rather than none -- 'present in human milk at an estimated median relative infant dose of 4.2%... no adverse effects observed' and 'no adverse reactions... identified' -- which is a different case from absent data and arguably supports 'safe' as stored.",
+ "THE_CONCERN_LINE": "positive control run first: at lactation='yes' all 6 statins print 'Avoid while breastfeeding (lack of safety data)', so absences are real. The line fires only at _norm_lact == 'avoid' (api/server.py:756-757), so the whole 57-cell caution tier is silent. The six proposals split on this: group A1 at avoid WOULD warn the user; group A2 at caution would not. Not a new finding -- C3 and Codex F1 hold the threshold.",
+ "fix_scope": "nothing applied, no code changed. Six proposals in two groups, one policy question, 23 confirmations, 6 cells with nothing to compare.",
+ "related": "lactation_gate_cost_and_handread_MEASURED.json, lactation_prefix_order_DEFECT.json, codex_C3_lactation_VERIFIED.json, codex_F1_VERIFIED.json"
+}

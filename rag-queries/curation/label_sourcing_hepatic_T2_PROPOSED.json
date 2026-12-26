@@ -1,0 +1,173 @@
+{
+ "generated_by": "claude-opus-5, hand read, 2026-12-26 unattended run",
+ "status": "PROPOSED 2026-12-26 - awaiting user approval. NOTHING APPLIED.",
+ "scope": "Hepatic batch T2: the five drugs whose stored hepatic_safety is a bare 'safe' written by the 2026-10-17 classifier run, and whose raw label text is already on disk. No fetch was performed (MAC_MINI_GUIDE rule 3).",
+ "why_this_batch": "These five are classifier rule H3 output. H3 matches 'no dose adjustment' and in the mapped-11 batch it got esomeprazole AND dapagliflozin wrong the same way: it fired on a mild/moderate clause and missed a severe restriction in the SAME section. T2 is every remaining cell with that exact provenance and readable text, so it is where another H3 miss is most likely. The never-read pool is exhausted: every remaining bare hepatic cell with on-disk text was in the October batch of 54 -- the four PPIs applied in d98bc3a were the last of the never-read ones.",
+ "HARVEST_DEFECT_FOUND_measure_first": {
+  "statement": "The raw corpus stores two hepatic extracts per drug: a sectioned one ('hepatic', the actual 8.6/8.7 subsection) and a document-wide sweep ('hepatic_any'). The sweep is NOT a superset. It drops sentences.",
+  "measured_2026-12-26": {
+   "drugs_with_both": 43,
+   "sweeps_that_drop_a_sentence_of_the_section": 26,
+   "that_drop_an_INSTRUCTION_not_just_data": 3,
+   "which": {
+    "dulaglutide": "lost 'therefore, use TRULICITY with caution in these patient populations.'",
+    "liraglutide": "lost 'Therefore, liraglutide injection should be used with caution in this patient population.'",
+    "pioglitazone": "lost 'In patients with abnormal liver tests, pioglitazone should be initiated with caution.' (different axis -- liver TESTS, not Child-Pugh -- and pioglitazone already carries caution, so no change)"
+   }
+  },
+  "why_it_matters": "Two of this batch's three proposals rest on a sentence the sweep does not contain. Anyone adjudicating from 'hepatic_any' alone would have confirmed both as safe. That is a second, independent way for a restriction to go missing, alongside H3's first-match problem.",
+  "the_12_that_CANNOT_be_settled_from_disk": {
+   "ids": [
+    "acarbose",
+    "candesartan",
+    "furosemide",
+    "glimepiride",
+    "glyburide",
+    "irbesartan",
+    "lovastatin",
+    "methyldopa",
+    "nifedipine",
+    "rosiglitazone",
+    "sitagliptin",
+    "verapamil"
+   ],
+   "why": "These have NO sectioned hepatic extract -- only the sweep that demonstrably truncates. For them an absent instruction is indistinguishable from an instruction the harvest dropped, so neither a confirm nor a change can be justified from what is on disk.",
+   "note_on_sitagliptin": "Already carries 'not studied in (severe) hepatic impairment (label)', and its October quote came from a sweep-only extract. The value may well be right; its EVIDENCE is weaker than the suffix implies."
+  }
+ },
+ "proposals": {
+  "dulaglutide": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "caution",
+    "label_quote": "8.7 Hepatic Impairment ... no clinically relevant change in dulaglutide PK was observed. However, there is limited clinical experience in patients with mild, moderate, or severe hepatic impairment; therefore, use TRULICITY with caution in these patient populations.",
+    "section": "8.7 Hepatic Impairment",
+    "setid": "af4e38a6-ad3f-480c-ae82-5ac6c7735b99",
+    "reasoning": "An explicit 'use with caution' at mild, moderate AND severe. Stored 'safe' gives penalty 0 and prints no concern line, which is not what this label says. The caution rests on limited clinical EXPERIENCE, not on exposure -- PK actually fell 23/33/21% at mild/moderate/severe -- but the label's instruction is what the field records, not a re-derivation from PK.",
+    "why_not_an_unknown_value": "'not studied (unknown) (label)' would withhold. That is wrong here: a clinical pharmacology study WAS performed and the label gives a definite instruction. 'Limited experience' is not 'not studied'.",
+    "classifier_audit": "H3 fired on 'no clinically relevant change in PK' and missed the caution clause in the same sentence. Third instance of this failure mode, after esomeprazole and dapagliflozin.",
+    "gate_effect": "None. 'caution' is not a gate value. Score only."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  },
+  "liraglutide": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "caution",
+    "label_quote": "8.7 Hepatic Impairment There is limited experience in patients with mild, moderate or severe hepatic impairment. Therefore, liraglutide injection should be used with caution in this patient population. No dose adjustment of liraglutide injection is recommended for patients with hepatic impairment.",
+    "section": "8.7 Hepatic Impairment",
+    "setid": "8fe557ae-4ff0-47a2-8ec3-37bb0fbdcc64",
+    "reasoning": "Same shape as dulaglutide: an explicit 'should be used with caution' sitting in the same paragraph as 'no dose adjustment is recommended'. The two are not in conflict -- the dose is unchanged AND the use is cautioned -- but 'safe' records only the first half.",
+    "classifier_audit": "H3 fired on 'No dose adjustment ... is recommended'. The caution sentence is ALSO the one the document sweep drops, so this cell was doubly protected from being read correctly.",
+    "gate_effect": "None. Score only."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  },
+  "valsartan": {
+   "hepatic_safety": {
+    "current": "safe",
+    "proposed": "no data in severe impairment (label)",
+    "label_quote": "8.7 Hepatic Impairment No dose adjustment is necessary for patients with mild-to-moderate liver disease. No dosing recommendations can be provided for patients with severe liver disease.",
+    "section": "8.7 Hepatic Impairment",
+    "setid": "f4a5df78-157b-4996-845c-235234250f11",
+    "reasoning": "The exact H3 signature: a grant at mild/moderate and a refusal at severe, in two consecutive sentences. H3 matched the first. Stored 'safe' means the tool currently ranks valsartan at severe impairment with penalty 0 and no concern line, while its label declines to say how to dose it there. That is silence read as 'no problem' -- the precise error the stage-1c unknown-safety work existed to remove.",
+    "gate_effect": "WITHHOLDS at severe: the value is in HEP_UNKNOWN, so _rule_hepatic_restricted returns None and the drug moves to eligible_unranked, NOT excluded. Verified that the rule returns False before reading the value when hepatic_function != 'severe', so mild/moderate/normal are unaffected by the GATE.",
+    "judgement_call": "Two things a reviewer could fault. (1) The string: its only precedent is rivaroxaban, from E1 (da124aa), and anticoagulant_values_draft.md records it with no label quote at all -- so unlike the three drugs carrying 'not studied in (severe) hepatic impairment (label)', whose quotes are on file, this string's meaning is not pinned by a citation in this repo. (2) The wording: valsartan's label does not say the drug was not studied, it says no recommendation can be PROVIDED. Neither existing string says that. Both candidate strings sit in HEP_UNKNOWN, so the gate and the score are identical either way and only the displayed provenance differs -- which is why this is proposed rather than held. A new value worded 'severe: no dosing recommendation (label)' would be more faithful and would need its own approval.",
+    "KNOWN_COST": "Below severe this value falls to 'else: penalty = 1' at api/server.py:308 and prints nothing at :765, so valsartan loses 1.0 safety at mild and moderate with no explanation -- where its label says no adjustment is necessary. Same defect as rabeprazole in d98bc3a. See [[hepatic-label-value-scores-worse]]. Measured below."
+   },
+   "pregnancy_safety": {
+    "proposed": null
+   },
+   "lactation_safety": {
+    "proposed": null
+   }
+  }
+ },
+ "CONFIRMED_correct_unchanged": {
+  "olmesartan": {
+   "stored": "safe",
+   "label_quote": "8.6 Hepatic Impairment Increases in AUC and Cmax were observed in patients with moderate hepatic impairment compared to those in matched controls, with an increase in AUC of about 60%. No initial dosage adjustment is recommended for patients with moderate to marked hepatic dysfunction.",
+   "reasoning": "An explicit no-adjustment statement covering 'moderate to marked', with no caution verb and no restriction anywhere in the section. The +60% AUC is reported and then explicitly judged not to require a dose change -- the opposite of omeprazole, whose label states an actual reduction. The sectioned extract is present, so this verdict is not exposed to the sweep defect.",
+   "the_argument_against": "The word 'initial'. It implies later titration may differ, and a strict reader could call that a caution. I read it as a titration note, not a restriction: the label states no limit and no warning."
+  }
+ },
+ "HELD_needs_your_decision": {
+  "irbesartan": {
+   "stored": "safe",
+   "only_text_on_disk": "Hepatic insufficiency The pharmacokinetics of irbesartan following repeated oral administration are not significantly affected in patients with mild to moderate cirrhosis of the liver. No dosage adjustment is necessary in patients with hepatic insufficiency.",
+   "why_held": "That text came from the document sweep ONLY -- irbesartan has no sectioned hepatic extract, and the sweep is the thing measured above to drop an instruction for 3 of 43 drugs. On its face the quote confirms 'safe'. But it reads as Clinical Pharmacology prose, the PK data covers mild-to-moderate cirrhosis only, and the SPL harvested is a repackager label (Bryant Ranch Prepack), which can be abridged. Confirming 'safe' here would be confirming the absence of a warning in a source shown to drop warnings.",
+   "what_would_settle_it": "A re-harvest of its 8.6/8.7 section. Needs your go-ahead to fetch."
+  }
+ },
+ "WHAT_APPLYING_THIS_WOULD_REQUIRE": [
+  "1. api/drugs.json: 3 leaf changes, hepatic_safety only.",
+  "2. No change to HEP_RESTRICTED_IDS -- none of the three is a restricted value. But valsartan becomes the first ARB in HEP_UNKNOWN, so test_scoped_and_legacy_share_gate's expected-failure set may need it: that test asserts gate state, and a withheld drug is NOT a gate failure, so check rather than assume.",
+  "3. Re-pin run_gate2.py's grid 3e6c199f -> c56e656f. The OFF arm has already been verified to reproduce 3e6c199f exactly.",
+  "4. QMS record, pm1-trace, MemPalace note, crashlog, retrace."
+ ],
+ "MEASURED_2026-12-26": {
+  "how": "In-memory arm swap on the Mac (measure_T2.py). OFF = api/drugs.json as committed at d98bc3a. ON = OFF plus the three T2 values. No file written in either tree. The script asserts the OFF bucket census is non-degenerate and that the two arms differ, so a dead probe cannot pass as 'no change'; it also asserts no scoped objective returns 'unsupported', which is how the a1c_reduction typo was caught earlier today.",
+  "legacy_704_grid": {
+   "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "on_sha": "c56e656f44641b6c7f45932a7da9b3f6715dfa79cef13c5a5ad2ea31475aae21",
+   "off_reproduces_the_current_pin_3e6c199f": true,
+   "off_bucket_census": {
+    "ranked": 6688,
+    "unranked": 2368,
+    "excluded": 3104
+   },
+   "cases_differing": 48,
+   "scores_that_ROSE": 0,
+   "newly_ranked": 0,
+   "left_excluded": 0,
+   "newly_excluded": [],
+   "newly_WITHHELD": {
+    "n": 32,
+    "ids": [
+     "valsartan"
+    ]
+   },
+   "score_drops": 64,
+   "movers": [
+    "dulaglutide",
+    "liraglutide",
+    "valsartan"
+   ],
+   "reading": "Zero more permissive in every sense: nothing newly ranked, nothing left the excluded bucket, and no score rose. The only state change is valsartan withheld in 32 severe-hepatic cases. The movers are exactly the three proposed drugs."
+  },
+  "all_four_hepatic_levels": {
+   "dulaglutide_and_liraglutide": {
+    "normal": "unchanged, overall 6.1 / safety 10.0",
+    "mild": "overall 6.1 -> 5.8, safety 10.0 -> 9.0, NO concern line",
+    "moderate": "overall 6.1 -> 5.5, safety 10.0 -> 8.0, gains 'Caution in hepatic impairment'",
+    "severe": "overall 6.1 -> 5.5, safety 10.0 -> 8.0, gains the concern line",
+    "note": "Both labels caution at mild as well as moderate and severe, so the mild penalty is faithful -- but it is applied with no explanation, because api/server.py:765 speaks only at moderate and severe. Pre-existing."
+   },
+   "valsartan": {
+    "normal": "unchanged, overall 6.1 / safety 10.0",
+    "mild": "overall 6.1 -> 5.8, safety 10.0 -> 9.0, NO concern line",
+    "moderate": "overall 6.1 -> 5.8, safety 10.0 -> 9.0, NO concern line",
+    "severe": "WITHHELD, reasons ['hepatic_contraindicated', 'hepatic_restricted', 'safety_unknown']",
+    "KNOWN_COST_CONFIRMED": "The predicted cost is real and now measured. Valsartan's label says 'No dose adjustment is necessary for patients with mild-to-moderate liver disease', yet the proposed value costs it 1.0 safety at BOTH mild and moderate with nothing shown to the user, because the string matches no branch at api/server.py:308 and falls to 'else: penalty = 1'. Identical to rabeprazole in d98bc3a. This is the third drug to pay it and the second in two days."
+   }
+  },
+  "scoped_route": {
+   "result": "UNCHANGED at every objective and every hepatic level.",
+   "why": "dulaglutide and liraglutide hold no glycemic_control_a1c evidence record, so they are not in that objective's candidate set at all, and valsartan is an Antihypertensive, which no objective in conditions.json covers. The scoped route therefore cannot see this batch -- which is itself worth noting: a change can be invisible to BOTH pinned surfaces at once."
+  },
+  "what_a_re_pin_would_be": {
+   "from": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "to": "c56e656f44641b6c7f45932a7da9b3f6715dfa79cef13c5a5ad2ea31475aae21"
+  }
+ }
+}

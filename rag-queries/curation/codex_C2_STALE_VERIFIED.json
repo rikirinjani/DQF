@@ -1,0 +1,47 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex C2 is STALE AT THE ROWS IT TABULATES -- severe hepatic and third trimester -- and LIVE at mild/moderate hepatic. Re-verdicted 07:50 after the workflow's challenge agent refuted the staleness rationale.",
+ "title": "Codex C2 is closed at the corner it tests and open everywhere else: the fail-closed fix you approved works at severe/third-trimester, and the scorer still passes the same records as safe at mild and moderate",
+ "why_this_one_is_worth_reading": "C2 is rated Critical in the review's severity summary ('Unknown safety information permits ranking -- Reproduced'). It is the finding behind your instruction on 2026-12-25: 'fix the safety gate so unknown actually withholds' and 'Yes, fail closed'. This is the check on whether that landed. It landed AT THE CORNER THE REVIEW TESTS and not beyond it -- see RE-VERDICT_2026-12-26 below, which is the operative verdict and qualifies everything above it.",
+ "C2s_TABLE_RE-RUN_at_third_trimester_plus_severe_hepatic": {
+  "_review_claimed": {
+   "vildagliptin": "all three safety fields absent -> Hard gate passes",
+   "gliclazide": "all three safety fields absent -> Hard gate passes",
+   "sitagliptin": "severe hepatic not studied -> Ranked, safety 9.0",
+   "ertugliflozin": "severe hepatic not recommended -> Ranked, safety 9.0",
+   "and": "both vildagliptin and gliclazide still appear in legacy results with safety 7.0"
+  },
+  "_measured_today": {
+   "vildagliptin": "WITHHELD -- pregnancy_x, hepatic_contraindicated, pregnancy_restricted, hepatic_restricted and safety_unknown all fire",
+   "gliclazide": "WITHHELD -- same five",
+   "sitagliptin": "WITHHELD -- same five",
+   "ertugliflozin": "EXCLUDED -- pregnancy_restricted and hepatic_restricted both return True"
+  },
+  "verdict": "every row is now false. None of the four is ranked; none appears in legacy results at all, so the safety 7.0 observation no longer has anything to attach to."
+ },
+ "THE_ONE_PIECE_THAT_IS_NOT_CLOSED": "C2 is about the GATE and the gate now fails closed on absent data -- test_absent_safety_field_is_unknown_not_a_default pins exactly that. The SCORER still fails open on the same records: server.py reads drug.get('hepatic_safety', 'safe'), so vildagliptin and gliclazide score penalty 0 at mild and moderate hepatic impairment, where no gate acts. Measured separately: 12 cells, safety 10.0 -> 9.0, invisible to the live pin. That is not a C2 regression -- C2 never raised it -- but it is the same fail-open shape in the one layer the fix did not reach. See the correction section in hepatic_scoring_chain_OPTIONS.json.",
+ "bearing_on_the_review_as_a_whole": "C2 is the one Critical finding the approved work moved, and it moved it at one corner of the input space rather than everywhere. Stated plainly alongside the findings that still stand: F1 reproduces verbatim, C1/C4/C5/C6 confirm, L3 and L4 reproduce with their exact numbers, and all six source-data findings came back CONFIRMED and survived adversarial challenge.",
+ "RE-VERDICT_2026-12-26_07:50": {
+  "why_I_am_changing_the_headline": "my original status said flatly 'STALE -- fixed by fe06e98'. The body already carried the qualifier under THE_ONE_PIECE_THAT_IS_NOT_CLOSED, but a reader going by the status line would have taken C2 as closed. It is not.",
+  "what_the_challenge_agent_showed": "api/eligibility.py reads hepatic_safety only at hepatic_function='severe' (:190, :212); both rules return False before touching the data at every other level, and there is no lactation rule in HARD_RULES at all. Its discriminating probe: at MODERATE impairment the 'caution' control losartan is penalised 10.0 -> 8.0, while all four hep_silent drugs hold 10.0 -- the maximum, identical to the 'safe' control lisinopril.",
+  "which_matches_my_own_independent_measurement": "I found the same thing from the other direction this run, by chasing a hash that would not reconcile: the six drugs with NO hepatic_safety key take penalty 0 via drug.get('hepatic_safety','safe'), and forcing them to unknown moves 12 cells (6 drugs x mild+moderate), safety 10.0 -> 9.0. Two routes, one conclusion.",
+  "the_corrected_verdict": "C2's TABLE is stale: every row it lists is at third trimester plus severe hepatic, and all four are now WITHHELD or EXCLUDED. C2's CENTRAL CLAIM -- 'neither production rule explicitly returns None' -- is false at that corner (four rules return None) and still effectively true at mild/moderate, where no rule reads the field. So: the gate fails closed where it looks, and the scorer fails open where it does not.",
+  "what_this_does_NOT_change": "your fix landed and does what you asked of it. The review's specific reproduction no longer reproduces. What I should not have implied is that the underlying criticism is answered across the whole input space."
+ },
+ "C2s_CENTRAL_CLAIM_IS_QUALIFIED_NOT_FALSE": {
+  "the_claim": "'Neither production rule explicitly returns None to represent missing information.'",
+  "measured": "for vildagliptin, gliclazide and sitagliptin at that patient state, FOUR production rules return None: pregnancy_x, hepatic_contraindicated, pregnancy_restricted and hepatic_restricted. Not an injected test rule -- the shipped ones, called directly.",
+  "_RE-READ_THIS_WITH_THE_RE-VERDICT": "the four rules returning None is measured AT THIRD TRIMESTER PLUS SEVERE HEPATIC. At mild or moderate hepatic impairment both hepatic rules return False before reading the field, so the review's sentence is still effectively true there. The key was originally named '..._IS_ALSO_FALSE_NOW', which overstated it; renamed."
+ },
+ "C2s_TEST_SUITE_CRITICISM_IS_ANSWERED_AT_THAT_CORNER": {
+  "the_criticism": "'The unknown-safety tests at lines 138-146 and 495-505 inject an artificial rule returning None. They prove that the dispatcher handles an unknown result when someone supplies one. They do not establish that the production rules recognize unknown data. That distinction destroys the claimed invariant.'",
+  "what_the_suite_now_contains": [
+   "test_production_rule_returns_unknown_for_not_studied_hepatic -- asserts `res is None` with the message 'production rule returned {res!r}, not unknown'",
+   "test_production_rule_returns_unknown_for_insufficient_pregnancy_data -- the same shape",
+   "test_absent_safety_field_is_unknown_not_a_default -- asserts the absent-field drugs make the production pregnancy and hepatic rules return None",
+   "test_no_drug_is_eligible_while_a_rule_is_unknown -- the invariant itself, over the real catalogue"
+  ],
+  "verdict": "the criticism was specific and the tests answer it specifically, down to the assertion message naming 'production rule'. 68 of 68 pass.",
+  "_SAME_QUALIFIER_AS_ABOVE": "the three production-rule tests fe06e98 added exercise the rules on real stored values at severe hepatic and third trimester. They do not cover mild or moderate, where the rules return False before reading the field. Renamed from '..._IS_ANSWERED_TOO', which carried the same overclaim as the key renamed above."
+ }
+}

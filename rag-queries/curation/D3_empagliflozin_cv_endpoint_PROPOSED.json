@@ -1,0 +1,21 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "PROPOSED -- NOT APPLIED. A text correction with the replacement wording already settled from in-repo evidence.",
+ "title": "D3: 'EMPA-REG OUTCOME showed 14% CV mortality reduction' names the composite endpoint's effect as CV mortality, in three published places",
+ "finding_origin": "Codex review section III (D3), verified by the workflow and re-read by me.",
+ "THE_STORED_STRING_three_places": {
+  "api/drugs.json l2_pk.special (empagliflozin)": "EMPA-REG OUTCOME showed 14% CV mortality reduction",
+  "profiles-diabetes/empagliflozin.md:4": "> **Label note:** EMPA-REG OUTCOME showed 14% CV mortality reduction",
+  "profiles-diabetes/empagliflozin.md:25": "| **Special** | EMPA-REG OUTCOME showed 14% CV mortality reduction |"
+ },
+ "WHAT_THE_ARCHIVED_LABEL_ACTUALLY_SAYS": {
+  "where": "rag-queries/curation/raw/a1c_raw.json, empagliflozin, section 14.3 -- cached in this repository, so no download is needed to settle it.",
+  "verbatim": "'JARDIANCE significantly reduced the risk of first occurrence of primary composite endpoint of CV death, non-fatal myocardial infarction, or non-fatal stroke (HR: 0.86; 95% CI: 0.74, 0.99). The treatment effect was due to a significant reduction in the risk of CV death in subjects randomized to empagliflozin (HR: 0.62; 95% CI: 0.49, 0.77), with no change in the risk of non-fatal myocardial infarction or non-fatal stroke'",
+  "the_arithmetic": "HR 0.86 -> a 14% reduction in the COMPOSITE (CV death + non-fatal MI + non-fatal stroke). HR 0.62 -> a 38% reduction in CV DEATH. The stored sentence takes the composite's 14% and calls it CV mortality, which is the one component the label singles out as carrying the whole effect.",
+  "so_the_claim_is_wrong_in_the_direction_that_understates_the_drug": "the real CV-death reduction is ~2.7x what the stored sentence reports."
+ },
+ "PROPOSED_REPLACEMENT_TEXT": "'EMPA-REG OUTCOME: 14% reduction in the composite of CV death, non-fatal MI and non-fatal stroke (HR 0.86, 95% CI 0.74-0.99), driven by a 38% reduction in CV death (HR 0.62, 95% CI 0.49-0.77)'. PRECISION, after review: the HAZARD RATIOS and their intervals are quoted verbatim from the cached label; the 14% and 38% are DERIVED as 1-HR, which is the same arithmetic the stored sentence already performs. Shorten if the field has a length constraint, but keep the endpoint named: the defect is the endpoint, not the number.",
+ "SCORING_IMPACT_NONE_and_that_was_checked_properly": "the workflow's challenge agent found stage 1 had cited only ONE reader of l2_pk.special; there are six gates in server.py (408/416, 433, 622, 624, 629, 647-650). It then tested all ten keywords those gates match against the stored string: ANY MATCH False. So 'moves no score' rests on a complete check rather than a partial one. The string is still served verbatim by GET /api/drugs, which returns the whole payload.",
+ "why_this_slipped_the_evidence_system": "the claim lives in l2_pk.special, a free-text PK field, entirely outside the typed evidence schema that would have demanded a comparator and an endpoint. A clinical outcome claim is sitting in a PK note.",
+ "fix_scope": "one string in drugs.json and two lines in the profile. The correct wording is already in the repo. Nothing else depends on it."
+}

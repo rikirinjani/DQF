@@ -1,0 +1,253 @@
+{
+  "generated_by": "claude-opus-5, hand read, 2026-12-26 unattended run",
+  "status": "PROPOSED 2026-12-26 - awaiting user approval. NOTHING APPLIED.",
+  "scope": "The 7 drugs whose pregnancy_safety is still a bare PLLR letter code AND whose raw label text is on disk: the five PPIs, glipizide and glyburide. The other 27 bare codes belong to the 32 drugs with no text at all. No fetch (MAC_MINI_GUIDE rule 3).",
+  "CORRECTION_to_a_rule_I_wrote": {
+    "the_rule": "The 2026-12-25 memory note [[label-suffix-is-not-provenance]] ends: 'The pregnancy field is different: a bare A/B/C/D/X really cannot have come from a PLLR label, so there the suffix test does hold.'",
+    "it_is_wrong": "glipizide's label says 'Pregnancy Pregnancy Category C' in as many words, and glyburide's says 'Teratogenic Effects Pregnancy Category B'. Both are pre-PLLR format SPLs that still carry the letter. So a bare letter CAN be the label's own word, and the suffix test does not hold for the pregnancy field either -- it only holds for drugs whose current SPL is PLLR format, which is most but not all of them. The memory has been corrected.",
+    "consequence": "glipizide's stored 'C' is confirmed BY ITS LABEL, not merely unrefuted -- the first cell in any of these batches that a letter code gets right."
+  },
+  "proposals": {
+    "glyburide": {
+      "pregnancy_safety": {
+        "current": "B",
+        "proposed": "not recommended (label)",
+        "label_quote": "Specific Patient Populations Glyburide is not recommended for use in pregnancy or for use in pediatric patients.",
+        "second_quote": "Teratogenic Effects Pregnancy Category B Reproduction studies have been performed in rats and rabbits at doses up to 500 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to glyburide. There are, however, no adequate and well controlled studies in pregnant women.",
+        "setid": "a56f100f-0f42-4188-81ab-04644b824040",
+        "reasoning": "The label assigns Category B AND says the drug is not recommended in pregnancy. Stored 'B' carries only the first. Under stage 1d a stated restriction excludes, so this is the same shape as the ACE inhibitors whose literal 'D' had to behave like their 'avoid' text.",
+        "semantic_fit_checked": "'not recommended (label)' already exists in PREG_RESTRICTED and is carried by apixaban, whose label uses the same phrase. No new vocabulary.",
+        "where_the_quote_came_from": "The document sweep, not the sectioned 8.1 extract -- the sentence sits under Specific Patient Populations, a different section. This is the sweep ADDING text from elsewhere in the document, which is its job; the defect measured in the T2 file is the sweep DROPPING text that the section has. Both extracts were read for every drug here for exactly this reason.",
+        "gate_effect": "EXCLUDES in all three trimesters. Measured: glyburide eligible -> excluded, rule pregnancy_restricted, at first, second and third trimester; unchanged when not pregnant.",
+        "note_on_the_first_trimester": "Excluding in the FIRST trimester is correct here because the label's phrase is unqualified ('in pregnancy'). That is the opposite of the known defect where the merged 'avoid ... 2nd/3rd trimester' string also excludes in the first trimester for 6 drugs whose labels restrict only the 2nd and 3rd. This proposal does not touch that defect."
+      },
+      "lactation_safety": {
+        "proposed": null
+      },
+      "hepatic_safety": {
+        "proposed": null
+      }
+    },
+    "rabeprazole": {
+      "pregnancy_safety": {
+        "current": "B",
+        "proposed": "insufficient human data (label)",
+        "label_quote": "8.1 Pregnancy Risk Summary There are no available human data on rabeprazole sodium delayed-release tablets use in pregnant women to inform the drug associated risk.",
+        "setid": "1855ccab-c377-4962-9225-3c5adc62e2bd",
+        "reasoning": "Of the five PPIs this is the only one whose label states there are NO human data. The other four all cite observational or epidemiological human data. Stored 'B' asserts a reassurance the label declines to give.",
+        "NOT_the_boilerplate_artifact": "This is the distinction that matters, and it was checked. [[label-classifier-boilerplate-trap]] records that rule P4 matches the STOCK PLLR background-risk paragraph -- 'All pregnancies have a background risk of birth defect, loss or other adverse outcomes ... 2 to 4% and 15 to 20%' -- which appears in every modern label and says nothing about the drug. Rabeprazole's label contains that paragraph TOO, but it also contains a separate, drug-specific sentence naming rabeprazole and stating that no human data exist. The proposal rests on the second sentence, not the first. The other four PPIs' labels have the stock paragraph WITHOUT such a sentence, which is why none of them is proposed.",
+        "gate_effect": "WITHHOLDS in all three trimesters: the value is in PREG_UNKNOWN, so the rule returns None and the drug moves to eligible_unranked, NOT excluded. Measured: reasons ['pregnancy_x', 'pregnancy_restricted', 'safety_unknown']. Unchanged when not pregnant.",
+        "note": "rabeprazole is already withheld at severe hepatic impairment after d98bc3a. This would withhold it on a second axis. The two are independent.",
+        "all_three_extracts_read": "Confirmed 2026-12-26. The sectioned 8.1, the document sweep and section 4 were all read for this drug. The sweep adds nothing about pregnancy restriction beyond 8.1, and section 4 CONTRAINDICATIONS lists only hypersensitivity to rabeprazole / substituted benzimidazoles and co-administered rilpivirine -- no pregnancy clause. So there is no section-4 statement pulling the other way, which is the check the nebivolol near-miss made mandatory."
+      },
+      "lactation_safety": {
+        "proposed": null
+      },
+      "hepatic_safety": {
+        "proposed": null
+      }
+    }
+  },
+  "CONFIRMED_correct_unchanged": {
+    "glipizide": {
+      "stored": "C",
+      "label_quote": "Pregnancy Pregnancy Category C Glipizide was found to be mildly fetotoxic in rat reproductive studies at all dose levels",
+      "reasoning": "The label states the category itself. Confirmed by its own words.",
+      "what_is_NOT_captured": "Two instructions this field cannot express: 'If glipizide is used during pregnancy, it should be discontinued at least one month before the expected delivery date', and 'many experts recommend that insulin be used during pregnancy'. The first is close to what 'C/D' encodes -- C/D excludes in the third trimester, and a month before delivery falls inside it -- but the label says Category C, so proposing C/D would be re-deriving rather than reading. Flagged, not proposed."
+    }
+  },
+  "HELD_needs_your_decision": {
+    "_the_shared_problem": "esomeprazole, omeprazole, lansoprazole and pantoprazole all carry MODERN PLLR labels with an 8.1 Risk Summary and NO letter category at all. Their stored B/B/B/C therefore cannot have come from the current label. But DQF's pregnancy vocabulary has no value for what those labels actually say, which is: human data reassuring, animal findings present, and (for two of them) an explicit instruction to advise the patient of potential fetal harm. 'insufficient human data (label)' would be FALSE -- there is human data, and a good deal of it. A restricted value would overstate. A letter code is what they already have. So all four are held, and this is a vocabulary gap rather than four cell errors.",
+    "esomeprazole": {
+      "stored": "B",
+      "label": "no adequate and well-controlled studies; available epidemiologic data fail to demonstrate an increased risk with first trimester use; animal embryo-lethality at 3.4-34x; bone morphology changes in offspring",
+      "no_advisory_sentence": true
+    },
+    "omeprazole": {
+      "stored": "C",
+      "label": "text essentially identical to esomeprazole's",
+      "no_advisory_sentence": true
+    },
+    "lansoprazole": {
+      "stored": "B",
+      "label": "observational data do not indicate an association; animal bone effects at 6.4x; 'Advise pregnant women of the potential risk to the fetus'; Highlights: 'Based on animal data, may cause adverse effects on fetal bone growth and development'"
+    },
+    "pantoprazole": {
+      "stored": "B",
+      "label": "observational data no association; animal bone changes; 'Advise pregnant women of the potential risk of fetal harm'; Highlights: 'Based on animal data, may cause fetal harm'"
+    },
+    "AN_INTERNAL_INCONSISTENCY_worth_fixing_either_way": "esomeprazole is stored 'B' and omeprazole 'C', yet esomeprazole IS the S-isomer of omeprazole and the two labels carry nearly the same pregnancy text -- same epidemiology, same animal embryo-lethality range, same bone findings. One of the two codes is wrong whatever the right value turns out to be. This is visible without resolving the vocabulary gap and is a cheap, self-contained decision.",
+    "your_options": [
+      "A - add a vocabulary value such as 'advise of potential fetal harm (label)' in PREG_KNOWN, placed between the letter codes and the restricted strings. A gate change: needs its own approval.",
+      "B - leave all four as letter codes and record that they are legacy, not label-sourced. Honest, changes nothing.",
+      "C - settle only the esomeprazole/omeprazole inconsistency now and leave the rest."
+    ]
+  },
+  "MEASURED_2026-12-26": {
+    "how": "measure_preg.py on the Mac, in-memory arm swap, OFF = api/drugs.json at d98bc3a. Asserts the OFF bucket census is non-degenerate, that the arms differ, and that no scoped objective returns 'unsupported'.",
+    "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+    "on_sha": "01ca2edfe04cb073b1ffcb3a7b806829214733800d09703cc72ce1906e351009",
+    "off_reproduces_the_current_pin": true,
+    "cases_differing": 80,
+    "scores_that_ROSE": 0,
+    "newly_ranked": 0,
+    "left_excluded": 0,
+    "newly_EXCLUDED": [
+      "glyburide"
+    ],
+    "newly_WITHHELD": {
+      "n": 32,
+      "ids": [
+        "rabeprazole"
+      ]
+    },
+    "movers": [
+      "glyburide",
+      "rabeprazole"
+    ],
+    "per_trimester": {
+      "Diabetes@first_trimester": {
+        "off": {
+          "glyburide": {
+            "overall": 5.8,
+            "safety": 9.0,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "glyburide": {
+            "EXCLUDED": [
+              "pregnancy_restricted"
+            ]
+          }
+        },
+        "changed": true
+      },
+      "Diabetes@second_trimester": {
+        "off": {
+          "glyburide": {
+            "overall": 5.8,
+            "safety": 9.0,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "glyburide": {
+            "EXCLUDED": [
+              "pregnancy_restricted"
+            ]
+          }
+        },
+        "changed": true
+      },
+      "Diabetes@third_trimester": {
+        "off": {
+          "glyburide": {
+            "overall": 5.8,
+            "safety": 9.0,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "glyburide": {
+            "EXCLUDED": [
+              "pregnancy_restricted"
+            ]
+          }
+        },
+        "changed": true
+      },
+      "PPI@first_trimester": {
+        "off": {
+          "rabeprazole": {
+            "overall": 7.5,
+            "safety": 7.5,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "rabeprazole": {
+            "WITHHELD": [
+              "pregnancy_x",
+              "pregnancy_restricted",
+              "safety_unknown"
+            ]
+          }
+        },
+        "changed": true
+      },
+      "PPI@second_trimester": {
+        "off": {
+          "rabeprazole": {
+            "overall": 7.5,
+            "safety": 7.5,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "rabeprazole": {
+            "WITHHELD": [
+              "pregnancy_x",
+              "pregnancy_restricted",
+              "safety_unknown"
+            ]
+          }
+        },
+        "changed": true
+      },
+      "PPI@third_trimester": {
+        "off": {
+          "rabeprazole": {
+            "overall": 7.5,
+            "safety": 7.5,
+            "hep_concern": []
+          }
+        },
+        "on": {
+          "rabeprazole": {
+            "WITHHELD": [
+              "pregnancy_x",
+              "pregnancy_restricted",
+              "safety_unknown"
+            ]
+          }
+        },
+        "changed": true
+      }
+    },
+    "scoped_route": {
+      "_CORRECTED": "The first run of this probe hard-coded pregnancy_status='not_pregnant' while sweeping hepatic levels, so its 'UNCHANGED' line could not have detected a pregnancy change at all -- the same vacuous-probe defect as querying the non-existent objective a1c_reduction. Re-run across all four statuses, and then checked that the two drugs actually APPEAR in the output, because 'unchanged' from a probe that cannot see the drug is not a finding.",
+      "changed": {
+        "glycemic_control_a1c@not_pregnant": false,
+        "glycemic_control_a1c@first_trimester": false,
+        "glycemic_control_a1c@second_trimester": false,
+        "glycemic_control_a1c@third_trimester": false,
+        "erosive_esophagitis_healing@not_pregnant": false,
+        "erosive_esophagitis_healing@first_trimester": false,
+        "erosive_esophagitis_healing@second_trimester": false,
+        "erosive_esophagitis_healing@third_trimester": false
+      },
+      "result": "genuinely unchanged at every objective x pregnancy status -- but for two specific reasons, not because the change is inert:",
+      "why_glyburide_cannot_move_here": "it is ABSENT from the scoped output in every cell. eligibility.evaluate(glyburide, 'glycemic_control_a1c', ...) returns excluded with reason objective_mismatch -- glyburide holds no A1c evidence record, so no objective covers it and the pregnancy rule is never reached. Its exclusion is real and visible only on the legacy route.",
+      "why_rabeprazole_cannot_move_here": "it is eligible_unranked in BOTH arms at every status. It is already withheld on this route for want of a usable erosive-esophagitis effect size, so a second withholding reason changes no bucket. The legacy route is where the change shows.",
+      "so": "both proposals are invisible to the scoped route, as the T2 hepatic batch was. That is now three batches running where the scoped surface sees nothing -- consistent with [[gate-covers-legacy-route-only]], and another argument for extending the gate to that route."
+    },
+    "reading": "Zero more permissive. glyburide excluded in all three trimesters, rabeprazole withheld in all three, both untouched when not pregnant, and the movers are exactly the two proposed drugs."
+  },
+  "WHAT_APPLYING_THIS_WOULD_REQUIRE": [
+    "1. api/drugs.json: 2 leaf changes, pregnancy_safety only.",
+    "2. rag-queries/test_indication_gate.py: 'glyburide' joins PREG_RESTRICTED_IDS, which exists at line 389 and is asserted against in test_pregnancy_restricted_excluded (line 439: _ids(res['excluded']) == PREG_X | PREG_RESTRICTED_IDS | PREG_CD_IDS) and at lines 447, 604 and 983. Verified by grep. rabeprazole must NOT join it -- a withheld drug is not an excluded one, so adding it there would make the suite assert the wrong bucket.",
+    "3. Re-pin run_gate2.py's grid 3e6c199f -> 01ca2edf; the OFF arm already reproduces 3e6c199f exactly.",
+    "4. QMS record, pm1-trace, MemPalace note, crashlog, retrace."
+  ],
+  "SPL_EFFECTIVE_DATES": {
+    "esomeprazole": "20261218",
+    "glipizide": "20261014",
+    "glyburide": "20150501",
+    "lansoprazole": "20261125",
+    "omeprazole": "20261218",
+    "pantoprazole": "20261111",
+    "rabeprazole": "20261218",
+    "CAVEAT_glyburide": "its SPL is dated 2015-05-01, eleven years old -- by far the oldest in this batch, the rest being from the last three months. The 'not recommended for use in pregnancy' sentence this proposal rests on comes from that 2015 Teva label. It is a real FDA label and the proposal stands on it, but glyburide is the one cell here I would re-fetch before applying, since a current SPL may word it differently. Weigh that alongside the fact that this is the batch's only EXCLUDING change."
+  }
+}

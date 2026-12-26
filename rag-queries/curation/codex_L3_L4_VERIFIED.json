@@ -1,0 +1,68 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. L3 and L4 CONFIRMED with Codex's exact figures.",
+ "title": "Codex L3 and L4 reproduce verbatim: the same evidence is scored twice, and the mechanism score tracks wording",
+ "L3_the_same_evidence_counted_twice": {
+  "verdict": "CONFIRMED, both halves, with the review's exact numbers.",
+  "half_1_ddi_risk_omeprazole_age_70": {
+   "claim": "l3.ddi_risk is penalised in safety AND again in pk",
+   "measured": {
+    "ddi_risk_3": {
+     "safety": 7.5,
+     "pk": 1.5,
+     "overall": 6.6
+    },
+    "ddi_risk_1": {
+     "safety": 9.5,
+     "pk": 3.5,
+     "overall": 7.6
+    }
+   },
+   "review_table": "safety 7.5/9.5 and pk 1.5/3.5 -- identical to the measurement",
+   "consequence": "one changed fact moves the balanced overall by exactly 1.0. Because both dimensions are weighted into the same composite, the project's own evidence is double-counted by construction, not by accident."
+  },
+  "half_2_sucralfate_aluminium": {
+   "claim": "the same implementation penalises sucralfate's renal aluminium accumulation in both safety and PK",
+   "measured": {
+    "renal_normal": {
+     "safety": 10.0,
+     "pk": 4.0,
+     "overall": 7.3
+    },
+    "renal_mild": {
+     "safety": 6.0,
+     "pk": 3.0,
+     "overall": 5.9
+    },
+    "renal_severe": {
+     "safety": 6.0,
+     "pk": 3.0,
+     "overall": 5.9
+    }
+   },
+   "verdict": "CONFIRMED",
+   "MY_FIRST_PROBE_WAS_WRONG": "I first tested this by varying l3_systems.renal_risk and saw pk stay put, and was about to record the claim as refuted. Sucralfate has no renal_risk field at all, so that probe changed nothing. The double-count is HARD-CODED, not data-driven: _compute_safety does `if renal_function != \"normal\": score -= 4  # Aluminum accumulation in CKD` and _compute_pk does `if renal_function != \"normal\": score -= 1  # Aluminum accumulation concern`. Two dimensions, one clinical fact, the same comment in both places. Reading the lines the review cited, rather than guessing which field they keyed on, is what caught it.",
+   "additional_observation_not_in_the_review": "neither penalty scales with severity: mild and severe produce identical scores (6.0/3.0). A patient with mild impairment and a patient on dialysis are scored the same for aluminium accumulation."
+  },
+  "the_reviews_wider_point_stands": "there is no demonstrated calibration establishing that these repeated penalties represent distinct, independently valued consequences. limitations.md:34 raises causal dependence in general; this is the concrete instance."
+ },
+ "L4_the_mechanism_score_tracks_wording": {
+  "verdict": "CONFIRMED, with the review's exact numbers.",
+  "claim": "api/server.py searches the selectivity string for a short list of substrings, so replacing meloxicam's selectivity text with its OWN stored mechanism text moves the inflammatory-pain mechanism score from 3 to 7, and diclofenac's from 5 to 9.",
+  "measured": {
+   "meloxicam": {
+    "selectivity": "COX-2 > COX-1 (~10x)",
+    "mechanism_field": "COX-2 preferential inhibition",
+    "mechanism_score": "3 -> 7"
+   },
+   "diclofenac": {
+    "selectivity": "COX-2 > COX-1 (~20x)",
+    "mechanism_field": "COX-2 preferential + P2X3/TRPA1 blockade",
+    "mechanism_score": "5 -> 9"
+   }
+  },
+  "note_the_field_name": "the review cites api/drugs.json:2445-2446 and calls the fields `mechanism` and `selectivity`; they live under `l1_binding`, not `l1_molecular`. I guessed the latter first and got a KeyError. The review's own naming is correct.",
+  "what_makes_this_sharp": "the substituted text is not invented -- it is already in the same record, two keys away, describing the same drug. Both strings are true. The score changes by 4 points on which of its own true descriptions the record happens to put in the field the scorer reads. That is incompatible with a claim of standardised molecular quantification, as the review says."
+ },
+ "WHAT_I_DID_NOT_DO": "No fix. L1 (L3 being simultaneously decorative and decision-critical) and L2 (prose misread as interaction evidence) are not covered here -- they were assigned to the parallel verification workflow, whose results are pending and which I will not pre-empt or paraphrase. These two I reproduced myself because they are the section's precisely-stated, numerically checkable claims."
+}

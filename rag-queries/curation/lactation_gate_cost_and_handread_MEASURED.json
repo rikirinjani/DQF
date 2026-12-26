@@ -1,0 +1,70 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run (5h, 08:51-)",
+ "status": "MEASUREMENT + HAND-READ. Answers what codex_C3_lactation_VERIFIED.json left open. Nothing applied; no rule written.",
+ "title": "What a lactation gate would cost, under two labelled mappings -- and a hand-read of the six drugs in the biggest value class that have label text on disk",
+ "WHY_THIS_EXISTS": "codex_C3_lactation_VERIFIED.json closed with: 'NOT_measured: what a lactation rule would cost. I did not measure it, because the vocabulary mapping is the whole substance of the decision and guessing one would make the number meaningless. Say which values should restrict and the measurement is quick.' Rather than guess one mapping, this costs TWO, each labelled, so the decision can be made against printed numbers.",
+ "TODAY_there_is_no_gate": "at lactation='yes', all 95 drugs rank on the legacy route -- 10 NSAID, 6 Statin, 5 PPI, 3 H2RA, 2 Antacid, 1 Alginate, 1 Mucosal Protectant, 6 Anticoagulant, 33 Antihypertensive, 28 Diabetes. eligibility.py never reads the field (Codex F1 / C3).",
+ "MAPPING_1_avoid_restricts": {
+  "rule": "a drug whose lactation_safety normalises to 'avoid' is withheld. Nothing else changes.",
+  "withheld": 14,
+  "who": [
+   "atorvastatin",
+   "canagliflozin",
+   "candesartan",
+   "ertugliflozin",
+   "lovastatin",
+   "nebivolol",
+   "pitavastatin",
+   "pravastatin",
+   "ramipril",
+   "repaglinide",
+   "rosuvastatin",
+   "simvastatin",
+   "telmisartan",
+   "valsartan"
+  ],
+  "by_class": "Statin 6 of 6 -- the WHOLE CLASS -- plus Antihypertensive 5 of 33, Diabetes 3 of 28. No anticoagulant.",
+  "clinical_read": "WITHDRAWN AS WRITTEN. I said removing all six statins 'is the conventional position', which is general pharmacological knowledge and not read from anything on disk. What the repo does support: all six statins store 'avoid - breastfeeding not recommended (label)', a value whose '(label)' suffix asserts it came from the label, and four of the six were already noted in C3 as the drugs that DO get a concern line. Whether withholding them is clinically right is your call, not a finding of mine."
+ },
+ "MAPPING_2_avoid_restricts_and_unknown_withholds": {
+  "rule": "as mapping 1, plus: a drug whose RAW value is null or begins with 'unknown' is withheld -- i.e. lactation treated the way pregnancy and hepatic are treated after fe06e98.",
+  "withheld": 25,
+  "the_extra_11": [
+   "apixaban",
+   "dabigatran",
+   "dapagliflozin",
+   "edoxaban",
+   "empagliflozin",
+   "enoxaparin",
+   "gliclazide",
+   "rivaroxaban",
+   "semaglutide",
+   "tirzepatide",
+   "vildagliptin"
+  ],
+  "by_class": "Statin 6 of 6, Anticoagulant 5 of 6, Diabetes 9 of 28, Antihypertensive 5 of 33.",
+  "clinical_read": "QUALIFIED. The one anticoagulant left ranked is warfarin, whose stored value is 'compatible (label)' and which normalises to safe. I previously called that 'the conventional position' for breastfeeding -- again general knowledge, not disk. I did NOT check enoxaparin's or warfarin's label text; neither has raw text in n6_raw/. So the honest statement is: this mapping withholds the five stored as unknown-or-avoid and keeps the one stored as compatible. Whether that matches practice is for you to say.",
+  "_note_added_after_the_full_read": "the three antacids I elsewhere called 'null' in fact store 'safe' -- a lookup bug, not a data state. This mapping's counts were computed from the drugs list directly and are unaffected: no antacid appears in its extra-11, which is consistent with all three being 'safe'."
+ },
+ "THE_DEFECT_DECIDES_WHICH_MAPPING_CATCHES_APIXABAN": "apixaban's 'unknown - avoid (label)' normalises to caution, so MAPPING 1 does NOT withhold it despite the word 'avoid' in its own value. MAPPING 2 does, but only because its RAW string begins with 'unknown'. So the prefix defect in lactation_prefix_order_DEFECT.json is not only a scoring error -- it also determines whether a narrow 'avoid restricts' rule would catch this drug. If option A there (correct the cell) is taken, mapping 1 catches it too.",
+ "my_reading": "I previously recommended mapping 2 on the strength of those two clinical lines. With both withdrawn I have no disk-based basis to prefer one mapping over the other, so I am not recommending either. What the measurement gives you is the price of each: 14 drugs and the whole statin class, or 25 drugs and five of six anticoagulants. The one structural point that IS from disk: mapping 2 matches what pregnancy and hepatic already do with an unknown state, and mapping 1 does not.",
+ "HAND_READ_of_the_biggest_value_class": {
+  "the_class": "'caution - unknown excretion/infant effect (label)' -- 23 drugs, the joint-largest lactation value.",
+  "how_many_can_be_checked_from_here": "6 of 23. Only alogliptin, carvedilol, linagliptin, saxagliptin, sitagliptin and terazosin have raw label text in rag-queries/curation/n6_raw/. The other 17 -- acarbose, bisoprolol, doxazosin, dulaglutide, exenatide, glimepiride, indapamide, the three insulins, irbesartan, liraglutide, perindopril, pioglitazone, pramlintide, rosiglitazone, spironolactone -- have none, and cannot be checked without the row-19 fetch.",
+  "RESULT_6_of_6_CORRECT": {
+   "alogliptin": "'There is no information regarding the presence of alogliptin in human milk, the effects on the breastfed infant, or the effects on milk production.' The fuller read adds a sentence the truncated one hid: 'Alogliptin is present in rat milk; however, due to species specific differences in lactation physiology, animal lactation data may not reliably predict levels in human milk.' So animal data exist and the label itself discounts them for predicting human exposure -- the stored value, which is about HUMAN excretion, stays accurate.",
+   "carvedilol": "'There are no data on the presence of carvedilol in human milk, the effects on the breastfed infant, or the effects on milk production.' -- plus patient-labelling 'It is not known if carvedilol passes into your breast milk.'",
+   "linagliptin": "same three-clause Risk Summary, verbatim pattern",
+   "saxagliptin": "same three-clause Risk Summary, verbatim pattern",
+   "sitagliptin": "same, under a NURSING MOTHERS section (LOINC 34080-2) rather than 8.2",
+   "terazosin": "older format: 'It is not known whether terazosin is excreted in breast milk. Because many drugs are excreted in breast milk, caution should be exercised when terazosin capsules are administered to a nursing woman.' -- states both the unknown excretion AND the caution explicitly",
+   "_verdict": "the stored value's three components -- caution, unknown excretion, unknown infant effect -- map one-to-one onto the label's own clauses in all six, and no section 4 mentions lactation. No cell needs changing. A NEGATIVE result, recorded as one."
+  },
+  "AND_IT_DISTINGUISHES_TWO_BOILERPLATE_TRAPS": "WITHDRAWN. The contrast does not hold even for these six: ibuprofen's and sucralfate's labels carry the same generic 'because many drugs are excreted in human milk' preamble, and in those two cases the stock sentence is exactly what needs weighing, so 'lactation boilerplate is always a real no-data statement' is false. What remains true and narrow: these six particular Risk Summaries state absent data and the stored value says absent data. Nothing about the axis as a whole, and nothing about the pregnancy axis.",
+  "_how_it_was_read": "CORRECTION: my first pass printed only the first three matching sentences per drug and did not look at section 4. Re-run printing EVERY lactation/nursing/milk sentence (2 to 8 per drug) and checking the contraindications section of each. Section 4 mentions lactation in NONE of the six.",
+  "_SUPERSEDED_BY_THE_FULL_READ": "this block read 6 drugs. All 42 readable cells have since been read in full -- see lactation_safe_cells_four_PROPOSED.json. These six stand confirmed; the wider claims this block made do not, and are corrected below."
+ },
+ "fix_scope": "nothing applied, nothing proposed. Two costed mappings and six confirmed cells.",
+ "related": "codex_C3_lactation_VERIFIED.json, lactation_prefix_order_DEFECT.json, pregnancy_classifier_P4_DEFECT.json, safety_vocabulary_coverage_AUDIT.json",
+ "HOW_THE_COUNTS_WERE_OBTAINED": "by normalising every stored lactation_safety value and counting, NOT by implementing either rule and running the gate. No rule was written and no grid was run, so these are the populations each mapping WOULD withhold, not measured gate output. The 'today all 95 rank' line IS measured, per class, on the live legacy route."
+}

@@ -1,0 +1,157 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run",
+ "status": "PROPOSED 2026-12-26 - a GATE change. Awaiting user approval. NOTHING APPLIED.",
+ "title": "The merged pregnancy string over-excludes four SGLT2 inhibitors in the first trimester",
+ "READ_THIS_FIRST": {
+  "it_IS_a_relaxation": "Measured: 36 grid cases where a drug that is excluded today becomes merely withheld. That is the first non-zero 'left excluded' count in any batch I have measured, and excluded -> withheld is the same direction I refused for nebivolol on 2026-12-26. The difference is the evidence, not the direction: nebivolol's section 4 contraindicates severe hepatic impairment outright, so the permissive reading was simply wrong, whereas here the labels restrict the second and third trimesters in as many words and say something different about the first. But this proposal relaxes the gate, and that is the first thing you should weigh.",
+  "it_partly_reverses_an_apply_you_approved": "run_gate2.py records: 'Re-pinned 2026-12-25 for the SGLT2 pregnancy APPLY (user-approved) ... empagliflozin and dapagliflozin bare C -> the \"avoid ... 2nd/3rd trimester (label)\" string the other two SGLT2s carried.' That apply put dapagliflozin and empagliflozin on the value this proposal would change the behaviour of. The value itself was right; what this revisits is that the value excludes in all three trimesters. You approved the cells, not that consequence -- it was never measured per-trimester until now. Taking no action is entirely reasonable."
+ },
+ "THE_DEFECT": {
+  "the_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "carried_by": [
+   "canagliflozin",
+   "dapagliflozin",
+   "empagliflozin",
+   "ertugliflozin",
+   "rosiglitazone",
+   "spironolactone"
+  ],
+  "behaviour": "it is in PREG_RESTRICTED, so _rule_pregnancy_restricted returns True for any pregnancy_status that is not 'not_pregnant' -- all three trimesters alike.",
+  "already_known_to_the_code": "api/eligibility.py:180-183 carries a NOTE admitting it: '\"...or in 2nd/3rd trimester\" also excludes in the FIRST trimester. That is the conservative reading of a merged string'. The behaviour was deliberate. What the note lacked was the label text. The note is also now STALE: it names four carriers (spironolactone, canagliflozin, ertugliflozin, rosiglitazone); the 2026-12-25 apply added dapagliflozin and empagliflozin, so there are six."
+ },
+ "WHAT_THE_LABELS_SAY": {
+  "_read_2026-12-26_from_the_on-disk_corpus_sectioned_extract_sweep_and_section_4": true,
+  "the_four_SGLT2s_restrict_only_the_2nd_and_3rd": "canagliflozin: 'Based on juvenile animal data showing adverse renal effects, INVOKANA is not recommended during the second and third trimesters of pregnancy.' dapagliflozin, empagliflozin and ertugliflozin carry the same sentence with their own names. The Highlights agree: 'Advise females of the potential risk to a fetus especially during the second and third trimesters.'",
+  "about_pregnancy_generally_they_declare_thin_data": "canagliflozin: 'Limited data with INVOKANA in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage.' The other three say the same. NOTE this sentence is about pregnancy as a whole, NOT specifically the first trimester -- an earlier draft of this file named the proposed value '... limited 1st-trimester data (label)', which reads that scope into the label. It has been renamed; see the proposal.",
+  "spironolactone_is_currently_RIGHT_do_not_move_it": "'Because of the potential risk to the male fetus due to anti-androgenic properties of spironolactone and animal data, avoid spironolactone in pregnant women or advise a pregnant woman of the potential risk to a male fetus.' Unqualified -- 'in pregnant women', no trimester. Excluding it in all three is faithful.",
+  "rosiglitazone_is_not_adjudicable": "sweep-only, no sectioned 8.1 on disk, no trimester sentence survives. Its label does say 'There are no adequate and well-controlled studies in pregnant women' but there is no restriction sentence to pair that with. Leave it; its current value is the conservative choice. See [[reading-a-dqf-label]]."
+ },
+ "THE_PROPOSAL": {
+  "new_vocabulary_value": "avoid - not recommended in 2nd/3rd trimester (label)",
+  "why_that_exact_wording": "it claims only the scope the label states. The first-trimester WITHHOLDING then follows from the value being SILENT about the first trimester, which is how withholding already works everywhere else in this gate -- absence of a statement produces None, not a verdict. Nothing is derived. This is the same standard that kept glipizide at 'C' rather than inventing 'C/D' for its discontinue-before-delivery instruction.",
+  "rule_change": "add PREG_RESTRICTED_SECOND_THIRD_TRI; _rule_pregnancy_restricted returns False when not pregnant, None at first_trimester, True at second/third. This MIRRORS PREG_RESTRICTED_THIRD_TRI = {'C/D'} at api/eligibility.py:163, which is the same idea for a different band -- precedented, not invented. Roughly four lines.",
+  "cells": "4 -- the SGLT2s only. spironolactone and rosiglitazone untouched.",
+  "alternative_considered_and_rejected": "simply dropping them from PREG_RESTRICTED would make them RANKED in the first trimester. Wrong in the other direction: the labels declare thin data, which is the case for withholding, not for scoring."
+ },
+ "MEASURED_2026-12-26": {
+  "how": "measure_tri2.py on the Mac. drugs.json swapped in memory AND the rule replaced with a wrapper, both restored in a finally; api/eligibility.py was not edited in either tree. HARD_RULES is rebuilt because it holds function references, so patching the module attribute alone would not take effect.",
+  "THE_PIN_DOES_NOT_MOVE": {
+   "queries": 704,
+   "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "on_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "off_reproduces_EXPECTED_GRID": true,
+   "on_reproduces_EXPECTED_GRID": true,
+   "rows_differing": 0,
+   "this_is_measured_not_inferred": "both arms were run through run_gate2.py's OWN grid -- the outer (pain, cv) loop, gi_risk='high', ensure_ascii=False, 704 rows -- and BOTH hash to the live pin 3e6c199f. A first attempt dropped the outer loop and used gi_risk='low', giving 352 rows that reproduced nothing; that was a wrong reconstruction of the grid, not a failing pin, and it has been corrected.",
+   "WHY_the_pin_is_blind": "run_gate2.py's product takes pregnancy_status over ['not_pregnant', 'third_trimester'] only. There is not one first-trimester or second-trimester row in the pinned grid."
+  },
+  "the_legacy_route_264_query_probe": {
+   "cases_differing": 12,
+   "scores_that_ROSE": 0,
+   "scores_that_FELL": 0,
+   "newly_ranked": 0,
+   "newly_EXCLUDED": 0,
+   "LEFT_excluded": {
+    "n": 36,
+    "ids": [
+     "canagliflozin",
+     "dapagliflozin",
+     "empagliflozin",
+     "ertugliflozin"
+    ],
+    "trimesters": [
+     "first_trimester"
+    ]
+   },
+   "newly_WITHHELD": {
+    "n": 36,
+    "ids": [
+     "canagliflozin",
+     "dapagliflozin",
+     "empagliflozin",
+     "ertugliflozin"
+    ],
+    "trimesters": [
+     "first_trimester"
+    ]
+   },
+   "reading": "every one of the 36 moves is a first-trimester excluded -> withheld for one of the four. No score rises, nothing becomes ranked, no other drug moves, and not_pregnant / second / third are identical between the arms."
+  },
+  "THE_SCOPED_ROUTE_DOES_CHANGE": {
+   "_the_earlier_probe_was_vacuous": "the first scoped() hard-coded pregnancy_status='not_pregnant' while sweeping only hepatic levels, so its 'scoped UNCHANGED' line could not have detected a pregnancy change -- the same defect as querying the non-existent objective a1c_reduction. Re-run across all four statuses.",
+   "changed": {
+    "glycemic_control_a1c|not_pregnant": false,
+    "glycemic_control_a1c|first_trimester": true,
+    "glycemic_control_a1c|second_trimester": false,
+    "glycemic_control_a1c|third_trimester": false,
+    "erosive_esophagitis_healing|not_pregnant": false,
+    "erosive_esophagitis_healing|first_trimester": false,
+    "erosive_esophagitis_healing|second_trimester": false,
+    "erosive_esophagitis_healing|third_trimester": false
+   },
+   "glycemic_control_a1c_at_first_trimester": {
+    "status_off": "no_rankable",
+    "status_on": "no_rankable",
+    "unranked_off": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ],
+    "unranked_on": [
+     "alogliptin",
+     "dapagliflozin",
+     "empagliflozin",
+     "ertugliflozin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ],
+    "gained_withheld": [
+     "dapagliflozin",
+     "empagliflozin",
+     "ertugliflozin"
+    ],
+    "still_no_rankable_in_both_arms": true
+   },
+   "only_THREE_of_the_four_move_here": "canagliflozin stays excluded on the scoped route because its reason is objective_mismatch, not pregnancy -- it carries no A1c evidence record for glycemic_control_a1c, so it never reaches the pregnancy rule. That is a separate evidence gap, not an asymmetry in this fix; on the legacy route all four move."
+  }
+ },
+ "WHAT_APPLYING_THIS_WOULD_REQUIRE": [
+  "1. api/eligibility.py: add the value to PREG_KNOWN, add PREG_RESTRICTED_SECOND_THIRD_TRI, extend _rule_pregnancy_restricted, and CORRECT the stale NOTE at lines 180-183 (four carriers named; there are six).",
+  "2. api/drugs.json: 4 cells, the SGLT2s only.",
+  "3. rag-queries/test_indication_gate.py: a test that the four are WITHHELD at first_trimester and EXCLUDED at second and third, and that spironolactone is still excluded in all three. Nothing in the 68 currently covers the new band. PREG_RESTRICTED_IDS exists at line 389 and the four would have to LEAVE it, which test_pregnancy_restricted_excluded (line 439) asserts against -- so that test changes too. Verified by grep, not assumed.",
+  "4. No re-pin -- measured, both arms hash to 3e6c199f. Say so in the commit, or an unchanged pin reads as 'no effect'.",
+  "5. QMS record, pm1-trace, MemPalace note, crashlog, retrace."
+ ],
+ "WHAT_I_DID_NOT_DO": "No file edited. A gate change plus a vocabulary addition needs your approval first.",
+ "CORRECTION_2026-12-26_the_proposal_DOES_need_a_re-pin": {
+  "what_this_file_says_elsewhere": "that the live 704 pin does not move -- both arms hash to 3e6c199f, measured not inferred. That measurement was correct but it covered only HALF of the proposal.",
+  "the_proposal_has_two_parts": {
+   "part_1_the_RULE": "_rule_pregnancy_restricted returns None instead of True at first trimester for the new value.",
+   "part_2_the_VALUE_RENAME": "the six carriers -- canagliflozin, dapagliflozin, empagliflozin, ertugliflozin, rosiglitazone, spironolactone -- move from 'avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)' to 'avoid - not recommended in 2nd/3rd trimester (label)'."
+  },
+  "decomposed_2026-12-26": {
+   "rule_only": {
+    "live_pin_moves": false,
+    "extended_grid_moves": true,
+    "_so": "the BEHAVIOURAL half is invisible to the live pin, as recorded"
+   },
+   "rename_only": {
+    "live_pin_moves": true,
+    "live_pin": "8849d72bdd71811fa684cb0613016536c14173eb698470eb4c4c2e78fb8b80cd",
+    "_so": "the value string is echoed in the response body, so renaming it changes the hash even though _norm_preg maps both strings to D and no score or disposition changes"
+   },
+   "rule_plus_rename": {
+    "live_pin": "2661daba04b09d638bd5a8b7fc3227c5e0927c70d4c359ab62d8bd976bbc1640",
+    "extended": "c1cbbb187407aea5315521b9023356aa6c1b295e5a30a182b111e0c2ddff3260"
+   }
+  },
+  "what_this_changes_for_the_approval": "applying this proposal as written DOES require re-pinning run_gate2.py, to 2661daba04b09d638bd5a8b7fc3227c5e0927c70d4c359ab62d8bd976bbc1640. The earlier 'no re-pin needed' line was about the rule and must not be read as covering the rename. The distinction matters in both directions: a reviewer who sees the pin move could wrongly conclude the behaviour changed broadly, when the move is a renamed string and the behavioural change is confined to the first trimester, which the live pin never samples.",
+  "how_this_was_caught": "a combined arm in pending_sensitivity.py moved the live pin, contradicting what this file recorded. Decomposing the two halves rather than assuming one measurement was wrong is what resolved it -- both were right about different things."
+ }
+}

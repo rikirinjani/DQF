@@ -1,0 +1,34 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run (5h, 08:51-)",
+ "status": "AUDIT -- rewritten twice. The pregnancy half was withdrawn, then the cross-axis half was demoted to a mechanism note after the end-to-end run. Credit for the structural finding is Codex F1's and C3's.",
+ "title": "The three safety axes normalise the same string three different ways -- prefix, substring and exact -- and the one defect found is a direct consequence of which strategy an axis got",
+ "WHAT_MY_FIRST_VERSION_CLAIMED_AND_WHY_IT_WAS_WRONG": {
+  "the_claim": "'33 of 95 drugs sit OUTSIDE the gate's pregnancy vocabulary in four spellings', that unknown was 'inferred from absence' rather than enumerated, and that edoxaban and dabigatran were NEW scope outside pregnancy_classifier_P4_DEFECT.json.",
+  "why_it_was_wrong": "my first enumeration of eligibility's collections CRASHED -- TypeError: '<' not supported between instances of 'str' and 'NoneType' -- after printing three sets, because one collection contains None. I read the partial output as complete and tested membership against PREG_KNOWN and PREG_RESTRICTED only.",
+  "what_the_complete_None_safe_print_shows": "PREG_UNKNOWN EXISTS and contains exactly four members: None, 'insufficient data (label)', 'insufficient human data (label)', 'limited data (label)'. Those are precisely the four 'spellings' I said were outside the vocabulary. They are not outside it -- they are the vocabulary's explicit unknown list, built the same way HEP_UNKNOWN is.",
+  "WITHDRAWN_IN_FULL": [
+   "'33 outside the vocabulary'",
+   "'unknown inferred from absence'",
+   "'four spellings where one would do, decided by the classifier's wording'",
+   "'edoxaban and dabigatran are NEW and outside the P4 file's scope'",
+   "the implication that the pregnancy axis is less carefully built than the hepatic one -- it is built the same way"
+  ]
+ },
+ "WHAT_IS_ACTUALLY_TRUE_pregnancy_is_as_clean_as_hepatic": {
+  "the_gate_rule_read_in_full": "_rule_pregnancy_restricted: 'if raw in PREG_UNKNOWN or raw not in PREG_KNOWN: return None'. So the gate handles unknown TWICE over -- an explicit enumeration AND a catch-all for anything unlisted. That is belt and braces, not a gap.",
+  "the_measurement_still_reconciles_its_meaning_changes": "35 ranked + 33 withheld + 27 excluded = 95 at first_trimester on the legacy route, and the 33 withheld are exactly the 33 drugs whose value is in PREG_UNKNOWN. That is the gate correctly identifying its enumerated unknown states, which is fe06e98 working as approved -- NOT drugs falling through a vocabulary gap.",
+  "hepatic_correction": "I also wrote that all 11 hepatic values sit in 'exactly one' of the three HEP sets. Wrong: two values -- 'severe impairment: not recommended (label)' and 'moderate/severe impairment: not recommended (label)' -- are in BOTH HEP_KNOWN and HEP_RESTRICTED, which is how a known-restricted state is expressed. HEP_UNKNOWN has 5 members, not 4; None is one of them."
+ },
+ "THE_FINDING_THAT_SURVIVED_THE_CONTROL": {
+  "_how_it_was_run": "the same string, 'unknown - avoid (label)', put through each axis's own normaliser. I had asserted this cross-axis claim in the first version without running it; this is the run.",
+  "lactation  _norm_lact  (PREFIX)": "-> 'caution'. startswith() tested in order safe, caution, avoid, compatible, unknown. 'unknown' wins; the 'avoid' is never read.",
+  "pregnancy  _norm_preg  (SUBSTRING, negation-aware)": "-> 'D'. Scans for 'contraindicated'/'avoid'/'high risk' ANYWHERE in the string, skipping 'not <frag>'. The 'avoid' IS found.",
+  "hepatic    (EXACT membership)": "-> in none of HEP_KNOWN/RESTRICTED/UNKNOWN. CORRECTION: I wrote that the scorer then 'defaults to safe'. It does not. drug.get('hepatic_safety','safe') fires only when the KEY IS ABSENT. Measured on apixaban at hepatic='moderate': 'safe' -> safety 10.0; key deleted -> 10.0; the unlisted string -> safety 9.0, i.e. the penalty-1 unrecognised bucket run 1 already documented. So an unlisted string is penalised, not treated as safe.",
+  "THE_POINT": "CORRECTED AND DEMOTED. The normaliser table is a true mechanism note: prefix, substring and exact matching coexist, and the prefix matcher is why apixaban's 'avoid' is unread. But the END-TO-END difference is not three-way -- it is that pregnancy and hepatic WITHHOLD the string and lactation RANKS it, because lactation has no hard rule. That is Codex F1's and codex_C3_lactation_VERIFIED.json's finding, not mine, and my first framing dressed it up as something new. What is mine here is the mechanism note and the apixaban penalty.",
+  "none_of_the_three_is_wrong_on_its_own": "prefix matching keeps the lactation vocabulary readable; substring matching with negation awareness exists because an earlier regression mapped 'not contraindicated' to X; exact membership makes the hepatic unknown list auditable. The cost is that a curator cannot know what a value means without knowing which axis it is on.",
+  "AND_THE_NORMALISERS_ARE_ONLY_HALF_THE_STORY": "the three-way grading above is about the SCORERS. End to end, with the gates included, the picture is different and simpler. Measured by putting the string on apixaban and running the real query on each axis: on lactation_safety at lactation='yes' it RANKS 2/6 at safety 9.0; on pregnancy_safety at first_trimester it is WITHHELD [pregnancy_x, pregnancy_restricted, safety_unknown all unknown]; on hepatic_safety at hepatic='severe' it is WITHHELD [hepatic_contraindicated, hepatic_restricted, safety_unknown]; at hepatic='moderate' it RANKS, because that rule returns False below severe. So _norm_preg's 'D' is never reached -- the gate withholds first."
+ },
+ "A_NEGATIVE_RESULT_the_NSAIDs_are_handled_correctly": "checked because all ten NSAIDs rank at first_trimester while 33 drugs are withheld. Nine store 'C/D' -- in PREG_KNOWN and in PREG_RESTRICTED_THIRD_TRI; paracetamol stores 'B'. Measured: at first_trimester all 10 rank, each with the concern 'Pregnancy caution - limited safety data'; at third_trimester 9 are EXCLUDED and only paracetamol ranks (overall 7.0). Correct clinical shape on the axis where an error would matter most. Recorded because a check that finds nothing is worth recording.",
+ "fix_scope": "nothing applied, nothing proposed. This file is now an audit of how the three axes differ, not a defect report.",
+ "related": "lactation_prefix_order_DEFECT.json, pregnancy_classifier_P4_DEFECT.json, row3_pregnancy_cells_and_row4_interaction_MEASURED.json"
+}

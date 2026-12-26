@@ -1,0 +1,82 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex F1 is CONFIRMED and STILL LIVE.",
+ "title": "Codex F1 reproduces exactly: ertugliflozin wins A1c at severe renal impairment, and the winner depends on list order",
+ "WHY_THIS_MATTERS_MOST": "F1 is the review's first Fatal finding and the basis of its conclusion that the engine is unfit for patient-specific recommendation. It was raised 2026-12-25. Work has landed since -- the safety-gate unknown fix, four hepatic cells, the A1c sync -- and none of it touched this. Every element of F1 reproduces unchanged.",
+ "REPRODUCED_VERBATIM": {
+  "request": {
+   "age": 55,
+   "renal_function": "severe",
+   "cv_risk": "low",
+   "gi_risk": "low",
+   "pain_type": "none",
+   "drug_class": "any",
+   "prioritize": "balanced",
+   "pregnancy_status": "not_pregnant",
+   "lactation": "no",
+   "hepatic_function": "normal",
+   "objective": "glycemic_control_a1c"
+  },
+  "status": "ok",
+  "summary": "Best option among ranked candidates for glycemic control (A1c) in the evaluated catalogue: Ertugliflozin (overall 6.0/10).",
+  "table_matches_F1_cell_for_cell": {
+   "ertugliflozin": {
+    "efficacy": 3.5,
+    "safety": 10.0,
+    "pk": 5.0,
+    "mechanism": 5.0,
+    "overall": 6.0
+   },
+   "linagliptin": {
+    "efficacy": 3.5,
+    "safety": 10.0,
+    "pk": 5.0,
+    "mechanism": 5.0,
+    "overall": 6.0
+   },
+   "empagliflozin": {
+    "efficacy": 4.5,
+    "safety": 10.0,
+    "pk": 2.0,
+    "mechanism": 5.0,
+    "overall": 5.8
+   },
+   "sitagliptin": {
+    "efficacy": 4.0,
+    "safety": 10.0,
+    "pk": 2.0,
+    "mechanism": 5.0,
+    "overall": 5.6
+   },
+   "saxagliptin": {
+    "efficacy": 3.0,
+    "safety": 10.0,
+    "pk": 3.0,
+    "mechanism": 5.0,
+    "overall": 5.5
+   }
+  },
+  "ertugliflozin_concerns": [
+   "Lower efficacy"
+  ],
+  "_note_on_the_concerns": "the ONLY concern attached to a drug its label advises against below eGFR 45, for a patient at severe renal impairment, is that it is less effective than the alternatives. Nothing mentions the kidney.",
+  "prioritize_safety": "ertugliflozin wins at 7.2 -- F1 states 7.2",
+  "SAFETY_SCORE_IS_10_OUT_OF_10": "at SEVERE renal impairment. l3_systems.renal_risk is absent so _num returns 0, and renal_excretion_pct is exactly 50 so the `> 50` PK gate does not fire. Nothing penalises it on the renal axis at all."
+ },
+ "THE_TWO_PERTURBATIONS_BOTH_REPRODUCE": {
+  "renal_excretion_pct_50_to_50.2": "winner changes to linagliptin at 6.0. F1 reports the same. The STEGLATRO label's own mass-balance figure is ~50.2% of drug-related radioactivity, so the stored 50 is a rounding of the very number that would have triggered the penalty.",
+  "catalogue_order_reversed_with_NO_data_change": "winner changes to linagliptin at 6.0. ertugliflozin and linagliptin tie at exactly 6.0 on all four sub-scores (3.5/10.0/5.0/5.0), so which one is called 'best' is decided by the stable sort's treatment of the tie, which is to say by the order of entries in drugs.json. CONFIRMED: a clinically consequential recommendation is not a function of the patient and the evidence alone."
+ },
+ "WHAT_I_ADD_TO_F1": {
+  "1_the_tie_is_exact_on_every_subscore": "F1 says the winner was selected by the stable sort. The two drugs agree on efficacy, safety, pk AND mechanism, not merely on the rounded overall -- so no tolerance change or extra decimal place would separate them. A deterministic tie-break would have to be an explicit rule, not better precision.",
+  "2_the_field_behind_the_boundary_is_incoherent": "see renal_axis_AUDIT.json. 42 of the 51 drugs at or above 50% are hepatically metabolised, so their value is largely urinary recovery of metabolites, and the repo's own evidence file defines two of them in incompatible terms. Ertugliflozin is not a rounding error in an otherwise sound field.",
+  "3_the_A1c_objective_ranks_nothing_in_pregnancy": "measured separately: ok in all 64 not_pregnant states, no_rankable in all 192 pregnancy states. So the scoped route's failure mode here is specifically renal, not general."
+ },
+ "WHAT_A_FIX_WOULD_NEED_not_proposed_here": [
+  "a renal hard rule in api/eligibility.py -- the axis currently has none, and this is the case that shows why",
+  "a per-drug renal restriction field with a vocabulary, since renal_excretion_pct cannot carry prescribing limits",
+  "an explicit tie-break, because exact ties on all four sub-scores are reachable",
+  "NONE of which I have started. This file verifies; it does not fix. The fix is a design task needing your decision, and it is larger than any cell change pending."
+ ],
+ "script": "run inline; see tools-unversioned/outputs/ for the measured arms"
+}

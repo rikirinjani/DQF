@@ -1,0 +1,28 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex C4 CONFIRMED, both halves, STILL LIVE.",
+ "title": "Codex C4 reproduces: the A1c importer selects the largest effect, writes a string saying it selected the highest dose, and cannot reproduce a record you already approved",
+ "HALF_1_the_dose_rule": {
+  "the_code_unchanged": {
+   "classify_a1c.py:604": "out[\"proposed_value\"] = max(a[\"value\"] for a in out[\"arms\"])  # see D5",
+   "apply_a1c.py:49_and_129": "arm = max(c[\"arms\"], key=lambda a: a[\"value\"])",
+   "_note": "all three sites select by EFFECT SIZE. None consults dose."
+  },
+  "the_policy_it_claims_to_follow": "one line below the selection, classify_a1c.py:605 writes out['dose_rule_applied'] = 'highest approved dose arm (D5, user 2026-12-23)' as a literal string. The record therefore ASSERTS a rule the line above did not apply. The review's sentence 'The resulting record claims that the highest approved dose rule was applied' is literally true and visible in two adjacent lines.",
+  "I_SWEPT_EVERY_MULTI_ARM_PROPOSAL_ON_DISK": {
+   "method": "parsed every *a1c*.json in rag-queries/curation/, extracted each arm's dose in mg, and compared max-by-value against max-by-dose.",
+   "divergent_cases": 1,
+   "the_case": "saxagliptin -- arms 'Saxagliptin 2.5 mg N=102' value 0.6 and 'Saxagliptin 5 mg N=106' value 0.6. The values are EQUAL, so max() returns the first, which is 2.5 mg. The review says the same.",
+   "every_other_case_coincides": "empagliflozin (10 mg 0.7 / 25 mg 0.9), dapagliflozin (5 mg 0.5 / 10 mg 0.7), ertugliflozin (5 mg 0.6 / 15 mg 0.7) and pioglitazone (15 mg 1.0 / 30 mg 1.0 / 45 mg 1.6) all happen to carry their largest effect at their highest dose, so the wrong rule picks the right arm by luck."
+  },
+  "THE_REGRESSION_IS_REAL_AND_CHECKED": "api/evidence.json holds saxagliptin at dose 'Saxagliptin 5 mg', value 0.6, baseline_a1c 8.0 -- the correct arm. The importer would produce 2.5 mg with baseline 7.9. So the review's conclusion stands exactly: 'The current record is correct. The documented importer cannot reproduce it.' An approved reapply would silently regress the dose and the baseline while leaving the headline 0.6 unchanged -- which is what makes it silent.",
+  "honest_scope": "on today's data this changes ONE drug's recorded dose and baseline and no stored value at all. The mechanism is wrong; the present blast radius is small. Both halves of that are worth saying -- the review emphasises the mechanism, and a reader could reasonably infer a wider current impact than exists."
+ },
+ "HALF_2_the_sign": {
+  "confirmed": "classify_a1c.py:600 builds each arm with 'value': abs(a['value']). A negative label difference -- a WORSENING -- becomes a positive magnitude, and proposed_value then takes the max over those magnitudes, so the worst outcome can become the headline benefit.",
+  "the_guard_does_not_catch_it": "lines 610-616 assert the magnitude appears in its own quote cell and lies in 0.05-3.5. With abs() already applied, '0.5' is found inside a cell reading '-0.5', so the guard passes. Confirmed as the review describes.",
+  "MY_ONE_REFINEMENT_the_sign_is_not_discarded_it_is_IGNORED": "the same dict comprehension also writes 'sign_in_label': 'negative' if a['value'] < 0 else 'positive'. So the sign IS recorded, on the arm, right beside the absolute value. What never happens is anything reading it: proposed_value maxes over the abs()-ed numbers and no branch consults sign_in_label. The review's word 'discards' overstates it slightly, and the correction matters in the project's favour -- the fix is to USE a field that already exists, not to recover information the pipeline threw away."
+ },
+ "fix_scope": "small and well-localised: select by dose with a documented tie-break, and make proposed_value refuse or flag an arm whose sign_in_label is negative. Three call sites. I have NOT written it -- apply_a1c.py and classify_a1c.py generate the evidence the project rests on, and a change there needs your approval and a re-run comparison, not an unattended edit.",
+ "related": "codex_F3_VERIFIED.json (the contract that accepts these records), codex_C6_VERIFIED.json (the values that disagree across stores)."
+}

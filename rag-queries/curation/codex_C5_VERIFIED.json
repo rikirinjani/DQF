@@ -1,0 +1,20 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex C5 CONFIRMED (mechanism reproduced at the regex level plus the code path read).",
+ "title": "Codex C5 reproduces: an unrecognised parameter heading does not clear the block, so another endpoint is typed as A1c",
+ "the_mechanism_confirmed": {
+  "the_code": "classify_a1c.py's classify(): `hm = PARAM_HEADING.match(head)` followed by `if hm: block = hm.group(1).lower()`. There is NO else-branch. `block` is only ever REASSIGNED on a vocabulary match, never cleared on a non-match.",
+  "measured_at_runtime": {
+   "PARAM_HEADING.match('HbA1c (%)')": true,
+   "PARAM_HEADING.match('Serum uric acid (mg/dL)')": false,
+   "PARAM_HEADING.match('eGFR (mL/min)')": false,
+   "A1C_ROW.search('hba1c')  [the stale block]": true,
+   "A1C_ROW.search('Difference from placebo')  [the row's own text]": false
+  },
+  "so": "after an HbA1c block, a 'Serum uric acid (mg/dL)' heading leaves block == 'hba1c'. The next 'Difference from placebo' row then satisfies in_a1c and is harvested as an A1c result. `baseline` is likewise only reassigned on a row matching ^baseline, so the earlier A1c baseline stays attached to it. Exactly the sequence the review supplied.",
+  "what_I_did_NOT_do": "I did not push a full synthetic label record through classify() end to end -- that needs a complete record structure with labels and tables. I confirmed the regexes at runtime and read the state machine. The review says it ran the full synthetic table and got 1.1 percentage_points past contract_ok(); I have no reason to doubt it and have not reproduced that specific number."
+ },
+ "THE_IRONY_WORTH_RECORDING": "the comment directly above PARAM_HEADING explains why block tracking exists: 'Reading the whole table for an A1c mention let an FPG row through as A1c (pioglitazone came out at 2.2 points that way), so the block is tracked.' So block tracking was itself the FIX for a cross-endpoint leak. It closed the case where no block heading is seen and opened the case where an UNRECOGNISED one is. The gap is the inverse of the bug it was written to fix.",
+ "THE_FIX_IS_SMALL_BUT_NOT_THE_OBVIOUS_ONE": "adding `else: block = None` would work for the review's table -- the fallback `(block is None and A1C_ROW.search(head))` is False for 'Difference from placebo', so the row would be skipped. But None already MEANS 'no heading seen yet', which the comment documents as a deliberate fallback for labels that write 'Hemoglobin A1c (%) Baseline Change at week 26' in one cell. Clearing to None would conflate 'unrecognised parameter' with 'single-cell label', and re-enable the text fallback inside a foreign block. A distinct sentinel -- block = '__other__', which A1C_ROW will not match and which is not None -- keeps both cases separate. Not applied: this file generates the project's evidence and a change needs your approval plus a re-run comparison against the nine stored records.",
+ "scope_note": "the review states it did NOT establish that any of the nine stored A1c records suffers from this error, and I did not either. This is a latent defect in the importer, not a known corruption of current data."
+}

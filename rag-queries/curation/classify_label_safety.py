@@ -90,7 +90,19 @@ def classify_lactation(rec):
     sents = sentences(rec, "lactation") or sentences(rec, "lactation_any")
     hit = first(sents, r"breastfeeding is not recommended|not recommended .{0,40}(breast|nursing)|"
                        r"do not use .{0,40}nursing|should not breastfeed|"
-                       r"advise .{0,40}not to breastfeed|lactation\b.{0,20}contraindicat")
+                       r"advise .{0,40}not to breastfeed|lactation\b.{0,20}contraindicat|"
+                       # Stop instructions that are conditional, phrased as a substitution, or in
+                       # pre-PLLR prose. Without these the cascade falls through to the DESCRIPTIVE
+                       # rules below, which record what the label observed about milk and discard
+                       # what it told the patient to do. Note "to (a |an |the )?nursing": the
+                       # indefinite article is why acarbose and rosiglitazone were missed.
+                       r"nursing should (?:not be undertaken|be discontinued)|"
+                       r"should be discontinued while .{0,40}(?:is administered|therapy)|"
+                       r"alternative method of (?:infant )?feeding|"
+                       r"should not be (?:administered|given) to (?:a |an |the )?"
+                       r"(?:nursing|lactating|breastfeeding)|"
+                       r"(?:patient|mother)s? should stop nursing|"
+                       r"(?:do not|don't) (?:use|administer) .{0,40}(?:nursing|lactating)")
     if hit:
         return "avoid - breastfeeding not recommended (label)", "L1 not recommended", hit
     hit = first(sents, r"decision should be made whether to discontinue nursing")

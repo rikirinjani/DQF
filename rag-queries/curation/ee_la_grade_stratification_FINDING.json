@@ -1,0 +1,25 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "FINDING -- measured and verified from the repo. NOT the answer to decision-sheet row 4; see the correction key.",
+ "title": "The erosive-esophagitis contract names the LA grade in its outcome and offers no field to record it, so a grade-dependent ranking is stored as if grade-independent",
+ "THE_EVIDENCE_IN_THIS_REPO": "rag-queries/curation/ppi_ee_rag_check_raw.json carries the trial text: 'At week 8, estimated healing rates were 92.2% ... with esomeprazole and 89.8% ... with omeprazole. Healing rates with esomeprazole were significantly higher than those with omeprazole at weeks 8 (88.4% vs 77.5%; P = 0.007) and 4 (60.8% vs 47.9%; P = 0.02) in patients with moderate to severe (Los Angeles grade C or D) EE at baseline but were not significantly different for patients with mild (Los Angeles grade A or B) EE.' So the ordering between these two drugs is GRADE-DEPENDENT, and null at grade A/B.",
+ "WHAT_IS_STORED": {
+  "esomeprazole": "93.5, population 'erosive esophagitis', comparator 'active', 8 weeks, label_sourced_noncomparable",
+  "lansoprazole": "95.4, population 'erosive esophagitis', comparator 'placebo', 8 weeks, label_sourced_noncomparable",
+  "pantoprazole": "92.6, population 'erosive esophagitis', comparator 'placebo', 8 weeks, label_sourced_noncomparable",
+  "rabeprazole": "84.0, population 'erosive esophagitis', comparator 'placebo', 8 weeks, label_sourced_noncomparable",
+  "omeprazole": "74.0, population 'erosive esophagitis', comparator 'placebo', 8 weeks, label_sourced_noncomparable",
+  "_spread": "21.4 points, omeprazole to lansoprazole, every record at the same undifferentiated population."
+ },
+ "THE_CONTRACT_NAMES_THE_GRADE_AND_CANNOT_HOLD_IT": {
+  "api/conditions.json erosive_esophagitis_healing.evidence.outcome": "'endoscopic healing (LA grade)'",
+  "...evidence.populations": "['erosive esophagitis'] -- a single undifferentiated entry",
+  "the_gap": "the contract's own outcome definition says the measurement is by LA grade, and its population vocabulary offers no way to say WHICH grade. So a grade-stratified result can only be stored by pooling it. CONTRACT_FIELDS is ('unit','comparator','horizon_weeks','population'), so contract_ok checks that 'erosive esophagitis' is permitted -- and it is. Nothing in the pipeline can notice that the grade went missing."
+ },
+ "A_SECOND_COMPARABILITY_PROBLEM_IN_THE_SAME_FIVE_ROWS": "esomeprazole's record is comparator 'active' while the other four are 'placebo'. The contract permits both, so contract_ok passes, but a 93.5 measured against an active comparator and a 74.0 measured against placebo are not on one scale. That is a separate defect from the grade, in the same five records.",
+ "LIVE_IMPACT_TODAY_IS_NONE_and_that_is_load_bearing": "all five records are label_sourced_noncomparable, which maps to UNRANKABLE_STATUS 'noncomparable_evidence'. I measured earlier this run that erosive-esophagitis healing ranks NOTHING in any of the 256 distinct scoped states -- all five PPIs are withheld. The contract's anchor is also marked PROVISIONAL and 'publishes no score', with a floor of 50 the file itself says was never sourced. So this defect is latent: it affects the published values and the profiles, and it would become a scoring defect the moment anyone marks these records comparable.",
+ "RECOMMENDATION": "do NOT resolve this by picking between esomeprazole and omeprazole. The finding is that the question is ill-posed as the schema stands: at grade A/B there is no significant difference, at C/D there is. Either add the grade to the contract's population vocabulary and re-source the five records per grade, or leave them noncomparable -- which is what they already are, and which is the honest state. The one thing to avoid is marking them comparable without the grade, which would publish a 21-point ordering the repo's own evidence does not support at mild grades.",
+ "fix_scope": "nothing proposed. A contract change plus a re-sourcing pass; it needs the label fetch that is still awaiting approval.",
+ "related": "codex_C6_VERIFIED.json (three healing rates per PPI across three stores), codex_F3_VERIFIED.json (what contract_ok does and does not check).",
+ "CORRECTION_this_is_NOT_decision_sheet_row_4": "I wrote this believing the pending 'esomeprazole vs omeprazole B/C' item meant Los Angeles grades. It does not -- B and C are PREGNANCY LETTER CATEGORIES (esomeprazole stores 'B', omeprazole stores 'C'). Row 4 is answered in ppi_pregnancy_letter_codes_FINDING.json. What remains in THIS file stands on its own evidence and was verified from the repo, but it is a finding I went looking for under a wrong heading, not the answer to a question on the sheet."
+}

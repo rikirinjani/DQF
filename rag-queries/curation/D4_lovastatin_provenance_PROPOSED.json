@@ -1,0 +1,34 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "PROPOSED -- NOT APPLIED. Provenance-only; the stored NUMBER is correct and should not change.",
+ "title": "D4: lovastatin's 5-year NNT is provenanced to 'the LIPID study', which this repo's own pravastatin profile identifies as a pravastatin trial",
+ "finding_origin": "Codex review section III (D4), verified by the workflow and re-read by me.",
+ "THE_RECORD": {
+  "file": "rag-queries/curation/label_sourcing_n6_batch4.json",
+  "drug": "lovastatin",
+  "dim": "nnt_mace_5yr",
+  "new": {
+   "value": 50,
+   "ci_95": null,
+   "dose": "20-40mg"
+  },
+  "both_quotes_tagged": "14 CLINICAL PHARMACOLOGY (LIPID study)",
+  "rationale_verbatim": "'NNT = 1/(0.055-0.035) = 50 over median 5.1y follow-up (arithmetic on label-reported rates, no external numbers). ci_95 omitted (not derivable from label); server.py consumer only reads .value (api/server.py:169). Dose from LIPID arm. Aligns with peer statin range 40-55.'"
+ },
+ "THE_NUMBER_IS_RIGHT": "the quoted text is unambiguously about lovastatin -- 'Lovastatin reduced the risk of a first acute major coronary event, the primary efficacy endpoint, by 37% (lovastatin 3.5%, placebo 5.5%)' -- and 1/(0.055-0.035) = 50 exactly. drugs.json stores {'value': 50, 'ci_95': null, 'dose': '20-40mg'}, which follows correctly from a lovastatin label. Nothing about the value needs changing.",
+ "THE_ATTRIBUTION_IS_NOT": {
+  "what_the_repo_says_LIPID_is": [
+   "profiles-statins/pravastatin.md:112 -- 'CARE, LIPID, WOSCOPS - landmark pravastatin trials'",
+   "profiles-statins/pravastatin.md:137 -- '| **LIPID** (1998) | Unstable angina + prior MI (n=9,014) | 40 mg vs placebo | ...'"
+  ],
+  "so": "a lovastatin label's section 14 cannot be the LIPID study. The trial the quotes describe is lovastatin's own primary-prevention trial, mislabelled. The number survives; its scientific identity does not."
+ },
+ "SCOPE_smaller_than_the_others": "this defect lives in a curation record under rag-queries/curation/, which is an audit artefact and is not served by the API. It does not reach /api/drugs or any profile page. Its cost is to the audit trail: a reader checking where the 50 came from is sent to the wrong trial. That is a real cost for an evidence-grounded project, and a smaller one than D1 or D3.",
+ "A_CORRECTION_TO_THE_WORKFLOW_ITSELF": "the workflow's stage-1 agent quoted the rationale as ending 'Dose from LIPID arm.' It does not -- that phrase appears mid-rationale and the sentence ends 'Aligns with peer statin range 40-55.' Its own challenge agent caught this. I re-read the record and confirm the challenge agent's version. The review's own aside that 'AFCAPS/TexCAPS appear nowhere in the repo' is also not literally true, since the review file itself is in the repo and names them.",
+ "PROPOSED_FIX": "replace the two `section` values with the label section as it actually reads, without a trial name DQF cannot substantiate -- e.g. '14 CLINICAL PHARMACOLOGY' alone -- and drop 'Dose from LIPID arm.' from the rationale, leaving the arithmetic sentence intact. Do NOT name AFCAPS/TexCAPS unless a label section on disk names it: substituting one unverified trial attribution for another repeats the defect.",
+ "fix_scope": "three strings in one curation file. No value changes, no API impact, no re-pin.",
+ "TWO_CHECKS_I_RAN_BEFORE_PROPOSING_THIS": {
+  "is_there_raw_lovastatin_label_text_on_disk": "NO -- rag-queries/curation/n6_raw/lovastatin.txt does not exist. So the quotes in the sourcing record came from a label that was not retained, and I cannot re-read the section heading to see what it really says. That is itself a reason to strip the trial name rather than replace it.",
+  "does_the_wrong_attribution_reach_a_profile": "NO. profiles-statins/lovastatin.md contains one case-insensitive match for 'lipid', and it is the heading '### Lipid + Safety Outcomes' -- not the LIPID trial. The scope claim below stands: this defect does not reach a published page."
+ }
+}

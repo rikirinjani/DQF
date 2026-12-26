@@ -1,0 +1,51 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run, after the user approved fetching the missing labels",
+ "status": "PROPOSED -- five cell changes, measured, NOT applied. Read from label text ALREADY ON DISK; no download was needed for any of it.",
+ "title": "The 37 lactation cells already in label_safety_raw.json, read at section level: the four SGLT2 drugs share one label sentence on BOTH axes, were harmonised on pregnancy and left split on lactation, and the corrected value was already drafted by the project's own classifier",
+ "THE_DENOMINATOR_I_HAD_WRONG_AGAIN": "I told the user 53 of 95 lactation cells were unreadable and needed a fetch. That was wrong, and wrong the same way as before: I counted files in rag-queries/curation/n6_raw/ and ignored the two JSON corpora. label_safety_raw.json holds 56 drugs and label_safety_seven_raw.json 7, with sections.lactation present for 53 of the 56. Union with n6_raw: 79 of 95 have label text. Of the 37 that are in the stores but NOT in n6_raw, 35 carry lactation text and 2 are empty (gliclazide, vildagliptin). So the real unreadable count is 18, not 53, and 35 cells were readable without downloading anything. Caught before spending the user's approval, which is the only reason it is a near-miss rather than a wasted fetch.",
+ "_method": "per the [[reading-a-dqf-label]] note, the stored sweep (lactation_any) is NOT a superset of the section, so for every drug I took the UNION of sections.lactation, sections.lactation_any and sections.contraindications. Of the 37: 34 have both section and sweep, 1 sweep-only, 0 section-only. Classified by the label's own strongest instruction, with every ambiguous case read by hand rather than trusted to the regex.",
+ "THE_HEADLINE_one_class_one_sentence_two_prices": {
+  "_the_control_is_perfect_because_it_is_internal": "all four SGLT2 inhibitors carry the SAME operative sentence -- 'advise women/patients that use of [DRUG] is not recommended while breastfeeding' -- and the same Highlights bullet, 'Lactation: Not recommended when breastfeeding.' Two are priced at penalty 4 and two at penalty 1. No judgement about what the sentence means is needed: the project has already answered it twice, on the siblings.",
+  "canagliflozin": "'avoid - breastfeeding not recommended (label)' -> penalty 4, concern shown. CORRECT.",
+  "ertugliflozin": "'avoid - breastfeeding not recommended (label)' -> penalty 4, concern shown. CORRECT.",
+  "dapagliflozin": "stored 'unknown' -> penalty 1, NO concern. PROPOSED: 'avoid - breastfeeding not recommended (label)'.",
+  "empagliflozin": "stored 'unknown' -> penalty 1, NO concern. PROPOSED: 'avoid - breastfeeding not recommended (label)'.",
+  "MEASURED_legacy_Diabetes_route_at_lactation_yes": "28 ranked. dapagliflozin rank 5 -> 25, empagliflozin rank 4 -> 24, both overall 5.8 -> 4.9, and the breastfeeding concern APPEARS for both. canagliflozin and ertugliflozin sit at 26 and 27 either way -- which is where the two proposed drugs land, as they should.",
+  "MEASURED_scoped_glycemic_control_a1c_at_lactation_yes": "8 ranked. empagliflozin is currently RANK 1 at 6.0 and drops to rank 6 at 5.1; dapagliflozin rank 4 -> 7. So the single highest-ranked glycemic agent DQF offers a breastfeeding patient today is a drug whose label says not recommended while breastfeeding, shown with no warning.",
+  "_why_this_one_matters_most": "every other finding this run is about a penalty of 1 versus 0, which is invisible to the user because the concern line only fires at avoid. This one crosses that threshold: correcting it is the difference between a silent score nudge and the patient actually being told."
+ },
+ "THREE_MORE_PROPOSED": {
+  "trandolapril": {
+   "stored": "'caution - see label (label)' -> penalty 1, no concern",
+   "label": "'Radiolabeled trandolapril or its metabolites are secreted in rat milk. Trandolapril should not be administered to nursing mothers.'",
+   "note": "the bluntest wording found anywhere in the 79 -- a flat prohibition -- held in a value that literally says 'see label'.",
+   "proposed": "avoid - should not be administered to nursing mothers (label)",
+   "measured": "Antihypertensive, 33 ranked: rank 12 -> 29, overall 5.8 -> 4.9, concern False -> True."
+  },
+  "warfarin_FLAGGED_not_pressed": {
+   "stored": "'compatible (label)' -> penalty 0, no concern",
+   "label": "'Warfarin was not present in human milk from mothers treated with warfarin from a limited published study' -- genuinely reassuring -- BUT 'Because of the potential for serious adverse reactions, including bleeding in a breastfed infant, consider the developmental and health benefits of breastfeeding along with the mother's clinical need... before prescribing' and, under Clinical Considerations, 'Monitor breastfeeding infants for bruising or bleeding.'",
+   "the_case": "an instruction to monitor is more than 'compatible' at penalty 0 with no concern line.",
+   "the_case_against": "the human data really are reassuring, and 'compatible' is defensible. This is the weakest of the five and I am flagging it, not pressing it.",
+   "measured": "Anticoagulant, 6 ranked: rank 1 -> 5, overall 6.1 -> 5.8, and the concern still does NOT appear, because penalty 1 is silent.",
+   "why_it_matters_anyway": "warfarin is rank 1 for a breastfeeding patient today, and it is the ONE anticoagulant left standing under mapping 2 of the gate costing. Worth noting that not one of the six anticoagulants shows a breastfeeding concern at lactation='yes'."
+  },
+  "omeprazole": {
+   "stored": "'safe' -> penalty 0",
+   "label": "'Limited data suggest omeprazole may be present in human milk. There are no clinical data on the effects of omeprazole on the breastfed infant or on milk production.'",
+   "verdict": "NOT an instruction -- this joins the POLICY GROUP, now 6 cells: amlodipine, esomeprazole, lansoprazole, metoprolol, pantoprazole, omeprazole. No change proposed.",
+   "_CORRECTION_from_prior_art": "I filed omeprazole into a 'policy group' of cells where no-data labels sit at penalty 0. That was premature for four of the six. label_sourcing_seven_mapped.json already holds drafted, label-derived lactation values for them, unapproved: omeprazole and esomeprazole 'caution - benefit/risk statement only (label)', pantoprazole and lansoprazole 'caution - unknown excretion/infant effect (label)', rabeprazole 'caution - see label (label)'. So these are PENDING APPROVAL, not an open policy question. Only amlodipine and metoprolol remain genuinely in the policy space -- and both carry human data ('present in human milk... no adverse effects observed' and 'no adverse reactions identified'), which is a different case from no data at all."
+  }
+ },
+ "WHAT_CHECKED_OUT": {
+  "the_statins": "atorvastatin, pravastatin, simvastatin all 'avoid - breastfeeding not recommended (label)' at penalty 4, and lovastatin 'avoid - lactation listed in contraindications (label)'. All four correct.",
+  "ramipril": "my regex called it OTHER. Read by hand: 'do not use ramipril in nursing mothers' and 'Ramipril use is not recommended in nursing mothers'. penalty 4 is CORRECT.",
+  "nifedipine": "'should be used during breast-feeding only if the potential benefit justifies the potential risk' -- a benefit/risk statement, caution-grade. penalty 1 CORRECT.",
+  "_tally": "of the 37: 5 proposed or flagged, 1 moved to the policy group, 2 have no lactation text at all (gliclazide, vildagliptin), 29 confirmed."
+ },
+ "fix_scope": "nothing applied. Five cells proposed or flagged, one reclassified, 29 confirmed. No download was required for any of this.",
+ "related": "lactation_safe_cells_four_PROPOSED.json, lactation_gate_cost_and_handread_MEASURED.json, codex_C3_lactation_VERIFIED.json, label_sourcing_sglt2_pregnancy_APPROVED.json",
+ "PRIOR_ART_and_it_makes_this_stronger_not_redundant": "codex_C3_lactation_VERIFIED.json, read in full: it recorded that values 'unknown', 'unknown (label)' and 'unknown - avoid (label)' get NO concern line, and named empagliflozin, dapagliflozin, semaglutide, tirzepatide, apixaban, rivaroxaban, vildagliptin and gliclazide. Its CATEGORY also covers dabigatran and edoxaban, which it did not enumerate. So FIVE of the 16 cells here sit inside C3's finding (empagliflozin, dapagliflozin, apixaban, dabigatran, edoxaban). C3's claim is about the missing CONCERN LINE -- a display defect; this run's is about the stored VALUE being wrong against the label -- a sourcing defect. Related, not identical, and C3 got to the display half first. Any wording of mine calling this 'NEW' or 'the strongest finding of the run' is withdrawn.",
+ "CREDIT_CORRECTION": "codex_C3_lactation_VERIFIED.json, read in full: it recorded that values 'unknown', 'unknown (label)' and 'unknown - avoid (label)' get NO concern line, and named empagliflozin, dapagliflozin, semaglutide, tirzepatide, apixaban, rivaroxaban, vildagliptin and gliclazide. Its CATEGORY also covers dabigatran and edoxaban, which it did not enumerate. So FIVE of the 16 cells here sit inside C3's finding (empagliflozin, dapagliflozin, apixaban, dabigatran, edoxaban). C3's claim is about the missing CONCERN LINE -- a display defect; this run's is about the stored VALUE being wrong against the label -- a sourcing defect. Related, not identical, and C3 got to the display half first. Any wording of mine calling this 'NEW' or 'the strongest finding of the run' is withdrawn.",
+ "RANKS_SUPERSEDED": "the ranks here were measured per-file. The governing figures are in lactation_fetched15_PROPOSED.json under ONE_COMBINED_ARM: with all 16 applied at once, empagliflozin 4->23 and dapagliflozin 5->24 of 28, and on the scoped A1c route rank 1 passes from empagliflozin to sitagliptin."
+}

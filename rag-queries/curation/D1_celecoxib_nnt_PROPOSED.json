@@ -1,0 +1,60 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "PROPOSED -- NOT APPLIED. Needs your decision on WHICH way to fix it.",
+ "title": "D1: celecoxib's NNT pairs the 400 mg value with the 200 mg label, and its CI matches no row in this repo",
+ "finding_origin": "Codex review section III (D1), verified by the workflow and re-measured by me.",
+ "WHAT_IS_STORED": {
+  "api/drugs.json l4_clinical.nnt_50_pain_relief": {
+   "value": 2.5,
+   "ci_95": "2.0-3.2",
+   "dose": "200mg"
+  },
+  "api/evidence.json endpoints.celecoxib.nnt_50_pain_relief": {
+   "value": 2.5,
+   "dose": "200mg",
+   "source": null,
+   "status": "legacy_unsourced",
+   "uncertainty": {
+    "kind": "ci_95",
+    "low": 2.0,
+    "high": 3.2,
+    "raw": "2.0-3.2"
+   },
+   "derived_from": "api/drugs.json l4_clinical.nnt_50_pain_relief"
+  },
+  "_note_on_the_second_store": "the NSAIDs live under evidence.json's `endpoints` container (77 drugs), not its `evidence` container (14 drugs). I looked in the wrong one first. Any fix must touch both stores, since endpoints is derived_from drugs.json."
+ },
+ "WHAT_THE_REPO_ITSELF_SAYS": {
+  "profiles/celecoxib.md:96": "| **Celecoxib 200 mg** | 3.0 (2.5-3.6) | ~40% | Moderate - lower than ibuprofen 400 mg |",
+  "profiles/celecoxib.md:97": "| **Celecoxib 400 mg** | **2.5 (2.2-2.9)** | ~50% | Cochrane 2008 |",
+  "validation/V1b-nsaid-guideline-concordance.md:84": "| **#1** | Celecoxib 400 mg | 2.5 | First-line (5/6) or preferred (1/6 ESCEO) |",
+  "the_two_defects": "(1) the VALUE 2.5 belongs to the repo's 400 mg row but carries the 200 mg dose label. (2) the stored CI 2.0-3.2 matches NEITHER row -- 400 mg is 2.2-2.9 and 200 mg is 2.5-3.6 -- so the interval has no derivation anywhere in this repository, and it has been promoted into the typed uncertainty schema as kind 'ci_95', which is the same pattern the review flags for the statins in D5.",
+  "CRITICAL_what_each_row_cites": "row 97 (400 mg, 2.5, CI 2.2-2.9) cites 'Cochrane 2008'. Row 96 (200 mg, 3.0, CI 2.5-3.6) cites 'Moderate - lower than ibuprofen 400 mg', which is a COMPARATIVE REMARK, NOT A SOURCE. Only one of the two rows is cited at all."
+ },
+ "WHAT_I_MEASURED_MYSELF": {
+  "method": "in-memory deep copy of server.drugs, restored in a finally with an identity assertion; legacy NSAID route, balanced, age 45, cv moderate, gi low, normal renal/hepatic, not pregnant.",
+  "acute_pain": {
+   "stored 2.5": "rank 3/10, overall 7.5, efficacy 9.8",
+   "repo's 200mg value 3.0": "rank 7/10, overall 7.1, efficacy 8.5",
+   "the review's Cochrane 200mg 4.2": "rank 9/10, overall 6.2, efficacy 5.5"
+  },
+  "inflammatory_pain": {
+   "stored 2.5": "rank 1/10, overall 7.8, efficacy 8.8",
+   "repo's 200mg value 3.0": "rank 1/10, overall 7.5, efficacy 7.5",
+   "the review's Cochrane 200mg 4.2": "rank 3/10, overall 6.6, efficacy 4.5"
+  },
+  "reconciliation_with_the_workflow": "EXACT, once I used stage 1's arm. At cv_risk=low, gi_risk=low, acute pain: stored 2.5 -> rank 2, overall 8.1, efficacy 9.8; 3.0 -> rank 7, overall 7.8, efficacy 8.5; 4.2 -> rank 9, overall 6.9, efficacy 5.5. Every figure matches stage 1 to the digit. My earlier note of a '0.3-0.7 gap' was an artefact of my own different arm and is withdrawn.",
+  "TWO_THINGS_THIS_DECOMPOSITION_SHOWS": [
+   "the DOSE LABEL is inert to scoring. Relabelling 200mg -> 400mg with the value unchanged gave rank 2, overall 8.1, efficacy 9.8 -- identical to stored on all three reported figures at that arm. (I compared the three scored figures for celecoxib's row, not the whole response byte-for-byte; 'byte-identical' in my first draft overstated what I checked.) Only `value` is read, so correcting the label fixes the published claim and moves no score.",
+   "the defect bites hardest in ACUTE pain. At inflammatory pain celecoxib holds rank 1 whether the value is 2.5 or 3.0; at acute pain it falls from 3rd to 7th at cv=moderate, and from 2nd to 7th at cv=low."
+  ],
+  "_arms_note": "the acute_pain block below was measured at cv_risk=moderate, gi_risk=low (celecoxib rank 3 -> 7). The reconciliation figures (rank 2 -> 7 -> 9, overall 8.1 / 7.8 / 6.9) are at cv_risk=low, gi_risk=low, which is stage 1's arm. Both are stated so neither is mistaken for the other."
+ },
+ "THE_OPTIONS_your_call": {
+  "A_relabel_the_dose_to_400mg": "set dose '400mg' and CI '2.2-2.9' in both stores, matching profiles/celecoxib.md:97 and V1b:84. Keeps the value 2.5. Moves NO score. CAVEAT, added after review: row 97's citation is 'Cochrane 2008', which I have NOT verified -- and the review itself reads Cochrane's 400 mg NNT as 2.6, not the 2.5 the row states. So A's citation is both unverified and disputed; it is better-sourced than row 96, not well-sourced.",
+  "B_correct_the_value_to_the_repo_200mg_row": "set value 3.0, CI '2.5-3.6', dose '200mg' from profiles/celecoxib.md:96. Costs celecoxib 5 ranks in acute pain and 0 in inflammatory. WARNING, added after review: row 96 carries NO source, so this swaps one unsourced number for another -- which contradicts D2's recommendation to null unsourced values and D4's warning against substituting one unverified attribution for another. The review also reads Cochrane's 200 mg NNT as 4.2, not 3.0, so this number may be wrong as well as uncited.",
+  "C_null_the_value_pending_a_real_source": "MEASURED at all three pain types, and not what I first wrote. I said it 'drops celecoxib out of efficacy ranking entirely'. It does not -- the scorer falls back to a documented class-median nnt of 4.0 (server.py:163) and celecoxib stays ranked: acute rank 8/10 efficacy 6.0 overall 7.0; inflammatory rank 3/10 efficacy 5.0 overall 7.3; none rank 9/10 efficacy 5.0 overall 6.7. Deleting the key behaves identically to nulling. So C keeps the drug in the ranking on a class-median number. See neutral_imputation_on_null_FINDING.json.",
+  "my_recommendation": "WITHDRAWN TWICE AND NOW QUALIFIED. B is out (row 96 has no source). A is weakly sourced (row 97 cites 'Cochrane 2008', which I cannot verify from disk and whose figure the review reads as 2.6, not 2.5). C does not withhold -- measured: it imputes efficacy 6.0 and celecoxib stays at rank 8. So NONE of the three data options stops the engine asserting something unsupported; they differ only in what it asserts. On that honest footing I recommend A, because it is the only option whose value, interval and dose label all come from one row that carries any citation at all, and because it moves no score -- then take the real fix at the rule level, not the cell level."
+ },
+ "what_I_did_NOT_verify": "the Cochrane CD004233 figures themselves (200 mg 4.2, 400 mg 2.6). No copy is in the repo -- rag-queries/raw/celecoxib-*.json carry no NNT -- and I have not been approved to fetch anything. The internal mismatch needs no external source."
+}

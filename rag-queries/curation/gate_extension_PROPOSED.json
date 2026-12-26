@@ -1,0 +1,132 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item F",
+ "status": "PROPOSED 2026-12-26. Measured. NOTHING APPLIED, NOTHING RE-PINNED.",
+ "title": "An extended gate grid costs under two seconds and discriminates three changes the current pin cannot tell apart",
+ "THE_PROBLEM": {
+  "what_the_current_pin_covers": "run_gate2.py hashes 704 queries. It sweeps renal over (normal, severe), hepatic over (normal, severe), pregnancy over (not_pregnant, third_trimester), and never sets QueryRequest.objective -- so the entire objective-scoped path at server.py:853-989 is unpinned.",
+  "it_samples_corners": "mild and moderate are unsampled on BOTH clinical-function axes, and first and second trimester are unsampled on the pregnancy axis. The grid tests the corners of the input space.",
+  "four_findings_this_session_live_in_those_gaps": [
+   "the hepatic mild/moderate concern-line gap -- no concern line below severe",
+   "the pregnancy first/second-trimester gap -- pregnancy_first_trimester_DEFECT.json, where BOTH arms hash to the same pin",
+   "edoxaban restricted at moderate by its own value but ranked there -- hepatic_edoxaban_moderate_DEFECT.json, again both arms hashing identically",
+   "the scoped route, where the SGLT2 first-trimester change is visible and the legacy route shows nothing"
+  ],
+  "the_pattern": "a change that moves nothing in the 704-grid reads exactly like a change with no effect. That inference was drawn wrongly once already this session and had to be retracted. The gate cannot distinguish 'no effect' from 'no coverage'."
+ },
+ "MEASURED_2026-12-26": {
+  "how": "gate3_full.py on the Mac, niced to 15 while the owner's Blender render held a core.",
+  "control": {
+   "queries": 704,
+   "seconds": 0.2,
+   "sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "reproduces_the_live_pin": true,
+   "_meaning": "the harness is faithful before anything is extended"
+  },
+  "extended_legacy_grid": {
+   "queries": 5632,
+   "seconds": 1.6,
+   "sha": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+   "axes": "renal x4, hepatic x4, pregnancy x4, 11 classes, 2 ages, 2 lactation, 2 (pain,cv)",
+   "statuses_seen": {
+    "objective_required": 5632
+   },
+   "_note": "every row returns status 'objective_required'. That is the legacy route's NORMAL status -- it still returns all 95 scored drugs. Not an error, not an empty answer. Worth stating because it looks alarming in a status histogram."
+  },
+  "scoped_erosive_esophagitis_healing": {
+   "queries": 512,
+   "seconds": 0.1,
+   "sha": "7f7d72c3170581e1680d831d9a4e3bcc2cd37660c8d56a079ea3f17261807697",
+   "statuses_seen": {
+    "no_rankable": 512
+   },
+   "ranked_rows_total": 0,
+   "_finding": "ZERO drugs are ranked in any of the 512 patient states. Every single one returns no_rankable, because all five PPIs are withheld by the 'noncomparable_evidence' rule -- their healing rates come from different trials that cannot be compared head to head. This objective can never rank anything at present. That is the evidence contract working as designed, not a defect, and the summary text says so plainly. A scoped pin is still worth having: it would catch any change that made a PPI rankable without new comparable evidence.",
+   "queries_CORRECTION": "512 queries, but only 256 DISTINCT states: the harness loops the two (pain, cv) arms the legacy grid needs, and the scoped route ignores pain_type and cv_risk -- verified by comparing two responses that differ only in those two fields and finding them byte-identical. So each scoped state is hashed twice. Harmless for a pin, but the state count is 256 per objective, not 512, and the script should drop the outer loop when an objective is set."
+  },
+  "scoped_glycemic_control_a1c": {
+   "queries": 512,
+   "seconds": 0.1,
+   "sha": "09fef99cebac19c9df8540e09d535ece48098216e72093464998087325533b30",
+   "statuses_seen": {
+    "ok": 128,
+    "no_rankable": 384
+   },
+   "ranked_rows_total": 928,
+   "_finding": "128 of 512 rows return status ok and the rest no_rankable. Because the rows double-count the (pain, cv) arms, that is 64 of 256 distinct states -- exactly a quarter. A quarter is suspicious: it is the share of rows with pregnancy_status = not_pregnant, which would mean A1c ranks nothing in ANY pregnancy state. NOT yet confirmed -- the breakdown by axis has not been run, and saying 'a quarter of clinical states' without it would be the same unmeasured inference this file's title had to be corrected for.",
+   "queries_CORRECTION": "512 queries, but only 256 DISTINCT states: the harness loops the two (pain, cv) arms the legacy grid needs, and the scoped route ignores pain_type and cv_risk -- verified by comparing two responses that differ only in those two fields and finding them byte-identical. So each scoped state is hashed twice. Harmless for a pin, but the state count is 256 per objective, not 512, and the script should drop the outer loop when an objective is set."
+  },
+  "THE_HEADLINE": {
+   "total_queries": 7360,
+   "total_seconds": 2.1,
+   "extra_cost_over_the_current_pin_seconds": 1.9,
+   "reading": "the whole extended grid -- 9.4x the queries, every blind spot closed, both objectives pinned -- runs in about two seconds. Cost is not what has kept the gate narrow. I had assumed the 704 grid took tens of seconds because my earlier runs felt slow; that was SSH and import overhead, not the queries. 704 queries take 0.2s."
+  }
+ },
+ "WHAT_I_AM_PROPOSING": {
+  "1": "widen run_gate2.py's three clinical axes from 2 levels to 4. Keeps one hash, replaces the pin, costs 1.4 seconds.",
+  "2": "add one scoped hash per objective, iterating the same four axes. Two more pins, 0.2 seconds. These are the first pins the scoped route has ever had.",
+  "3": "keep the current 704 hash as a separate control assertion, so a future failure says whether the corner cases moved or only the middle did. Cheap and it localises breakage.",
+  "explicitly_NOT_proposed": "I am not re-pinning anything. The three new hashes are recorded here as measurements. Applying them is your call, and it should happen AFTER you decide the pending cell and rule changes, since several of those move these hashes by design."
+ },
+ "DEPENDENCY_ORDER_THIS_MATTERS": "Do not adopt the extended pins before deciding the pregnancy first-trimester rule, the edoxaban moderate rule and the 22 pregnancy cells. Each of those is invisible to the CURRENT pin but WOULD move an extended pin -- that is the whole point of extending it. Adopt the extension first and every one of those approvals then arrives as a pin mismatch that has to be re-blessed. Decide the behaviour, then pin it.",
+ "WHERE_THE_SCRIPT_IS": "tools-unversioned/gate3_full.py, with its output in tools-unversioned/outputs/. run_gate2.py itself still lives only on the Mac and in tools-unversioned/ -- it is still not version controlled, which is a standing item.",
+ "WHAT_IS_NOT_MEASURED_HERE": "I measured the extended grid's COST and its coverage of the input space. I did NOT measure its SENSITIVITY -- that is, whether each pending proposal actually moves one of the three new hashes. A first draft of this file was titled 'closes every blind spot', which asserts sensitivity from coverage. Coverage is necessary, not sufficient: a change could still cancel out within the wider grid. The pending changes to run through the extended hashes are the edoxaban moderate rule, the pregnancy first-trimester rule, the three hepatic T2 cells, the 22 pregnancy cells, and hepatic options A/B/C -- A, B and C are the sharpest test, because they are INDISTINGUISHABLE under the current pin (all three give 416cb903) and three distinct extended hashes would be direct proof the extension discriminates.",
+ "SENSITIVITY_MEASURED_2026-12-26": {
+  "_this_replaces_the_caveat_below": "WHAT_IS_NOT_MEASURED_HERE said the extension's sensitivity was unmeasured and that hepatic options A/B/C were the sharpest test. That test has now been run.",
+  "the_test": "options A, B and C differ only at mild and moderate hepatic impairment, which the pinned grid does not sample. All three produce the IDENTICAL 704-grid hash. If the extended grid separates them, it discriminates; if not, the extension's premise fails.",
+  "how": "tools-unversioned/sensitivity.py on the Mac. Each option is applied by wrapping server._compute_safety and server._generate_concerns to remap the hepatic value for SCORING only -- eligibility keeps reading the real stored value, so the gate behaves identically in all four arms. That matters because option B defers the restriction to the gate; remapping the data instead would have disabled the very mechanism B relies on.",
+  "under_the_current_704_pin": {
+   "status_quo": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "A_mirror_norm_lact": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+   "B_gate_deferred": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+   "C_strict": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553"
+  },
+  "under_the_extended_5632_grid": {
+   "status_quo": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+   "A_mirror_norm_lact": "cc0e346c1d56b3a83f55937c3cf20cb03b855d6afa99253523e0c391427a700b",
+   "B_gate_deferred": "f681b2a2a95a2160e710a5088c7cf37cffdf9d633fafec9776e695b837ab8b3f",
+   "C_strict": "1fcee0cb240a80f0193b00f27d1721fd9531f897f2918d498d69719974715ee0"
+  },
+  "verdict": {
+   "status_quo_reproduces_live_pin": true,
+   "status_quo_reproduces_extended_baseline": true,
+   "distinct_hashes_under_current_pin": 2,
+   "distinct_hashes_under_extended_grid": 4,
+   "ABC_identical_under_current_pin": true,
+   "ABC_distinct_under_extended_grid": true
+  },
+  "reading": "2 distinct hashes under the current pin, 4 under the extended grid. A, B and C collapse to one hash today and separate into three distinct hashes once mild and moderate are sampled. The extension discriminates, measured rather than argued.",
+  "BOTH_CONTROLS_PASS": "the status-quo arm reproduces the live pin 3e6c199f AND the unwrapped extended baseline b55061a4, so the wrapper is faithful in both directions. The first run of this test FAILED the second control and the cause was a defect in my harness, not in the options -- see the note in the hepatic options file about the six drugs with no hepatic_safety key. Worth stating because an unexplained hash gap would have invalidated the whole comparison, and the first version of this section would have reported the right conclusion from a wrong baseline."
+ },
+ "SENSITIVITY_AGAINST_THE_REAL_PENDING_PROPOSALS_2026-12-26": {
+  "_why_this_is_stronger_than_the_ABC_test": "A/B/C are three hypothetical scoring tables. These are the changes actually queued for your decision.",
+  "controls": {
+   "control_reproduces_live_pin": true,
+   "control_reproduces_extended_baseline": true
+  },
+  "results": {
+   "edoxaban_moderate_rule": {
+    "pin_704_MOVES": false,
+    "extended_MOVES": true,
+    "CAUGHT_ONLY_BY_THE_EXTENSION": true
+   },
+   "pregnancy_first_trimester_rule": {
+    "pin_704_MOVES": true,
+    "extended_MOVES": true,
+    "CAUGHT_ONLY_BY_THE_EXTENSION": false
+   },
+   "hepatic_T2_three_cells": {
+    "pin_704_MOVES": true,
+    "extended_MOVES": true,
+    "CAUGHT_ONLY_BY_THE_EXTENSION": false
+   }
+  },
+  "reading": {
+   "edoxaban_moderate_rule": "invisible to the live pin, caught by the extension. The clearest case for widening: a restriction the data already asserts, acting at a level the pin never samples.",
+   "pregnancy_first_trimester_rule": "moves BOTH, but only because the proposal renames a value string. Decomposed separately: the rule alone moves the extended grid and NOT the live pin; the rename alone moves both. See the correction in pregnancy_first_trimester_DEFECT.json.",
+   "hepatic_T2_three_cells": "moves both. valsartan's new value restricts at severe, which the live pin does sample, so no extension is needed to see it."
+  },
+  "honest_summary": "one of the three pending changes is caught only by the extension, and a second is caught only in its behavioural half. The extension is not necessary for every pending item -- cell changes at severe are already covered -- and claiming otherwise would overstate it. It is necessary for anything acting at mild, moderate, or the first two trimesters, which is where five of this session's findings sit."
+ },
+ "CORRECTION_2026-12-26_the_cv_axis_is_not_a_gap": "this file lists cv_risk among the axes the 704-query pin does not fully cover, because the grid ties cv to pain_type and never visits cv='high'. MEASURED AFTERWARDS: there is nothing there to cover. Across 11 classes x 3 pain types, cv_risk changes the response at all in 18 of 33 cells; in ALL 18 of those, 'high' is byte-identical to 'moderate'. api/server.py has SIX behavioural reads of cv_risk -- four testing `in (\"moderate\",\"high\")` at lines 187, 254, 502 and 672, and two testing `== \"low\"` at 500 and 680 -- so no read distinguishes high from moderate. Visiting cv='high' would add 0 bits. I withdraw the cv half of this file's coverage claim; the pregnancy, hepatic and renal halves stand. See cv_risk_axis_FINDING.json. (An earlier version of this note said '33 of 33' and 'all four reads'; both were counted wrong -- 15 of the 33 cells are ones where cv_risk does nothing at all, where the equality is trivial.)"
+}

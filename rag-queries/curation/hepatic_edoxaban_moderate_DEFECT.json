@@ -1,0 +1,54 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item B",
+ "status": "PROPOSED 2026-12-26 - a GATE change. Awaiting user approval. NOTHING APPLIED.",
+ "title": "edoxaban at moderate hepatic impairment: a KNOWN limit, now measured",
+ "THE_DEFECT": {
+  "stored_value": "moderate/severe impairment: not recommended (label)",
+  "sole_carrier": "edoxaban",
+  "the_rule": "api/eligibility.py _rule_hepatic_restricted opens with `if patient.get(\"hepatic_function\", \"normal\") != \"severe\": return False`, so it returns False BEFORE reading the value at mild, moderate or normal. The 'moderate/' half of edoxaban's value has therefore never done anything at all.",
+  "measured_today": "_rule_hepatic_restricted(edoxaban, ...) returns False at normal, mild AND moderate, True only at severe. edoxaban is RANKED for a patient with moderate hepatic impairment.",
+  "why_it_is_provable_without_the_label": "edoxaban is one of the 32 drugs with no raw label text on disk, and rag-queries/curation/edoxaban_evidence.json's safety_hepatic field holds only a PubMed query string and one useless snippet -- no label quote. So I cannot re-read the label here. I do not need to: the defect is an INTERNAL inconsistency. DQF's own stored value asserts the label restricts at moderate and severe; DQF's own gate acts only at severe. One of the two is wrong whichever way the label reads.",
+  "a_separate_smaller_finding": "that '(label)' suffix asserts a label reading that nothing on disk records -- the evidence file has no quote. Consistent with [[label-suffix-is-not-provenance]], in the other direction: a suffix is not proof either. Worth re-sourcing when the 32-drug fetch is approved."
+ },
+ "THE_PROPOSAL": {
+  "what": "add HEP_RESTRICTED_MODERATE = {'moderate/severe impairment: not recommended (label)'} and have _rule_hepatic_restricted return, at hepatic_function == 'moderate', whether the value is in that set.",
+  "precedent": "the same shape as PREG_RESTRICTED_THIRD_TRI = {'C/D'} at api/eligibility.py:163 -- a set whose members restrict at one specific level. Not invented.",
+  "THE_TRAP_I_AVOIDED": "the naive fix -- changing the guard to `not in ('moderate', 'severe')` and letting moderate fall through to the existing body -- also makes every HEP_UNKNOWN value return None at moderate. That would newly WITHHOLD exenatide, sitagliptin, pramlintide, rivaroxaban, dabigatran, enoxaparin and the six None-valued drugs at moderate, all of which are ranked there today. The fix must key on the value, not widen the level guard. The measurement asserts that side effect did not occur.",
+  "scope": "4 lines in api/eligibility.py. No drugs.json change. No vocabulary change."
+ },
+ "MEASURED_2026-12-26": {
+  "how": "measure_edox.py on the Mac; the rule replaced with a wrapper and HARD_RULES rebuilt, both restored in a finally. api/eligibility.py not edited in either tree.",
+  "transitions": {
+   "RANKED->EXCLUDED": 2
+  },
+  "detail": {
+   "RANKED->EXCLUDED": [
+    "Anticoagulant|moderate|edoxaban",
+    "any|moderate|edoxaban"
+   ]
+  },
+  "scores_moved": {},
+  "side_effect_check_no_unknown_value_withheld_at_moderate": true,
+  "normal_and_mild_untouched": true,
+  "severe_untouched": true,
+  "reading": "exactly two bucket moves, both edoxaban at moderate, both RANKED -> EXCLUDED. No score moves. No other drug moves at any level. This is the most isolated change measured in any batch.",
+  "THE_PIN_DOES_NOT_MOVE": {
+   "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "on_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "off_reproduces_the_live_pin": true,
+   "rows_differing": 0,
+   "why": "run_gate2.py's grid sweeps hepatic_function over ['normal','severe'] only. A defect living at moderate is invisible to it, and so is the fix. FOURTH instance of this pattern, after the hepatic mild/moderate concern-line gap, the unpinned scoped route, and the pregnancy first/second-trimester gap. The pin samples the corners of the input space and this project's defects keep living in the middle."
+  }
+ },
+ "WHAT_APPLYING_THIS_WOULD_REQUIRE": [
+  "1. api/eligibility.py: add HEP_RESTRICTED_MODERATE and the moderate branch (~4 lines).",
+  "2. rag-queries/test_indication_gate.py:1047 test_hepatic_restriction_is_severe_only must be rewritten, not merely extended: it asserts the current behaviour for EVERY id in HEP_RESTRICTED_IDS at moderate, and its docstring states the accepted rationale. Verified by reading it, not assumed. Replace with an assertion that edoxaban is excluded at moderate, that the other restricted ids are not, and that no HEP_UNKNOWN drug became withheld there.",
+  "3. No re-pin: measured, both arms hash to 3e6c199f. Say so in the commit or an unchanged pin reads as 'no effect'.",
+  "4. QMS record, pm1-trace, MemPalace note, crashlog, retrace."
+ ],
+ "CORRECTION_read_first": {
+  "i_first_called_this_a_defect_it_is_not": "rag-queries/test_indication_gate.py:1047 test_hepatic_restriction_is_severe_only documents this behaviour deliberately. Its docstring: \"NOTE edoxaban label says 'moderate/severe ... not recommended' yet it is still ranked at MODERATE -- there is no moderate gate, by design, and that is a known limit, not an oversight.\" The test then PINS it, asserting the rule returns False at moderate for every restricted id and that \"moderate/severe\" is still in edoxaban's value. So the inconsistency was found, understood and accepted before I got here, and the handoff that sent me looking listed it as an outstanding item rather than a discovery.",
+  "what_is_actually_new_here": "the COST of closing it, which the original decision was taken without. Measured: two bucket moves, both edoxaban at moderate, RANKED -> EXCLUDED. Zero score moves. Zero other drugs move at any level. No HEP_UNKNOWN drug becomes withheld at moderate. The pinned 704-grid does not move at all. Four lines of code. If the limit was accepted because closing it looked expensive or risky, that premise is now measurably false.",
+  "and_the_trap_that_probably_motivated_the_original_decision": "the obvious implementation -- widening the level guard -- really would have been expensive, withholding roughly a dozen HEP_UNKNOWN drugs at moderate. Keying on the value instead avoids that entirely, and the measurement asserts it did not happen. That may be the piece the original decision was missing."
+ }
+}

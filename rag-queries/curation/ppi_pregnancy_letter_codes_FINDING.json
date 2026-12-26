@@ -1,0 +1,39 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "FINDING -- measured. This is decision-sheet row 4, correctly identified at last.",
+ "title": "Esomeprazole 'B' and omeprazole 'C' differ by 2.0 safety points and one pregnancy warning, on letter codes neither current label carries",
+ "what_the_pending_item_was": "'the esomeprazole vs omeprazole B/C inconsistency'. B and C are PREGNANCY LETTER CATEGORIES. I first mis-read them as Los Angeles oesophagitis grades and wrote a whole finding under that heading; the advisor caught it and this file replaces it as row 4's answer.",
+ "WHAT_IS_STORED": "esomeprazole 'B', omeprazole 'C', lansoprazole 'B', pantoprazole 'B', rabeprazole 'B'. Omeprazole is the only 'C' among the five, and esomeprazole is its S-enantiomer.",
+ "WHAT_THE_LABELS_SAY": "quoting label_sourcing_pregnancy_ondisk7_PROPOSED.json, which held these cells for your decision: 'esomeprazole, omeprazole, lansoprazole and pantoprazole all carry MODERN PLLR labels with an 8.1 Risk Summary and NO letter category at all. Their stored B/B/B/C therefore cannot have come from the current label. But DQF's pregnancy vocabulary has no value for what those labels actually say.'",
+ "MEASURED_what_the_letter_is_worth": {
+  "method": "legacy PPI route, age 30, pain none, cv low, gi low, normal renal/hepatic, lactation no, balanced.",
+  "not_pregnant": "INERT. esomeprazole 'B' ranks 3/5 at overall 7.6; omeprazole 'C' ranks 5/5 at 7.0; setting omeprazole to 'B' or to 'unknown' changes NOTHING. The axis correctly does not apply, and the 0.6 gap between them at this state comes from elsewhere.",
+  "first_trimester_and_third_trimester_identical": {
+   "esomeprazole 'B'": "ranked 3/5, overall 7.3, safety 6.5, NO pregnancy concern",
+   "omeprazole 'C'": "ranked 5/5, overall 6.1, safety 4.5, concern 'Pregnancy caution - limited safety data'",
+   "omeprazole -> 'B'": "ranked 5/5, overall 6.7, safety 6.5, concern GONE",
+   "esomeprazole -> 'C'": "ranked 4/5, overall 6.8, safety 4.5, concern APPEARS",
+   "omeprazole -> 'unknown'": "WITHHELD [pregnancy_x: unknown, pregnancy_restricted: unknown, safety_unknown: unknown]"
+  },
+  "the_letter_is_worth": "2.0 safety points and the presence or absence of a pregnancy warning, in both trimesters. On overall it is worth 0.6 for omeprazole (6.1 -> 6.7) and 0.5 for esomeprazole (7.3 -> 6.8). NOTE: the full 1.2 gap between the two drugs is NOT all the letter -- 0.6 of it is present at not_pregnant, where the letter is inert, and comes from elsewhere."
+ },
+ "THE_FINDING": "a pregnant patient querying DQF sees a pregnancy caution on omeprazole and none on esomeprazole -- its own S-enantiomer -- and a 1.2-point overall gap, because one cell says 'C' and the other says 'B'. Neither current label carries a letter category, so neither value can be re-derived from the label it supposedly came from. This is the pre-PLLR letter problem with a measured price attached.",
+ "the_fail_closed_fix_works_here": "setting omeprazole to 'unknown' correctly WITHHELDS it in both trimesters via all three pregnancy rules, and leaves it untouched at not_pregnant. That is commit fe06e98 behaving as designed -- so the honest option is available and its cost is measured: one of five PPIs withheld from pregnant patients.",
+ "THE_OPTIONS_your_call": {
+  "_these_are_the_held_blocks_own_options_not_mine": "label_sourcing_pregnancy_ondisk7_PROPOSED.json already lists three. I had invented a fourth and recommended it; the held block's own reasoning refutes it -- see the withdrawal below.",
+  "A_add_a_vocabulary_value": "'advise of potential fetal harm (label)' in PREG_KNOWN, placed between the letter codes and the restricted strings. A gate change needing its own approval. This is the only option that lets the four labels say what they actually say, and the only one that could put the warning on lansoprazole and pantoprazole where their labels put it.",
+  "B_leave_all_four_and_record_them_as_legacy": "honest, changes nothing, leaves the anti-correlated warning in place.",
+  "C_settle_only_the_esomeprazole_omeprazole_inconsistency": "cheap and self-contained. The two labels carry nearly identical pregnancy text, so one of 'B' and 'C' is wrong whichever is right. Measured cost of harmonising to 'B': omeprazole 5/5 at overall 6.7, safety 6.5, warning gone.",
+  "my_recommendation": "A as the real fix, C only if you want the enantiomer inconsistency gone first -- and if you take C, harmonise toward whichever value you would give a letterless modern label, not automatically to 'B'.",
+  "WITHDRAWN_my_earlier_unknown_recommendation": "I recommended setting these cells to 'unknown' as 'the honest interim'. The held block refutes it in its own words: these labels carry human epidemiologic data, 'and a good deal of it', so a value meaning no-data would be FALSE and a restricted value would overstate. Withholding here would be dishonest in the other direction, not neutral. I withdraw it. The measurement above is kept because it costs the option, not because the option is advisable."
+ },
+ "fix_scope": "nothing applied. Both cells remain as stored.",
+ "related": "label_sourcing_pregnancy_ondisk7_PROPOSED.json, pregnancy_classifier_P4_DEFECT.json, pregnancy_first_trimester_DEFECT.json",
+ "MEASURED_option_B_at_its_real_scope": {
+  "_why": "I first costed 'set both to unknown' as 'leaving 3 of 5 PPIs' without running it, and the held block names FOUR letterless labels, not two.",
+  "not_pregnant": "INERT at every scope -- all five stay ranked whether two or four cells are set to 'unknown'.",
+  "first_trimester, esomeprazole + omeprazole -> 'unknown'": "2 withheld, 3 ranked: pantoprazole, rabeprazole, lansoprazole.",
+  "first_trimester, ALL FOUR letterless -> 'unknown'": "4 withheld, ONE ranked: rabeprazole alone. And rabeprazole is itself one of the pending pregnancy cells on the decision sheet, so the honest interim at full scope leaves a pregnant patient a single PPI whose own cell is unresolved."
+ },
+ "THE_SHARPER_FINDING_the_warning_is_ANTI_CORRELATED_with_the_labels": "reading the held block's four label summaries against the measured behaviour: LANSOPRAZOLE's label says 'Advise pregnant women of the potential risk to the fetus' and its Highlights say 'may cause adverse effects on fetal bone growth and development'. PANTOPRAZOLE's says 'Advise pregnant women of the potential risk of fetal harm' and 'may cause fetal harm'. Both are stored 'B' and DQF shows NO pregnancy warning for either. ESOMEPRAZOLE and OMEPRAZOLE carry NO advisory sentence at all -- yet omeprazole is stored 'C' and is the ONE PPI for which DQF prints 'Pregnancy caution - limited safety data'. So the warning DQF shows is driven by a letter code that runs OPPOSITE to which labels actually tell a prescriber to advise the patient. That is worse than an inconsistency between two enantiomers: it is a warning pointing at the wrong drugs."
+}

@@ -1,0 +1,48 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex C6 CONFIRMED in full, with all fifteen numbers checked.",
+ "title": "Codex C6 reproduces: the same app refuses to compare PPI healing rates, publishes a different one, and displays a third",
+ "THE_THREE_HEALING_RATES_all_verified_from_disk": {
+  "_columns": "drug | api/evidence.json audited value | api/drugs.json l4_clinical.ee_healing_8wk_pct | the regimen card's healing_rate",
+  "omeprazole": [
+   74.0,
+   85,
+   92
+  ],
+  "esomeprazole": [
+   93.5,
+   90,
+   92
+  ],
+  "pantoprazole": [
+   92.6,
+   89,
+   92
+  ],
+  "lansoprazole": [
+   95.4,
+   86,
+   92
+  ],
+  "rabeprazole": [
+   84.0,
+   84,
+   92
+  ],
+  "verdict": "every cell matches the review's table exactly. The audited values carry a dose and an fda_label/DailyMed source; the l4_clinical figures carry neither. The widest gap is omeprazole: 74.0% audited against 85% published, 11 points apart, with the audited figure the lower one."
+ },
+ "THE_BEHAVIOUR_verified_at_runtime": {
+  "scoped_route": "objective=erosive_esophagitis_healing returns status no_rankable with all five PPIs withheld under the rule 'noncomparable_evidence' -- their healing rates come from different trials and the contract refuses to compare them.",
+  "legacy_route": "omit the objective and the same five are ranked with composite scores. Confirmed: the response contains 'healing_rate', 'Best as monotherapy' and the value 92.",
+  "the_card": "each legacy result row carries combo_suggestions. Omeprazole's first entry is {'label': 'Best as monotherapy - PPI monotherapy', 'evidence': 'Strong', 'healing_rate': 92}. server.py:581 sources that number from the regimen's healing_8wk_pct, so it is a CLASS-level figure printed on an individual drug's card.",
+  "the_switch": "server.py selects on truthiness of req.objective; the UI sends the field only when non-empty, so legacy is the default path."
+ },
+ "WHAT_I_ADD_the_disclaimers_contradict_the_payload": {
+  "the_api_does_disclaim": "the legacy response carries deprecated: true and deprecation_note: 'Legacy cross-indication ranking is not objective-scoped; pass `objective` for the scoped path (N6b).' So the deprecation is real and machine-readable, which the review does not mention.",
+  "the_ui_does_warn": "query-tool.html:1100 shows 'Without a goal, scores from different indications are not comparable and no drug is recommended.'",
+  "but_the_payload_says_otherwise": "that hint asserts NO DRUG IS RECOMMENDED. The same request returns 95 ranked drugs with overall scores, and a card headed 'Best as monotherapy' with a healing rate of 92 marked evidence 'Strong'. A label beginning 'Best as' is a recommendation. So the disclaimer is not merely insufficient, as the review argues -- it is contradicted by the body of the response it accompanies.",
+  "one_thing_HAS_been_fixed": "server.py:915 sets combo_suggestions to [] on the scoped path, commented 'disabled in scoped v1 (review F08)'. So an earlier review finding did close the card on the scoped route. It remains on the legacy route, which is the default."
+ },
+ "fix_scope": "not a cell change. Either the legacy route stops ranking and stops emitting regimen cards, or l4_clinical's healing figures are reconciled with the audited ones and the class-level number is removed from individual cards. Both are design decisions and both are yours. Nothing proposed or changed here.",
+ "relation_to_the_other_verifications": "C6 is the fourth Critical finding checked today. F1 CONFIRMED verbatim, C2 STALE (your fail-closed fix closed it), C3 SPLIT (pregnancy half stale, breastfeeding half live), C6 CONFIRMED. Plus L3 and L4 CONFIRMED with their exact numbers."
+}

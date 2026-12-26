@@ -1,0 +1,184 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item D",
+ "status": "AUDIT 2026-12-26. Extends Codex F1. One measured probe, one NEW finding. NOTHING APPLIED.",
+ "title": "renal_excretion_pct does not hold one quantity, which makes the renal PK penalty mis-aimed",
+ "CREDIT_READ_THIS_FIRST": {
+  "the_structural_findings_below_are_CODEX_F1_not_mine": "reviews/2026-12-25-codex-adversarial-review.md lines 34-99 already establishes all three: that api/eligibility.py's hard rules never evaluate renal function, that no diabetes drug carries l3_systems.renal_risk so the numeric fallback supplies zero, and that the PK penalty fires only above 50% while ertugliflozin stores exactly 50. F1 also reproduced the consequence end to end -- ertugliflozin winning glycemic_control_a1c at severe renal impairment, against a label advising against use below eGFR 45 -- and showed the winner is decided by the stable sort's handling of an exact tie. I restated those as discoveries in a first draft of this file. They are not. Corrected.",
+  "what_this_audit_actually_adds": [
+   "the breadth: how many drugs each structural gap touches, counted rather than sampled",
+   "the nine drugs sitting exactly on the boundary, where F1 names only ertugliflozin",
+   "a measurement of what closing the boundary would cost",
+   "and one finding F1 does not make: the field's units are not consistent across drugs"
+  ]
+ },
+ "NEW_FINDING_the_field_conflates_two_quantities": {
+  "the_proof_from_the_repo_itself": "rag-queries/anticoagulant_rescore.json states the basis for two values in incompatible terms. rivaroxaban: 'renal_excretion_pct = 66 (33% unchanged + 33% metabolites)'. dabigatran: 'renal_excretion_pct = 80-85 unchanged'. One value sums parent drug and metabolites; the other counts parent drug only. The field is therefore not comparable across drugs, and a single numeric threshold applied to it compares unlike things.",
+  "F1_found_the_same_thing_at_the_label": "F1 quotes STEGLATRO reporting ~50.2% urinary recovery of drug-related RADIOACTIVITY with only 1.5% of the dose recovered UNCHANGED. So ertugliflozin's stored 50 is mass balance, not renal clearance of active drug. F1 calls neither reading a defensible substitute for the label's renal restrictions. This audit shows that is not a one-drug problem.",
+  "the_cohort": {
+   "drugs_at_or_above_50_whose_own_record_says_they_are_hepatically_metabolised": 42,
+   "so_their_stored_value_must_be_largely_urinary_recovery_of_metabolites": true,
+   "examples_with_their_own_metabolism_field": {
+    "naproxen": "95 | CYP2C9 (major), CYP1A2",
+    "esomeprazole": "80 | CYP2C19 (~70%) + CYP3A4",
+    "omeprazole": "77 | CYP2C19 (>80%) + CYP3A4",
+    "nifedipine": "80 | Hepatic CYP3A4",
+    "glipizide": "80 | Hepatic CYP2C9 (hydroxylation -> INACTIVE metabolites)",
+    "verapamil": "70 | Hepatic CYP3A4 (norverapamil active)"
+   },
+   "genuinely_renally_cleared_unchanged": 9,
+   "which_are": [
+    "sucralfate(wrong, see below)",
+    "lisinopril",
+    "hydrochlorothiazide",
+    "metformin",
+    "exenatide",
+    "ranitidine",
+    "chlorthalidone",
+    "olmesartan",
+    "acarbose"
+   ],
+   "missing_the_field_entirely": [
+    "lovastatin",
+    "warfarin"
+   ]
+  },
+  "the_single_clearest_contradiction": "sucralfate stores renal_excretion_pct = 100. Two keys away in the same record, l2_pk.metabolism reads 'None (non-systemic)' and l2_pk.special reads 'Minimal systemic absorption (<5%)'. A drug that is under 5% absorbed cannot excrete 100% of the dose in urine; it leaves in the faeces. This value is refuted by its own record, needs no external source to see, and is the cleanest demonstration that the field was not populated against one definition.",
+  "the_consequence": "the PK penalty for renal impairment fires on about 42 drugs because their INACTIVE metabolites appear in urine, which is not a renal-dosing signal. Meanwhile metformin -- genuinely eliminated unchanged, genuinely restricted below roughly eGFR 30 -- draws exactly the same penalty as nifedipine, which has no renal restriction at all. The penalty does not separate the drugs that need renal caution from the drugs that do not.",
+  "scope_of_a_fix": "a data task across up to 51 records, needing a written definition of the field first. Not a code change and not something to start without your decision."
+ },
+ "BREADTH_of_the_F1_gaps": {
+  "l3_systems.renal_risk_present_on": "11 of 95 drugs -- the 10 NSAIDs and 1 statin",
+  "absent_on": {
+   "Antihypertensive": 33,
+   "Diabetes": 28,
+   "Anticoagulant": 6,
+   "Statin": 5,
+   "PPI": 5,
+   "H2RA": 3,
+   "Antacid": 2,
+   "Alginate": 1,
+   "Mucosal Protectant": 1
+  },
+  "note": "F1 says 'none of the 28 diabetes drugs'. It is 84 of 95 -- every class except NSAID is almost entirely empty. _generate_concerns gates its 'Renal risk' line on renal_risk >= 1, so those 84 never show a renal concern either.",
+  "eligibility_py_mentions_renal": "zero times, confirming F1's reading of the hard rules"
+ },
+ "THE_BOUNDARY_measured_but_NOT_recommended": {
+  "the_code": "server.py _compute_pk gates on `renal_pct > 50`, and the H2RA block repeats it. The comment reads '> 50 (not >= 50) -- harmonized with the generic renal-clearance' rule, so the strictness was deliberate.",
+  "nine_drugs_sit_exactly_on_it": [
+   "acarbose",
+   "bisoprolol",
+   "chlorthalidone",
+   "clonidine",
+   "edoxaban",
+   "ertugliflozin",
+   "glyburide",
+   "meloxicam",
+   "olmesartan"
+  ],
+  "F1_names_only_ertugliflozin": "and it is the consequential one -- the drug whose win at severe renal impairment is F1's reproduced headline.",
+  "MEASURED_2026-12-26": {
+   "how": "measure_renal50.py on the Mac. The nine drugs' renal_excretion_pct was nudged to 50.0001 in an in-memory arm, which makes `> 50` behave as `>= 50` would for them and nothing else. A probe of the boundary, not a proposed data change. LEGACY ROUTE ONLY -- the scoped route, where F1's reproduction lives, is NOT covered by this measurement and still needs one.",
+   "cells_changed": 27,
+   "by_level": {
+    "normal": [],
+    "mild": [
+     "acarbose",
+     "bisoprolol",
+     "chlorthalidone",
+     "clonidine",
+     "edoxaban",
+     "ertugliflozin",
+     "glyburide",
+     "meloxicam",
+     "olmesartan"
+    ],
+    "moderate": [
+     "acarbose",
+     "bisoprolol",
+     "chlorthalidone",
+     "clonidine",
+     "edoxaban",
+     "ertugliflozin",
+     "glyburide",
+     "meloxicam",
+     "olmesartan"
+    ],
+    "severe": [
+     "acarbose",
+     "bisoprolol",
+     "chlorthalidone",
+     "clonidine",
+     "edoxaban",
+     "ertugliflozin",
+     "glyburide",
+     "meloxicam",
+     "olmesartan"
+    ]
+   },
+   "effect_per_cell": "pk 5.0 -> 4.0, overall -0.2, at mild, moderate and severe alike",
+   "normal_unchanged": true,
+   "gate_grid": {
+    "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+    "on_sha": "74c4b9b69f2adb243297ac975634a2ffd883ccb596f225cdaae6221e2e937618",
+    "off_reproduces_the_live_pin": true,
+    "rows_differing": 120,
+    "PIN_WOULD_MOVE": true
+   },
+   "and_it_would_be_silent": "the renal concern line does not appear for eight of the nine, because that line needs renal_risk >= 1 and only meloxicam has it. They would take a penalty with no visible reason."
+  },
+  "my_recommendation_do_NOT_apply_it": "tightening a threshold on a field that does not hold one quantity makes the scoring more confidently wrong. Nine drugs would lose 0.2 silently, several of them (acarbose, glyburide, olmesartan, clonidine, bisoprolol) for metabolite excretion that implies no renal restriction. Settle what the field means, fill in renal_risk, or add the renal gate F1 asks for. The number is recorded here so it exists when you decide, not because the change is ready."
+ },
+ "WHAT_I_DID_NOT_DO": "No file edited, no gate designed, no scoped-route measurement of the boundary. Metformin's eGFR 30 and the SGLT2 thresholds are stated from general knowledge, not read from a label on disk -- edoxaban and ertugliflozin are both among the 32 drugs with no raw label text, so F1's STEGLATRO quote came from DailyMed, which I have not been approved to fetch.",
+ "CODEX_V4_VERIFIED_INDEPENDENTLY_2026-12-26": {
+  "_why_it_belongs_in_this_file": "it is the same axis, the same threshold, and the same field.",
+  "the_review_called_it": "'The edge-case audit contains a reversed physiological fact' (V4, rated Minor).",
+  "what_validation_V4_edge_case_audit_md_line_128_says": "'This checks pk.get(\"renal_excretion_pct\", 0) - which for rosuvastatin is ~90%. So rosuvastatin would get -3 PK penalty in severe CKD. [tick] Correct - the PK dimension captures the renal clearance issue that safety misses.'",
+  "what_api_drugs_json_actually_stores": {
+   "rosuvastatin.l2_pk.renal_excretion_pct": 10,
+   "rosuvastatin.l2_pk.metabolism": "CYP2C9 (minor), mostly unchanged",
+   "_for_scale": "atorvastatin 2, pravastatin 47"
+  },
+  "the_internal_contradiction": "the audit document asserts ~90% for a field its own repository stores as 10. I am not relying on outside pharmacology to say the document is wrong -- the two numbers are in the same repo and cannot both describe the same field. (For what it is worth, rosuvastatin is predominantly faecally eliminated with roughly a tenth renal, which matches the stored 10 and not the document's 90; but that is general knowledge, not read from a label on disk.)",
+  "THE_CONSEQUENCE_THE_REVIEW_DOES_NOT_STATE": "the audit does not merely misstate a number, it draws a CONCLUSION from the misstatement and marks it with a tick. With the real stored value of 10, `renal_pct > 50` never fires, so rosuvastatin gets NO PK penalty in severe CKD. The same page already records that statins' renal_risk keys are missing, so safety does not penalise it either. The document's claim that 'the PK dimension captures the renal clearance issue that safety misses' is therefore false in the opposite direction: NEITHER dimension captures it. A validation artefact that was supposed to show an edge case being handled instead shows it being missed, and concludes the reverse.",
+  "and_it_compounds_the_finding_above": "line 100 of the same document recommends rosuvastatin as 'Preferred - max 10 mg/day' in CKD on a renal-clearance rationale that the stored data does not support, and line 136 says the renal clearance 'IS captured through PK penalty'. Three statements on one page resting on an inverted figure.",
+  "verdict": "CONFIRMED, and under-rated at Minor. Not proposed as a fix: correcting a validation document's prose and its conclusion is a judgement about what that document is now worth, which is yours.",
+  "CORRECTION_2026-12-26_the_label_IS_on_disk": {
+   "_what_I_wrote_above_and_got_wrong": "I said the faecal figure was 'general knowledge, not read from a label on disk' and leaned only on the internal contradiction. That was wrong, and wrong in the way this project's own note warns about: I did not look for the raw text.",
+   "where_it_actually_is": "rag-queries/curation/n6_raw/rosuvastatin.txt:2701, cached in this repo.",
+   "what_the_label_says_verbatim": "'Following oral administration, rosuvastatin and its metabolites are primarily excreted in the feces (90%). After an intravenous dose, approximately 28% of total body clearance was via the renal route, and 72% by the hepatic route.'",
+   "WHICH_SHARPENS_THE_DIAGNOSIS": "the audit document's '~90%' is not an invented number. It is the label's FAECAL figure printed on the RENAL axis. The defect is a transposed axis, not a fabricated value -- and the label's own renal number, 28% of total clearance, is below the engine's >50 threshold too, so the stored 10 and the label agree that no PK penalty fires.",
+   "AND_IT_IS_WORSE_THAN_ONE_DOCUMENT": "the same inversion ships in the statin PDF. build_pdf_fpdf_statins.py prints it three times in rosuvastatin's column: line 322 'Primary clearance: Renal (90%)', line 323 'Unique: Renal ~90%', and line 353 the 'Renal excr.' row as '~90%' (where atorvastatin reads '<2%', matching its stored 2). So a published PDF asserts ~90% renal clearance for a drug whose own cached label says 90% faecal and whose drugs.json entry says 10.",
+   "credit": "found by the adversarial-challenge agent in the section-VI workflow, which also ran a positive control I had not: an in-memory copy with renal_excretion_pct 90 drops rosuvastatin's PK to 2.0 at severe renal impairment, proving the flat 5.0 is a real absence rather than a coincidence. I re-read the cached label and the PDF builder myself to confirm both points.",
+   "revised_verdict": "CONFIRMED and under-rated at Minor, now on stronger evidence than I first recorded: a cached label in this repository settles it without any download, and the error reaches a shipped artefact, not just an internal audit page."
+  }
+ },
+ "RUN2_2026-12-26_THE_SCOPED_MEASUREMENT_THIS_FILE_SAID_IT_HAD_NOT_DONE": {
+  "_closing_my_own_gap": "WHAT_I_DID_NOT_DO in this file reads 'no scoped-route measurement of the boundary'. Done now. The nine drugs sitting exactly on 50 were already listed here; what is new is what the boundary decides on the scoped route.",
+  "method": "scoped route, objective='glycemic_control_a1c', drug_class='any', age 60, pain none, cv low, gi low, not pregnant, lactation no, normal hepatic, balanced. Ran at renal_function 'normal' and 'severe', as stored and with renal_excretion_pct bumped 50 -> 51.",
+  "renal=normal": "NO movement. Top four identical either way (empagliflozin 6.3, sitagliptin 6.2, saxagliptin 6.1, dapagliflozin 6.0).",
+  "renal=severe_AS_STORED": [
+   "1. ertugliflozin 6.0",
+   "2. linagliptin 6.0",
+   "3. empagliflozin 5.8",
+   "4. sitagliptin 5.6",
+   "5. saxagliptin 5.5",
+   "6. dapagliflozin 5.5",
+   "7. exenatide 5.5",
+   "8. alogliptin 5.3"
+  ],
+  "renal=severe_WITH_ERTUGLIFLOZIN_ALONE_AT_51": [
+   "1. linagliptin 6.0",
+   "2. empagliflozin 5.8",
+   "3. sitagliptin 5.6",
+   "4. saxagliptin 5.5",
+   "5. dapagliflozin 5.5",
+   "6. ertugliflozin 5.5",
+   "7. exenatide 5.5",
+   "8. alogliptin 5.3"
+  ],
+  "THE_RESULT": "ertugliflozin moves from rank 1 to rank 6 of 8 on ONE UNIT of ONE curated field. It is currently the top-ranked drug for glycaemic control in a patient with SEVERE renal impairment, and it holds that position because its renal_excretion_pct is exactly 50 while _compute_pk gates on `renal_pct > 50`. At 51 it takes the penalty and falls five places.",
+  "the_rank_1_is_a_TIE": "ertugliflozin and linagliptin both score 6.0 as stored. Per F1, exact ties break by catalogue order, so 'rank 1' here means joint-best, decided by position in drugs.json. The fall to rank 6 is a real score change (6.0 -> 5.5), not a tie-break artifact.",
+  "what_this_does_NOT_establish": "whether 50 is the right stored value for ertugliflozin, or what its label says. Ertugliflozin is among the drugs with NO raw label text on disk, so I cannot check the figure or the renal limit against a source from here. The clinical question -- whether an SGLT2 inhibitor should rank first for glycaemic control at severe renal impairment at all -- is real but I am not asserting it without a label; it belongs with row 19.",
+  "why_it_sharpens_the_boundary_decision": "this file already measured that >50 -> >=50 moves 27 cells and 120 rows on the legacy grid. The scoped consequence was unknown. It is now one concrete swap at the top of the recommendation list for the most renally-vulnerable patients the objective serves -- which is the population the boundary exists to protect."
+ }
+}

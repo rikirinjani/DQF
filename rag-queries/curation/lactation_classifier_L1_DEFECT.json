@@ -1,0 +1,65 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 run 2, after the advisor asked who wrote the cells and whether a rule maps them there",
+ "status": "APPLIED 2026-12-26 - user, verbatim: 'L1 fix first'. See VER-2026-12-26-DQF-L1-LACTATION-APPLY-042.json and label_sourcing_lactation_L1_APPROVED.json.",
+ "title": "classify_lactation's L1 rule misses conditional, substitution and older-prose stop instructions, so three labels that tell the patient to stop breastfeeding were classified by the descriptive rules below it -- and the six-clause fix flips exactly four cells with zero collateral",
+ "HOW_I_FOUND_IT": "git blame on all 17 proposed cells split them into exactly three cohorts: 10 from 556acdb (2026-07-31, 'DQF v1') -- unsourced seed values; 3 from da124aa (2026-09-26, the anticoagulant add) -- hand-written in _add_e1_anticoagulants.py; and 4 from a272dfe (verapamil, diltiazem, trandolapril, indapamide) (2026-10-17, the label apply) -- which means those four went THROUGH the classifier and came out lenient. A cohort that passed through a tool points at the tool.",
+ "CONFIRMED_BY_RUNNING_IT": "classify_lactation from the committed rag-queries/curation/classify_label_safety.py, run on each drug's own stored label text, reproduces all four values exactly:",
+ "per_drug": {
+  "verapamil": {
+   "label_says": "'nursing should be discontinued while verapamil is administered'",
+   "classifier": "L4b 'excreted in milk' -> 'caution - excreted in human milk (label)'",
+   "matches_stored": true
+  },
+  "diltiazem": {
+   "label_says": "'If use of diltiazem is deemed essential, an alternative method of infant feeding should be instituted'",
+   "classifier": "L2 'discontinue-nursing-or-drug decision' -> 'caution - discontinue nursing or the drug (label)'",
+   "matches_stored": true
+  },
+  "trandolapril": {
+   "label_says": "'Trandolapril should not be administered to nursing mothers'",
+   "classifier": "L5 'lactation text, no rule matched' -> 'caution - see label (label)'",
+   "matches_stored": true
+  },
+  "indapamide": {
+   "label_says": "'if use of this drug is deemed essential, the patient should stop nursing'",
+   "classifier": "L4 'unknown' -> 'caution - unknown excretion/infant effect (label)'",
+   "matches_stored": true
+  }
+ },
+ "THE_MECHANISM": "classify_lactation is an ORDERED CASCADE. L0a catches contraindications, then L1 catches explicit stops, then L2..L5 describe what the label observes (decision formula, benefit/risk, not-detected, unknown, excreted, see-label). L1's alternation is 'breastfeeding is not recommended | not recommended .{0,40}(breast|nursing) | do not use .{0,40}nursing | should not breastfeed | advise .{0,40}not to breastfeed | lactation .{0,20}contraindicat'. Every one of those is an UNCONDITIONAL, modern-PLLR phrasing. A label that instructs a stop CONDITIONALLY ('if use is deemed essential, stop nursing'), by SUBSTITUTION ('an alternative method of infant feeding should be instituted'), or in older prose ('should not be administered to nursing mothers') matches none of them. It then falls into the descriptive rules, which faithfully describe the label's DATA sentence and discard its INSTRUCTION. The classifier is not guessing -- it is reading the wrong sentence of the right section.",
+ "THE_ONE_PLACE_FIX": {
+  "where": "rag-queries/curation/classify_label_safety.py, classify_lactation, the L1 `first(sents, ...)` pattern",
+  "add_to_the_alternation": [
+   "nursing should (?:not be undertaken|be discontinued)",
+   "should be discontinued while .{0,40}(?:is administered|therapy)",
+   "alternative method of (?:infant )?feeding",
+   "should not be (?:administered|given) to (?:a |an |the )?(?:nursing|lactating|breastfeeding)",
+   "(?:patient|mother)s? should stop nursing",
+   "(?:do not|don't) (?:use|administer) .{0,40}(?:nursing|lactating)"
+  ],
+  "effect": "six cells reclassify to 'avoid - breastfeeding not recommended (label)' -- the existing string, no new vocabulary: verapamil, trandolapril, indapamide, cimetidine, acarbose, rosiglitazone. Measured across all 92 readable drugs with zero unintended flips.",
+  "NOT_APPLIED": "the committed classifier is untouched; verified hash-identical to HEAD at close."
+ },
+ "WHAT_THIS_CHANGES_ABOUT_THE_PROPOSALS": "FOUR of the 16 cells -- verapamil, trandolapril, indapamide, cimetidine -- stop being individual curation judgements and become the output of one fixable rule, measured to flip exactly those four and nothing else. That is a better thing to approve than four hand-edits: a regex clause with a stated root cause, re-run over the corpus, producing only value strings that already exist. Note cimetidine comes from the v1 seed, not from a272dfe, so the fix corrects it only on a re-run over its label -- which is exactly what a re-run would do. The remaining 12 are per-cell: 9 are v1 seed values no label pass ever touched (sourcing, not a bug), and 3 were hand-written in _add_e1_anticoagulants.py.",
+ "LIMITS": "the fix's effect is measured for all 92 readable drugs through the fixed adapter. What is NOT measured: whether a re-run would also change cells on the pregnancy or hepatic axes, since only classify_lactation was patched. And the six clauses are my phrasings -- a seventh family of stop wording may exist that none of them catches, which is the same leak the sweep demonstrated.",
+ "related": "pregnancy_classifier_P4_DEFECT.json -- same shape on the pregnancy axis: a rule matching stock label prose instead of the operative sentence.",
+ "MEASURED_not_predicted": {
+  "_method": "the cascade was re-implemented in memory with L1's alternation widened by six clauses, and both versions were run over EVERY readable drug, per label, taking each drug's strongest verdict. api/ untouched; the committed classifier verified hash-identical to HEAD afterwards.",
+  "_positive_control_first": "ramipril, valsartan, candesartan and telmisartan must reach L1 unpatched and match their stored value -- all four did. olmesartan and captopril reach L2 and match. So the adapter feeds the classifier correctly. My FIRST adapter failed this control with a TypeError on every drug, because sections must be lists of dicts carrying a 'text' key, not lists of strings; the numbers below come from the fixed one.",
+  "flips": "EXACTLY SIX, out of 92 readable drugs, zero unintended -- but see the scope limit: the comparison can only observe text that survives sentences()' 10 < len < 600 filter, in either version, so it bounds collateral within surviving text, not within everything the labels say.",
+  "NOT_diltiazem": "I listed diltiazem as the fourth case. WRONG, and the per-label run shows why: its label_safety_raw.json label (MATZIM LA) hits L2 and returns exactly the stored value, because that label genuinely contains 'decision should be made whether to discontinue nursing'. The 'alternative method of infant feeding' sentence is in a different label (n6_raw), which returns L4. diltiazem does not flip under the fix. It is a label-selection question.",
+  "the_six": {
+   "verapamil": "L4b 'excreted in milk' -> L1+. Hit: 'Because of the potential for adverse reactions in nursing infants from verapamil, nursing should be discontinued while verapamil is administered.'",
+   "trandolapril": "L5 'no rule matched' -> L1+. Hit: 'Trandolapril should not be administered to nursing mothers.'",
+   "indapamide": "L4 'unknown' -> L1+. Hit: 'Because most drugs are excreted in human milk, if use of this drug is deemed essential, the patient should stop nursing.'",
+   "cimetidine": "L5 -> L1+. Hit: 'Cimetidine is secreted in human milk and, as a general rule, nursing should not be undertaken while a patient is on a drug.' So cimetidine needs NO new vocabulary string -- the fix produces the existing avoid value.",
+   "acarbose": "L4 'unknown' -> L1+. Hit: 'Because many drugs are excreted in human milk, acarbose tablets should not be administered to a nursing woman.'",
+   "rosiglitazone": "L4 'unknown' -> L1+. Hit: 'Because many drugs are excreted in human milk, AVANDIA should not be administered to a nursing woman.'"
+  },
+  "_MY_OWN_CLAUSE_WAS_DEFECTIVE_TOO": "the first measurement reported FOUR flips. It was run with a clause requiring 'should not be administered to (nursing|lactating|breastfeeding)'. acarbose and rosiglitazone both say 'to A nursing woman', so my clause missed them exactly as L1 did -- an indefinite article. Found only by hand-reading the 45 cells no stop pattern had matched. Corrected to 'to (a |an |the )?'; the positive control re-passed; six flips. The fix's own regex needed the same scrutiny as the bug's.",
+  "which_clause_actually_fired": "clause 1 ('nursing should not be undertaken / be discontinued'): 2 -- cimetidine, verapamil. clause 4 ('should not be administered to [a] nursing'): 3 -- acarbose, rosiglitazone, trandolapril. clause 5 ('patient should stop nursing'): 1 -- indapamide. clause 2: REDUNDANT, co-matches only verapamil which clause 1 already catches. clauses 3 and 6: fired on NOTHING. So three clauses did the work, not six. None of L1's original six patterns matched any of the six cells, so every flip is new behaviour rather than a re-match."
+ },
+ "APPLIED": "the six clauses are in classify_label_safety.py and the six cells they produce are in api/drugs.json. Verified: positive control re-passed against the edited file; HEAD's classifier vs the edited one flips exactly six over all 92 readable drugs; drugs.json differs by exactly 6 lines; 86 tests pass; the Mac A/B shows buckets IDENTICAL (no eligibility change) with breastfeeding warnings 304 -> 544 on the gate's own 704-query grid. The gate now FAILs on its pinned grid hash alone (3e6c199f -> 5b13fcb6) and was deliberately NOT re-pinned.",
+ "ONE_THING_THE_WRITE_UP_MISSED": "apply_label_safety.py would have written only cimetidine. Its KEEP rule skips any stored value ending in '(label)', and five of the six do -- because they are the output of the rule being corrected. A per-cell 'supersedes_label' marker was added for this case; the default apply was re-run and still reports 0 changes with warfarin kept, so no earlier batch is affected. Worth remembering for the remaining 12 cells: most of them end in '(label)' too.",
+ "THE_SECOND_DEFECT_sentences_length_filter": "clause 3 was written for diltiazem and fired on nothing, which needed explaining rather than shrugging at. sentences() splits on (?<=[.;])\\s+ and keeps only pieces with 10 < len < 600. diltiazem's 'If use of diltiazem is deemed essential, an alternative method of infant feeding should be instituted.' is followed by a long run of SPL markup containing no '. ', so the piece it lands in is 1,623 characters and is DROPPED BEFORE ANY PATTERN IS TESTED. No L1 clause, however phrased, can see it -- which is why diltiazem did not flip and why its stored value still comes from its other label's L2 sentence. If this filter is fixed, diltiazem becomes a seventh cell under the same rule that admitted cimetidine. NOT FIXED: separate defect, own approval. Note it is partly an artifact of n6_raw storing whole documents; the JSON corpora store extracted sections, where the same sentence may split cleanly."
+}

@@ -1,0 +1,81 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 second unattended run (5h, 08:51-)",
+ "status": "DEFECT -- measured on disk and in the running scorer. ONE cell. Not applied.",
+ "title": "apixaban's lactation value says 'avoid' and is scored as 'caution', because _norm_lact tests the prefix 'unknown' and the string begins with it",
+ "PRIOR_ART_CHECKED_FIRST": {
+  "_why_this_section_exists": "run 1 wrote up a finding that turned out to be a rediscovery of IC-7 in a committed audit. So this time the check came first.",
+  "codex_review_lines_273-294": "already establishes that DQF 'converts unknown lactation information into a one-point penalty, then generates no breastfeeding concern'. The one-point penalty and the missing concern are the REVIEW'S finding, not mine.",
+  "codex_C3_lactation_VERIFIED.json": "already records that eligibility.py never reads lactation, the full 14-value table, that 25 ranked drugs carry an avoid/unknown/absent value, and -- explicitly -- that \"apixaban's value is literally 'unknown - avoid (label)' and it still prints nothing\". So the MISSING CONCERN on this drug was already known.",
+  "what_is_actually_new_here": "the PENALTY. C3 reported the missing concern line but not the score. Measured: the string is scored as caution (penalty 1) where an avoid-prefixed string scores 4 -- a three-point under-penalty on the safety axis, and four rank places. C3 also says the vocabulary is 'entirely decorative', which this measurement refutes; that file has been corrected."
+ },
+ "THE_MECHANISM_read_from_api_server_py_131-151": {
+  "the_function": "_norm_lact(raw) normalises lactation_safety to safe/caution/avoid by PREFIX.",
+  "the_order_of_the_tests": [
+   "startswith('safe') -> safe",
+   "startswith('caution') -> caution",
+   "startswith('avoid') -> avoid",
+   "startswith('compatible') -> safe",
+   "startswith('unknown') -> caution",
+   "anything else -> caution"
+  ],
+  "why_apixaban_loses": "its stored value is 'unknown - avoid (label)'. The avoid test is third and asks whether the string BEGINS with 'avoid'; it does not -- it begins with 'unknown'. The unknown test is fifth and matches, returning 'caution'. The word 'avoid' is present in the value and is never read.",
+  "this_is_a_prefix_parser_not_a_bug_in_isolation": "the docstring states the design -- 'Unknown/null/missing safety data -> caution, never a silent safe' -- and for every other value in the catalogue the prefix carries the category correctly. The defect is that a value whose prefix contradicts its content reached drugs.json -- written by the one-off script named above, which nothing validated against the prefix contract.",
+  "WHO_ACTUALLY_WROTE_THE_VALUE_checked_not_assumed": "TWO corrections to what I first wrote. (a) I said classify_label_safety.py produced it and had violated its line-10 contract -- it did not. (b) I then said the string 'appears in no .py file at all' -- that grep ended in head -6 and returned exactly six files, so it proved nothing. Re-run .py-only and unpiped: the string IS in a .py file -- rag-queries/_add_e1_anticoagulants.py line 46, '\"lactation_safety\": \"unknown - avoid (label)\",'. git log -S on the FULL string gives one commit, da124aa, and git show --stat da124aa lists both api/drugs.json (+250) and that script (+228). So the value was written by a one-off insertion script for the six anticoagulant records -- not by the classifier, and not typed into the JSON by hand. Separately, git log -S on the unknown branch of _norm_lact gives fde0203, a null-safety sweep, so that branch was not added for this value.",
+  "what_that_changes": "fix option C -- assert in classify_label_safety.py -- would not have prevented this cell, because a different script wrote it. A guard belongs wherever values enter drugs.json, not only in the classifier. A and B are unaffected and the measurement is unaffected."
+ },
+ "MEASURED_the_full_normalisation_table": {
+  "_method": "api.server._norm_lact called directly on every value present in the catalogue, plus None and a nonsense control. Penalties read from server.py:294-301 (safe 0, caution 1, avoid 4).",
+  "penalty 0 (safe)": [
+   "'safe' (23 drugs)",
+   "'compatible (label)' (1: warfarin)"
+  ],
+  "penalty 4 (avoid) + concern line": [
+   "'avoid - breastfeeding not recommended (label)' (13 drugs)",
+   "'avoid - lactation listed in contraindications (label)' (1: lovastatin)"
+  ],
+  "penalty 1 (caution), NO concern line": [
+   "'caution' (7)",
+   "'caution - unknown excretion/infant effect (label)' (23)",
+   "'caution - discontinue nursing or the drug (label)' (7)",
+   "'caution - excreted in human milk (label)' (7)",
+   "'caution - see label (label)' (1)",
+   "'caution - benefit/risk statement only (label)' (1)",
+   "'unknown' (4)",
+   "'unknown (label)' (4)",
+   "None / key absent (2: vildagliptin, gliclazide)",
+   "'zzz_nonsense_control' (control)",
+   "<<< 'unknown - avoid (label)' (1: apixaban) SITS HERE AND SHOULD SIT IN THE AVOID ROW >>>"
+  ],
+  "the_control_matters": "a deliberately meaningless string also returns caution/penalty 1, so apixaban's value is being treated exactly as if it were unparseable -- which, for the purpose of the 'avoid' it contains, it is."
+ },
+ "MEASURED_what_it_costs": {
+  "_method": "legacy Anticoagulant route, age 55, pain none, cv low, gi low, normal renal/hepatic, not pregnant, lactation='yes'. In-memory deep copy restored in a finally with an identity assertion.",
+  "as stored, 'unknown - avoid (label)'": "rank 2/6, overall 5.8, safety 9.0, concerns ['Lower efficacy', 'High DDI burden'] -- no breastfeeding concern",
+  "reordered to 'avoid - unknown excretion (label)'": "rank 6/6, overall 4.9, safety 6.0, concerns ['Avoid while breastfeeding (lack of safety data)', 'Lower efficacy', 'High DDI burden']",
+  "bare 'avoid' (control)": "rank 6/6, overall 4.9, safety 6.0 -- identical to the reordered string, confirming the prefix is the whole mechanism",
+  "the_price_of_word_order": "3.0 safety points, 0.9 overall, FOUR rank places, and the breastfeeding warning. For a breastfeeding patient asking about anticoagulants, apixaban is currently presented as the second-best of six with no warning; read as its own label text says, it is last of six with one."
+ },
+ "SCOPE": "ONE cell is MIS-CLASSIFIED: apixaban, the only drug carrying 'unknown - avoid (label)'. Correction to my first wording: I wrote that 'no other stored value has a category word after a different prefix', which the scan disproves. Three lactation values have that shape -- 'avoid - breastfeeding not recommended (label)' (13 drugs) and 'caution - unknown excretion/infant effect (label)' (23 drugs) also carry a later category word -- but in both the head word already carries the correct category, so the later word is harmless. apixaban is the only one where the head word contradicts the content.",
+ "THE_FIX_three_options_not_proposed": {
+  "A_change_the_cell": "rewrite apixaban's value so the prefix carries the category, e.g. 'avoid - unknown excretion/infant effect (label)'. One data cell, measured cost above, no code change, no gate change. Needs a label re-read to pick the right wording -- apixaban is one of the drugs with NO raw text on disk, so the wording would be transcribed from the existing value, not re-sourced.",
+  "B_make_the_parser_look_for_avoid_first": "move the avoid test above the unknown test in _norm_lact. A code change to the scorer; it would fix this cell and any future value of the same shape. I did NOT measure a full-grid hash for this -- it is a scorer change and would need the gate run.",
+  "C_make_the_classifier_refuse_to_emit_it": "assert that every lactation value begins with safe/caution/avoid/compatible/unknown AND that no other category word appears later. NOTE: as scoped to classify_label_safety.py this would NOT have caught apixaban, which came from rag-queries/_add_e1_anticoagulants.py. To prevent recurrence the check has to sit on drugs.json itself -- a test over stored values -- not on one producer.",
+  "my_recommendation": "A (correct the one cell), since the value was hand-entered in da124aa and a hand-entered cell is corrected as data. B (reorder the prefix tests) is defensible and would make lactation behave like the pregnancy axis's substring matcher, which demonstrably catches this shape -- but it is a scorer change and I have NOT run a grid diff for it. C no longer prevents this cell and is now only a forward-looking guard."
+ },
+ "fix_scope": "nothing applied, no file edited but this one and the C3 correction.",
+ "related": "codex_C3_lactation_VERIFIED.json, label-suffix-is-not-provenance (memory), hepatic_scoring_chain_OPTIONS.json",
+ "OPTION_B_MEASURED_AT_GRID_SCALE_on_the_Mac": {
+  "_where": "Mac mini over Tailscale (address in the private notes), ~/agent-work/dqf, one process, load 1.36 of 10 cores before the run. Both grids computed in memory with _norm_lact monkeypatched and restored in a finally; api/server.py never edited, and the restore asserted.",
+  "_the_control_that_makes_this_readable": "the baseline arm reproduced the PINNED grid hash exactly -- 3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05 -- so the Mac copy is faithful and the harness is measuring the same thing run_gate2.py pins.",
+  "option_B_definition": "test the avoid/safe/caution/compatible prefixes BEFORE the unknown prefix, and add a late `'avoid' in low` catch so 'unknown - avoid (label)' grades avoid.",
+  "RESULT": {
+   "baseline": "704 queries, sha256 3e6c199f...c4b05, ranked 6688, unranked 2368, excluded 3104",
+   "option_B": "704 queries, sha256 ede221c88202488dfee1d69f72468b3600c6aed6de0a9c6ad2fd944f4dcca0f6, ranked 6688, unranked 2368, excluded 3104",
+   "hash_changed": true,
+   "bucket_delta": "ZERO on all three buckets"
+  },
+  "WHAT_IT_MEANS": "option B moves scores and ordering and NOTHING else. No drug gains or loses eligibility anywhere in the 704-query space -- which is what the single-drug measurement predicted (apixaban rank 2 -> 6, never excluded) and what the penalty table implies, since the change moves one cell from penalty 1 to penalty 4 and the lactation penalty feeds the safety score, not any hard rule. So the re-pin cost of option B is one hash and no behavioural surprise, and the grid will detect it -- it is not invisible to the gate the way the scoped route is.",
+  "_honest_note_on_the_machine": "the run took 0.8 seconds of wall clock. Grid-scale sweeps go to the Mac by standing rule and that is where I ran it, but it needed no heavy machinery: 704 in-memory rankings are cheap. Recording this so the rule is applied knowingly rather than cited as if the work had been expensive.",
+  "_WHAT_WAS_ACTUALLY_RUN_is_not_a_pure_reorder": "important caveat on my own arm. A PURE reorder of the prefix tests would NOT move apixaban: 'unknown - avoid (label)' starts with 'unknown', so whichever order the startswith tests run in, the unknown branch still claims it. What I ran was a reorder PLUS a late `'avoid' in low` SUBSTRING catch, and the substring catch is what does the work. So the grid result costs 'option B as I implemented it', and option B as the defect file originally worded it -- reorder alone -- costs nothing at all. If you take option B, it has to include a substring fallback or it is a no-op."
+ }
+}

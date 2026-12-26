@@ -1,0 +1,22 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h)",
+ "status": "FINDING -- corrected after controls, and largely a REDISCOVERY of IC-7 in the committed invented-constants audit. Keep for the measurements; the mechanism was already known and triaged low.",
+ "title": "Nulling an unsourced efficacy value does not withhold the drug: it falls back to a documented class-median NNT and the drug stays ranked",
+ "WHAT_I_FIRST_WROTE_AND_WHY_IT_WAS_WRONG": "I titled this 'imputes 6.0' on a single arm (acute pain) and called it a neutral imputation the project forbids. Two controls corrected it: the fallback is 5.0, not 6.0, at two of three pain types; and the code DOCUMENTS it as a deliberate fallback rather than imputing silently.",
+ "MEASURED_celecoxib_value_set_to_None": {
+  "pain=acute": "rank 8/10, efficacy 6.0, overall 7.0",
+  "pain=inflammatory": "rank 3/10, efficacy 5.0, overall 7.3",
+  "pain=none": "rank 9/10, efficacy 5.0, overall 6.7",
+  "key deleted instead of nulled": "identical to null at acute (rank 8/10, efficacy 6.0)",
+  "indomethacin nulled, acute": "rank 9/10, efficacy 6.0, overall 6.2"
+ },
+ "THE_CODE_SAYS_SO_EXPLICITLY": {
+  "api/server.py:159": "score = 5.0  # Default fallback",
+  "api/server.py:163-166": "nnt = 4.0  # documented fallback (class-median NNT); invalid/absent data must not crash  -- reached when nnt_50_pain_relief is absent, null, non-numeric, NaN or <= 0",
+  "the_arithmetic": "score = max(0.0, 10.0 - (4.0 - 2.0) * 2.5) = 5.0, then acute pain adds +1 for the indication match, giving the 6.0 I first generalised from."
+ },
+ "WHAT_SURVIVES": "nulling an uncited value does NOT stop the engine ranking the drug or asserting a score for it -- it substitutes a class-median NNT of 4.0. So the 'just null it' option in D1 and D2 replaces an unsupported specific claim with a documented class-median one, and the drug keeps its place. That is a real and useful thing to know before choosing that option, and it is what the decision sheet now says.",
+ "WHAT_DOES_NOT_SURVIVE": "my claim that this is an undocumented neutral imputation of the kind the project forbids. The fallback is commented in the code as deliberate, with a stated rationale ('invalid/absent data must not crash'). I also cited test_no_neutral_imputation as forbidding 'exactly this' WITHOUT HAVING READ IT -- that test concerns PPI evidence records on the objective route, and I have not established what it does or does not cover here. The claim is withdrawn rather than restated.",
+ "related": "D1_celecoxib_nnt_PROPOSED.json, D2_indomethacin_unsourced_PROPOSED.json",
+ "THIS_IS_LARGELY_A_REDISCOVERY_of_IC-7": "rag-queries/curation/invented-constants-audit.json, committed in 41b83fa, already catalogues this as IC-7, severity LOW: 'Four places answer missing or broken input with the same invented 5.0', with the first item being 'api/server.py NSAID: nnt_50_pain_relief absent or invalid -> nnt = 4.0 (class-median)', resulting_score 5.0, documented: true, note 'comment calls it a documented fallback'. That audit also already says 'Three of the four are deliberate and commented' and 'A documented neutral fallback is a defensible design choice', and that 'The scoped path is cleaner here: it reports unsourced_evidence rather than imputing'. In other words the earlier audit had already reached the conclusion I had to be corrected into today, and had rated it low. What THIS file adds is only the measured consequence -- which drugs, which ranks, which pain types -- not the mechanism. I did not check the existing audit before writing it up as a finding."
+}

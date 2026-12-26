@@ -1,0 +1,77 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E -- parallel workflow",
+ "status": "COMPLETE. 10 agents, 0 errors, 0 skipped, 0 empty results. 1,733,078 subagent tokens, 625 tool calls, 95.8 minutes.",
+ "title": "Codex review sections III-VIII: 46 sub-claims verified, then each verdict adversarially challenged",
+ "design": "two stages per section. Stage 1 reproduced every claim against HEAD d98bc3a. Stage 2 was a DIFFERENT agent told to attack stage 1's verdicts -- not the review -- and to re-run the reproductions rather than trust the description. Five sections ran as a pipeline, so each section's challenge began as soon as its own verify returned.",
+ "STRUCTURAL_CHECK": {
+  "_why_this_is_here": "a .filter(Boolean) in the script would drop a dead section silently, and a missing verdict reads like a passed one.",
+  "sections_returned": 5,
+  "sections_expected": 5,
+  "findings_verified": 46,
+  "verdicts_challenged": 46,
+  "findings_with_no_challenge_verdict": 0,
+  "sections_with_challenge_error": 0,
+  "agents_empty_or_errored": 0
+ },
+ "HEADLINE": "41 of 46 verdicts survived the challenge unchanged. Of the 5 that moved, ALL FIVE corrected the VERIFIER's own additions rather than the review -- embellishments the first-stage agents added beyond what Codex claimed. The review itself came through essentially intact: 39 CONFIRMED and 7 PARTLY at stage 1, 0 REFUTED, with stage 2 upgrading one PARTLY to CONFIRMED and narrowing the rest. This is the same failure mode the advisor caught in my own write-ups this run, and caught again afterwards: the claim is right, the gloss around it is not.",
+ "verify_stage_tally": {
+  "CONFIRMED": 39,
+  "PARTLY": 7,
+  "REFUTED": 0
+ },
+ "THE_FIVE_ADJUSTMENTS": {
+  "V1-repro  PARTLY -> CONFIRMED": {
+   "_the_most_interesting_one": true,
+   "what_stage_1_said": "the review claims it could not reproduce a stated '84-90% overall guideline concordance' figure; no such figure exists in the repository, so the review attributed something to the validation documents that is not there.",
+   "what_stage_2_found": "the absence is real -- it extracted the four NSAID PDFs and the statin PDF with pdftotext, found no 'concordan' in any of them, and tested the regex forms stage 1 had not. But the figure was not the review's invention: it was HANDED to Codex in its commissioning brief. The Codex transcript in my own scratchpad (codex_assessment.txt) matches on workdir, session 2026-12-25T05:55Z, an mtime twelve minutes before the review's, and contains the review's own text; line 73 of its user brief carries the figure.",
+   "so": "Codex was accurately reporting that it could not reproduce a number WE gave it. The error is in the brief, which is mine, not in the review. I had relayed stage 1's verdict as 'the agent caught Codex overstating a sub-claim' -- that was wrong and the challenge corrected me."
+  },
+  "T1, T1-r2, T1-r5  (staleness rationale refuted)": {
+   "the_systematic_flaw": "all three rested on one probe that tested the safety gate ONLY at hepatic_function='severe' and pregnancy_status='third_trimester' -- the single corner where eligibility.py reads those fields at all. Both hepatic rules return False before touching the data at every other level.",
+   "the_discriminating_probe_stage_2_ran": "at hepatic_function='moderate', the 'caution' control losartan is penalised 10.0 -> 8.0, while all four hep_silent drugs hold 10.0 -- the maximum, identical to the 'safe' control lisinopril. So 'fe06e98 made the unknown state real; the runtime no longer passes any of them as safe' is true at severe and FALSE everywhere else.",
+   "and_it_corrected_stage_1_the_other_way_too": "stage 1 claimed 'a seventh null field would be noticed by no test'. False: the exemption is a fixed six-id allowlist, so nulling losartan's hepatic_safety fails test_no_null_safety_fields_left (1 failed, 85 passed). The project DOES guard against a seventh.",
+   "it_cited_this_project_s_own_memory_note": "the challenge agent wrote: '(The project's own memory note \"Gate covers the legacy route only\" records this same mild/moderate blind spot.)' An independent agent used that note to catch the verifier's error, and its controlled probe reproduces my absent-key measurement from the opposite direction -- I found it by chasing a hash that would not reconcile, it found it by adding a 'safe' and a 'caution' control at every impairment level."
+  },
+  "T1-r6  CONFIRMED -> PARTLY": "the literal claim holds (test_scoped_and_legacy_share_gate calls hard_gate directly and never query_drugs), but stage 1 went on to survey for response-level coverage and named the wrong test. It missed test_render_contract_both_paths at :768-810, which runs BOTH complete query responses and re-runs them on a hard-gated patient, asserting excluded rows with reasons. So the 'no response-level coverage' consequence is wrong."
+ },
+ "A_CORRECTION_TO_MY_OWN_GATE_REPORTING": {
+  "what_I_had_been_saying": "'68/68 green', every time I reported the gate state this run.",
+  "what_I_then_measured": "`python -m pytest rag-queries/ -q` -> 86 passed in 3.04s.",
+  "the_reconciliation_the_advisor_made_me_finish": "--collect-only per file: test_indication_gate.py 68, test_merge_lock.py 8, test_typed_evidence.py 10 = 86, in THREE files. The challenge agent's 'three files' was right. The other three test_*.py files in the directory contribute ZERO tests.",
+  "AND_THAT_IS_ITSELF_A_FINDING": "86 collected tests across THREE files (test_indication_gate.py 68, test_merge_lock.py 8, test_typed_evidence.py 10), all passing at HEAD d98bc3a. The other three test_*.py files in rag-queries/ define no test functions at all -- they are script-style files with a print-based check() helper and a module-level `if FAILS: sys.exit(1)`, 583 lines in total. MEASURED consequence: a SystemExit at import does NOT surface as a clean collection error. I reproduced it on a synthetic copy in the scratchpad: pytest raises INTERNALERROR, reports 'no tests ran', exits rc=3, and the other tests in the directory NEVER RUN. So the suite cannot silently pass (rc != 0), but one of those files failing suppresses all 86 real results behind a traceback.",
+  "the_honest_gate_statement": "86 collected tests across three files, all green at HEAD d98bc3a. '68/68' was true of one file; '86/86 across six files' was my own next overstatement; and 'a regression would surface as a collection error' was my third -- it surfaces as an INTERNALERROR that aborts the run."
+ },
+ "NEW_FINDINGS_I_HAD_NOT_SEEN": {
+  "_note": "each of these I re-checked myself against the repo rather than reusing the agents' evidence fields.",
+  "VIII-3_the_UI_cannot_filter_to_three_classes": "VERIFIED MYSELF: api/query-tool.html carries 8 checkboxes (values any, nsaid, statin, ppi, h2ra, antacid, alginate, mucosal) and the strings 'Anticoagulant', 'Antihypertensive' and 'Diabetes' appear NOWHERE in the file. So the UI cannot filter to the Diabetes class, which carries the only working objective (glycemic_control_a1c), nor to Anticoagulant, which carries C1's dosing-string problem.",
+  "VIII-4_the_constant_is_load_bearing": "every diabetes drug gets mechanism 5.0 on the scoped path; the challenge agent patched it to 9.0 and every published overall moved by +0.8. This is why F1's five-drug table showed mech 5.0 across the board.",
+  "T1-r8_neutral_imputation_is_live": "contract_ok never checks that `anchor` exists, so removing the anchor yields status ok with 8 ranked drugs, every one flattened to efficacy 5.0. Reachable on the only ranking objective.",
+  "T3_the_reapply_cost_measured": "`apply_a1c.py --apply --also-drugs --status label_sourced_contract_matched` runs green (86 passed) while deleting all three confidence intervals and reverting saxagliptin to the 2.5 mg Glenmark arm and dapagliflozin to a Macleods generic. Two corrections against stage 1: pioglitazone sits in needs_review so its caveat survives ('every curated caveat' should be the three on proposed drugs), and the command the docstring actually documents, without --also-drugs, leaves test_drugs_json_a1c_efficacy FAILED.",
+  "D3_settled_without_a_download": "rag-queries/curation/raw/a1c_raw.json archives the very EMPA-REG label the review cites, setid faf3dd6a: section 14.3 gives HR 0.86 for the composite and HR 0.62 for CV death. So the stored '14% CV mortality reduction' names the composite's effect as CV mortality and understates the real CV-death reduction ~2.7x. Published in drugs.json:3574 and twice in profiles-diabetes/empagliflozin.md.",
+  "D4_lovastatin_provenance": "the 5-year NNT of 50 is tagged to '14 CLINICAL PHARMACOLOGY (LIPID study)' while the repo's own profiles-statins/pravastatin.md:167 calls LIPID 'the largest pravastatin trial'. The arithmetic checks out; the trial identity does not.",
+  "V4_the_label_is_cached_in_repo": "n6_raw/rosuvastatin.txt:2701 holds the SPL's 'primarily excreted in the feces (90%)' and '28% of total body clearance ... renal'. The edge-case audit's '~90% renal' is the FAECAL figure on the renal axis, and the same inversion ships in build_pdf_fpdf_statins.py lines 322, 323 and 353. Folded into renal_axis_AUDIT.json."
+ },
+ "full_return": "<session scratch>/tasks/wx5wtocd1.output (236 KB; per-agent returns in the run's journal.jsonl)",
+ "nothing_was_applied": "the workflow was read-and-measure only. git status shows nothing modified or staged at HEAD d98bc3a, and all EIGHT api/ and suite files match HEAD on both the local and the Mac tree. No agent wrote any source file into the repo; two gitignored apply_a1c*.pyc bytecode files appeared under rag-queries/curation/__pycache__ at 06:17-06:18, inside the VII-VIII verify agent's window, which may be its or mine since -I does not imply -B.",
+ "CORRECTIONS_TO_EVIDENCE_BEHIND_VERDICTS_THAT_HELD": {
+  "_why_this_section_exists": "reading only the overturned verdicts is not enough: four of the five challenge agents also corrected supporting evidence under verdicts they upheld, and said so in their overall. A reader who reuses stage-1 evidence verbatim will repeat those errors. I had done exactly that in a first draft of this file.",
+  "III_D2_MATERIAL": "stage 1's consequence -- 'no plausible correction short of a real source changes the displayed 10.0' -- is REFUTED by probe. The clamp headroom ends at NNT 2.4: 2.5 -> efficacy 9.8, 3.0 -> 8.5, 4.0 -> 6.0, and null -> 6.0 with overall 8.0 -> 6.8. Nulling the value is stage 1's OWN stated fix, so its consequence contradicted its own remedy and understated the stake.",
+  "III_D2_second": "'the class's worst stored GI harm (nnh_gi 15)' is wrong -- ketorolac's is 12. The companion 'best NNT in the catalogue' does hold (1.8, next 2.2).",
+  "III_D5": "the add-on claim that atorvastatin's profile 'disagrees with its own stored number (67 vs 50)' compares unlike quantities: ~67 is NNT per 1 mmol/L LDL reduction (CTT), the stored 50 is nnt_mace_5yr at 10-80 mg. The core D5 defect -- an identical 50 / 35-70 shared with pitavastatin, no derivation in the repo, promoted into the typed uncertainty schema as kind ci_95 -- is fully confirmed.",
+  "III_D3_strengthened": "stage 1 cited one reader of l2_pk.special; there are six gates. All ten keywords tested against the stored string: ANY MATCH False. The 'moves no score' conclusion now rests on a complete check.",
+  "III_D4_citation": "the rationale ends 'Aligns with peer statin range 40-55.', NOT 'Dose from LIPID arm.' And 'AFCAPS/TexCAPS appear nowhere in the repo' is literally false -- they appear in the review file itself.",
+  "III_D6_discharged": "saxagliptin's 'Table 4' looked like a citation error against the ONGLYZA SPL, but the cited Aurobindo SPL genuinely labels it Table 4 with identical rows. Stage 1 read the right label.",
+  "IV_A1": "WEIGHTS is at server.py:780-784, not 778-783. And 'nothing downstream qualifies it' is not universal -- _compute_pk resets the score for Antacid/Alginate/Mucosal Protectant, though it holds for the Diabetes class at issue.",
+  "IV_A3": "the placebo rate was not sourced 'three days later' -- both files landed in one commit on 2026-12-24, one day after scoring-anchors.md.",
+  "IV_A4": "rows 1 and 2 are already documented in the TRACKED rag-queries/curation/audit_invented_constants.py (committed 41b83fa, two days before the review) with an unapplied proposed fix alongside. Prior self-documentation, not a fix, so still CONFIRMED -- but the repo knew.",
+  "V_L1_strengthened": "the sensitivity-word grep over methodology/limitations.md matches NOTHING, not 'only line 34'. Because the claim is an absence, the agent read all 54 lines: nothing quantifies the instability. The error strengthens the finding.",
+  "V_L3_sharpened": "the 'needs PPI and age > 65' scope is true only of the ddi_risk field read. Cimetidine's broad-CYP-inhibition fact is charged TWICE semantically -- a hardcoded safety -3 and again in PK via its stored ddi_risk=2 over 65 -- which a field-perturbation probe cannot see. The sucralfate half reaches real output: the gate passes at every renal state and the drug is ranked.",
+  "V_L4": "the consequence overstates the UI: the legacy route is the default, but the wording effect also needs pain_type='inflammatory', and the shipped default is 'Not applicable', where both drugs score 5 -> 5.",
+  "VI_Holdout_halflife": "only Round 2 is contaminated, not three of five: line 85 belongs to Round 4 (pravastatin), rounds 1 and 3 have no half-life row, and Round 5's training set legitimately contains rosuvastatin's 19 h.",
+  "VI_V1_hierarchy": "the 'steered toward diclofenac over celecoxib' consequence is not what the arm stage 1 ran shows -- balanced still ranks celecoxib first at 7.5 vs 7.4. It is true only at prioritize='safety' (diclofenac 7.5 vs 7.3), which stage 1 never demonstrated.",
+  "VI_V3_Fisher": "the 'cannot separate >=0.6 from <0.4' consequence holds only under a single-correlation reading the verdict itself concedes is not the protocol's statistic. The protocol's own mean-of-12 route gives [0.436, 0.853], which does not span 0.4.",
+  "VII_T4": "stage 1's quoted probe output 'any key containing \"evidence\": []' is simply wrong -- l3_systems._evidence is on 95 of 95 drugs. It carries retrieval counts rather than a graded level, so the verdict stands on different evidence.",
+  "VI_summary_miscount": "section VI's own summary says 'Eleven of thirteen sub-claims are CONFIRMED' while its table holds twelve CONFIRMED and one PARTLY."
+ },
+ "_count_corrections": "ALL FIVE adjustments corrected the verifier rather than the review (an earlier draft said four). The run made 55 distinct checks, not 58 -- L3, L4 and V4 were covered both by hand and by the workflow."
+}

@@ -1,0 +1,181 @@
+{
+ "generated_by": "claude-opus-5, hand read, 2026-12-26 unattended run",
+ "status": "REVIEWED 2026-12-26 - NO CHANGES PROPOSED. Two cells HELD. Nothing applied.",
+ "scope": "Hepatic batch T3: the 34 drugs whose stored hepatic_safety is a bare 'caution' or 'contraindicated' from the 2026-10-17 classifier run. 24 have a sectioned hepatic extract and were read; 10 are sweep-only and were not adjudicated. No fetch (MAC_MINI_GUIDE rule 3).",
+ "HEADLINE": "ZERO changes. Every one of the 22 adjudicable caution/contraindicated cells is supported by its label. Taken with the two earlier batches this localises the classifier's failure precisely: it is rule H3, which writes bare 'safe'.",
+ "THE_PATTERN_across_all_three_batches": {
+  "stored_bare_safe": {
+   "read": 14,
+   "changed": 7,
+   "confirmed": 5,
+   "held": 2,
+   "which_changed": [
+    "rabeprazole",
+    "omeprazole",
+    "lansoprazole",
+    "esomeprazole",
+    "dulaglutide",
+    "liraglutide",
+    "valsartan"
+   ],
+   "rate": "7 of 14 wrong -- 50%"
+  },
+  "stored_bare_caution_or_contraindicated": {
+   "read": 26,
+   "changed": 0,
+   "confirmed": 24,
+   "held": 2,
+   "rate": "0 of 26 wrong"
+  },
+  "reading": "H3 ('no dose adjustment' -> safe) fires on a permissive clause and stops, missing a restriction later in the same section. H4 ('dose reduction / monitoring / increased exposure' -> caution) and the contraindication rule have to FIND their trigger, so first-match costs them nothing. Future effort belongs on bare 'safe' cells; the caution and contraindicated cells are, on this evidence, sound.",
+  "caveat": "40 of a272dfe's 46 hepatic cells are bare, and 14 of those have now been hand-read. The 10 sweep-only T3 cells and the remaining bare 'safe' cells with no text on disk are NOT covered by this conclusion."
+ },
+ "NEAR_MISS_worth_recording": {
+  "drug": "nebivolol",
+  "what_happened": "Its 5.11 Impaired Hepatic Function reads: 'Metabolism of nebivolol is decreased in patients with moderate hepatic impairment. Nebivolol tablets have not been studied in patients with severe hepatic impairment.' Read on its own, that is an UNKNOWN, not a contraindication, and I had drafted a change from 'contraindicated' to 'not studied in (severe) hepatic impairment (label)' -- which would have moved the drug from EXCLUDED to merely withheld. The first PERMISSIVE change in any batch.",
+  "why_it_was_wrong": "Section 4 CONTRAINDICATIONS lists 'Patients with severe hepatic impairment (Child-Pugh >B)' in as many words. The stored 'contraindicated' is exactly right. The 8.x section simply does not carry the whole verdict.",
+  "the_methodology_fix": "A hepatic verdict needs the CONTRAINDICATIONS section as well as 8.x -- the mirror image of H3's error, and I nearly committed it. Every verdict in this file was then re-checked against section 4. A negative control was run over the whole on-disk corpus: NO drug has a liver clause in CONTRAINDICATIONS while storing anything softer than 'contraindicated'. So there are no under-restrictive contraindication misses in the readable corpus."
+ },
+ "proposals": {},
+ "CONFIRMED_correct_unchanged": {
+  "_method": "Each read against its 8.x section AND section 4. Quote is the deciding clause.",
+  "bisoprolol": {
+   "stored": "caution",
+   "quote": "Use caution in adjusting the dose ... in patients with renal or hepatic impairment",
+   "note": "explicit caution verb"
+  },
+  "felodipine": {
+   "stored": "caution",
+   "quote": "In patients with hepatic disease, the clearance of felodipine was reduced to about 60% of that seen in normal young volunteers",
+   "note": "reduced clearance = increased exposure; H4's intended trigger"
+  },
+  "glipizide": {
+   "stored": "caution",
+   "quote": "metabolism and excretion ... may be slowed ... If hypoglycemia should occur in such patients, it may be prolonged",
+   "note": "slowed clearance plus a named consequence"
+  },
+  "indapamide": {
+   "stored": "caution",
+   "quote": "should be used with caution in patients with impaired hepatic function or progressive liver disease, since minor alterations of fluid and electrolyte balance may precipitate hepatic coma",
+   "note": "explicit caution; 'hepatic coma' is a severe-level risk but the label still says caution, not avoid"
+  },
+  "insulin-aspart": {
+   "stored": "caution",
+   "quote": "may be at increased risk of hypoglycemia and may require more frequent dose adjustment and more frequent blood glucose monitoring"
+  },
+  "insulin-lispro": {
+   "stored": "caution",
+   "quote": "may be at increased risk of hypoglycemia and may require more frequent ... dose adjustment and more frequent blood glucose monitoring"
+  },
+  "insulin-degludec": {
+   "stored": "caution",
+   "quote": "No difference in the pharmacokinetics ... (mild, moderate, and severe). However, as with all insulin products, glucose monitoring should be intensified and the dosage adjusted on an individual basis",
+   "note": "H3's exact shape -- 'no difference in PK' first -- yet the classifier got this one RIGHT. Why it fired correctly here and wrongly on dulaglutide is not something this file can settle without the rule source."
+  },
+  "perindopril": {
+   "stored": "caution",
+   "quote": "The bioavailability of perindoprilat is increased in patients with impaired hepatic function",
+   "note": "increased exposure, no instruction; caution is the right floor"
+  },
+  "propranolol": {
+   "stored": "caution",
+   "quote": "steady-state propranolol concentration in patients with cirrhosis was increased 2.5-fold ... half-life ... increased to 7.2 hours compared to 2.9",
+   "note": "the ER formulation itself was 'not investigated', but cirrhosis data for propranolol is definite"
+  },
+  "ramipril": {
+   "stored": "caution",
+   "quote": "patients with impaired liver function could develop markedly elevated plasma levels of ramipril. No formal pharmacokinetic studies have been carried out",
+   "note": "a definite exposure statement; the absent formal PK study does not make it unknown"
+  },
+  "repaglinide": {
+   "stored": "caution",
+   "quote": "Patients with moderate to severe impairment of liver function had higher and more prolonged serum concentrations. Therefore, repaglinide should be used cautiously"
+  },
+  "telmisartan": {
+   "stored": "caution",
+   "quote": "patients with biliary obstructive disorders or hepatic insufficiency can be expected to have reduced clearance. Initiate telmisartan at low doses and titrate slowly"
+  },
+  "trandolapril": {
+   "stored": "caution",
+   "quote": "For patients with ... hepatic cirrhosis, the recommended starting dose ... is 0.5 mg daily",
+   "note": "a stated dose reduction, same shape as omeprazole"
+  },
+  "atorvastatin": {
+   "stored": "contraindicated",
+   "quote": "Atorvastatin calcium is contraindicated in patients with acute liver failure or decompensated cirrhosis",
+   "note": "section 4 confirms. AUC 4-fold at Child-Pugh A, 11-fold at B."
+  },
+  "pitavastatin": {
+   "stored": "contraindicated",
+   "quote": "contraindicated in patients with active liver failure or decompensated cirrhosis"
+  },
+  "pravastatin": {
+   "stored": "contraindicated",
+   "quote": "Pravastatin is contraindicated in patients with acute liver failure or decompensated cirrhosis"
+  },
+  "rosuvastatin": {
+   "stored": "contraindicated",
+   "quote": "Rosuvastatin is contraindicated in patients with acute liver failure or decompensated cirrhosis"
+  },
+  "simvastatin": {
+   "stored": "contraindicated",
+   "quote": "Simvastatin is contraindicated in patients with acute liver failure or decompensated cirrhosis"
+  },
+  "carvedilol": {
+   "stored": "contraindicated",
+   "quote": "Carvedilol tablets should not be given to patients with severe hepatic impairment [see Contraindications (4)]",
+   "note": "section 4 lists 'Severe hepatic impairment'. 4- to 7-fold increase in cirrhosis."
+  },
+  "nebivolol": {
+   "stored": "contraindicated",
+   "quote": "Patients with severe hepatic impairment (Child-Pugh >B) [section 4 CONTRAINDICATIONS]",
+   "note": "see NEAR_MISS above"
+  },
+  "diltiazem": {
+   "stored": "caution",
+   "quote": "8.7 Use in Hepatic Impairment No dose adjustment is likely to be needed for mild-moderate hepatic impairment",
+   "CAVEAT": "Confirmed, but the label is PERMISSIVE at mild-moderate (hedged: 'is likely to be needed') and SILENT about severe. So 'caution' is stricter than the label below severe and unsupported at severe. Kept because there is no positive evidence for a change and 5.3 documents acute hepatic injury on therapy. A reviewer could argue for an unknown-at-severe value."
+  },
+  "spironolactone": {
+   "stored": "caution",
+   "quote": "Spironolactone can cause sudden alterations of fluid and electrolyte balance which may precipitate ... worsening hepatic encephalopathy and coma in patients with hepatic disease with cirrhosis and ascites. In these patients, initiate spironolactone in the hospital.",
+   "CAVEAT": "The hardest cell in the batch and a VOCABULARY GAP, not an error. The same label INDICATES spironolactone for 'Cirrhosis of the liver when edema is not responsive to fluid and sodium restriction' (section 1.3) while requiring HOSPITAL INITIATION in cirrhosis with ascites. DQF has no value for 'first-line in this disease, but not startable outside hospital'. 'caution' is the closest available and understates a setting-of-care requirement that matters in a community pharmacy."
+  }
+ },
+ "HELD_needs_your_decision": {
+  "_shared_finding": "captopril and enalapril store 'caution', but the only hepatic text either label carries is the ACE-inhibitor drug-induced-liver-injury boilerplate -- a syndrome the DRUG can cause in a healthy liver -- and NEITHER section 4 mentions the liver. Neither label says anything about dosing a patient who ALREADY has hepatic impairment, which is the question this field answers. This is an axis mismatch, the same shape as pioglitazone's 'abnormal liver tests' clause. The stored value may well be right clinically; it is not supported by the harvested text. I am NOT proposing a downgrade: softening a stated caution on the strength of absent evidence is the alogliptin mistake, and in this direction it would be permissive.",
+  "captopril": {
+   "stored": "caution",
+   "only_hepatic_text": "Hepatic Failure Rarely, ACE inhibitors have been associated with a syndrome that starts with cholestatic jaundice and progresses to fulminant hepatic necrosis and (sometimes) death ... Patients receiving ACE inhibitors who develop jaundice or marked elevations of hepatic enzymes should discontinue",
+   "section_4_hepatic_clause": null
+  },
+  "enalapril": {
+   "stored": "caution",
+   "only_hepatic_text": "identical ACE-inhibitor boilerplate",
+   "section_4_hepatic_clause": null,
+   "note": "perindopril and ramipril carry the SAME boilerplate but ALSO carry an exposure statement about impaired liver function, which is why those two are confirmed and these two are held."
+  },
+  "your_options": [
+   "A - leave both at 'caution' as a clinical judgement, and record that the label does not support it. Changes nothing, costs nothing, and is honest.",
+   "B - treat the silence as unknown, which would WITHHOLD both at severe. More faithful to the text, more restrictive in effect, and it asserts the labels are silent when only these repackager SPLs have been read.",
+   "C - re-harvest both from a reference-listed label before deciding."
+  ]
+ },
+ "NOT_ADJUDICATED_sweep_only": {
+  "ids": [
+   "acarbose",
+   "candesartan",
+   "furosemide",
+   "glimepiride",
+   "glyburide",
+   "lovastatin",
+   "methyldopa",
+   "nifedipine",
+   "rosiglitazone",
+   "verapamil"
+  ],
+  "why": "No sectioned hepatic extract -- only the document sweep, which is measured in label_sourcing_hepatic_T2_PROPOSED.json to drop a sentence for 26 of 43 drugs and an INSTRUCTION for 3. For these, an absent warning cannot be told apart from a dropped one.",
+  "note": "acarbose is stored 'contraindicated' and its section 4 does say 'contraindicated in patients with diabetic ketoacidosis or cirrhosis', so that one cell is in fact settled -- by the contraindications section, not the hepatic one. The other nine are open."
+ },
+ "no_fetch_performed": "MAC_MINI_GUIDE rule 3: ask the owner first before downloading anything. A DailyMed harvest is a download. fetch_label_safety.py is written and the command left ready, UNRUN."
+}

@@ -1,0 +1,49 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a. Codex F3 CONFIRMED verbatim.",
+ "title": "Codex F3 reproduces: a record with no source and the wrong outcome wins the A1c ranking",
+ "REPRODUCED": {
+  "the_injected_record": {
+   "value": 1.9,
+   "unit": "percentage_points",
+   "comparator": "placebo",
+   "horizon_weeks": 24,
+   "population": "type 2 diabetes, monotherapy",
+   "baseline_a1c": 7.9,
+   "outcome": "weight loss"
+  },
+  "what_it_lacks": "source, dose, quote, evidence status, uncertainty",
+  "what_it_contradicts": "its own outcome field says weight loss, under the glycemic_control_a1c key",
+  "measured_end_to_end": {
+   "status": "ok",
+   "ranked": 8,
+   "winner": "empagliflozin",
+   "empagliflozin_efficacy": 9.5,
+   "empagliflozin_overall": 7.8
+  },
+  "the_review_quoted": "efficacy 9.5, overall 7.8, winner Empagliflozin",
+  "verdict": "identical to three significant figures on both scores and the same winner."
+ },
+ "THE_THREE_STRUCTURAL_CAUSES_all_verified": {
+  "1_CONTRACT_FIELDS_excludes_the_fields_that_matter": {
+   "actual_value": [
+    "unit",
+    "comparator",
+    "horizon_weeks",
+    "population"
+   ],
+   "_so": "outcome, source and dose are not checked, exactly as the review states. A record may therefore declare the wrong endpoint and cite nothing while satisfying the contract, because the contract never looks at those fields."
+  },
+  "2_UNRANKABLE_STATUS_is_a_two_item_blacklist": {
+   "actual_value": {
+    "legacy_unsourced": "unsourced_evidence",
+    "label_sourced_noncomparable": "noncomparable_evidence"
+   },
+   "_so": "a record with a missing, misspelled or novel status passes. The injected record has no status at all and was not caught. Confirmed."
+  },
+  "3_the_value_check_rejects_only_None": "confirmed at the line the review cites."
+ },
+ "A_NUANCE_THE_REVIEW_UNDERSTATES": "contract_ok's docstring states 'A field the contract does not define fails closed (contract_incomplete:<field>), never a wildcard', and the code does that -- _field_matches returning None produces contract_incomplete:<field>. So the fail-closed design the review looked for IS present; it is simply scoped to the four fields in CONTRACT_FIELDS. The defect is the SET, not the enforcement. That distinction matters for a fix: adding outcome and source to CONTRACT_FIELDS would inherit the existing fail-closed behaviour rather than needing new machinery.",
+ "MY_OWN_ERROR_recorded_so_it_is_not_repeated": "I first called contract_ok directly with the registry objective spec as its second argument and got (False, 'contract_incomplete:unit'), which looked like a refutation. The signature is contract_ok(ev, contract) where contract is the NORMALISED contract from conditions.json, not the registry spec, so _field_matches found nothing to match against and failed closed on the first field. The direct call was malformed; the end-to-end query is authoritative and it reproduces F3. A probe that fails for the wrong reason reads exactly like a defect that is not there.",
+ "fix_scope": "adding outcome and source to CONTRACT_FIELDS is a small change with a large blast radius -- every existing record would be re-checked against two new required fields, and any that lack them become unrankable. That is probably correct behaviour but it is a gate change needing measurement and your approval. Not proposed here; F3 is verified, not fixed."
+}

@@ -1,0 +1,44 @@
+{
+ "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item E",
+ "status": "VERIFIED 2026-12-26 against HEAD d98bc3a; C3 SPLITS (pregnancy half STALE, breastfeeding half LIVE). TWO OF MY OWN ADDITIONS CORRECTED in run 2 -- see the correction keys: the vocabulary is not 'decorative', and lactation does not fail open 'silently'.",
+ "title": "Codex C3's breastfeeding half still reproduces, and the lactation axis has no gate at all",
+ "THE_SPLIT": {
+  "pregnancy_half_STALE": {
+   "review_claimed": "changing only pregnancy status to third_trimester produced empagliflozin as the winner at 5.5",
+   "measured_today": "status no_rankable, zero ranked, with the summary 'No rankable option for glycemic control (A1c): every eligible drug has unknown or restricted safety for this patient, so none can be ranked.' Fixed by fe06e98, the fail-closed change you approved. Separately measured: A1c returns no_rankable in ALL 192 pregnancy states."
+  },
+  "breastfeeding_half_CONFIRMED_STILL_LIVE": {
+   "review_claimed": "with lactation='yes', best option Empagliflozin, overall 6.0, safety 9.0, concerns ['Lower efficacy']; DQF converts unknown lactation information into a one-point penalty, then generates no breastfeeding concern",
+   "measured_today": "scoped A1c with lactation='yes' returns status ok with 8 ranked and empagliflozin top at overall 6.0, its only concern 'Lower efficacy'. Its stored lactation_safety is the literal string 'unknown'. No breastfeeding concern is generated. Reproduces.",
+   "the_label": "the review cites JARDIANCE §§8.1-8.2 advising against use while breastfeeding. empagliflozin IS one of the drugs with raw text on disk, but the stored harvest covers the safety axes only -- I did not independently re-read §8.2 here, so the label claim is the review's, not re-verified."
+  }
+ },
+ "WHAT_I_ADD_the_axis_has_no_gate_at_all": {
+  "eligibility_py_mentions_lactation": "0 times",
+  "consequence": "nothing is ever withheld or excluded for breastfeeding. At lactation='yes' all 95 drugs are ranked on the legacy route. Pregnancy has four hard rules and hepatic has two; lactation has none, while being an input the API accepts and documents.",
+  "25_ranked_drugs_carry_an_avoid_unknown_or_absent_value": true,
+  "AND_THE_WARNING_IS_INCONSISTENT": "the four statins carrying 'avoid - breastfeeding not recommended (label)' DO get a concern line ('Avoid while breastfeeding (lack of safety data)'). The drugs carrying 'unknown', 'unknown (label)', 'unknown - avoid (label)' or no value at all get NO concern line: empagliflozin, dapagliflozin, semaglutide, tirzepatide, apixaban, rivaroxaban, vildagliptin, gliclazide. So the concern generator recognises the word 'avoid' at the start of a value but not an unknown state -- apixaban's value is literally 'unknown - avoid (label)' and it still prints nothing. A drug whose label was never read is quieter than one whose label says avoid.  [run 2, MEASURED] apixaban's case is worse than the missing concern recorded here: the value 'unknown - avoid (label)' is also scored as caution (penalty 1) rather than avoid (penalty 4), because _norm_lact tests the 'unknown' prefix and never reads the 'avoid'. Measured at lactation='yes': rank 2/6 overall 5.8 safety 9.0 as stored, versus rank 6/6 overall 4.9 safety 6.0 if the same two words are reordered. See lactation_prefix_order_DEFECT.json.",
+  "the_vocabulary_is_rich_scores_the_drug_and_gates_nothing": {
+   "safe": 23,
+   "caution - unknown excretion/infant effect (label)": 23,
+   "avoid - breastfeeding not recommended (label)": 13,
+   "caution": 7,
+   "caution - discontinue nursing or the drug (label)": 7,
+   "caution - excreted in human milk (label)": 7,
+   "unknown": 4,
+   "unknown (label)": 4,
+   "None": 2,
+   "avoid - lactation listed in contraindications (label)": 1,
+   "unknown - avoid (label)": 1,
+   "caution - see label (label)": 1,
+   "caution - benefit/risk statement only (label)": 1,
+   "compatible (label)": 1,
+   "_note": "14 distinct values, including one that says lactation is in the CONTRAINDICATIONS section, and not one of them can withhold a drug.",
+   "_CORRECTION_2026-12-26_run2_decorative_IS_WRONG": "I called the vocabulary 'entirely decorative' and wrote that 'not one of them can withhold a drug'. The second half is right -- there is no gate. The first half is FALSE, and I measured it: api.server._norm_lact maps each value by PREFIX to safe/caution/avoid, and server.py:294-301 penalises them 0 / 1 / 4. An avoid-prefixed value costs FOUR safety points and prints a concern line. The vocabulary is load-bearing on the SCORE and powerless on the GATE; those are different claims and I ran them together."
+  },
+  "the_asymmetry_in_one_line_CORRECTED": "my original line read: 'the same epistemic state -- unknown -- fails CLOSED for pregnancy and hepatic after fe06e98, and fails OPEN for lactation, silently. That is the third instance of this shape.' MEASURED AND PARTLY WITHDRAWN. Lactation does NOT default to safe: _norm_lact's docstring says 'Unknown/null/missing safety data -> caution, never a silent safe', and the measurement confirms it -- 'unknown', 'unknown (label)', a null, an absent key and a nonsense control ALL return caution, penalty 1. That is a documented fail-soft, the OPPOSITE of the hepatic .get(..., 'safe') default, so it is not 'the same shape' and not 'silent'. What survives: unknown lactation data does not WITHHOLD, where unknown pregnancy and hepatic data now do. That is a gate asymmetry, not a scoring one.",
+  "NOW_MEASURED_what_run_1_left_open": "this file closed with 'NOT_measured: what a lactation rule would cost... Say which values should restrict and the measurement is quick.' That is still true for a GATE. What run 2 did measure is the full normalisation and penalty table for all 14 values plus a null and a control -- so the vocabulary decision can now be made against printed numbers rather than in the abstract. The table is in lactation_prefix_order_DEFECT.json under MEASURED_the_full_normalisation_table."
+ },
+ "STATUS_OF_THIS_AS_AN_ITEM": "'lactation has no hard rule' has been on the outstanding list since before this session and has been passed over three times. It is recorded here with a reproduction, a count and a named Critical review finding attached, because the abstract version evidently did not carry enough to act on. Still not proposed as a change: a lactation gate needs a vocabulary decision (which of the 14 values restrict, and whether 'unknown' withholds as it now does elsewhere), and that decision is yours.",
+ "NOT_measured": "what a lactation rule would cost. I did not measure it, because the vocabulary mapping is the whole substance of the decision and guessing one would make the number meaningless. Say which values should restrict and the measurement is quick."
+}
