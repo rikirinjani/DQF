@@ -1,0 +1,36 @@
+{
+ "id": "stale-committed-proposal-file-2026-12-26",
+ "status": "FINDING, nothing applied. Needs its own approval.",
+ "found": "2026-12-26 22:51, while checking whether the gate would catch it. It does not.",
+ "what": "rag-queries/curation/label_sourcing_safety_fields.json is the committed output of classify_label_safety.py. Commit 875c6be changed that classifier but did NOT regenerate the file, so the committed classifier no longer reproduces the committed proposal in FIVE cells.",
+ "cells": {
+  "acarbose": {
+   "file_says": "caution - unknown excretion/infant effect (label)",
+   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  },
+  "indapamide": {
+   "file_says": "caution - unknown excretion/infant effect (label)",
+   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  },
+  "rosiglitazone": {
+   "file_says": "caution - unknown excretion/infant effect (label)",
+   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  },
+  "trandolapril": {
+   "file_says": "caution - see label (label)",
+   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  },
+  "verapamil": {
+   "file_says": "caution - excreted in human milk (label)",
+   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  }
+ },
+ "why_the_gate_does_not_catch_it": "run_gate2.py's classifier_repro check reports reproduces_committed_proposal: true -- but its own output names generated_from: 'a1c_raw.json'. It exercises the A1c classifier against the A1c corpus, not classify_label_safety.py against label_safety_raw.json. Verified by syncing the Mac to HEAD's classifier (hash 8b61d187, confirmed equal) and re-running: classifier_repro stayed true and the verdict stayed FAIL on the grid hash alone. So the gate's green here is correct for what it tests and silent about this.",
+ "scope": "drugs.json is NOT affected -- the six cells were applied from label_sourcing_lactation_L1_APPROVED.json, not from this file. The staleness is in the stored proposal artifact only. But apply_label_safety.py's default --evidence IS this file, so a future default run would propose the five old values against the six now-applied cells.",
+ "options": {
+  "A": "regenerate the file by running the classifier's main() -- it rewrites all three axes, so the diff must be read cell by cell before approval",
+  "B": "leave it, and add a gate check that runs classify_label_safety.py against label_safety_raw.json the way classifier_repro does for A1c",
+  "C": "both"
+ },
+ "recommendation": "B first. A without a gate check just resets the clock on the same drift."
+}
