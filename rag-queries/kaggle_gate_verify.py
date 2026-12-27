@@ -6,7 +6,7 @@
 # `kaggle kernels output rikirinjani/dqf-gate-verify-cpu -p <dir>`.
 #
 # Steps: clone @ EXPECTED_HEAD -> deps -> 704-query legacy grid -> optional patch
-# -> grid again -> 7 suites in parallel -> classifier reproduction -> negative
+# -> grid again -> 9 suites in parallel -> classifier reproduction -> negative
 # control on a pre-fix commit.
 # Output: /kaggle/working/gate_results.json
 #
@@ -38,11 +38,19 @@ EXPECTED_HEAD = "__HEAD__"
 # uncommitted work can be verified before the user approves a commit/push.
 PATCH_B64 = "__PATCH__"
 REPO_DIR = "/tmp/dqf-repo"
-# The legacy grid hash, identical on Kaggle (Linux x86) and the Mac mini
-# (Darwin arm64) across every change from 85661f7 to dbafaaa. Set to "" to skip
-# the check when a change is MEANT to alter legacy scoring -- and update it in
-# the same commit that changes the behaviour, never afterwards.
-EXPECTED_GRID = "ff2b679e0b35d94ff698bef9d1939d397f019a838fe629bb0a362905bee02716"
+# The legacy grid hash. Re-pinned 2026-12-27 to the value BOTH platforms produce
+# at de84139: Kaggle (Linux x86, kernel v45) and the Mac mini (Darwin arm64,
+# run_gate2.py) each returned 5b13fcb6...f78c over 704 queries, so the hash is not
+# platform-specific. The two gates' GRID blocks are token-for-token identical
+# (225 tokens each; they differ only in line wrapping), which is what makes one
+# shared pin meaningful.
+# This pin had been left at ff2b679e for FOUR re-pins -- ff2b679e -> cc0e99dc
+# (stage 1c) -> 0cc9a07c (SGLT2 pregnancy) -> 3e6c199f (hepatic) -> 5b13fcb6
+# (L1 lactation) -- against the rule stated on the next line, so the Kaggle arm
+# silently reported a grid mismatch while the Mac arm was green. If you change
+# legacy scoring, set this to "" for the measuring run and update it in the SAME
+# commit that changes the behaviour, never afterwards.
+EXPECTED_GRID = "5b13fcb669aad07bcb593a7a3ceb55c708a59eb04883de52303fe0929f9cf78c"
 RESULTS = {"expected_head": EXPECTED_HEAD}
 
 subprocess.run(["git", "clone", "--depth", "1", REPO, REPO_DIR], check=True, timeout=300)
