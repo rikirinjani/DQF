@@ -27,7 +27,9 @@
 # proposal from the TRACKED raw harvest and compare it to the committed file. Add a
 # step of the same shape for any other curation script a change touches.
 # There are TWO such steps: classify_a1c.py, and (added 2026-12-27)
-# classify_label_safety.py, which was unguarded for 70 days.
+# classify_label_safety.py, which was unguarded for 70 days. Each asserts three
+# things: the proposal reproduces, the committed proposal file was not overwritten,
+# and the classifier wrote nothing into api/.
 # ============================================================
 import json
 import os
@@ -195,6 +197,14 @@ def _ls_status():
     return subprocess.run(["git", "-C", REPO_DIR, "status", "--porcelain", "--", LS_WANT],
                           capture_output=True, text=True).stdout.strip()
 _ls_before = _ls_status()
+# Snapshot api/ HERE, not reusing the A1c block's _api_before: that one was taken
+# before a different classifier ran, so sharing it would make this check depend on
+# that one having been clean. Added 2026-12-27 -- the Mac arm has gated on this
+# since the block was written and this arm did not, so a classifier that wrote
+# into api/ during its reproduction run would have failed run_gate2.py and passed
+# here. QMS 045 called the two blocks "identical logic, house idioms differ";
+# that was wrong in exactly this respect.
+_ls_api_before = _api_status()
 rc = subprocess.run([sys.executable, "rag-queries/curation/classify_label_safety.py",
                      LS_RAW, "--out", LS_REPRO],
                     cwd=REPO_DIR, capture_output=True, text=True, env=env)
@@ -234,9 +244,13 @@ if rc.returncode == 0:
     # The classifier WRITES a file. Prove it wrote the temp one: without --out it
     # overwrites the committed file and the comparison could only ever succeed.
     ls["committed_file_untouched"] = _ls_status() == _ls_before
+    # And prove it wrote NOTHING into api/. The comparison is before-vs-after, not
+    # against "", because under PATCH_B64 the patch may legitimately dirty the tree.
+    ls["api_untouched"] = _api_status() == _ls_api_before
     ls["coverage"] = ("54 drugs from label_safety_raw.json only. label_safety_gap15_raw.json "
                       "(cimetidine among them) and label_safety_seven_raw.json are NOT covered.")
-    ok &= ls["reproduces_committed_proposal"] and ls["committed_file_untouched"]
+    ok &= (ls["reproduces_committed_proposal"] and ls["committed_file_untouched"]
+           and ls["api_untouched"])
 else:
     ok = False
 RESULTS["label_safety_repro"] = ls
