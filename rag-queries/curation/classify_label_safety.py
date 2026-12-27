@@ -89,7 +89,7 @@ def classify_pregnancy(rec):
     # "insufficient" inside IT cannot carry the match either.
     hit = first(allp, r"insufficient|(are|is|were) not sufficient|"
                       r"limited (available )?data|limited data|"
-                      r"no (adequate|available)[\w\s]{0,24}(studies|data)|"
+                      r"no (adequate|available)[\w\s-]{0,24}(studies|data)|"
                       r"no (human|clinical) data|not been established",
                 r"background risk|all pregnancies have|2 ?(%|to 4)|15 ?(%|to 20)")
     if hit:
