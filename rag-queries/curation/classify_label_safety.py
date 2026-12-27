@@ -12,7 +12,11 @@ Value vocabulary is the one server.py / eligibility.py already consume:
 Every proposal carries the deciding label sentence verbatim. Rules are ordered;
 the first match wins.
 Run: python rag-queries/curation/classify_label_safety.py <label_safety.json>
+     --out PATH writes elsewhere, leaving the committed proposal file alone. The gate's
+     label_safety_repro step needs that: without it any run overwrites the very file it
+     is meant to check, and the comparison can only ever succeed.
 """
+import argparse
 import json
 import re
 import sys
@@ -238,7 +242,7 @@ def gate_impact(proposals):
     return out
 
 
-def main(src):
+def main(src, out=None):
     data = json.load(open(src, encoding="utf-8"))["drugs"]
     proposals, sources, gaps = {}, {}, []
     for drug_id, rec in data.items():
@@ -256,7 +260,12 @@ def main(src):
                           "quote": hit[1] if hit else None,
                           "section": hit[0] if hit else None}
         proposals[drug_id] = row
-    OUT.write_text(json.dumps({
+    # Resolved HERE, not as a default argument: `out=OUT` would bind at definition time
+    # and silently defeat callers that redirect by setting the module attribute.
+    dest = Path(out) if out else OUT
+    # write_bytes, not write_text: no newline translation on any platform and no
+    # version floor, so the artifact is byte-identical wherever it is regenerated.
+    dest.write_bytes(json.dumps({
         "generated_by": "rag-queries/curation/classify_label_safety.py",
         "kernel": "rikirinjani/dqf-label-safety-sourcing-cpu (v3 + v4 re-pick for glyburide, rosiglitazone, lovastatin)",
         "status": "PROPOSED ONLY - no drugs.json changes until user approval",
@@ -268,9 +277,15 @@ def main(src):
         "review_flags": REVIEW_FLAGS,
         "gate_impact": gate_impact(proposals),
         "sources": sources, "gaps": gaps, "proposals": proposals,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"wrote {OUT} ({len(proposals)} drugs, {len(gaps)} gaps)")
+    }, ensure_ascii=False, indent=1).encode("utf-8"))
+    print(f"wrote {dest} ({len(proposals)} drugs, {len(gaps)} gaps)")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("raw", help="raw label corpus JSON (e.g. label_safety_raw.json)")
+    ap.add_argument("--out", default=None,
+                    help="write the proposal here instead of the committed "
+                         "label_sourcing_safety_fields.json")
+    a = ap.parse_args()
+    main(a.raw, a.out)

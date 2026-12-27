@@ -1,5 +1,5 @@
-"""DQF gate, Mac edition. run_gate.py's 7 suites + 704-query grid, plus the
-classifier-reproduction step the Kaggle kernel has and run_gate.py does not.
+"""DQF gate, Mac edition. run_gate.py's 9 suites + 704-query grid, plus the
+classifier-reproduction steps the Kaggle kernel has and run_gate.py does not.
 
   ./.venv/bin/python run_gate2.py --out gate_<label>.json --label <label>
 
@@ -102,9 +102,11 @@ R["inputs"] = {
     "harvest": sha("rag-queries/curation/raw/a1c_raw.json"),
     "harvest_bytes": os.path.getsize("rag-queries/curation/raw/a1c_raw.json"),
     "committed_proposal": sha("rag-queries/curation/a1c-proposal.json"),
+    "label_safety_raw": sha("rag-queries/curation/label_safety_raw.json"),
+    "label_safety_proposal": sha("rag-queries/curation/label_sourcing_safety_fields.json"),
 }
 
-# --- 7 suites, 4 workers (guide rule 5: no more than 4 of 10 cores) ---
+# --- 9 suites, 4 workers (guide rule 5: no more than 4 of 10 cores) ---
 def run(t):
     return subprocess.run([PY_EXE, t], capture_output=True, text=True, env=env)
 with ThreadPoolExecutor(4) as ex:
@@ -172,6 +174,60 @@ if rc.returncode == 0:
 else:
     ok = False
 R["classifier_repro"] = cls
+
+# --- label-safety classifier reproduction -------------------------------
+# The step above reaches classify_a1c.py and NOTHING ELSE. classify_label_safety.py
+# was unguarded, which is exactly how 344f9c7 could widen its L1 lactation rule
+# without regenerating label_sourcing_safety_fields.json while this gate stayed green.
+LS_RAW = "rag-queries/curation/label_safety_raw.json"
+LS_WANT = "rag-queries/curation/label_sourcing_safety_fields.json"
+LS_OUT = "/tmp/label-safety-repro.json"
+ls_before = sha(LS_WANT)
+rc = subprocess.run([PY_EXE, "rag-queries/curation/classify_label_safety.py", LS_RAW,
+                     "--out", LS_OUT], capture_output=True, text=True, env=env)
+ls = {"rc": rc.returncode, "raw": LS_RAW, "stderr": rc.stderr[-400:] if rc.returncode else ""}
+if rc.returncode == 0:
+    got = json.load(open(LS_OUT, encoding="utf-8"))
+    want = json.load(open(LS_WANT, encoding="utf-8"))
+    def d(v):
+        return json.dumps(v, sort_keys=True, ensure_ascii=False)
+    # Compared by EXCLUSION, so a key added to the artifact later is covered without
+    # anyone remembering to edit this. gate_impact is the single exclusion and it is
+    # deliberate: gate_impact() reads api/drugs.json, so it tracks the DATA, not the
+    # classifier. On 2026-12-27 all four of its buckets were empty purely because
+    # those proposals had since been applied. Gating on it would turn every
+    # legitimate drugs.json change into a false alarm here, and a check that cries
+    # wolf is a check people learn to ignore.
+    SKIP = {"gate_impact"}
+    ls["differing_keys"] = sorted(k for k in (set(got) | set(want)) - SKIP
+                                  if d(got.get(k)) != d(want.get(k)))
+    ls["reproduces_committed_proposal"] = not ls["differing_keys"]
+    ls["gate_impact_differs"] = d(got.get("gate_impact")) != d(want.get("gate_impact"))
+    pg, pw = got.get("proposals", {}), want.get("proposals", {})
+    cells = [{"drug": x, "field": f,
+              "file": (pw[x].get(f) or {}).get("proposed"),
+              "classifier": (pg[x].get(f) or {}).get("proposed"),
+              "rule_file": (pw[x].get(f) or {}).get("rule"),
+              "rule_now": (pg[x].get(f) or {}).get("rule")}
+             for x in sorted(set(pg) & set(pw))
+             for f in ("pregnancy_safety", "lactation_safety", "hepatic_safety")
+             if d(pg[x].get(f)) != d(pw[x].get(f))]
+    ls["differing_cell_count"] = len(cells)
+    ls["differing_cells"] = cells[:20]
+    ls["drugs_got_want"] = [len(pg), len(pw)]
+    ls["only_in_one"] = sorted(set(pg) ^ set(pw))
+    # The classifier WRITES a file. Prove it wrote the temp one and not the committed
+    # one: without --out it overwrites LS_WANT, and the comparison could only succeed.
+    ls["committed_file_untouched"] = sha(LS_WANT) == ls_before
+    ls["api_untouched"] = tree_hash("api") == api_before
+    ls["coverage"] = ("54 drugs from label_safety_raw.json only. label_safety_gap15_raw.json "
+                      "(cimetidine among them) and label_safety_seven_raw.json are NOT covered "
+                      "by this step.")
+    ok &= (ls["reproduces_committed_proposal"] and ls["committed_file_untouched"]
+           and ls["api_untouched"])
+else:
+    ok = False
+R["label_safety_repro"] = ls
 
 R["verdict"] = "PASS" if ok else "FAIL"
 R["platform"] = subprocess.run(["uname", "-sm"], capture_output=True, text=True).stdout.strip()

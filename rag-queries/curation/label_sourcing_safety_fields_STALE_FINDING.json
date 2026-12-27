@@ -1,36 +1,49 @@
 {
- "id": "stale-committed-proposal-file-2026-12-26",
- "status": "FINDING, nothing applied. Needs its own approval.",
- "found": "2026-12-26 22:51, while checking whether the gate would catch it. It does not.",
- "what": "rag-queries/curation/label_sourcing_safety_fields.json is the committed output of classify_label_safety.py. Commit 875c6be changed that classifier but did NOT regenerate the file, so the committed classifier no longer reproduces the committed proposal in FIVE cells.",
- "cells": {
-  "acarbose": {
-   "file_says": "caution - unknown excretion/infant effect (label)",
-   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  "id": "stale-committed-proposal-file-2026-12-26",
+  "status": "RESOLVED 2026-12-27. Option B built and verified on both gate arms, then option A applied on the user's approval ('Regenerate it'): the artifact was regenerated through the classifier's default path, e0853d11 -> bd97e05b. The Mac arm now reports PASS on every conjunct.",
+  "found": "2026-12-26 22:51, while checking whether the gate would catch it. It does not.",
+  "what": "rag-queries/curation/label_sourcing_safety_fields.json is the committed output of classify_label_safety.py. Commit 344f9c7 changed that classifier but did NOT regenerate the file, so the committed classifier no longer reproduces the committed proposal in FIVE cells.",
+  "cells": {
+    "acarbose": {
+      "file_says": "caution - unknown excretion/infant effect (label)",
+      "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+    },
+    "indapamide": {
+      "file_says": "caution - unknown excretion/infant effect (label)",
+      "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+    },
+    "rosiglitazone": {
+      "file_says": "caution - unknown excretion/infant effect (label)",
+      "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+    },
+    "trandolapril": {
+      "file_says": "caution - see label (label)",
+      "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+    },
+    "verapamil": {
+      "file_says": "caution - excreted in human milk (label)",
+      "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+    }
   },
-  "indapamide": {
-   "file_says": "caution - unknown excretion/infant effect (label)",
-   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  "why_the_gate_does_not_catch_it": "run_gate2.py's classifier_repro check reports reproduces_committed_proposal: true -- but its own output names generated_from: 'a1c_raw.json'. It exercises the A1c classifier against the A1c corpus, not classify_label_safety.py against label_safety_raw.json. Verified by syncing the Mac to HEAD's classifier (hash 8b61d187, confirmed equal) and re-running: classifier_repro stayed true and the verdict stayed FAIL on the grid hash alone. So the gate's green here is correct for what it tests and silent about this.",
+  "scope": "drugs.json is NOT affected -- the six cells were applied from label_sourcing_lactation_L1_APPROVED.json, not from this file. The staleness is in the stored proposal artifact only. But apply_label_safety.py's default --evidence IS this file, so a future default run would propose the five old values against the six now-applied cells.",
+  "options": {
+    "A": "regenerate the file by running the classifier's main() -- it rewrites all three axes, so the diff must be read cell by cell before approval",
+    "B": "leave it, and add a gate check that runs classify_label_safety.py against label_safety_raw.json the way classifier_repro does for A1c",
+    "C": "both"
   },
-  "rosiglitazone": {
-   "file_says": "caution - unknown excretion/infant effect (label)",
-   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  "recommendation": "B first. A without a gate check just resets the clock on the same drift. [2026-12-27: both done, B first as recommended.]",
+  "option_B_implemented": {
+    "where": "run_gate2.py and rag-queries/kaggle_gate_verify.py, as label_safety_repro, the same shape as the A1c step.",
+    "prerequisite": "classify_label_safety.py gained --out (mirroring classify_a1c.py). Without it the step would overwrite the committed file it is checking, and could only ever pass.",
+    "gate_impact_excluded_from_the_verdict": "It is computed from api/drugs.json, so it tracks the data. Measured: all four of its buckets are empty now purely because these proposals have been applied. Gating on it would make every legitimate drugs.json change a false alarm. Reported as gate_impact_differs.",
+    "verified": "Mac: FAIL naming exactly the 5 cells with grid and A1c repro unaffected; PASS against a regenerated file. Kaggle v47: identical to the Mac, cell for cell. committed_file_untouched true in every run."
   },
-  "trandolapril": {
-   "file_says": "caution - see label (label)",
-   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
-  },
-  "verapamil": {
-   "file_says": "caution - excreted in human milk (label)",
-   "classifier_now_says": "avoid - breastfeeding not recommended (label)"
+  "option_A_cost_now_measured": "18 insertions / 34 deletions -- the 5 lactation rows plus the derived gate_impact buckets collapsing to empty. apply_label_safety.py --dry-run against the regenerated file still reports 0 cell changes across 0 drugs, so it creates no pending data change. The 5 cells are the output of the L1 widening the user already approved and applied.",
+  "option_A_applied": {
+    "approval": "User: 'Regenerate it', 2026-12-27.",
+    "diff": "18 insertions / 34 deletions, checked with git's line-ending normalisation disabled. Exactly the 5 lactation rows (proposed + rule + quote) plus the derived gate_impact buckets collapsing to empty.",
+    "no_data_change": "apply_label_safety.py --dry-run still reports 0 cell changes across 0 drugs, before and after. The five cells are the output of the L1 widening already applied in 344f9c7, so this completed that decision rather than opening a new one.",
+    "verified": "Mac gate VERDICT PASS: grid 5b13fcb6 matches, A1c repro true, 9/9 suites rc=0, label_safety reproduces true with 0 differing cells, committed_file_untouched true, api_untouched true. 86 tests pass."
   }
- },
- "why_the_gate_does_not_catch_it": "run_gate2.py's classifier_repro check reports reproduces_committed_proposal: true -- but its own output names generated_from: 'a1c_raw.json'. It exercises the A1c classifier against the A1c corpus, not classify_label_safety.py against label_safety_raw.json. Verified by syncing the Mac to HEAD's classifier (hash 8b61d187, confirmed equal) and re-running: classifier_repro stayed true and the verdict stayed FAIL on the grid hash alone. So the gate's green here is correct for what it tests and silent about this.",
- "scope": "drugs.json is NOT affected -- the six cells were applied from label_sourcing_lactation_L1_APPROVED.json, not from this file. The staleness is in the stored proposal artifact only. But apply_label_safety.py's default --evidence IS this file, so a future default run would propose the five old values against the six now-applied cells.",
- "options": {
-  "A": "regenerate the file by running the classifier's main() -- it rewrites all three axes, so the diff must be read cell by cell before approval",
-  "B": "leave it, and add a gate check that runs classify_label_safety.py against label_safety_raw.json the way classifier_repro does for A1c",
-  "C": "both"
- },
- "recommendation": "B first. A without a gate check just resets the clock on the same drift."
 }

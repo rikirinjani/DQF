@@ -75,27 +75,11 @@
  },
  "gate_impact": {
   "pregnancy_x": {
-   "enter": [
-    "lovastatin"
-   ],
-   "leave": [
-    "atorvastatin",
-    "rosuvastatin",
-    "simvastatin",
-    "pravastatin",
-    "pitavastatin"
-   ]
+   "enter": [],
+   "leave": []
   },
   "hepatic_contraindicated": {
-   "enter": [
-    "lovastatin",
-    "carvedilol",
-    "nebivolol",
-    "methyldopa",
-    "acarbose",
-    "rosuvastatin",
-    "pravastatin"
-   ],
+   "enter": [],
    "leave": []
   }
  },
@@ -490,9 +474,9 @@
     "section": "boxed_warning"
    },
    "lactation_safety": {
-    "proposed": "caution - see label (label)",
-    "rule": "L5 lactation text, no rule matched",
-    "quote": "Nursing Mothers Radiolabeled trandolapril or its metabolites are secreted in rat milk.",
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Trandolapril should not be administered to nursing mothers.",
     "section": "lactation"
    },
    "hepatic_safety": {
@@ -670,9 +654,9 @@
     "section": "pregnancy"
    },
    "lactation_safety": {
-    "proposed": "caution - excreted in human milk (label)",
-    "rule": "L4b excreted in milk",
-    "quote": "Nursing mothers: Verapamil is excreted in human milk.",
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because of the potential for adverse reactions in nursing infants from verapamil, nursing should be discontinued while verapamil is administered.",
     "section": "lactation"
    },
    "hepatic_safety": {
@@ -830,9 +814,9 @@
     "section": "pregnancy"
    },
    "lactation_safety": {
-    "proposed": "caution - unknown excretion/infant effect (label)",
-    "rule": "L4 unknown",
-    "quote": "Nursing Mothers It is not known whether this drug is excreted in human milk.",
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because most drugs are excreted in human milk, if use of this drug is deemed essential, the patient should stop nursing.",
     "section": "lactation"
    },
    "hepatic_safety": {
@@ -1150,9 +1134,9 @@
     "section": "pregnancy_any"
    },
    "lactation_safety": {
-    "proposed": "caution - unknown excretion/infant effect (label)",
-    "rule": "L4 unknown",
-    "quote": "It is not known whether AVANDIA is excreted in human milk.",
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because many drugs are excreted in human milk, AVANDIA should not be administered to a nursing woman.",
     "section": "lactation_any"
    },
    "hepatic_safety": {
@@ -1290,9 +1274,9 @@
     "section": "pregnancy"
    },
    "lactation_safety": {
-    "proposed": "caution - unknown excretion/infant effect (label)",
-    "rule": "L4 unknown",
-    "quote": "It is not known whether this drug is excreted in human milk.",
+    "proposed": "avoid - breastfeeding not recommended (label)",
+    "rule": "L1 not recommended",
+    "quote": "Because many drugs are excreted in human milk, acarbose tablets should not be administered to a nursing woman.",
     "section": "lactation"
    },
    "hepatic_safety": {

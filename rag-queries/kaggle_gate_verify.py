@@ -6,7 +6,7 @@
 # `kaggle kernels output rikirinjani/dqf-gate-verify-cpu -p <dir>`.
 #
 # Steps: clone @ EXPECTED_HEAD -> deps -> 704-query legacy grid -> optional patch
-# -> grid again -> 9 suites in parallel -> classifier reproduction -> negative
+# -> grid again -> 9 suites in parallel -> TWO classifier reproductions -> negative
 # control on a pre-fix commit.
 # Output: /kaggle/working/gate_results.json
 #
@@ -23,9 +23,11 @@
 # AND NEITHER THE GRID NOR THE SUITES REACH THE CURATION SCRIPTS. No suite imports
 # rag-queries/curation/*, so a green run says nothing about a change to one of them;
 # 77aca33 (the A1c classifier fix) would have passed this gate unchanged either way.
-# That is what the classifier-reproduction step below is for: it re-derives the
-# proposal from the TRACKED raw harvest and compares it to the committed file. Add a
+# That is what the classifier-reproduction steps below are for: they re-derive the
+# proposal from the TRACKED raw harvest and compare it to the committed file. Add a
 # step of the same shape for any other curation script a change touches.
+# There are TWO such steps: classify_a1c.py, and (added 2026-12-27)
+# classify_label_safety.py, which was unguarded for 70 days.
 # ============================================================
 import json
 import os
@@ -179,6 +181,66 @@ else:
     ok = False
 RESULTS["classifier_repro"] = cls
 print("classifier repro:", json.dumps(cls)[:400], flush=True)
+
+# ---------------------------------------------------------------
+# Label-safety classifier reproduction. The step above reaches classify_a1c.py and
+# NOTHING ELSE, which is exactly how 344f9c7 widened classify_label_safety.py's L1
+# lactation rule without regenerating label_sourcing_safety_fields.json while this
+# gate stayed green. Same shape as above, against a different tracked corpus.
+# ---------------------------------------------------------------
+LS_REPRO = "/tmp/label-safety-repro.json"
+LS_RAW = "rag-queries/curation/label_safety_raw.json"
+LS_WANT = "rag-queries/curation/label_sourcing_safety_fields.json"
+def _ls_status():
+    return subprocess.run(["git", "-C", REPO_DIR, "status", "--porcelain", "--", LS_WANT],
+                          capture_output=True, text=True).stdout.strip()
+_ls_before = _ls_status()
+rc = subprocess.run([sys.executable, "rag-queries/curation/classify_label_safety.py",
+                     LS_RAW, "--out", LS_REPRO],
+                    cwd=REPO_DIR, capture_output=True, text=True, env=env)
+ls = {"rc": rc.returncode, "raw": LS_RAW, "stdout_head": rc.stdout.splitlines()[:1],
+      "stderr": rc.stderr[-400:] if rc.returncode else ""}
+if rc.returncode == 0:
+    with open(LS_REPRO, encoding="utf-8") as f:
+        got = json.load(f)
+    with open(REPO_DIR + "/" + LS_WANT, encoding="utf-8") as f:
+        want = json.load(f)
+    def _d(v):
+        return json.dumps(v, sort_keys=True, ensure_ascii=False)
+    # Compared by EXCLUSION, so a key added to the artifact later is covered without
+    # anyone remembering to edit this. gate_impact is the single exclusion, and it is
+    # deliberate: gate_impact() reads api/drugs.json, so it tracks the DATA, not the
+    # classifier -- on 2026-12-27 all four of its buckets were empty purely because
+    # those proposals had since been applied. Gating on it would make every
+    # legitimate drugs.json change a false alarm here.
+    SKIP = {"gate_impact"}
+    ls["differing_keys"] = sorted(k for k in (set(got) | set(want)) - SKIP
+                                  if _d(got.get(k)) != _d(want.get(k)))
+    ls["reproduces_committed_proposal"] = not ls["differing_keys"]
+    ls["gate_impact_differs"] = _d(got.get("gate_impact")) != _d(want.get("gate_impact"))
+    pg, pw = got.get("proposals", {}), want.get("proposals", {})
+    cells = [{"drug": x, "field": f,
+              "file": (pw[x].get(f) or {}).get("proposed"),
+              "classifier": (pg[x].get(f) or {}).get("proposed"),
+              "rule_file": (pw[x].get(f) or {}).get("rule"),
+              "rule_now": (pg[x].get(f) or {}).get("rule")}
+             for x in sorted(set(pg) & set(pw))
+             for f in ("pregnancy_safety", "lactation_safety", "hepatic_safety")
+             if _d(pg[x].get(f)) != _d(pw[x].get(f))]
+    ls["differing_cell_count"] = len(cells)
+    ls["differing_cells"] = cells[:20]
+    ls["drugs_got_want"] = [len(pg), len(pw)]
+    ls["only_in_one"] = sorted(set(pg) ^ set(pw))
+    # The classifier WRITES a file. Prove it wrote the temp one: without --out it
+    # overwrites the committed file and the comparison could only ever succeed.
+    ls["committed_file_untouched"] = _ls_status() == _ls_before
+    ls["coverage"] = ("54 drugs from label_safety_raw.json only. label_safety_gap15_raw.json "
+                      "(cimetidine among them) and label_safety_seven_raw.json are NOT covered.")
+    ok &= ls["reproduces_committed_proposal"] and ls["committed_file_untouched"]
+else:
+    ok = False
+RESULTS["label_safety_repro"] = ls
+print("label-safety repro:", json.dumps(ls)[:400], flush=True)
 
 SNAP = r'''
 import asyncio, json, sys
