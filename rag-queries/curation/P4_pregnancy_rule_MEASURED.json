@@ -1,6 +1,6 @@
 {
   "id": "P4_PREGNANCY_RULE_REWRITE_MEASURED",
-  "status": "PROPOSED and MEASURED, NOT APPLIED. *** CONTAINED A WRONG CONCLUSION, RETRACTED BELOW. *** The correct measurement of this item is rag-queries/curation/pregnancy_classifier_P4_DEFECT.json (2026-12-26).",
+  "status": "The RULE was applied to classify_label_safety.py on 2026-12-27 (user: 'Rule fix only'). The CELLS below are still NOT applied: api/drugs.json is untouched at 803c9b06. *** THIS FILE'S ORIGINAL ENGINE-IMPACT CONCLUSION WAS WRONG; see RETRACTION_2026-12-27 and bucket_summary_2026-12-27. ***",
   "measured": "2026-12-27",
   "patch": "measurement/classify_P4_rewrite_PROPOSED.patch (forked from 277962a; the rule block ports cleanly onto HEAD)",
   "what_it_changes": {
@@ -46,7 +46,8 @@
   "apply_impact_today_is_zero": {
     "why": "All 18 stored values already end in '(label)', so apply_label_safety.py's KEEP guard skips every one unless the row sets supersedes_label.",
     "confirmed": "apply_label_safety.py --dry-run --evidence <p4 output> reports '0 cell changes across 0 drugs'.",
-    "consequence": "Approving the rewrite without supersedes_label would look like an apply and do nothing."
+    "consequence": "Approving the rewrite without supersedes_label would look like an apply and do nothing.",
+    "correction": "The 0-cell result is real but says only that the KEEP guard holds. It is NOT evidence the batch is harmless. The dry-run prints 19 KEEP pregnancy_safety lines -- the 18 cells of this batch plus warfarin, a pre-existing proposal unrelated to P4 -- and each held line is a cell that WOULD change a bucket if supersedes_label were set."
   },
   "recommendation": "SUPERSEDED. The real decision is the one pregnancy_classifier_P4_DEFECT.json already framed: the largest relaxation proposed in any batch, requiring a new pregnancy-withheld test and a re-pin of both gate arms. The scoped A1c route is unaffected (0 of 256 states).",
   "cells": {
@@ -59,9 +60,16 @@
       "p4_quote": "Pregnancy Teratogenic Effects: Pregnancy Category B.",
       "normalised_now": "C",
       "normalised_p4": "B",
-      "engine_moves": true,
+      "engine_moves": {
+        "RETRACTED_VALUE": true,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": true,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "bisoprolol": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -72,9 +80,16 @@
       "p4_quote": "Bisoprolol fumarate should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "clonidine": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -85,9 +100,16 @@
       "p4_quote": "8.1 Pregnancy Pregnancy Exposure Registry There is a pregnancy exposure registry that monitors pregnancy outcomes in women exposed to ADHD medications, including clonidine hydrochloride extended-release tablets, during pregnancy.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "diltiazem": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -98,9 +120,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary The available data from the published literature over decades of use with diltiazem during pregnancy have not identified a drug associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "dulaglutide": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -111,9 +140,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Limited data with TRULICITY in pregnant women are not sufficient to determine a drug-associated risk for major birth defects and miscarriage.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": false,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "WITHHELD(unknown)",
+      "bucket_moves": false
     },
     "felodipine": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -124,9 +160,16 @@
       "p4_quote": "Pregnancy Teratogenic Effects Studies in pregnant rabbits administered doses of 0.46, 1.2, 2.3 and 4.6 mg/kg/day (from 0.8 to 8 times1 the maximum recommended human dose on a mg/m2 basis) showed digital anomalies consisting of reduction in size and degree of ossification of the terminal phalanges in the fetuses.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "furosemide": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -137,9 +180,16 @@
       "p4_quote": "Furosemide should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "glimepiride": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -150,9 +200,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Available data from a small number of published studies and postmarketing experience with Glimepiride use in pregnancy over decades have not identified any drug associated risks for major birth defects, miscarriage, or adverse maternal outcomes.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "hydralazine": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -163,9 +220,16 @@
       "p4_quote": "Pregnancy Teratogenic Effects Pregnancy Category C Animal studies indicate that hydrALAZINE is teratogenic in mice at 20 to 30 times the maximum daily human dose of 200 to 300 mg and possibly in rabbits at 10 to 15 times the maximum daily human dose, but that it is nonteratogenic in rats.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "indapamide": {
       "stored_in_drugs_json": "use if clearly needed (label)",
@@ -176,9 +240,16 @@
       "p4_quote": "There are, however, no adequate and well controlled studies in pregnant women.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "RANKED",
+      "bucket_p4": "WITHHELD(unknown)",
+      "bucket_moves": true
     },
     "insulin-aspart": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -189,9 +260,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Available information from published randomized controlled trials with insulin aspart products use during the second trimester of pregnancy have not reported an association with insulin aspart products and major birth defects or adverse maternal or fetal outcomes [see Data].",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "insulin-degludec": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -202,9 +280,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Available data from one unpublished trial and the published literature with Insulin Degludec use during pregnancy have not identified a drug-associated risk of major birth defects, miscarriage, or other adverse maternal or fetal outcomes.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "insulin-lispro": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -215,9 +300,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Published studies with insulin lispro used during pregnancy have not reported an association between insulin lispro and the induction of major birth defects, miscarriage, or adverse maternal or fetal outcomes (see Data).",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "liraglutide": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -228,9 +320,16 @@
       "p4_quote": "Liraglutide injection should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "methyldopa": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -241,9 +340,16 @@
       "p4_quote": "Because animal reproduction studies are not always predictive of human response, methyldopa should be used during pregnancy only if clearly needed.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "nifedipine": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -254,9 +360,16 @@
       "p4_quote": "PROCARDIA XL Extended Release Tablets should be used during pregnancy only if the potential benefit justifies the potential risk.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "pramlintide": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -267,9 +380,16 @@
       "p4_quote": "8.1 Pregnancy Risk Summary Available data from a small number of reports in the manufacturer’s safety database on SYMLIN use in pregnant women are not sufficient to determine a drug-associated risk for major birth defects, miscarriage, or other adverse maternal or fetal outcomes.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": false,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "WITHHELD(unknown)",
+      "bucket_moves": false
     },
     "propranolol": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -280,9 +400,16 @@
       "p4_quote": "Pregnancy Pregnancy Category C In a series of reproductive and developmental toxicology studies, propranolol was given to rats by gavage or in the diet throughout pregnancy and lactation.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "terazosin": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -293,9 +420,16 @@
       "p4_quote": "Pregnancy Teratogenic Effects : Pregnancy Category C Terazosin capsules were not teratogenic in either rats or rabbits when administered at oral doses up to 280 and 60 times, respectively, the maximum recommended human dose.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     },
     "verapamil": {
       "stored_in_drugs_json": "insufficient human data (label)",
@@ -306,9 +440,16 @@
       "p4_quote": "Pregnancy: Pregnancy Category C.",
       "normalised_now": "C",
       "normalised_p4": "C",
-      "engine_moves": false,
+      "engine_moves": {
+        "RETRACTED_VALUE": false,
+        "note": "This said whether the NORMALISED CODE moves, and was wrongly reported as 'the engine'. See bucket_moves, which is what the gate acts on."
+      },
       "value_changes": true,
-      "blocked_by_keep_guard": true
+      "blocked_by_keep_guard": true,
+      "normalised_code_moves": false,
+      "bucket_now": "WITHHELD(unknown)",
+      "bucket_p4": "RANKED",
+      "bucket_moves": true
     }
   },
   "RETRACTION_2026-12-27": {
@@ -319,5 +460,31 @@
     "acarbose_is_not_special": "acarbose is one of the same 17 transitions, so the 'sourcing only vs acarbose too' split I offered was not a meaningful division of this batch.",
     "the_second_mistake": "I read 'stored already equals the current proposal: 18 of 18' as 'already applied'. The current artifact is the output of the OLD defective rule, so stored equalling it is the applied-but-defective state -- evidence the rewrite is NOT applied, not that it is. The DEFECT record's own status says NOTHING APPLIED.",
     "the_third_mistake": "I treated the 22-vs-18 gap as the whole discrepancy and stopped once the denominator explained it (22 = my 18 in-corpus + 4 PPIs from another batch). Reconciling a count is not reconciling a conclusion."
+  },
+  "bucket_summary_2026-12-27": {
+    "cells_whose_bucket_moves": 18,
+    "to_RANKED": [
+      "acarbose",
+      "bisoprolol",
+      "clonidine",
+      "diltiazem",
+      "felodipine",
+      "furosemide",
+      "glimepiride",
+      "hydralazine",
+      "insulin-aspart",
+      "insulin-degludec",
+      "insulin-lispro",
+      "liraglutide",
+      "methyldopa",
+      "nifedipine",
+      "propranolol",
+      "terazosin",
+      "verapamil"
+    ],
+    "to_WITHHELD": [
+      "indapamide"
+    ],
+    "per_trimester": "x3 trimesters = 51 to RANKED and 3 to WITHHELD, matching pregnancy_classifier_P4_DEFECT.json."
   }
 }
