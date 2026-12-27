@@ -1,6 +1,6 @@
 {
  "generated_by": "claude-opus-5, 2026-12-26 unattended run (5h), item A",
- "status": "PROPOSED 2026-12-26. Awaiting user approval. NOTHING APPLIED.",
+ "status": "CODE FIX APPLIED 2026-12-27 (user: 'Rule fix only'). The classifier rule is landed and the PROPOSED artifact regenerated. The drugs.json CELLS ARE STILL NOT APPLIED and still need approval.",
  "title": "The 29 'insufficient human data (label)' cells trace to one classifier rule defect",
  "scope": "You approved examining the 29 drugs carrying 'insufficient human data (label)'. Hand-reading all 29 found the pattern; running the classifier itself found the cause. What follows is a CODE defect in rag-queries/curation/classify_label_safety.py plus the 22 cell values its correction changes. No download; everything from the on-disk corpus.",
  "ROOT_CAUSE": {
@@ -11,7 +11,7 @@
   "THE_PROOF": "For rabeprazole and pramlintide the OLD rule returns the RIGHT VALUE with the WRONG QUOTE. rabeprazole's recorded evidence is 'The background risk of major birth defects and miscarriage for the indicated populations are unknown' -- pure boilerplate -- while the sentence that actually supports the value is 'There are no available human data on rabeprazole ... to inform the drug associated risk'. pramlintide's old quote is 'The estimated background risk of miscarriage for the indicated population is unknown'; its real sentence names SYMLIN. The values were right by luck and the evidence was stock text. That is [[label-classifier-boilerplate-trap]] demonstrated at the source, and it is why a stored value cannot be trusted on the strength of its recorded quote."
  },
  "THE_FIX": {
-  "file": "a patched copy lives at tools-unversioned/classify_patched.py; the committed classifier is UNTOUCHED",
+  "file": "APPLIED 2026-12-27 to rag-queries/curation/classify_label_safety.py itself. The patch is kept at measurement/classify_P4_rewrite_PROPOSED.patch (forked from 277962a); the earlier tools-unversioned/classify_patched.py copy no longer exists.",
   "1_reorder": "P4c (explicit category) moves ABOVE P4.",
   "2_rewrite_P4": "match the real phrasings -- `insufficient`, `(are|is|were) not sufficient`, `limited (available )?data`, `no (adequate|available)[\\w\\s]{0,24}(studies|data)`, `no (human|clinical) data`, `not been established` -- DROP the bare `unknown`, and exclude the stock background-risk sentence outright so a 'limited' or 'insufficient' inside IT cannot carry the match.",
   "3_add_P4b_BELOW_P4": "an explicit 'should be used during pregnancy only if the benefit justifies' instruction is a verdict where the label gives no risk summary. It goes BELOW P4, not above: dulaglutide and exenatide carry both, and their risk summary is the finding.",
@@ -438,5 +438,13 @@
   },
   "bearing_on_the_approval": "this REMOVES a risk from the 22-cell apply rather than adding one. The legacy measurement already showed 51 withheld->ranked transitions and 9 scores falling; the scoped route adds nothing on top. The apply cannot create a pregnancy A1c recommendation, so it cannot put a pregnant patient in front of a drug the evidence does not support.",
   "script": "tools-unversioned/measure_pllr22_scoped.py"
+ },
+ "CODE_FIX_LANDED_2026-12-27": {
+  "approved": "User chose 'Rule fix only' after being told the cells would make 17 drugs rankable in pregnancy.",
+  "what_landed": "P4c moved above P4; P4 rewritten to match real phrasings, drop the bare 'unknown', and exclude the stock background-risk sentence; P4b added below P4. Identical to THE_FIX above.",
+  "what_did_NOT_land": "api/drugs.json is untouched at 803c9b06. No cell was applied. The 51 WITHHELD->RANKED and 3 RANKED->WITHHELD transitions remain PENDING and still need their own approval, plus the new pregnancy-withheld test and the gate re-pin listed in WHAT_APPLYING_THIS_WOULD_REQUIRE.",
+  "the_artifact_now_disagrees_with_drugs_json_on_purpose": "label_sourcing_safety_fields.json is PROPOSED-only and now proposes 18 pregnancy cells that differ from what is stored. That is a pending proposal, NOT drift: the gate's label_safety_repro step compares the artifact against a fresh classifier run, and both sides moved together.",
+  "why_this_is_safe_to_land_alone": "The classifier writes a proposal file and never touches drugs.json. Verified: grid hash unchanged at 5b13fcb6 with matches_expected true, so no re-pin; 9/9 suites rc=0; 86 tests pass; apply_label_safety.py --dry-run reports 0 cell changes across 0 drugs, and would anyway be stopped by the KEEP guard since all 18 stored values end in '(label)'.",
+  "measurement_correction": "A same-day measurement (QMS 047) wrongly concluded the cells were engine-neutral by checking _norm_preg and server.py scoring only, never eligibility.py's hard rules. Retracted. This record's 2026-12-26 numbers were right all along and reconcile exactly: 51 and 3."
  }
 }

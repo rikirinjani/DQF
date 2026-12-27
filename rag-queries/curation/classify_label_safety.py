@@ -72,14 +72,36 @@ def classify_pregnancy(rec):
     if hit:
         return ("avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
                 "P3 fetal harm statement", hit)
-    hit = first(allp, r"insufficient|limited|no (adequate|available) (and well-controlled )?"
-                      r"(studies|data)|not been established|unknown")
-    if hit:
-        return "insufficient human data (label)", "P4 limited/no human data", hit
+    # P4c ABOVE P4 (2026-12-27): a pre-PLLR label that states a category has already
+    # given its verdict, and P4-first shadowed it for acarbose, hydralazine,
+    # propranolol, terazosin and verapamil, all of which name one in as many words.
     hit = first(allp, r"pregnancy category ([ABCDX])\b")
     if hit:
         letter = re.search(r"pregnancy category ([ABCDX])\b", hit[1], re.I).group(1).upper()
         return letter, "P4c explicit pregnancy category letter (pre-PLLR label)", hit
+    # P4, REWRITTEN (2026-12-27). The old pattern matched the bare word `unknown`,
+    # which occurs in the stock paragraph "The estimated background risk ... is
+    # unknown" present in nearly every modern label, so it fired almost
+    # unconditionally -- it claimed 29 of this corpus's 54 pregnancy cells, and 13
+    # after this change. It also MISSED the phrasings modern PLLR labels actually
+    # use. Now: the real phrasings are matched, the bare `unknown` is gone, and the
+    # stock background-risk sentence is excluded outright, so a "limited" or
+    # "insufficient" inside IT cannot carry the match either.
+    hit = first(allp, r"insufficient|(are|is|were) not sufficient|"
+                      r"limited (available )?data|limited data|"
+                      r"no (adequate|available)[\w\s]{0,24}(studies|data)|"
+                      r"no (human|clinical) data|not been established",
+                r"background risk|all pregnancies have|2 ?(%|to 4)|15 ?(%|to 20)")
+    if hit:
+        return "insufficient human data (label)", "P4 limited/no human data", hit
+    # P4b, BELOW P4: an explicit benefit-justifies instruction is a verdict where the
+    # label gives no risk summary, but it is SUPPLEMENTARY to one that does --
+    # dulaglutide and exenatide carry both, and their risk summary is the finding.
+    hit = first(allp, r"should be used (during|in) pregnancy only if|"
+                      r"only if the (expected|potential) benefit justifies")
+    if hit:
+        return ("use if clearly needed (label)",
+                "P4b explicit benefit-justifies instruction", hit)
     if allp:
         preg_only = [x for x in allp if re.search(r"pregnan", x[1], re.I)] or allp
         return "use if clearly needed (label)", "P5 pregnancy section present, no restriction", preg_only[0]
