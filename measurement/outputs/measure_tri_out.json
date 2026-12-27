@@ -1,0 +1,34 @@
+{
+ "off_sha": "2d62db2e37bf1b02275bf599fbd31746cbd8cc3dcb34bb255a0bcdc7e1b1828a",
+ "on_sha": "0f3ea0cc6fe59032a384786a3c3b285f44bb2d2333894cb812dca3a6cdb8e475",
+ "off_reproduces_current_pin": false,
+ "queries": 264,
+ "cases_differing": 12,
+ "scores_that_ROSE": [],
+ "n_rose": 0,
+ "scores_that_FELL": 0,
+ "newly_ranked": [],
+ "n_newly_ranked": 0,
+ "newly_EXCLUDED": [],
+ "n_newly_excluded": 0,
+ "newly_WITHHELD": [
+  "canagliflozin",
+  "dapagliflozin",
+  "empagliflozin",
+  "ertugliflozin"
+ ],
+ "n_newly_withheld": 36,
+ "LEFT_excluded": [
+  "canagliflozin",
+  "dapagliflozin",
+  "empagliflozin",
+  "ertugliflozin"
+ ],
+ "n_left_excluded": 36,
+ "left_excluded_by_trimester": [
+  "first_trimester"
+ ],
+ "newly_withheld_by_trimester": [
+  "first_trimester"
+ ]
+}

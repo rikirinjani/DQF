@@ -1,0 +1,383 @@
+{
+ "drugs_at_exactly_50": [
+  "acarbose",
+  "bisoprolol",
+  "chlorthalidone",
+  "clonidine",
+  "edoxaban",
+  "ertugliflozin",
+  "glyburide",
+  "meloxicam",
+  "olmesartan"
+ ],
+ "gate_grid": {
+  "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "on_sha": "74c4b9b69f2adb243297ac975634a2ffd883ccb596f225cdaae6221e2e937618",
+  "off_reproduces_pin": true,
+  "rows_differing": 120,
+  "PIN_WOULD_MOVE": true
+ },
+ "cells_changed": 27,
+ "by_level": {
+  "normal": [],
+  "mild": [
+   "acarbose",
+   "bisoprolol",
+   "chlorthalidone",
+   "clonidine",
+   "edoxaban",
+   "ertugliflozin",
+   "glyburide",
+   "meloxicam",
+   "olmesartan"
+  ],
+  "moderate": [
+   "acarbose",
+   "bisoprolol",
+   "chlorthalidone",
+   "clonidine",
+   "edoxaban",
+   "ertugliflozin",
+   "glyburide",
+   "meloxicam",
+   "olmesartan"
+  ],
+  "severe": [
+   "acarbose",
+   "bisoprolol",
+   "chlorthalidone",
+   "clonidine",
+   "edoxaban",
+   "ertugliflozin",
+   "glyburide",
+   "meloxicam",
+   "olmesartan"
+  ]
+ },
+ "detail": {
+  "mild|olmesartan": {
+   "off": [
+    6.3,
+    6.0,
+    false
+   ],
+   "on": [
+    6.1,
+    5.0,
+    false
+   ]
+  },
+  "mild|chlorthalidone": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|bisoprolol": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|clonidine": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|ertugliflozin": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|glyburide": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|acarbose": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|edoxaban": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "mild|meloxicam": {
+   "off": [
+    5.9,
+    5.0,
+    true
+   ],
+   "on": [
+    5.7,
+    4.0,
+    true
+   ]
+  },
+  "moderate|olmesartan": {
+   "off": [
+    6.3,
+    6.0,
+    false
+   ],
+   "on": [
+    5.9,
+    4.0,
+    false
+   ]
+  },
+  "moderate|chlorthalidone": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|bisoprolol": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|clonidine": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|ertugliflozin": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|glyburide": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|acarbose": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|edoxaban": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "moderate|meloxicam": {
+   "off": [
+    5.9,
+    5.0,
+    true
+   ],
+   "on": [
+    5.5,
+    3.0,
+    true
+   ]
+  },
+  "severe|olmesartan": {
+   "off": [
+    6.3,
+    6.0,
+    false
+   ],
+   "on": [
+    5.7,
+    3.0,
+    false
+   ]
+  },
+  "severe|chlorthalidone": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|bisoprolol": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|clonidine": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|ertugliflozin": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|glyburide": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|acarbose": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|edoxaban": {
+   "off": [
+    6.1,
+    5.0,
+    false
+   ],
+   "on": [
+    5.5,
+    2.0,
+    false
+   ]
+  },
+  "severe|meloxicam": {
+   "off": [
+    5.9,
+    5.0,
+    true
+   ],
+   "on": [
+    5.3,
+    2.0,
+    true
+   ]
+  }
+ }
+}

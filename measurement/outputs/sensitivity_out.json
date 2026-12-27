@@ -1,0 +1,22 @@
+{
+ "current_pin_704": {
+  "status_quo": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "A_mirror_norm_lact": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+  "B_gate_deferred": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+  "C_strict": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553"
+ },
+ "extended_grid_5632": {
+  "status_quo": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+  "A_mirror_norm_lact": "cc0e346c1d56b3a83f55937c3cf20cb03b855d6afa99253523e0c391427a700b",
+  "B_gate_deferred": "f681b2a2a95a2160e710a5088c7cf37cffdf9d633fafec9776e695b837ab8b3f",
+  "C_strict": "1fcee0cb240a80f0193b00f27d1721fd9531f897f2918d498d69719974715ee0"
+ },
+ "verdict": {
+  "status_quo_reproduces_live_pin": true,
+  "status_quo_reproduces_extended_baseline": true,
+  "distinct_hashes_under_current_pin": 2,
+  "distinct_hashes_under_extended_grid": 4,
+  "ABC_identical_under_current_pin": true,
+  "ABC_distinct_under_extended_grid": true
+ }
+}

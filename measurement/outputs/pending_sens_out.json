@@ -1,0 +1,37 @@
+{
+ "controls": {
+  "control_reproduces_live_pin": true,
+  "control_reproduces_extended_baseline": true
+ },
+ "arms": [
+  {
+   "name": "edoxaban_moderate_rule",
+   "pin_704": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "pin_704_MOVES": false,
+   "extended": "33486773513cdce330ca7b9589af00841887a65f113ea6d0c1405f3a745ccbfb",
+   "extended_MOVES": true,
+   "CAUGHT_ONLY_BY_THE_EXTENSION": true
+  },
+  {
+   "name": "pregnancy_first_trimester_rule",
+   "pin_704": "2661daba04b09d638bd5a8b7fc3227c5e0927c70d4c359ab62d8bd976bbc1640",
+   "pin_704_MOVES": true,
+   "extended": "c1cbbb187407aea5315521b9023356aa6c1b295e5a30a182b111e0c2ddff3260",
+   "extended_MOVES": true,
+   "CAUGHT_ONLY_BY_THE_EXTENSION": false
+  },
+  {
+   "name": "hepatic_T2_three_cells",
+   "pin_704": "c56e656f44641b6c7f45932a7da9b3f6715dfa79cef13c5a5ad2ea31475aae21",
+   "pin_704_MOVES": true,
+   "extended": "c35deb64df3a98deaa4a9b3c31b76a7d7ff9aed2446e6d2fef700ccc97a82a28",
+   "extended_MOVES": true,
+   "CAUGHT_ONLY_BY_THE_EXTENSION": false
+  }
+ ],
+ "summary": {
+  "edoxaban_moderate_rule": "caught ONLY by the extension",
+  "pregnancy_first_trimester_rule": "moves the live pin too",
+  "hepatic_T2_three_cells": "moves the live pin too"
+ }
+}

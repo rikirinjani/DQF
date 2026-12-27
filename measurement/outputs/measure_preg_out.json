@@ -1,0 +1,438 @@
+{
+ "grid": {
+  "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "on_sha": "01ca2edfe04cb073b1ffcb3a7b806829214733800d09703cc72ce1906e351009",
+  "off_reproduces_current_pin": true,
+  "off_bucket_census": {
+   "ranked": 6688,
+   "unranked": 2368,
+   "excluded": 3104
+  },
+  "cases_differing": 80,
+  "scores_that_ROSE": [],
+  "score_drops": 0,
+  "newly_ranked": [],
+  "left_excluded": [],
+  "newly_excluded": [
+   "glyburide"
+  ],
+  "newly_WITHHELD_n": 32,
+  "newly_WITHHELD_ids": [
+   "rabeprazole"
+  ],
+  "movers": [
+   "glyburide",
+   "rabeprazole"
+  ]
+ },
+ "levels": {
+  "Diabetes@not_pregnant": {
+   "off": {
+    "glyburide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "glyburide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "changed": false
+  },
+  "Diabetes@first_trimester": {
+   "off": {
+    "glyburide": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "glyburide": {
+     "EXCLUDED": [
+      "pregnancy_restricted"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "Diabetes@second_trimester": {
+   "off": {
+    "glyburide": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "glyburide": {
+     "EXCLUDED": [
+      "pregnancy_restricted"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "Diabetes@third_trimester": {
+   "off": {
+    "glyburide": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "glyburide": {
+     "EXCLUDED": [
+      "pregnancy_restricted"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "PPI@not_pregnant": {
+   "off": {
+    "rabeprazole": {
+     "overall": 7.7,
+     "safety": 8.5,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "rabeprazole": {
+     "overall": 7.7,
+     "safety": 8.5,
+     "hep_concern": []
+    }
+   },
+   "changed": false
+  },
+  "PPI@first_trimester": {
+   "off": {
+    "rabeprazole": {
+     "overall": 7.5,
+     "safety": 7.5,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "rabeprazole": {
+     "WITHHELD": [
+      "pregnancy_x",
+      "pregnancy_restricted",
+      "safety_unknown"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "PPI@second_trimester": {
+   "off": {
+    "rabeprazole": {
+     "overall": 7.5,
+     "safety": 7.5,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "rabeprazole": {
+     "WITHHELD": [
+      "pregnancy_x",
+      "pregnancy_restricted",
+      "safety_unknown"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "PPI@third_trimester": {
+   "off": {
+    "rabeprazole": {
+     "overall": 7.5,
+     "safety": 7.5,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "rabeprazole": {
+     "WITHHELD": [
+      "pregnancy_x",
+      "pregnancy_restricted",
+      "safety_unknown"
+     ]
+    }
+   },
+   "changed": true
+  }
+ },
+ "scoped": {
+  "glycemic_control_a1c@not_pregnant": {
+   "off": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "sitagliptin",
+      6.2
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "ertugliflozin",
+      6.0
+     ],
+     [
+      "exenatide",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.9
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "on": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "sitagliptin",
+      6.2
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "ertugliflozin",
+      6.0
+     ],
+     [
+      "exenatide",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.9
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@first_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@second_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@third_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "alogliptin",
+     "exenatide",
+     "linagliptin",
+     "pioglitazone",
+     "saxagliptin",
+     "sitagliptin"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@not_pregnant": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@first_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@second_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@third_trimester": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  }
+ }
+}

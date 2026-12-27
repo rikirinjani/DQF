@@ -1,0 +1,627 @@
+{
+ "grid": {
+  "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "on_sha": "c56e656f44641b6c7f45932a7da9b3f6715dfa79cef13c5a5ad2ea31475aae21",
+  "off_reproduces_current_pin": true,
+  "off_bucket_census": {
+   "ranked": 6688,
+   "unranked": 2368,
+   "excluded": 3104
+  },
+  "cases_differing": 48,
+  "scores_that_ROSE": [],
+  "score_drops": 64,
+  "newly_ranked": [],
+  "left_excluded": [],
+  "newly_excluded": [],
+  "newly_WITHHELD_n": 32,
+  "newly_WITHHELD_ids": [
+   "valsartan"
+  ],
+  "movers": [
+   "dulaglutide",
+   "liraglutide",
+   "valsartan"
+  ]
+ },
+ "levels": {
+  "Diabetes@normal": {
+   "off": {
+    "liraglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "liraglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "changed": false
+  },
+  "Diabetes@mild": {
+   "off": {
+    "liraglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "liraglutide": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "changed": true
+  },
+  "Diabetes@moderate": {
+   "off": {
+    "liraglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "liraglutide": {
+     "overall": 5.5,
+     "safety": 8.0,
+     "hep_concern": [
+      "Caution in hepatic impairment"
+     ]
+    },
+    "dulaglutide": {
+     "overall": 5.5,
+     "safety": 8.0,
+     "hep_concern": [
+      "Caution in hepatic impairment"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "Diabetes@severe": {
+   "off": {
+    "liraglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    },
+    "dulaglutide": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "liraglutide": {
+     "overall": 5.5,
+     "safety": 8.0,
+     "hep_concern": [
+      "Caution in hepatic impairment"
+     ]
+    },
+    "dulaglutide": {
+     "overall": 5.5,
+     "safety": 8.0,
+     "hep_concern": [
+      "Caution in hepatic impairment"
+     ]
+    }
+   },
+   "changed": true
+  },
+  "Antihypertensive@normal": {
+   "off": {
+    "valsartan": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "valsartan": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "changed": false
+  },
+  "Antihypertensive@mild": {
+   "off": {
+    "valsartan": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "valsartan": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "changed": true
+  },
+  "Antihypertensive@moderate": {
+   "off": {
+    "valsartan": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "valsartan": {
+     "overall": 5.8,
+     "safety": 9.0,
+     "hep_concern": []
+    }
+   },
+   "changed": true
+  },
+  "Antihypertensive@severe": {
+   "off": {
+    "valsartan": {
+     "overall": 6.1,
+     "safety": 10.0,
+     "hep_concern": []
+    }
+   },
+   "on": {
+    "valsartan": {
+     "WITHHELD": [
+      "hepatic_contraindicated",
+      "hepatic_restricted",
+      "safety_unknown"
+     ]
+    }
+   },
+   "changed": true
+  }
+ },
+ "scoped": {
+  "glycemic_control_a1c@normal": {
+   "off": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "sitagliptin",
+      6.2
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "ertugliflozin",
+      6.0
+     ],
+     [
+      "exenatide",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.9
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "on": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "sitagliptin",
+      6.2
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "ertugliflozin",
+      6.0
+     ],
+     [
+      "exenatide",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.9
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@mild": {
+   "off": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "sitagliptin",
+      5.9
+     ],
+     [
+      "ertugliflozin",
+      5.8
+     ],
+     [
+      "exenatide",
+      5.8
+     ],
+     [
+      "alogliptin",
+      5.6
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "on": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "sitagliptin",
+      5.9
+     ],
+     [
+      "ertugliflozin",
+      5.8
+     ],
+     [
+      "exenatide",
+      5.8
+     ],
+     [
+      "alogliptin",
+      5.6
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@moderate": {
+   "off": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "sitagliptin",
+      5.9
+     ],
+     [
+      "ertugliflozin",
+      5.8
+     ],
+     [
+      "exenatide",
+      5.8
+     ],
+     [
+      "alogliptin",
+      5.3
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "on": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "sitagliptin",
+      5.9
+     ],
+     [
+      "ertugliflozin",
+      5.8
+     ],
+     [
+      "exenatide",
+      5.8
+     ],
+     [
+      "alogliptin",
+      5.3
+     ]
+    ],
+    "unranked": [
+     "pioglitazone"
+    ]
+   },
+   "changed": false
+  },
+  "glycemic_control_a1c@severe": {
+   "off": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.3
+     ]
+    ],
+    "unranked": [
+     "exenatide",
+     "pioglitazone",
+     "sitagliptin"
+    ]
+   },
+   "on": {
+    "status": "ok",
+    "ranked": [
+     [
+      "empagliflozin",
+      6.3
+     ],
+     [
+      "saxagliptin",
+      6.1
+     ],
+     [
+      "dapagliflozin",
+      6.0
+     ],
+     [
+      "linagliptin",
+      6.0
+     ],
+     [
+      "alogliptin",
+      5.3
+     ]
+    ],
+    "unranked": [
+     "exenatide",
+     "pioglitazone",
+     "sitagliptin"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@normal": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@mild": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@moderate": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole",
+     "rabeprazole"
+    ]
+   },
+   "changed": false
+  },
+  "erosive_esophagitis_healing@severe": {
+   "off": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole"
+    ]
+   },
+   "on": {
+    "status": "no_rankable",
+    "ranked": [],
+    "unranked": [
+     "esomeprazole",
+     "lansoprazole",
+     "omeprazole",
+     "pantoprazole"
+    ]
+   },
+   "changed": false
+  }
+ }
+}

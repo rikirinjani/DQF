@@ -1,0 +1,1100 @@
+{
+ "affected_drugs": [
+  "apixaban",
+  "atenolol",
+  "canagliflozin",
+  "clonidine",
+  "dabigatran",
+  "doxazosin",
+  "edoxaban",
+  "enoxaparin",
+  "ertugliflozin",
+  "exenatide",
+  "gliclazide",
+  "hydralazine",
+  "pramlintide",
+  "rabeprazole",
+  "rivaroxaban",
+  "sitagliptin",
+  "terazosin",
+  "vildagliptin",
+  "warfarin"
+ ],
+ "n_affected": 19,
+ "options": {
+  "status_quo": {
+   "grid_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "levels": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     },
+     "severe": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 9.0,
+      "line": false
+     }
+    }
+   },
+   "note": "baseline"
+  },
+  "A_mirror_norm_lact": {
+   "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+   "differs_from_baseline": true,
+   "scores_that_ROSE": 0,
+   "scores_that_FELL": 32,
+   "cases_where_a_BUCKET_moved": 0,
+   "concern_line_GAINED": [
+    "warfarin"
+   ],
+   "concern_line_LOST": [],
+   "levels": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   }
+  },
+  "B_gate_deferred": {
+   "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+   "differs_from_baseline": true,
+   "scores_that_ROSE": 0,
+   "scores_that_FELL": 32,
+   "cases_where_a_BUCKET_moved": 0,
+   "concern_line_GAINED": [
+    "warfarin"
+   ],
+   "concern_line_LOST": [],
+   "levels": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 10.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 10.0,
+      "line": false
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   }
+  },
+  "C_strict": {
+   "grid_sha": "416cb903ddcc52ed3847a459303cb64c54d9b637be844e5cde5c6d2dece4b553",
+   "differs_from_baseline": true,
+   "scores_that_ROSE": 0,
+   "scores_that_FELL": 32,
+   "cases_where_a_BUCKET_moved": 0,
+   "concern_line_GAINED": [
+    "warfarin"
+   ],
+   "concern_line_LOST": [],
+   "levels": {
+    "apixaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "rivaroxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "edoxaban": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "dabigatran": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "warfarin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     },
+     "severe": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "enoxaparin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "canagliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "ertugliflozin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "exenatide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "sitagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "vildagliptin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "gliclazide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "pramlintide": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "atenolol": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "doxazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 7.0,
+      "line": true
+     },
+     "moderate": {
+      "safety": 4.0,
+      "line": true
+     }
+    },
+    "terazosin": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "clonidine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    },
+    "hydralazine": {
+     "normal": {
+      "safety": 10.0,
+      "line": false
+     },
+     "mild": {
+      "safety": 9.0,
+      "line": false
+     },
+     "moderate": {
+      "safety": 8.0,
+      "line": true
+     }
+    }
+   }
+  }
+ },
+ "bucket_census_baseline": [
+  6688,
+  2368,
+  3104
+ ]
+}

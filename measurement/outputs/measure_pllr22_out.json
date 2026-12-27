@@ -1,0 +1,288 @@
+{
+ "cells_applied": 22,
+ "applied": {
+  "omeprazole": {
+   "from": "C",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "esomeprazole": {
+   "from": "B",
+   "to": "use if clearly needed (label)",
+   "norm_from": "B",
+   "norm_to": "C"
+  },
+  "pantoprazole": {
+   "from": "B",
+   "to": "use if clearly needed (label)",
+   "norm_from": "B",
+   "norm_to": "C"
+  },
+  "lansoprazole": {
+   "from": "B",
+   "to": "use if clearly needed (label)",
+   "norm_from": "B",
+   "norm_to": "C"
+  },
+  "nifedipine": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "felodipine": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "diltiazem": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "verapamil": {
+   "from": "insufficient human data (label)",
+   "to": "C",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "bisoprolol": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "propranolol": {
+   "from": "insufficient human data (label)",
+   "to": "C",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "furosemide": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "indapamide": {
+   "from": "use if clearly needed (label)",
+   "to": "insufficient human data (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "terazosin": {
+   "from": "insufficient human data (label)",
+   "to": "C",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "clonidine": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "hydralazine": {
+   "from": "insufficient human data (label)",
+   "to": "C",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "methyldopa": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "liraglutide": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "glimepiride": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "insulin-aspart": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "insulin-lispro": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "insulin-degludec": {
+   "from": "insufficient human data (label)",
+   "to": "use if clearly needed (label)",
+   "norm_from": "C",
+   "norm_to": "C"
+  },
+  "acarbose": {
+   "from": "insufficient human data (label)",
+   "to": "B",
+   "norm_from": "C",
+   "norm_to": "B"
+  }
+ },
+ "gate_grid": {
+  "queries": 704,
+  "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "on_sha": "f56f832318273cbe495468ee364849331519b1e938a15d7fd5aa47bf8ad79205",
+  "off_reproduces_pin": true,
+  "rows_differing": 128,
+  "PIN_WOULD_MOVE": true
+ },
+ "transition_counts": {
+  "WITHHELD->RANKED": 51,
+  "RANKED->WITHHELD": 3
+ },
+ "transitions": {
+  "WITHHELD->RANKED": [
+   "first_trimester|acarbose",
+   "first_trimester|bisoprolol",
+   "first_trimester|clonidine",
+   "first_trimester|diltiazem",
+   "first_trimester|felodipine",
+   "first_trimester|furosemide",
+   "first_trimester|glimepiride",
+   "first_trimester|hydralazine",
+   "first_trimester|insulin-aspart",
+   "first_trimester|insulin-degludec",
+   "first_trimester|insulin-lispro",
+   "first_trimester|liraglutide",
+   "first_trimester|methyldopa",
+   "first_trimester|nifedipine",
+   "first_trimester|propranolol",
+   "first_trimester|terazosin",
+   "first_trimester|verapamil",
+   "second_trimester|acarbose",
+   "second_trimester|bisoprolol",
+   "second_trimester|clonidine",
+   "second_trimester|diltiazem",
+   "second_trimester|felodipine",
+   "second_trimester|furosemide",
+   "second_trimester|glimepiride",
+   "second_trimester|hydralazine",
+   "second_trimester|insulin-aspart",
+   "second_trimester|insulin-degludec",
+   "second_trimester|insulin-lispro",
+   "second_trimester|liraglutide",
+   "second_trimester|methyldopa",
+   "second_trimester|nifedipine",
+   "second_trimester|propranolol",
+   "second_trimester|terazosin",
+   "second_trimester|verapamil",
+   "third_trimester|acarbose",
+   "third_trimester|bisoprolol",
+   "third_trimester|clonidine",
+   "third_trimester|diltiazem",
+   "third_trimester|felodipine",
+   "third_trimester|furosemide",
+   "third_trimester|glimepiride",
+   "third_trimester|hydralazine",
+   "third_trimester|insulin-aspart",
+   "third_trimester|insulin-degludec",
+   "third_trimester|insulin-lispro",
+   "third_trimester|liraglutide",
+   "third_trimester|methyldopa",
+   "third_trimester|nifedipine",
+   "third_trimester|propranolol",
+   "third_trimester|terazosin",
+   "third_trimester|verapamil"
+  ],
+  "RANKED->WITHHELD": [
+   "first_trimester|indapamide",
+   "second_trimester|indapamide",
+   "third_trimester|indapamide"
+  ]
+ },
+ "scores_moved": {
+  "first_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "first_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "first_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ],
+  "second_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "second_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "second_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ],
+  "third_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "third_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "third_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ]
+ },
+ "n_scores_moved": 9,
+ "scores_that_ROSE": {},
+ "scores_that_FELL": {
+  "first_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "first_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "first_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ],
+  "second_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "second_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "second_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ],
+  "third_trimester|esomeprazole": [
+   7.3,
+   6.8
+  ],
+  "third_trimester|lansoprazole": [
+   7.2,
+   6.6
+  ],
+  "third_trimester|pantoprazole": [
+   7.7,
+   7.0
+  ]
+ },
+ "not_pregnant_unchanged": true
+}

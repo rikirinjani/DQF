@@ -1,0 +1,25 @@
+{
+ "carriers": [
+  "edoxaban"
+ ],
+ "gate_grid": {
+  "off_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "on_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "off_reproduces_pin": true,
+  "rows_differing": 0,
+  "PIN_WOULD_MOVE": false
+ },
+ "transition_counts": {
+  "RANKED->EXCLUDED": 2
+ },
+ "transitions": {
+  "RANKED->EXCLUDED": [
+   "Anticoagulant|moderate|edoxaban",
+   "any|moderate|edoxaban"
+  ]
+ },
+ "scores_moved": {},
+ "SIDE_EFFECT_CHECK_no_unknown_withheld_at_moderate": true,
+ "mild_and_normal_untouched": true,
+ "severe_untouched": true
+}

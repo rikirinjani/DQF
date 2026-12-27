@@ -1,0 +1,59 @@
+{
+ "readable": 92,
+ "flips": [
+  {
+   "drug": "acarbose",
+   "stored": "caution - unknown excretion/infant effect (label)",
+   "old_rule": "L4 unknown",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Because many drugs are excreted in human milk, acarbose tablets should not be administered to a nursing woman.",
+   "from_label": "label_safety_raw.json:ACARBOSE TABLET [BRYANT RANCH PREPACK]"
+  },
+  {
+   "drug": "cimetidine",
+   "stored": "safe",
+   "old_rule": "L5 lactation text, no rule matched",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Nursing Mothers Cimetidine is secreted in human milk and, as a general rule, nursing should not be undertaken while a patient is on a drug.",
+   "from_label": "gap15[2]:Cimetidine Tablets, USP"
+  },
+  {
+   "drug": "indapamide",
+   "stored": "caution - unknown excretion/infant effect (label)",
+   "old_rule": "L4 unknown",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Because most drugs are excreted in human milk, if use of this drug is deemed essential, the patient should stop nursing.",
+   "from_label": "label_safety_raw.json:INDAPAMIDE TABLET, FILM COATED [BRYANT R"
+  },
+  {
+   "drug": "rosiglitazone",
+   "stored": "caution - unknown excretion/infant effect (label)",
+   "old_rule": "L4 unknown",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Because many drugs are excreted in human milk, AVANDIA should not be administered to a nursing woman.",
+   "from_label": "label_safety_raw.json:AVANDIA (ROSIGLITAZONE MALEATE) TABLET, "
+  },
+  {
+   "drug": "trandolapril",
+   "stored": "caution - see label (label)",
+   "old_rule": "L5 lactation text, no rule matched",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Trandolapril should not be administered to nursing mothers.",
+   "from_label": "label_safety_raw.json:TRANDOLAPRIL TABLET [BRYANT RANCH PREPAC"
+  },
+  {
+   "drug": "verapamil",
+   "stored": "caution - excreted in human milk (label)",
+   "old_rule": "L4b excreted in milk",
+   "new_rule": "L1 not recommended",
+   "new_value": "avoid - breastfeeding not recommended (label)",
+   "hit": "Because of the potential for adverse reactions in nursing infants from verapamil, nursing should be discontinued while verapamil is administered.",
+   "from_label": "label_safety_raw.json:Verapamil Hydrochloride Tablets, USP Rx "
+  }
+ ]
+}

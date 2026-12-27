@@ -1,0 +1,36 @@
+{
+ "queries": {
+  "off": 704,
+  "on": 704
+ },
+ "off_sha": "0cc9a07c2563289df26da099fe1617b6604870480fb81690202be745740139c1",
+ "on_sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+ "off_reproduces_pin": true,
+ "pin_off": "0cc9a07c2563289df26da099fe1617b6604870480fb81690202be745740139c1",
+ "diff_cases": 64,
+ "newly_ranked": [],
+ "scores_that_ROSE": [],
+ "score_drops": 192,
+ "dropped_from_ranked": 64,
+ "dropped_from_ranked_ids": [
+  "rabeprazole"
+ ],
+ "left_excluded": [],
+ "newly_excluded_n": 64,
+ "newly_excluded_ids": [
+  "rabeprazole"
+ ],
+ "exclusions_unexplained_by_a_restricted_value": [],
+ "movers": [
+  "esomeprazole",
+  "lansoprazole",
+  "omeprazole",
+  "rabeprazole"
+ ],
+ "hepatic_concern_line_GAINED": [
+  "esomeprazole",
+  "lansoprazole",
+  "omeprazole"
+ ],
+ "hepatic_concern_line_LOST": []
+}

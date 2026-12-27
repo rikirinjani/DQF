@@ -1,0 +1,52 @@
+{
+ "control_current_grid": {
+  "sha": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+  "queries": 704,
+  "reproduces_live_pin": true,
+  "seconds": 0.2
+ },
+ "extended_legacy": {
+  "sha": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+  "queries": 5632,
+  "seconds": 1.6,
+  "row_totals": {
+   "ranked": 46272,
+   "withheld": 25344,
+   "excluded": 25664
+  },
+  "statuses": {
+   "objective_required": 5632
+  }
+ },
+ "scoped_erosive_esophagitis_healing": {
+  "sha": "7f7d72c3170581e1680d831d9a4e3bcc2cd37660c8d56a079ea3f17261807697",
+  "queries": 512,
+  "seconds": 0.1,
+  "row_totals": {
+   "ranked": 0,
+   "withheld": 2432,
+   "excluded": 46208
+  },
+  "statuses": {
+   "no_rankable": 512
+  },
+  "PROBE_IS_LIVE": true
+ },
+ "scoped_glycemic_control_a1c": {
+  "sha": "09fef99cebac19c9df8540e09d535ece48098216e72093464998087325533b30",
+  "queries": 512,
+  "seconds": 0.1,
+  "row_totals": {
+   "ranked": 928,
+   "withheld": 2496,
+   "excluded": 45216
+  },
+  "statuses": {
+   "ok": 128,
+   "no_rankable": 384
+  },
+  "PROBE_IS_LIVE": true
+ },
+ "total_seconds": 2.1,
+ "total_queries": 7360
+}

@@ -1,0 +1,612 @@
+[
+ {
+  "id": "acarbose",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The safety of acarbose tablets in pregnant women has not been established.",
+  "fixed_value": "B",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Teratogenic Effects: Pregnancy Category B."
+ },
+ {
+  "id": "alogliptin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Limited data with alogliptin in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited data with alogliptin in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage."
+ },
+ {
+  "id": "atenolol",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "Pregnancy and Fetal Injury Atenolol can cause fetal harm when administered to a pregnant woman.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "Pregnancy and Fetal Injury Atenolol can cause fetal harm when administered to a pregnant woman."
+ },
+ {
+  "id": "atorvastatin",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "8.1 Pregnancy Risk Summary Discontinue atorvastatin calcium when pregnancy is recognized.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Discontinue atorvastatin calcium when pregnancy is recognized."
+ },
+ {
+  "id": "bisoprolol",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P4b explicit benefit-justifies instruction",
+  "fixed_quote": "Bisoprolol fumarate should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus."
+ },
+ {
+  "id": "canagliflozin",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "8.1 Pregnancy Risk Summary Based on juvenile animal data showing adverse renal effects, INVOKANA is not recommended during the second and third trimesters of pregnancy.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Based on juvenile animal data showing adverse renal effects, INVOKANA is not recommended during the second and third trimesters of pregnancy."
+ },
+ {
+  "id": "candesartan",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY See Full Prescribing Information for complete boxed warning.",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY See Full Prescribing Information for complete boxed warning."
+ },
+ {
+  "id": "captopril",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue captopril tablets as soon as possible.",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue captopril tablets as soon as possible."
+ },
+ {
+  "id": "carvedilol",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Available data regarding use of carvedilol in pregnant women are insufficient to determine whether there are drug-associated risks of adverse developmental outcomes.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data regarding use of carvedilol in pregnant women are insufficient to determine whether there are drug-associated risks of adverse developmental outcomes."
+ },
+ {
+  "id": "clonidine",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Pregnancy Exposure Registry There is a pregnancy exposure registry that monitors pregnancy outcomes in women exposed to ADHD medications, including clonidine hydrochloride extended-release tablets, during pregnancy."
+ },
+ {
+  "id": "dapagliflozin",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, dapagliflozin is not recommended during the second and third trimesters of pregnancy."
+ },
+ {
+  "id": "diltiazem",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary The available data from the published literature over decades of use with diltiazem during pregnancy have not identified a drug associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+ },
+ {
+  "id": "doxazosin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary The limited available data with doxazosin tablets in pregnant women are not sufficient to inform a drug-associated risk for major birth defects and miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary The limited available data with doxazosin tablets in pregnant women are not sufficient to inform a drug-associated risk for major birth defects and miscarriage."
+ },
+ {
+  "id": "dulaglutide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "It is unknown whether TRULICITY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of dulaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions (5.1), and Nonclinical Toxicology (13.1)] .",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited data with TRULICITY in pregnant women are not sufficient to determine a drug-associated risk for major birth defects and miscarriage."
+ },
+ {
+  "id": "empagliflozin",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, JARDIANCE is not recommended during the second and third trimesters of pregnancy."
+ },
+ {
+  "id": "enalapril",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY See full prescribing information for complete boxed warning.",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY See full prescribing information for complete boxed warning."
+ },
+ {
+  "id": "ertugliflozin",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, STEGLATRO is not recommended during the second and third trimesters of pregnancy.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Based on animal data showing adverse renal effects, STEGLATRO is not recommended during the second and third trimesters of pregnancy."
+ },
+ {
+  "id": "esomeprazole",
+  "stored": "B",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with esomeprazole in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with esomeprazole in pregnant women."
+ },
+ {
+  "id": "exenatide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Limited data with exenatide in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited data with exenatide in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage."
+ },
+ {
+  "id": "felodipine",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "Pregnancy Teratogenic Effects Studies in pregnant rabbits administered doses of 0.46, 1.2, 2.3 and 4.6 mg/kg/day (from 0.8 to 8 times1 the maximum recommended human dose on a mg/m2 basis) showed digital anomalies consisting of reduction in size and degree of ossification of the terminal phalanges in the fetuses."
+ },
+ {
+  "id": "furosemide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P4b explicit benefit-justifies instruction",
+  "fixed_quote": "Furosemide should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus."
+ },
+ {
+  "id": "glimepiride",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data from a small number of published studies and postmarketing experience with Glimepiride use in pregnancy over decades have not identified any drug associated risks for major birth defects, miscarriage, or adverse maternal outcomes."
+ },
+ {
+  "id": "glipizide",
+  "stored": "C",
+  "base_value": "C",
+  "base_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "base_quote": "Pregnancy Pregnancy Category C Glipizide was found to be mildly fetotoxic in rat reproductive studies at all dose levels (5 to 50 mg/kg).",
+  "fixed_value": "C",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Pregnancy Category C Glipizide was found to be mildly fetotoxic in rat reproductive studies at all dose levels (5 to 50 mg/kg)."
+ },
+ {
+  "id": "glyburide",
+  "stored": "B",
+  "base_value": "B",
+  "base_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "base_quote": "Pregnancy Teratogenic Effects Pregnancy Category B Reproduction studies have been performed in rats and rabbits at doses up to 500 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to glyburide.",
+  "fixed_value": "B",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Teratogenic Effects Pregnancy Category B Reproduction studies have been performed in rats and rabbits at doses up to 500 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to glyburide."
+ },
+ {
+  "id": "hydralazine",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "C",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Teratogenic Effects Pregnancy Category C Animal studies indicate that hydrALAZINE is teratogenic in mice at 20 to 30 times the maximum daily human dose of 200 to 300 mg and possibly in rabbits at 10 to 15 times the maximum daily human dose, but that it is nonteratogenic in rats."
+ },
+ {
+  "id": "indapamide",
+  "stored": "use if clearly needed (label)",
+  "base_value": "use if clearly needed (label)",
+  "base_rule": "P5 pregnancy section present, no restriction",
+  "base_quote": "Usage in Pregnancy The routine use of diuretics in an otherwise healthy woman is inappropriate and exposes mother and fetus to unnecessary hazard (see PRECAUTIONS ).",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "There are, however, no adequate and well controlled studies in pregnant women."
+ },
+ {
+  "id": "insulin-aspart",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available information from published randomized controlled trials with insulin aspart products use during the second trimester of pregnancy have not reported an association with insulin aspart products and major birth defects or adverse maternal or fetal outcomes [see Data]."
+ },
+ {
+  "id": "insulin-degludec",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data from one unpublished trial and the published literature with Insulin Degludec use during pregnancy have not identified a drug-associated risk of major birth defects, miscarriage, or other adverse maternal or fetal outcomes."
+ },
+ {
+  "id": "insulin-lispro",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Published studies with insulin lispro used during pregnancy have not reported an association between insulin lispro and the induction of major birth defects, miscarriage, or adverse maternal or fetal outcomes (see Data)."
+ },
+ {
+  "id": "irbesartan",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY • When pregnancy is detected, discontinue irbesartan tablets as soon as possible [see Warnings and Precautions (5.1) and Use in Specific Populations (8.1)].",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY • When pregnancy is detected, discontinue irbesartan tablets as soon as possible [see Warnings and Precautions (5.1) and Use in Specific Populations (8.1)]."
+ },
+ {
+  "id": "lansoprazole",
+  "stored": "B",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data from published observational studies overall do not indicate an association of adverse pregnancy outcomes with lansoprazole treatment (see Data)."
+ },
+ {
+  "id": "linagliptin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary The limited data with linagliptin use in pregnant women are not sufficient to inform of drug-associated risk for major birth defects and miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary The limited data with linagliptin use in pregnant women are not sufficient to inform of drug-associated risk for major birth defects and miscarriage."
+ },
+ {
+  "id": "liraglutide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "It is unknown whether liraglutide injection causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans, as the human relevance of liraglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions (5.1) and Nonclinical Toxicology (13.1)].",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P4b explicit benefit-justifies instruction",
+  "fixed_quote": "Liraglutide injection should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus."
+ },
+ {
+  "id": "lovastatin",
+  "stored": "contraindicated in pregnancy (label)",
+  "base_value": "contraindicated in pregnancy (label)",
+  "base_rule": "P1 pregnancy listed in contraindications",
+  "base_quote": "Pregnancy and lactation.",
+  "fixed_value": "contraindicated in pregnancy (label)",
+  "fixed_rule": "P1 pregnancy listed in contraindications",
+  "fixed_quote": "Pregnancy and lactation."
+ },
+ {
+  "id": "methyldopa",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are, however, no adequate and well-controlled studies in pregnant women in the first trimester of pregnancy.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P4b explicit benefit-justifies instruction",
+  "fixed_quote": "Because animal reproduction studies are not always predictive of human response, methyldopa should be used during pregnancy only if clearly needed."
+ },
+ {
+  "id": "nebivolol",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Available data regarding use of nebivolol tablets in pregnant women are insufficient to determine whether there are drug-associated risks of adverse developmental outcomes.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data regarding use of nebivolol tablets in pregnant women are insufficient to determine whether there are drug-associated risks of adverse developmental outcomes."
+ },
+ {
+  "id": "nifedipine",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P4b explicit benefit-justifies instruction",
+  "fixed_quote": "PROCARDIA XL Extended Release Tablets should be used during pregnancy only if the potential benefit justifies the potential risk."
+ },
+ {
+  "id": "olmesartan",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue olmesartan medoxomil tablets as soon as possible ( 5.1, 8.1).",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue olmesartan medoxomil tablets as soon as possible ( 5.1, 8.1)."
+ },
+ {
+  "id": "omeprazole",
+  "stored": "C",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with omeprazole in pregnant women.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary There are no adequate and well-controlled studies with omeprazole in pregnant women."
+ },
+ {
+  "id": "pantoprazole",
+  "stored": "B",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of major birth defects and miscarriage for the indicated population is unknown.",
+  "fixed_value": "use if clearly needed (label)",
+  "fixed_rule": "P5 pregnancy section present, no restriction",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data from published observational studies did not demonstrate an association of major malformations or other adverse pregnancy outcomes with pantoprazole."
+ },
+ {
+  "id": "perindopril",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue perindopril erbumine as soon as possible [see Warnings and Precautions (5.4) ].",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue perindopril erbumine as soon as possible [see Warnings and Precautions (5.4) ]."
+ },
+ {
+  "id": "pioglitazone",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Limited data with pioglitazone in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited data with pioglitazone in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage."
+ },
+ {
+  "id": "pitavastatin",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "8.1 Pregnancy Risk Summary Discontinue pitavastatin tablets when pregnancy is recognized.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Discontinue pitavastatin tablets when pregnancy is recognized."
+ },
+ {
+  "id": "pramlintide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The estimated background risk of miscarriage for the indicated population is unknown.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Available data from a small number of reports in the manufacturer’s safety database on SYMLIN use in pregnant women are not sufficient to determine a drug-associated risk for major birth defects, miscarriage, or other adverse maternal or fetal outcomes."
+ },
+ {
+  "id": "pravastatin",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "8.1 Pregnancy Risk Summary Discontinue pravastatin when pregnancy is recognized.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Discontinue pravastatin when pregnancy is recognized."
+ },
+ {
+  "id": "propranolol",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "C",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Pregnancy Category C In a series of reproductive and developmental toxicology studies, propranolol was given to rats by gavage or in the diet throughout pregnancy and lactation."
+ },
+ {
+  "id": "rabeprazole",
+  "stored": "B",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "The background risk of major birth defects and miscarriage for the indicated populations are unknown.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary There are no available human data on rabeprazole sodium delayed-release tablets use in pregnant women to inform the drug associated risk."
+ },
+ {
+  "id": "ramipril",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue ramipril as soon as possible [see Warnings and Precautions (5.6)].",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue ramipril as soon as possible [see Warnings and Precautions (5.6)]."
+ },
+ {
+  "id": "repaglinide",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Limited available data from case reports and case series with repaglinide use in pregnant women have not identified a drug-associated risk of major birth defects, miscarriage or adverse maternal or fetal outcomes.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited available data from case reports and case series with repaglinide use in pregnant women have not identified a drug-associated risk of major birth defects, miscarriage or adverse maternal or fetal outcomes."
+ },
+ {
+  "id": "rosiglitazone",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "AVANDIA should not be used during pregnancy.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "AVANDIA should not be used during pregnancy."
+ },
+ {
+  "id": "rosuvastatin",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "8.1 Pregnancy Risk Summary Discontinue rosuvastatin when pregnancy is recognized.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Discontinue rosuvastatin when pregnancy is recognized."
+ },
+ {
+  "id": "saxagliptin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary Limited data with saxagliptin tablets in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriages.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Limited data with saxagliptin tablets in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriages."
+ },
+ {
+  "id": "simvastatin",
+  "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "base_rule": "P3 fetal harm statement",
+  "base_quote": "8.1 Pregnancy Risk Summary Discontinue simvastatin when pregnancy is recognized.",
+  "fixed_value": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+  "fixed_rule": "P3 fetal harm statement",
+  "fixed_quote": "8.1 Pregnancy Risk Summary Discontinue simvastatin when pregnancy is recognized."
+ },
+ {
+  "id": "sitagliptin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "8.1 Pregnancy Risk Summary The limited available data with sitagliptin tablets in pregnant women are not sufficient to inform a drug- associated risk for major birth defects and miscarriage.",
+  "fixed_value": "insufficient human data (label)",
+  "fixed_rule": "P4 limited/no human data",
+  "fixed_quote": "8.1 Pregnancy Risk Summary The limited available data with sitagliptin tablets in pregnant women are not sufficient to inform a drug- associated risk for major birth defects and miscarriage."
+ },
+ {
+  "id": "spironolactone",
+  "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "base_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "base_quote": "Because of the potential risk to the male fetus due to anti-androgenic properties of spironolactone and animal data, avoid spironolactone in pregnant women or advise a pregnant woman of the potential risk to a male fetus.",
+  "fixed_value": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+  "fixed_rule": "P2b explicit not-recommended / avoid in pregnancy",
+  "fixed_quote": "Because of the potential risk to the male fetus due to anti-androgenic properties of spironolactone and animal data, avoid spironolactone in pregnant women or advise a pregnant woman of the potential risk to a male fetus."
+ },
+ {
+  "id": "telmisartan",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY • When pregnancy is detected, discontinue telmisartan as soon as possible [see Warnings and Precautions (5.1)and Use in Specific Populations (8.1)].",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY • When pregnancy is detected, discontinue telmisartan as soon as possible [see Warnings and Precautions (5.1)and Use in Specific Populations (8.1)]."
+ },
+ {
+  "id": "terazosin",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women and the safety of terazosin in pregnancy has not been established.",
+  "fixed_value": "C",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy Teratogenic Effects : Pregnancy Category C Terazosin capsules were not teratogenic in either rats or rabbits when administered at oral doses up to 280 and 60 times, respectively, the maximum recommended human dose."
+ },
+ {
+  "id": "trandolapril",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue trandolapril as soon as possible.",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue trandolapril as soon as possible."
+ },
+ {
+  "id": "valsartan",
+  "stored": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "base_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "base_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue valsartan tablets as soon as possible.",
+  "fixed_value": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
+  "fixed_rule": "P2 fetal-toxicity boxed warning / discontinue-on-detection",
+  "fixed_quote": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue valsartan tablets as soon as possible."
+ },
+ {
+  "id": "verapamil",
+  "stored": "insufficient human data (label)",
+  "base_value": "insufficient human data (label)",
+  "base_rule": "P4 limited/no human data",
+  "base_quote": "There are no adequate and well-controlled studies in pregnant women.",
+  "fixed_value": "C",
+  "fixed_rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
+  "fixed_quote": "Pregnancy: Pregnancy Category C."
+ },
+ {
+  "id": "warfarin",
+  "stored": "contraindicated (except mechanical heart valves) (label)",
+  "base_value": "contraindicated in pregnancy (label)",
+  "base_rule": "P1 pregnancy listed in contraindications",
+  "base_quote": "...4 CONTRAINDICATIONS Warfarin sodium tablets, USP are contraindicated in: •Pregnancy Warfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thr...",
+  "fixed_value": "contraindicated in pregnancy (label)",
+  "fixed_rule": "P1 pregnancy listed in contraindications",
+  "fixed_quote": "...4 CONTRAINDICATIONS Warfarin sodium tablets, USP are contraindicated in: •Pregnancy Warfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thr..."
+ }
+]

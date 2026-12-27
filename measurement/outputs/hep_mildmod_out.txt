@@ -1,0 +1,40 @@
+=== hepatic_function = normal ===
+  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}
+                 ON  {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}   <-- UNCHANGED
+  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}   <-- UNCHANGED
+  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}
+                 ON  {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}   <-- UNCHANGED
+  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}   <-- UNCHANGED
+
+=== hepatic_function = mild ===
+  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}
+                 ON  {'overall': 7.5, 'safety': 7.5, 'hep_concern': []}
+  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 6.7, 'safety': 6.5, 'hep_concern': []}
+  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}
+                 ON  {'overall': 7.2, 'safety': 7.0, 'hep_concern': []}
+  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 7.3, 'safety': 6.5, 'hep_concern': []}
+
+=== hepatic_function = moderate ===
+  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}
+                 ON  {'overall': 7.5, 'safety': 7.5, 'hep_concern': []}
+  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 6.3, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}
+  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}
+                 ON  {'overall': 6.9, 'safety': 6.0, 'hep_concern': ['Caution in hepatic impairment']}
+  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 7.0, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}
+
+=== hepatic_function = severe ===
+  rabeprazole    OFF {'overall': 7.7, 'safety': 8.5, 'hep_concern': []}
+                 ON  {'EXCLUDED': ['hepatic_restricted']}
+  omeprazole     OFF {'overall': 7.0, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 6.3, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}
+  lansoprazole   OFF {'overall': 7.5, 'safety': 8.0, 'hep_concern': []}
+                 ON  {'overall': 6.9, 'safety': 6.0, 'hep_concern': ['Caution in hepatic impairment']}
+  esomeprazole   OFF {'overall': 7.6, 'safety': 7.5, 'hep_concern': []}
+                 ON  {'overall': 7.0, 'safety': 5.5, 'hep_concern': ['Caution in hepatic impairment']}
+

@@ -1,0 +1,41 @@
+{
+ "carriers_of_the_old_string": [
+  "canagliflozin",
+  "dapagliflozin",
+  "empagliflozin",
+  "ertugliflozin",
+  "rosiglitazone",
+  "spironolactone"
+ ],
+ "arms": {
+  "control": {
+   "pin_704": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "pin_704_MOVES": false,
+   "extended": "b55061a42b55699ea060b0f7a910dc6cfd0e1d8a1746fa15c8af22ec4b0e230c",
+   "extended_MOVES": false
+  },
+  "rule_only": {
+   "pin_704": "3e6c199ff950941ded9138e11c6c87cb7559505d0ad42e607efb00cba03c4b05",
+   "pin_704_MOVES": false,
+   "extended": "f2fe160e17b3242ca13e8bfcf8cfae2c0d282d13bee47fe6fb36ff286cdce328",
+   "extended_MOVES": true
+  },
+  "rename_only": {
+   "pin_704": "8849d72bdd71811fa684cb0613016536c14173eb698470eb4c4c2e78fb8b80cd",
+   "pin_704_MOVES": true,
+   "extended": "96ca8dbdc692dcd34936ca01d7c0111b3069a8bfb8438d6c3f7f5593486f3909",
+   "extended_MOVES": true
+  },
+  "rule_plus_rename": {
+   "pin_704": "2661daba04b09d638bd5a8b7fc3227c5e0927c70d4c359ab62d8bd976bbc1640",
+   "pin_704_MOVES": true,
+   "extended": "c1cbbb187407aea5315521b9023356aa6c1b295e5a30a182b111e0c2ddff3260",
+   "extended_MOVES": true
+  }
+ },
+ "reading": {
+  "rule_alone_moves_live_pin": false,
+  "rename_alone_moves_live_pin": true,
+  "rule_alone_moves_extended": true
+ }
+}
