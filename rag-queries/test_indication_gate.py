@@ -389,7 +389,7 @@ PREG_X = {"lovastatin", "warfarin"}
 PREG_RESTRICTED_IDS = {
     "apixaban", "atenolol", "atorvastatin", "canagliflozin", "candesartan",
     "captopril", "dapagliflozin", "empagliflozin", "enalapril", "ertugliflozin",
-    "irbesartan", "lisinopril", "losartan", "olmesartan", "perindopril",
+    "glyburide", "irbesartan", "lisinopril", "losartan", "olmesartan", "perindopril",
     "pitavastatin", "pravastatin", "ramipril", "rosiglitazone", "rosuvastatin",
     "simvastatin", "spironolactone", "telmisartan", "trandolapril", "valsartan",
 }
@@ -411,6 +411,8 @@ HEP_RESTRICTED_IDS = {
     "apixaban", "canagliflozin", "doxazosin", "edoxaban", "ertugliflozin",
     "rabeprazole",
 }
+# Label: stop two to four weeks before delivery. Third trimester only, like C/D.
+PREG_DELIVERY_IDS = {"glimepiride", "glipizide"}
 HEP_CI = {"atorvastatin", "rosuvastatin", "simvastatin", "pravastatin", "pitavastatin",
           "lovastatin", "carvedilol", "nebivolol", "methyldopa", "acarbose"}
 
@@ -436,7 +438,7 @@ def test_legacy_pregnancy_x_excluded():
     # Three sets, not one: category X, stated restrictions, and C/D in the
     # third trimester. Before stage 1d only PREG_X was excluded, which left the
     # ACE inhibitors, ARBs and statins ranked for a third-trimester patient.
-    assert _ids(res["excluded"]) == PREG_X | PREG_RESTRICTED_IDS | PREG_CD_IDS
+    assert _ids(res["excluded"]) == PREG_X | PREG_RESTRICTED_IDS | PREG_CD_IDS | PREG_DELIVERY_IDS
     assert not (_ids(res["results"]) & _ids(res["excluded"])), "excluded drug was ranked"
     # the reason must name WHICH rule, so the audit trail distinguishes
     # "contraindicated" from "advised against"
@@ -444,7 +446,7 @@ def test_legacy_pregnancy_x_excluded():
     for i in PREG_X:
         assert any(x["rule"] == "pregnancy_x" and x["state"] == "failed"
                    for x in by_id[i]["reasons"]), i
-    for i in PREG_RESTRICTED_IDS | PREG_CD_IDS:
+    for i in PREG_RESTRICTED_IDS | PREG_CD_IDS | PREG_DELIVERY_IDS:
         assert any(x["rule"] == "pregnancy_restricted" and x["state"] == "failed"
                    for x in by_id[i]["reasons"]), i
     # Three buckets, not two. Before the 2026-12-25 stage-1c fix no production
@@ -602,7 +604,7 @@ def test_scoped_and_legacy_share_gate():
         state, _ = eligibility.hard_gate(d, patient)
         assert (state == "failed") == (
             d["id"] in PREG_X | HEP_CI | PREG_RESTRICTED_IDS
-                      | PREG_CD_IDS | HEP_RESTRICTED_IDS), d["id"]
+                      | PREG_CD_IDS | PREG_DELIVERY_IDS | HEP_RESTRICTED_IDS), d["id"]
 
 
 def test_anchor_provisional_fails_closed():
@@ -1238,3 +1240,16 @@ if __name__ == "__main__":
             print(f"  ERROR {t.__name__}: {e!r}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     sys.exit(1 if failed else 0)
+
+
+def test_pregnancy_label_advice_values():
+    """User-approved label values: advice ranks; stop-before-delivery excludes late."""
+    for i in ("pantoprazole", "lansoprazole"):
+        for t in ("first_trimester", "second_trimester", "third_trimester"):
+            assert eligibility._rule_pregnancy_restricted(
+                BY_ID[i], _patient(pregnancy_status=t)) is False, (i, t)
+    for i in sorted(PREG_DELIVERY_IDS):
+        for t, want in (("first_trimester", False), ("second_trimester", False),
+                        ("third_trimester", True)):
+            assert eligibility._rule_pregnancy_restricted(
+                BY_ID[i], _patient(pregnancy_status=t)) is want, (i, t)

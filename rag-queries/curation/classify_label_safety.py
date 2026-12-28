@@ -72,6 +72,25 @@ def classify_pregnancy(rec):
     if hit:
         return ("avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
                 "P3 fetal harm statement", hit)
+    # P3b-P3d (2026-12-28, user-approved values). All three sit ABOVE the category
+    # letter: glipizide and glyburide print C and B beside these instructions.
+    # P3b also reads pregnancy_any: glyburide's sentence is under Specific Patient
+    # Populations, outside its pregnancy section.
+    hit = first(allp + sentences(rec, "pregnancy_any"),
+                r"not recommended for use in pregnancy", r"unless")
+    if hit:
+        return "not recommended (label)", "P3b not recommended for use in pregnancy", hit
+    hit = first(allp, r"discontinued at least .{0,40}(before|prior to) (the )?expected delivery")
+    if hit:
+        return ("caution - discontinue before delivery (label)",
+                "P3c stop-before-delivery instruction", hit)
+    # "advise" is required: "potential risk to the fetus" alone is part of the stock
+    # benefit-justifies sentence and would catch eight more drugs.
+    hit = first(allp, r"advise (a )?(pregnant )?(women|woman|females|patients) of the "
+                      r"potential (risk|hazard) (of fetal harm|to (a|the) fetus)")
+    if hit:
+        return ("advise of potential fetal harm (label)",
+                "P3d advise of potential fetal risk", hit)
     # P4c ABOVE P4 (2026-12-27): a pre-PLLR label that states a category has already
     # given its verdict, and P4-first shadowed it for acarbose, hydralazine,
     # propranolol, terazosin and verapamil, all of which name one in as many words.

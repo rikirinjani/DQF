@@ -109,6 +109,8 @@ PREG_KNOWN = {
     "caution - mechanical valve thrombosis risk (label)",
     "use if clearly needed (label)",
     "not recommended (label)",
+    "advise of potential fetal harm (label)",
+    "caution - discontinue before delivery (label)",
 }
 
 HEP_UNKNOWN = {
@@ -160,7 +162,9 @@ PREG_RESTRICTED = {
 # penalises C/D by 6 at third_trimester (ductus arteriosus closure) and by 2
 # otherwise. The ten drugs carrying C/D -- nine NSAIDs plus metoprolol -- stay
 # rankable earlier in pregnancy, exactly as they are now.
-PREG_RESTRICTED_THIRD_TRI = {"C/D"}
+# The second value (2026-12-28): the label says stop two to four weeks before delivery.
+# There is no weeks-to-delivery input, so the whole third trimester excludes.
+PREG_RESTRICTED_THIRD_TRI = {"C/D", "caution - discontinue before delivery (label)"}
 
 HEP_RESTRICTED = {
     "severe impairment: not recommended (label)",

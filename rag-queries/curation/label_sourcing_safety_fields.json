@@ -1148,9 +1148,9 @@
   },
   "glipizide": {
    "pregnancy_safety": {
-    "proposed": "C",
-    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
-    "quote": "Pregnancy Pregnancy Category C Glipizide was found to be mildly fetotoxic in rat reproductive studies at all dose levels (5 to 50 mg/kg).",
+    "proposed": "caution - discontinue before delivery (label)",
+    "rule": "P3c stop-before-delivery instruction",
+    "quote": "If glipizide is used during pregnancy, it should be discontinued at least one month before the expected delivery date.",
     "section": "pregnancy"
    },
    "lactation_safety": {
@@ -1168,9 +1168,9 @@
   },
   "glimepiride": {
    "pregnancy_safety": {
-    "proposed": "use if clearly needed (label)",
-    "rule": "P5 pregnancy section present, no restriction",
-    "quote": "8.1 Pregnancy Risk Summary Available data from a small number of published studies and postmarketing experience with Glimepiride use in pregnancy over decades have not identified any drug associated risks for major birth defects, miscarriage, or adverse maternal outcomes.",
+    "proposed": "caution - discontinue before delivery (label)",
+    "rule": "P3c stop-before-delivery instruction",
+    "quote": "Therefore, Glimepiride should be discontinued at least two weeks before expected delivery (see Clinical Considerations).",
     "section": "pregnancy"
    },
    "lactation_safety": {
@@ -1188,10 +1188,10 @@
   },
   "glyburide": {
    "pregnancy_safety": {
-    "proposed": "B",
-    "rule": "P4c explicit pregnancy category letter (pre-PLLR label)",
-    "quote": "Pregnancy Teratogenic Effects Pregnancy Category B Reproduction studies have been performed in rats and rabbits at doses up to 500 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to glyburide.",
-    "section": "pregnancy"
+    "proposed": "not recommended (label)",
+    "rule": "P3b not recommended for use in pregnancy",
+    "quote": "Specific Patient Populations Glyburide is not recommended for use in pregnancy or for use in pediatric patients.",
+    "section": "pregnancy_any"
    },
    "lactation_safety": {
     "proposed": "caution - discontinue nursing or the drug (label)",

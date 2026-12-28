@@ -54,7 +54,8 @@ REPO_DIR = "/tmp/dqf-repo"
 # silently reported a grid mismatch while the Mac arm was green. If you change
 # legacy scoring, set this to "" for the measuring run and update it in the SAME
 # commit that changes the behaviour, never afterwards.
-EXPECTED_GRID = "5b13fcb669aad07bcb593a7a3ceb55c708a59eb04883de52303fe0929f9cf78c"
+# Re-pinned 2026-12-28 with run_gate2.py: 5b13fcb6 -> 01996005 (pregnancy label values).
+EXPECTED_GRID = "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4"
 RESULTS = {"expected_head": EXPECTED_HEAD}
 
 subprocess.run(["git", "clone", "--depth", "1", REPO, REPO_DIR], check=True, timeout=300)

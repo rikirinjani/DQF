@@ -69,7 +69,11 @@ PY_EXE = "./.venv/bin/python"
 # diltiazem's 'alternative method of feeding' stop never reaches the classifier -- it
 # splits into a 1,623-char SPL block. Fixing that filter would likely make diltiazem a
 # seventh cell. See rag-queries/curation/lactation_classifier_L1_DEFECT.json.
-EXPECTED_GRID = "5b13fcb669aad07bcb593a7a3ceb55c708a59eb04883de52303fe0929f9cf78c"
+# Re-pinned 2026-12-28, 5b13fcb6 -> 01996005 (user-approved): two new pregnancy values
+# and glyburide "not recommended". Five cells: pantoprazole, lansoprazole, glimepiride,
+# glipizide, glyburide. See rag-queries/curation/pregnancy_advice_values_APPROVED.json.
+# This grid has no 1st/2nd trimester; those are held by test_pregnancy_label_advice_values.
+EXPECTED_GRID = "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",

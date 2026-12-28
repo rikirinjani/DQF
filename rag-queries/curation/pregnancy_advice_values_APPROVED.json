@@ -1,0 +1,118 @@
+{
+ "status": "APPLIED 2026-12-28 to the working tree. User approval: 'Yes, with glyburide' (option ABG).",
+ "values": {
+  "advise of potential fetal harm (label)": {
+   "drugs": {
+    "pantoprazole": "B",
+    "lansoprazole": "B"
+   },
+   "quotes": {
+    "pantoprazole": "Advise pregnant women of the potential risk of fetal harm.",
+    "lansoprazole": "Advise pregnant women of the potential risk to the fetus."
+   },
+   "engine": "PREG_KNOWN only",
+   "prior_art": "option A in ppi_pregnancy_letter_codes_FINDING.json; figures reproduced here"
+  },
+  "caution - discontinue before delivery (label)": {
+   "drugs": {
+    "glimepiride": "insufficient human data (label)",
+    "glipizide": "C"
+   },
+   "quotes": {
+    "glimepiride": "Therefore, Glimepiride should be discontinued at least two weeks before expected delivery",
+    "glipizide": "If glipizide is used during pregnancy, it should be discontinued at least one month before the expected delivery date."
+   },
+   "engine": "PREG_KNOWN + PREG_RESTRICTED_THIRD_TRI"
+  }
+ },
+ "glyburide": {
+  "change": "B -> not recommended (label)",
+  "source": "label_sourcing_pregnancy_ondisk7_PROPOSED.json, already pending separately",
+  "why_included": "with V2 alone, glyburide is the only one of the three sulfonylureas still ranked in the third trimester, though its label says 'not recommended for use in pregnancy' and also says to stop two weeks before delivery",
+  "caveat": "its label on disk is dated 2015-05-01; re-fetch first"
+ },
+ "measured": {
+  "method": "scratch copies; legacy route age 32, balanced, all other factors normal; scoped route both objectives, all four pregnancy states",
+  "not_pregnant": "no change",
+  "V1_all_trimesters": {
+   "pantoprazole": "rank 1 -> 3, overall 7.7 -> 7.0, safety 7.5 -> 5.5, warning now shown",
+   "lansoprazole": "rank 4 -> 4, overall 7.2 -> 6.6, safety 7.0 -> 5.0, warning now shown",
+   "withheld_or_excluded": 0
+  },
+  "V2": {
+   "glimepiride": "withheld in all trimesters -> ranked 7th in 1st/2nd, excluded in 3rd",
+   "glipizide": "1st/2nd unchanged (ranked 6th), 3rd ranked 6th -> excluded"
+  },
+  "with_glyburide": "glyburide ranked 3rd -> excluded in all trimesters; glipizide 5th and glimepiride 6th in 1st/2nd",
+  "scoped_route": "buckets identical. The three sulfonylureas map to no objective; pantoprazole and lansoprazole are unranked for noncomparable evidence. So neither value matters on this route today.",
+  "grid_704": {
+   "baseline (matches pin)": "5b13fcb669aad07bcb593a7a3ceb55c708a59eb04883de52303fe0929f9cf78c",
+   "V1 only": "4b90d2f2c98736a2729ab7a67f85c13ab7125a0a0e1005232d328be7138bc3b5",
+   "V2 only": "113420d06d5299728e476a35cfd57d82a00121ffbac7baed28708c230a40dabc",
+   "V1+V2": "b67dfd22857f77498a5b36462c8d68935bc1c1fa93e35fdc41a04265c80233fc",
+   "V1+V2+glyburide": "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4",
+   "V1+V2 with glyburide on V2 (ABD)": "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4"
+  },
+  "tests": "V2 fails 2 of 68 with the current test lists, as it should. With the drafted test change, all 9 gate suites exit 0 on AB, ABG and ABD scratch trees; label repro byte-identical; apply dry-run 0 changes. The full gate script and Kaggle were not run on the drafts.",
+  "grid_blind_spot": "ABD and ABG share one hash: the grid has no first or second trimester. Only the unit tests tell them apart."
+ },
+ "limits": [
+  "Excluding the whole third trimester is broader than the labels, which say stop two weeks (glimepiride) or one month (glipizide) before delivery. DQF has no weeks-to-delivery input.",
+  "DQF would show only the generic 'Pregnancy caution - limited safety data'. That does not mention stopping before delivery, and is inaccurate for pantoprazole and lansoprazole, whose labels do carry human data. Better wording needs a separate server.py change.",
+  "glimepiride moves from withheld to ranked in the 1st/2nd trimester.",
+  "Quotes come from the harvested label text on disk, not a fresh fetch."
+ ],
+ "if_approved": "done, including classifier rules P3b, P3c and P3d. Kaggle runs after commit and push.",
+ "sources": {
+  "pantoprazole": [
+   "fbd035d0-529c-6033-e053-6294a90abf07",
+   "20261111"
+  ],
+  "lansoprazole": [
+   "a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+   "20261125"
+  ],
+  "glimepiride": [
+   "f4ffb19e-6d65-49fd-83ce-514d38d9d97c",
+   "20261014"
+  ],
+  "glipizide": [
+   "a38cfe61-4aa5-498c-bca5-03a8213303bb",
+   "20261014"
+  ],
+  "glyburide": [
+   "a56f100f-0f42-4188-81ab-04644b824040",
+   "20150501"
+  ]
+ },
+ "glyburide_options": {
+  "AB": "leave at B: still ranked 3rd in the third trimester, though its label carries the same stop-before-delivery sentence",
+  "ABD": "give it the new value: ranked 7th in 1st/2nd, excluded in 3rd; does not capture 'not recommended'",
+  "ABG (recommended)": "'not recommended (label)': excluded in all trimesters; the label's strongest statement",
+  "caveat": "both ABD and ABG rest on the 2015 label; re-fetch first"
+ },
+ "reverses_earlier_finding": "label_sourcing_pregnancy_ondisk7_PROPOSED.json lists glipizide's C as confirmed by its label and flagged, but did not propose, a third-trimester restriction (as C/D, which the label does not state). V2 records the instruction itself, and does replace that C.",
+ "glyburide_refetch": {
+  "date": "2026-12-28",
+  "source": "DailyMed v2, 66 single-entity glyburide labels",
+  "not_recommended_in_pregnancy": "61 of 66",
+  "stop_before_delivery": "65 of 66",
+  "newest": {
+   "setid": "7e661288-2d24-4403-86a1-754afa1d04ff",
+   "labeler": "Chartwell RX",
+   "effective": "20261105",
+   "quote": "Glyburide tablets is not recommended for use in pregnancy or for use in pediatric patients."
+  },
+  "labels_without_the_sentence": {
+   "setids": [
+    "2615ee96-7a3d-5cde-e054-00144ff8d46c",
+    "50d16f1d-c814-4411-8749-62561321ecce",
+    "5c391b11-68e9-4040-8408-56b43ee853f5",
+    "5cdfba1e-7179-a2ee-e053-2991aa0adce9",
+    "820400e2-d340-416d-9015-c56357780362"
+   ],
+   "note": "dated 2015-2021; three print Pregnancy Category C"
+  },
+  "corpus_note": "label_safety_raw.json still holds the 2015 Teva label for glyburide; only this record carries the re-fetch"
+ }
+}

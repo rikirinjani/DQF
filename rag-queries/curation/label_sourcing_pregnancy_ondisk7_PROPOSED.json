@@ -249,5 +249,12 @@
     "pantoprazole": "20261111",
     "rabeprazole": "20261218",
     "CAVEAT_glyburide": "its SPL is dated 2015-05-01, eleven years old -- by far the oldest in this batch, the rest being from the last three months. The 'not recommended for use in pregnancy' sentence this proposal rests on comes from that 2015 Teva label. It is a real FDA label and the proposal stands on it, but glyburide is the one cell here I would re-fetch before applying, since a current SPL may word it differently. Weigh that alongside the fact that this is the batch's only EXCLUDING change."
+  },
+  "UPDATE_2026-12-28": {
+    "glyburide": "APPLIED as proposed, after a re-fetch; see pregnancy_advice_values_APPROVED.json",
+    "glipizide": "stored C superseded by 'caution - discontinue before delivery (label)'",
+    "rabeprazole": "still pending",
+    "lansoprazole, pantoprazole": "held cells settled: 'advise of potential fetal harm (label)'",
+    "re_pin": "the hashes named above are obsolete; current pin is 01996005"
   }
 }
