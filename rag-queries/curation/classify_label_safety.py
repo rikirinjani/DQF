@@ -92,16 +92,24 @@ def classify_pregnancy(rec):
                       r"no (adequate|available)[\w\s-]{0,24}(studies|data)|"
                       r"no (human|clinical) data|not been established",
                 r"background risk|all pregnancies have|2 ?(%|to 4)|15 ?(%|to 20)")
+    # P4b: an explicit benefit-justifies instruction. It outranks P4 in ONE case
+    # (2026-12-28, user decision): when P4's hit is the stock pre-PLLR sentence
+    # "There are no adequate and well-controlled studies in pregnant women", which
+    # those labels print directly before the instruction. There the instruction is
+    # the label's verdict (nifedipine, bisoprolol, furosemide, methyldopa,
+    # indapamide). Against any other P4 phrasing it stays SUPPLEMENTARY: dulaglutide
+    # and exenatide carry both, and their PLLR risk summary is the finding.
+    instr = first(allp, r"should be used (during|in) pregnancy only if|"
+                        r"only if the (expected|potential) benefit justifies")
+    if hit and instr and re.search(r"no adequate (and|or) well[- ]controlled", hit[1], re.I):
+        return ("use if clearly needed (label)",
+                "P4b explicit benefit-justifies instruction (over the stock no-adequate-studies sentence)",
+                instr)
     if hit:
         return "insufficient human data (label)", "P4 limited/no human data", hit
-    # P4b, BELOW P4: an explicit benefit-justifies instruction is a verdict where the
-    # label gives no risk summary, but it is SUPPLEMENTARY to one that does --
-    # dulaglutide and exenatide carry both, and their risk summary is the finding.
-    hit = first(allp, r"should be used (during|in) pregnancy only if|"
-                      r"only if the (expected|potential) benefit justifies")
-    if hit:
+    if instr:
         return ("use if clearly needed (label)",
-                "P4b explicit benefit-justifies instruction", hit)
+                "P4b explicit benefit-justifies instruction", instr)
     if allp:
         preg_only = [x for x in allp if re.search(r"pregnan", x[1], re.I)] or allp
         return "use if clearly needed (label)", "P5 pregnancy section present, no restriction", preg_only[0]
