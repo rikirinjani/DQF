@@ -1,0 +1,39 @@
+{
+ "status": "APPROVED by the user 2026-12-31 (full draft, cap fix included) and APPLIED to the working tree. Display text only.",
+ "wording": {
+  "pantoprazole, lansoprazole": "Pregnancy: label advises of potential fetal harm",
+  "glimepiride, glipizide (1st/2nd trimester)": "Pregnancy: stop before delivery (see label for timing)",
+  "rivaroxaban": "Pregnancy: obstetric bleeding risk",
+  "enoxaparin": "Pregnancy: clot risk with mechanical heart valves"
+ },
+ "was": "Pregnancy caution - limited safety data, for all six",
+ "cap_defect": {
+  "what": "the list shows 4 items and the pregnancy caution is added late, so four other concerns push it out",
+  "measured": "64 of 3264 ranked rows across 192 pregnant-patient profiles: ibuprofen, aspirin, diclofenac, meloxicam",
+  "fix": "pregnancy cautions go first, with the critical warnings",
+  "after": "0 dropped; what gives way is a dosing-frequency or efficacy note"
+ },
+ "effect": {
+  "ranks and scores": "identical across 192 profiles",
+  "order": "pregnancy caution now listed first for every drug that has one"
+ },
+ "grid_704": {
+  "current": "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4",
+  "four oral drugs only": "3c0cec316e447be105db0a591f96b6fcd63ea5fda57ec191c08ba43b22589e3d",
+  "plus rivaroxaban and enoxaparin": "23359a497669f2abc87852437bacf927b011354f73575fba40900a7fb1cdca8b",
+  "plus cap fix (recommended, the patch)": "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c",
+  "applied": "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c"
+ },
+ "tests": {
+  "new": "test_pregnancy_warning_wording_and_cap",
+  "negative_controls": "fails on the old server.py, and fails with the cap fix removed",
+  "suite": "70/70 as a script, 88 pytest",
+  "mac_gate": "PASS, grid dd6192bc",
+  "kaggle": "not run"
+ },
+ "not_covered": [
+  "Excluded drugs show only the rule id 'pregnancy_restricted', not why.",
+  "Ten C/D drugs, four bare-C drugs and indapamide keep the generic text."
+ ],
+ "test_defect_found": "test_pregnancy_label_advice_values was committed in ed5165a BELOW the __main__ block, so the gate, which runs the file as a script, ran 68 tests and never ran it; only pytest did. Moved above it. No other suite has tests after its main block."
+}

@@ -73,7 +73,11 @@ PY_EXE = "./.venv/bin/python"
 # and glyburide "not recommended". Five cells: pantoprazole, lansoprazole, glimepiride,
 # glipizide, glyburide. See rag-queries/curation/pregnancy_advice_values_APPROVED.json.
 # This grid has no 1st/2nd trimester; those are held by test_pregnancy_label_advice_values.
-EXPECTED_GRID = "01996005f91f19355dcc0ca5786484ed5bc45c99bb30964ab656cae9513c05e4"
+# Re-pinned 2026-12-31, 01996005 -> dd6192bc (user-approved): display text only. Six drugs
+# show their label's own pregnancy warning, and pregnancy warnings are listed first so the
+# 4-item cap cannot drop them. Ranks and scores identical over 192 pregnant profiles.
+# See rag-queries/curation/pregnancy_wording_APPROVED.json.
+EXPECTED_GRID = "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",

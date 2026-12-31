@@ -1225,6 +1225,48 @@ def test_summary_never_blames_evidence_for_a_safety_only_withholding():
     assert checked, "no safety-only no_rankable case occurred -- nothing was tested"
 
 
+def test_pregnancy_label_advice_values():
+    """User-approved label values: advice ranks; stop-before-delivery excludes late."""
+    for i in ("pantoprazole", "lansoprazole"):
+        for t in ("first_trimester", "second_trimester", "third_trimester"):
+            assert eligibility._rule_pregnancy_restricted(
+                BY_ID[i], _patient(pregnancy_status=t)) is False, (i, t)
+    for i in sorted(PREG_DELIVERY_IDS):
+        for t, want in (("first_trimester", False), ("second_trimester", False),
+                        ("third_trimester", True)):
+            assert eligibility._rule_pregnancy_restricted(
+                BY_ID[i], _patient(pregnancy_status=t)) is want, (i, t)
+
+
+def _preg_concerns(drug, status):
+    """Worst case for the display cap: every other patient risk is switched on."""
+    return server._generate_concerns(
+        drug, dict.fromkeys(("target", "selectivity", "efficacy", "safety", "convenience", "pk"), 1.0),
+        "high", "high", "severe", "acute", status, "yes", "severe")
+
+
+def test_pregnancy_warning_wording_and_cap():
+    """Label-specific wording is shown, and no pregnancy warning is lost to the 4-item cap."""
+    want = {
+        "pantoprazole": "Pregnancy: label advises of potential fetal harm",
+        "lansoprazole": "Pregnancy: label advises of potential fetal harm",
+        "glimepiride": "Pregnancy: stop before delivery (see label for timing)",
+        "glipizide": "Pregnancy: stop before delivery (see label for timing)",
+        "rivaroxaban": "Pregnancy: obstetric bleeding risk",
+        "enoxaparin": "Pregnancy: clot risk with mechanical heart valves",
+    }
+    for i, text in want.items():
+        assert text in _preg_concerns(BY_ID[i], "second_trimester"), i
+        assert not [c for c in _preg_concerns(BY_ID[i], "not_pregnant") if "regnancy" in c], i
+    # Every mapped string must be a value the gate knows, or it could never be shown.
+    assert set(server.PREG_LABEL_CONCERNS) <= eligibility.PREG_KNOWN
+    generic = 0
+    for i in ("ibuprofen", "aspirin", "diclofenac", "meloxicam"):
+        got = _preg_concerns(BY_ID[i], "second_trimester")
+        generic += any(c.startswith("Pregnancy caution") for c in got)
+    assert generic == 4, generic
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
@@ -1240,16 +1282,3 @@ if __name__ == "__main__":
             print(f"  ERROR {t.__name__}: {e!r}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     sys.exit(1 if failed else 0)
-
-
-def test_pregnancy_label_advice_values():
-    """User-approved label values: advice ranks; stop-before-delivery excludes late."""
-    for i in ("pantoprazole", "lansoprazole"):
-        for t in ("first_trimester", "second_trimester", "third_trimester"):
-            assert eligibility._rule_pregnancy_restricted(
-                BY_ID[i], _patient(pregnancy_status=t)) is False, (i, t)
-    for i in sorted(PREG_DELIVERY_IDS):
-        for t, want in (("first_trimester", False), ("second_trimester", False),
-                        ("third_trimester", True)):
-            assert eligibility._rule_pregnancy_restricted(
-                BY_ID[i], _patient(pregnancy_status=t)) is want, (i, t)

@@ -1,0 +1,49 @@
+diff --git a/api/server.py b/api/server.py
+index ee6f705..4f4eca2 100644
+--- a/api/server.py
++++ b/api/server.py
+@@ -658,6 +658,20 @@ def _generate_strengths(drug, scores):
+     return strengths[:4]
+ 
+ 
++# Stored values that name a specific label instruction or risk show it, instead of
++# the generic caution. Exact match on the stored string, like eligibility's sets.
++PREG_LABEL_CONCERNS = {
++    "advise of potential fetal harm (label)":
++        "Pregnancy: label advises of potential fetal harm",
++    "caution - discontinue before delivery (label)":
++        "Pregnancy: stop before delivery (see label for timing)",
++    "caution - obstetric hemorrhage risk (label)":
++        "Pregnancy: obstetric bleeding risk",
++    "caution - mechanical valve thrombosis risk (label)":
++        "Pregnancy: clot risk with mechanical heart valves",
++}
++
++
+ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type, pregnancy_status, lactation, hepatic_function):
+     """Generate 1–4 bullet-point concerns from drug data + patient risk."""
+     concerns = []
+@@ -743,7 +757,9 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
+     # warning instead of falling through to the generic caution.
+     if pregnancy_status != "not_pregnant":
+         preg = _norm_preg(drug.get("pregnancy_safety", "C"))
+-        if preg == "X":
++        if drug.get("pregnancy_safety") in PREG_LABEL_CONCERNS:
++            concerns.append(PREG_LABEL_CONCERNS[drug["pregnancy_safety"]])
++        elif preg == "X":
+             concerns.append("Contraindicated in pregnancy (Category X)")
+         elif preg == "C/D" and pregnancy_status == "third_trimester":
+             concerns.append("Avoid in 3rd trimester (premature ductus closure)")
+@@ -768,8 +784,10 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
+     # Critical safety warnings (contraindication-grade) must survive any
+     # truncation: they are emitted verbatim at the FRONT of the list, ahead
+     # of the [:4] display cap applied to the advisory remainder.
+-    _CRITICAL_MARKERS = ("Contraindicated", "Avoid in", "Avoid while")
+-    critical = [c for c in concerns if any(c.startswith(m) for m in _CRITICAL_MARKERS)]
++    _CRITICAL_MARKERS = ("Contraindicated", "Avoid in", "Avoid while",
++                         "Pregnancy caution")
++    critical = [c for c in concerns if any(c.startswith(m) for m in _CRITICAL_MARKERS)
++                or c in PREG_LABEL_CONCERNS.values()]
+     advisory = [c for c in concerns if c not in critical]
+     return (critical + advisory[:max(0, 4 - len(critical))])
+ 
