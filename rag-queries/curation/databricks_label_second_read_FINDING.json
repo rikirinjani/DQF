@@ -1,0 +1,1108 @@
+{
+ "status": "FINDING 2026-12-31 - leads only. Not measured on the gate, not a proposal ready for approval, nothing applied.",
+ "method": "Databricks pay-per-token gpt-oss-120b and qwen3-next-80b, temperature 0, verbatim quotes required and checked against the label text; models were not shown stored values. Batch 1: 61 drugs from on-disk label text, 366 calls, 807 quotes kept, 13 rejected. Batch 2: 92 drugs, freshly fetched DailyMed labels, 4 topics, 728 calls, 1837 kept, 34 rejected. Token cost estimated at about $0.70 at the list example rate.",
+ "new_leads": [
+  {
+   "drug": "rivaroxaban",
+   "field": "hepatic_safety",
+   "stored": "no data in severe impairment (label)",
+   "candidate": "moderate/severe impairment: not recommended (label)",
+   "note": "Stored value treats severe as no data: severe is withheld as unknown, MODERATE IS RANKED. Existing vocabulary value, but the gate rule fires only at severe, so moderate also needs the pending edoxaban gate change (hepatic_edoxaban_moderate_DEFECT.json). The stored value dates from the original record (da124aa, anticoagulant_values_draft.md), which has no quote. The pending edoxaban proposal lists rivaroxaban among drugs that should stay ranked at moderate; this label sentence contradicts that.",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261204",
+   "quote": "Avoid use of XARELTO in patients with moderate (Child-Pugh B) and severe (Child-Pugh C) hepatic impairment or with any hepatic disease associated with coagulopathy since drug exposure and bleeding risk may be increased [see Use in Specific Populations (8."
+  },
+  {
+   "drug": "celecoxib",
+   "field": "hepatic_safety",
+   "stored": "caution",
+   "candidate": "severe impairment: not recommended (label)",
+   "note": "Ranked with a penalty at severe today; the value would exclude it at severe. It would also change the mild/moderate penalty and drop the moderate caution line (see hepatic scoring chain options).",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261224",
+   "quote": "The use of celecoxib capsules in patients with severe hepatic impairment is not recommended[ see Warnings and Precautions (5."
+  },
+  {
+   "drug": "hydrochlorothiazide",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "candidate": "caution",
+   "note": "Stored safe: no penalty, no warning. Indapamide already holds caution from the same sentence.",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261218",
+   "quote": "Impaired Hepatic Function: Thiazides should be used with caution in patients with impaired hepatic function."
+  },
+  {
+   "drug": "chlorthalidone",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "candidate": "caution",
+   "note": "As hydrochlorothiazide.",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261223",
+   "quote": "Chlorthalidone should be used with caution in patients with impaired hepatic function or progressive liver disease, since minor alterations of fluid and electrolyte balance may precipitate hepatic coma."
+  },
+  {
+   "drug": "ranitidine",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "candidate": "caution",
+   "note": "Stored safe.",
+   "labels_agreeing": "6 of 6 other-manufacturer labels read",
+   "newest_effective": "20260924",
+   "quote": "Caution should be observed in patients with hepatic dysfunction since Ranitidine Tablets are metabolized in the liver."
+  },
+  {
+   "drug": "cimetidine",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "candidate": "caution",
+   "note": "Stored safe. Sentence is about severe renal impairment WITH liver impairment, so weaker than the others.",
+   "labels_agreeing": "5 of 5 other-manufacturer labels read",
+   "newest_effective": "20261222",
+   "quote": "When liver impairment is also present, further reductions in dosage may be necessary."
+  },
+  {
+   "drug": "irbesartan",
+   "field": "lactation_safety",
+   "stored": "caution - unknown excretion/infant effect (label)",
+   "candidate": "avoid - breastfeeding not recommended (label)",
+   "note": "All 8 labels read use the exact words 'breastfeeding women is not recommended'. RULE GAP: classify_lactation returns L4; L1 misses 'use of X in breastfeeding women is not recommended' because of word order.",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261109",
+   "quote": "Because of the potential for adverse effects on the nursing infant, the use of irbesartan tablets in breastfeeding women is not recommended."
+  },
+  {
+   "drug": "felodipine",
+   "field": "pregnancy_safety",
+   "stored": "insufficient human data (label)",
+   "candidate": "advise of potential fetal harm (label)",
+   "note": "Stored insufficient human data. RULE GAP: classify_pregnancy returns P4; no rule reads 'apprised of the potential hazard to the fetus'. Enoxaparin's label has the same phrase.",
+   "labels_agreeing": "8 of 8 other-manufacturer labels read",
+   "newest_effective": "20261223",
+   "quote": "If felodipine is used during pregnancy, or if the patient becomes pregnant while taking this drug, she should be apprised of the potential hazard to the fetus, possible digital anomalies of the infant, and the potential effects of felodipine on labor and delivery and on the mammary glands of pregnant females."
+  },
+  {
+   "drug": "semaglutide",
+   "field": "pregnancy_safety",
+   "stored": "C",
+   "candidate": null,
+   "note": "Stored letter C. Preconception timing; no existing vocabulary value fits. Only 2 labels exist.",
+   "labels_agreeing": "2 of 2 other-manufacturer labels read",
+   "newest_effective": "20261224",
+   "quote": "Discontinue OZEMPIC in women at least 2 months before a planned pregnancy due to the long washout period for semaglutide [see Use in Specific Populations ( 8."
+  }
+ ],
+ "not_covered": [
+  "vildagliptin and gliclazide have no US label; sodium alginate matched only an unrelated product",
+  "one label per drug in batch 2; rosiglitazone's is from 2010",
+  "where the models disagreed, only claims of a prohibition were read",
+  "renal answers collected for 90 drugs but not reviewed: DQF has no renal safety field to compare with",
+  "leads not tested on the gate",
+  "records searched for earlier decisions with text search plus the files named here; not an exhaustive read of every handoff"
+ ],
+ "every_agreed_disagreement": {
+  "counts": {
+   "hand check": 18,
+   "new": 9,
+   "pending": 23,
+   "rejected": 38
+  },
+  "rows_covered": 112,
+  "scope": "every cell where both models differed from DQF in the same direction, renal excluded",
+  "cells": [
+   {
+    "drug": "dapagliflozin",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "not cross-checked against other labels"
+   },
+   {
+    "drug": "insulin-glargine",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "not cross-checked against other labels"
+   },
+   {
+    "drug": "pantoprazole",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "not cross-checked against other labels"
+   },
+   {
+    "drug": "perindopril",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "caution",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "not cross-checked against other labels"
+   },
+   {
+    "drug": "ibuprofen",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label warning not matched by the stored value; not cross-checked"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label warning not matched by the stored value; not cross-checked"
+   },
+   {
+    "drug": "sucralfate",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label warning not matched by the stored value; not cross-checked"
+   },
+   {
+    "drug": "verapamil",
+    "field": "lactation",
+    "direction": "DQF stronger",
+    "stored": "avoid - breastfeeding not recommended (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "labels differ: on-disk text says discontinue nursing, the newer fetched label does not"
+   },
+   {
+    "drug": "apixaban",
+    "field": "pregnancy",
+    "direction": "DQF stronger",
+    "stored": "not recommended (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "DQF is stricter than the label read, which has no 'not recommended' wording"
+   },
+   {
+    "drug": "carvedilol",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "B",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label calls routine diuretic use in pregnancy inappropriate"
+   },
+   {
+    "drug": "dabigatran",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "limited data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "edoxaban",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "enoxaparin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "caution - mechanical valve thrombosis risk (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "B",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label calls routine diuretic use in pregnancy inappropriate"
+   },
+   {
+    "drug": "indapamide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "use if clearly needed (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "label calls routine diuretic use in pregnancy inappropriate"
+   },
+   {
+    "drug": "nebivolol",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "rivaroxaban",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "caution - obstetric hemorrhage risk (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "hand check",
+    "why": "newborn or bleeding warning; no stored value expresses it"
+   },
+   {
+    "drug": "celecoxib",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "caution",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "cimetidine",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "rivaroxaban",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "no data in severe impairment (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "irbesartan",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "felodipine",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "semaglutide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "new",
+    "why": "new_leads"
+   },
+   {
+    "drug": "dulaglutide",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "label_sourcing_hepatic_T2_PROPOSED.json"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "label_sourcing_hepatic_T2_PROPOSED.json"
+   },
+   {
+    "drug": "valsartan",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "pending",
+    "why": "label_sourcing_hepatic_T2_PROPOSED.json"
+   },
+   {
+    "drug": "apixaban",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown - avoid (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_fetched15_PROPOSED.json"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_safe_cells_four_PROPOSED.json"
+   },
+   {
+    "drug": "dabigatran",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "summary list of lactation cells awaiting review"
+   },
+   {
+    "drug": "dapagliflozin",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_store37_sglt2_PROPOSED.json"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "summary list of lactation cells awaiting review"
+   },
+   {
+    "drug": "edoxaban",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "summary list of lactation cells awaiting review"
+   },
+   {
+    "drug": "empagliflozin",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_store37_sglt2_PROPOSED.json"
+   },
+   {
+    "drug": "esomeprazole",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "policy question in lactation_safe_cells_four_PROPOSED.json"
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_safe_cells_four_PROPOSED.json"
+   },
+   {
+    "drug": "lansoprazole",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "policy question in lactation_safe_cells_four_PROPOSED.json"
+   },
+   {
+    "drug": "lisinopril",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_fetched15_PROPOSED.json"
+   },
+   {
+    "drug": "losartan",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "lactation_fetched15_PROPOSED.json"
+   },
+   {
+    "drug": "metoprolol",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "policy question in lactation_safe_cells_four_PROPOSED.json"
+   },
+   {
+    "drug": "olmesartan",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "open method question 30 in handoffs/2026-12-26-unattended-5h.md"
+   },
+   {
+    "drug": "omeprazole",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "pending",
+    "why": "lactation_store37_sglt2_PROPOSED.json"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "pending",
+    "why": "pregnancy cells awaiting review (P4 list)"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "pregnancy cells awaiting review (P4 list)"
+   },
+   {
+    "drug": "propranolol",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "pregnancy cells awaiting review (P4 list)"
+   },
+   {
+    "drug": "rabeprazole",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "B",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "rabeprazole's own pending proposal; the quote itself is stock leaflet wording"
+   },
+   {
+    "drug": "terazosin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "pending",
+    "why": "pregnancy cells awaiting review (P4 list)"
+   },
+   {
+    "drug": "atenolol",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "None",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "rejected",
+    "why": "DQF stores no value, so there is nothing to conflict"
+   },
+   {
+    "drug": "clonidine",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "None",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "DQF stores no value, so there is nothing to conflict"
+   },
+   {
+    "drug": "dabigatran",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "moderate (Child-Pugh B): no consistent change (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "artifact of my strength scale"
+   },
+   {
+    "drug": "hydralazine",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "None",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "DQF stores no value, so there is nothing to conflict"
+   },
+   {
+    "drug": "insulin-aspart",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "caution",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "rejected",
+    "why": "risk list, not a contraindication"
+   },
+   {
+    "drug": "rosiglitazone",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "caution",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "label is from 2010, single repackager"
+   },
+   {
+    "drug": "sucralfate",
+    "field": "hepatic",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "generic elderly-dosing sentence"
+   },
+   {
+    "drug": "terazosin",
+    "field": "hepatic",
+    "direction": "DQF stronger",
+    "stored": "None",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "DQF stores no value, so there is nothing to conflict"
+   },
+   {
+    "drug": "carvedilol",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "minority of other labels read carry the wording"
+   },
+   {
+    "drug": "dulaglutide",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "famotidine",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "minority of other labels read carry the wording"
+   },
+   {
+    "drug": "hydralazine",
+    "field": "lactation",
+    "direction": "DQF stronger",
+    "stored": "caution - excreted in human milk (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "artifact of my strength scale; quote agrees with the stored value"
+   },
+   {
+    "drug": "insulin-glargine",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "settled earlier in lactation_fetched15_PROPOSED.json: stored value stands or proposal withdrawn"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "metformin",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "safe",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "settled earlier in lactation_fetched15_PROPOSED.json: stored value stands or proposal withdrawn"
+   },
+   {
+    "drug": "nifedipine",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "caution - excreted in human milk (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "minority of other labels read carry the wording"
+   },
+   {
+    "drug": "semaglutide",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "unknown",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "settled earlier in lactation_fetched15_PROPOSED.json: stored value stands or proposal withdrawn"
+   },
+   {
+    "drug": "warfarin",
+    "field": "lactation",
+    "direction": "LABEL stronger",
+    "stored": "compatible (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "alogliptin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "atenolol",
+    "field": "pregnancy",
+    "direction": "DQF stronger",
+    "stored": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "artifact of my strength scale"
+   },
+   {
+    "drug": "celecoxib",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "at 30 weeks or later; C/D already excluded in the third trimester"
+   },
+   {
+    "drug": "diclofenac",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "at 30 weeks or later; C/D already excluded in the third trimester"
+   },
+   {
+    "drug": "doxazosin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "dulaglutide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1",
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "animal-study sentence misread as human harm"
+   },
+   {
+    "drug": "exenatide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "rejected",
+    "why": "animal-study sentence misread as human harm"
+   },
+   {
+    "drug": "indomethacin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "at 30 weeks or later; C/D already excluded in the third trimester"
+   },
+   {
+    "drug": "insulin-glargine",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "B",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "ketorolac",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "artifact of my strength scale"
+   },
+   {
+    "drug": "linagliptin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "meloxicam",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "at 30 weeks or later; C/D already excluded in the third trimester"
+   },
+   {
+    "drug": "metoprolol",
+    "field": "pregnancy",
+    "direction": "DQF stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "artifact of my strength scale"
+   },
+   {
+    "drug": "naproxen",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C/D",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "at 30 weeks or later; C/D already excluded in the third trimester"
+   },
+   {
+    "drug": "pioglitazone",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "pramlintide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch1"
+    ],
+    "disposition": "rejected",
+    "why": "animal-study sentence misread as human harm"
+   },
+   {
+    "drug": "rosiglitazone",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "label is from 2010; stored value is already avoid"
+   },
+   {
+    "drug": "saxagliptin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "sitagliptin",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "insufficient human data (label)",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "stock patient-leaflet wording, not label advice"
+   },
+   {
+    "drug": "tirzepatide",
+    "field": "pregnancy",
+    "direction": "LABEL stronger",
+    "stored": "C",
+    "batches": [
+     "batch2"
+    ],
+    "disposition": "rejected",
+    "why": "Zepbound (weight-loss) label"
+   }
+  ]
+ }
+}
