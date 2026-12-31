@@ -170,6 +170,9 @@ HEP_RESTRICTED = {
     "severe impairment: not recommended (label)",
     "moderate/severe impairment: not recommended (label)",
 }
+# Values whose label names moderate impairment too. Keyed on the value: widening the
+# level guard instead would withhold every HEP_UNKNOWN drug at moderate.
+HEP_RESTRICTED_MODERATE = {"moderate/severe impairment: not recommended (label)"}
 
 
 def _rule_pregnancy_restricted(drug, patient):
@@ -190,10 +193,13 @@ def _rule_pregnancy_restricted(drug, patient):
 
 
 def _rule_hepatic_restricted(drug, patient):
-    """The label advises against use in severe hepatic impairment."""
-    if patient.get("hepatic_function", "normal") != "severe":
-        return False
+    """The label advises against use at this level of hepatic impairment."""
+    level = patient.get("hepatic_function", "normal")
     raw = drug.get("hepatic_safety")
+    if level == "moderate":
+        return raw in HEP_RESTRICTED_MODERATE
+    if level != "severe":
+        return False
     if raw in HEP_UNKNOWN or raw not in HEP_KNOWN:
         return None
     return raw in HEP_RESTRICTED

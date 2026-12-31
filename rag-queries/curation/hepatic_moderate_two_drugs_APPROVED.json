@@ -1,0 +1,82 @@
+{
+ "status": "APPROVED by the user 2026-12-31 (both drugs) and APPLIED to the working tree. Supersedes the edoxaban-only proposal in hepatic_edoxaban_moderate_DEFECT.json.",
+ "what": [
+  "gate: a value that names moderate impairment excludes at moderate as well as severe (keyed on the value, not on the level)",
+  "rivaroxaban hepatic_safety: 'no data in severe impairment (label)' -> 'moderate/severe impairment: not recommended (label)'"
+ ],
+ "patch": "measurement/hepatic_moderate_PROPOSED.patch",
+ "measured_by": "measurement/measure_hepatic_moderate.py, on the Mac, base ca298f0; reproduces pin dd6192bc and restores",
+ "label_quotes": {
+  "rivaroxaban": "Avoid use of XARELTO in patients with moderate (Child-Pugh B) and severe (Child-Pugh C) hepatic impairment or with any hepatic disease associated with coagulopathy since drug exposure and bleeding risk may be increased (8 of 8 labels read, newest 2026-12-04)",
+  "edoxaban": "The use of SAVAYSA in patients with moderate or severe hepatic impairment (Child-Pugh B and C) is not recommended as these patients may have intrinsic coagulation abnormalities. (SAVAYSA, 2025-07-10)"
+ },
+ "measured": {
+  "E": {
+   "grid": "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c",
+   "grid_moves": false,
+   "bucket_moves": [
+    "moderate | class:Anticoagulant | edoxaban: RANKED (rank 3) -> EXCLUDED",
+    "moderate | class:any | edoxaban: RANKED (rank 49) -> EXCLUDED"
+   ],
+   "drugs_moved": [
+    "edoxaban"
+   ],
+   "levels_moved": [
+    "moderate"
+   ],
+   "score_or_text_changes_elsewhere": [],
+   "queries_left_with_nothing_ranked": []
+  },
+  "R": {
+   "grid": "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3",
+   "grid_moves": true,
+   "bucket_moves": [
+    "severe | class:Anticoagulant | rivaroxaban: WITHHELD (rank None) -> EXCLUDED",
+    "severe | class:any | rivaroxaban: WITHHELD (rank None) -> EXCLUDED"
+   ],
+   "drugs_moved": [
+    "rivaroxaban"
+   ],
+   "levels_moved": [
+    "severe"
+   ],
+   "score_or_text_changes_elsewhere": [],
+   "queries_left_with_nothing_ranked": []
+  },
+  "ER": {
+   "grid": "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3",
+   "grid_moves": true,
+   "bucket_moves": [
+    "moderate | class:Anticoagulant | edoxaban: RANKED (rank 3) -> EXCLUDED",
+    "moderate | class:Anticoagulant | rivaroxaban: RANKED (rank 2) -> EXCLUDED",
+    "moderate | class:any | edoxaban: RANKED (rank 49) -> EXCLUDED",
+    "moderate | class:any | rivaroxaban: RANKED (rank 48) -> EXCLUDED",
+    "severe | class:Anticoagulant | rivaroxaban: WITHHELD (rank None) -> EXCLUDED",
+    "severe | class:any | rivaroxaban: WITHHELD (rank None) -> EXCLUDED"
+   ],
+   "drugs_moved": [
+    "edoxaban",
+    "rivaroxaban"
+   ],
+   "levels_moved": [
+    "moderate",
+    "severe"
+   ],
+   "score_or_text_changes_elsewhere": [],
+   "queries_left_with_nothing_ranked": []
+  }
+ },
+ "pin_blind_spot": "the grid has no moderate level: it moves only for rivaroxaban at severe. The moderate behaviour must be held by a unit test.",
+ "anticoagulants_after": {
+  "moderate": "ranked: apixaban, dabigatran, warfarin, enoxaparin",
+  "severe": "ranked: warfarin; withheld: dabigatran, enoxaparin"
+ },
+ "suites_on_scratch_copy": "8 of 9 pass; test_indication_gate has 3 expected failures that pin today's behaviour: test_hepatic_restriction_is_severe_only, test_legacy_hepatic_contraindicated_excluded, test_legacy_hepatic_mild_moderate_not_excluded",
+ "not_run": [
+  "Kaggle"
+ ],
+ "applied_pin": "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3",
+ "suites_on_applied_tree": "9/9; test_indication_gate 70/70 after three tests were rewritten for the approved behaviour",
+ "negative_controls": "tests fail with the old gate rule, with the old stored value, and with the naive widened level guard",
+ "mac_gate": "PASS"
+}

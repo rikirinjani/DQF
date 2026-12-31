@@ -56,7 +56,8 @@ REPO_DIR = "/tmp/dqf-repo"
 # commit that changes the behaviour, never afterwards.
 # Re-pinned 2026-12-28 with run_gate2.py: 5b13fcb6 -> 01996005 (pregnancy label values).
 # Re-pinned 2026-12-31 with run_gate2.py: 01996005 -> dd6192bc (pregnancy wording).
-EXPECTED_GRID = "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c"
+# Re-pinned 2026-12-31 with run_gate2.py: dd6192bc -> 247d3247 (rivaroxaban hepatic).
+EXPECTED_GRID = "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3"
 RESULTS = {"expected_head": EXPECTED_HEAD}
 
 subprocess.run(["git", "clone", "--depth", "1", REPO, REPO_DIR], check=True, timeout=300)

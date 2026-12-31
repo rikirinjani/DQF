@@ -409,8 +409,10 @@ PREG_CD_IDS = {
 # gate change in that batch -- the other three PPIs became bare "caution".
 HEP_RESTRICTED_IDS = {
     "apixaban", "canagliflozin", "doxazosin", "edoxaban", "ertugliflozin",
-    "rabeprazole",
+    "rabeprazole", "rivaroxaban",
 }
+# Labels that name MODERATE impairment as well as severe (user decision 2026-12-31).
+HEP_RESTRICTED_MODERATE_IDS = {"edoxaban", "rivaroxaban"}
 # Label: stop two to four weeks before delivery. Third trimester only, like C/D.
 PREG_DELIVERY_IDS = {"glimepiride", "glipizide"}
 HEP_CI = {"atorvastatin", "rosuvastatin", "simvastatin", "pravastatin", "pitavastatin",
@@ -482,17 +484,17 @@ def test_legacy_hepatic_contraindicated_excluded():
 
 
 def test_legacy_hepatic_mild_moderate_not_excluded():
-    """Hepatic gate is severe-only; mild/moderate stay safety penalties."""
+    """Contraindications gate at severe only; at moderate just the two drugs whose
+    label names moderate are excluded, and nothing is withheld that was ranked."""
     base = {r["id"]: r for r in asyncio.run(server.query_drugs(_req()))["results"]}
     for level in ("mild", "moderate"):
         res = asyncio.run(server.query_drugs(_req(hepatic_function=level)))
-        assert res["excluded"] == [], f"{level}: {_ids(res['excluded'])}"
+        gone = HEP_RESTRICTED_MODERATE_IDS if level == "moderate" else set()
+        assert _ids(res["excluded"]) == gone, f"{level}: {_ids(res['excluded'])}"
         ranked = {r["id"]: r for r in res["results"]}
-        # Stage 1d: the RESTRICTED drugs must also still be ranked at
-        # mild/moderate -- the severe-only early return is the whole point, and
-        # edoxaban's label says "moderate/severe" yet has no moderate gate.
-        assert HEP_CI | HEP_RESTRICTED_IDS <= set(ranked), (
-            level, (HEP_CI | HEP_RESTRICTED_IDS) - set(ranked))
+        # Every other drug stays ranked, HEP_UNKNOWN ones included: widening the
+        # level guard instead of keying on the value would withhold them here.
+        assert set(ranked) == set(base) - gone, (level, set(base) - gone - set(ranked))
         for i in HEP_CI:
             assert ranked[i]["scores"]["safety"] < base[i]["scores"]["safety"], (level, i)
         state, _ = eligibility.hard_gate(BY_ID["atorvastatin"],
@@ -1046,18 +1048,19 @@ def test_cd_excludes_in_third_trimester_only():
         assert eligibility._rule_pregnancy_restricted(BY_ID[i], _patient()) is False, i
 
 
-def test_hepatic_restriction_is_severe_only():
-    """The severe-only early return stays: mild/moderate remain score penalties
-    in server._compute_safety. NOTE edoxaban's label says "moderate/severe ...
-    not recommended" yet it is still ranked at MODERATE -- there is no moderate
-    gate, by design, and that is a known limit, not an oversight."""
+def test_hepatic_restriction_follows_the_level_the_label_names():
+    """Severe restricts every listed drug. Moderate restricts only the values that
+    name moderate; for the rest it remains a score penalty in _compute_safety."""
     for i in sorted(HEP_RESTRICTED_IDS):
         assert eligibility._rule_hepatic_restricted(
             BY_ID[i], _patient(hepatic_function="severe")) is True, i
         for level in ("normal", "mild", "moderate"):
             assert eligibility._rule_hepatic_restricted(
-                BY_ID[i], _patient(hepatic_function=level)) is False, (i, level)
-    assert "moderate/severe" in BY_ID["edoxaban"]["hepatic_safety"]
+                BY_ID[i], _patient(hepatic_function=level)) is (
+                    level == "moderate" and i in HEP_RESTRICTED_MODERATE_IDS), (i, level)
+    assert {i for i, d in BY_ID.items() if "moderate/severe" in str(d.get("hepatic_safety"))
+            } == HEP_RESTRICTED_MODERATE_IDS
+    assert eligibility.HEP_RESTRICTED_MODERATE <= eligibility.HEP_RESTRICTED
 
 
 def test_child_pugh_b_only_label_is_unknown_at_severe():

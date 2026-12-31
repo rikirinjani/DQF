@@ -77,7 +77,11 @@ PY_EXE = "./.venv/bin/python"
 # show their label's own pregnancy warning, and pregnancy warnings are listed first so the
 # 4-item cap cannot drop them. Ranks and scores identical over 192 pregnant profiles.
 # See rag-queries/curation/pregnancy_wording_APPROVED.json.
-EXPECTED_GRID = "dd6192bc4a791c78c975087a049cf3f54e0750a8ca4ff7965bb5ef876504598c"
+# Re-pinned 2026-12-31, dd6192bc -> 247d3247 (user-approved): rivaroxaban's label says avoid
+# in moderate and severe hepatic impairment, so severe goes from withheld to excluded. This
+# grid has NO moderate level: edoxaban and rivaroxaban at moderate are held only by
+# test_indication_gate.py. See rag-queries/curation/hepatic_moderate_two_drugs_APPROVED.json.
+EXPECTED_GRID = "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",
