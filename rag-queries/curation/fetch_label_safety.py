@@ -404,8 +404,8 @@ def main():
     got = sum(bool(r["labels"]) for r in results.values())
     print(f"\nwith labels: {got}/{len(results)}; recorded gaps: {sorted(NO_US_LABEL)}")
     for axis in AXES:
-        n = sum(1 for r in results.values() if any(axis in l["axes_found"] for l in r["labels"]))
-        print(f"  {axis:20s} found for {n}/{len(results)}")
+        n = sum(1 for r in results.values() if any(axis in l["axes_sectioned"] for l in r["labels"]))
+        print(f"  {axis:20s} own section for {n}/{len(results)}")
 
 
 if __name__ == "__main__":

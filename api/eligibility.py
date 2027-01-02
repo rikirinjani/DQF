@@ -131,6 +131,8 @@ HEP_KNOWN = {
     "severe impairment: not recommended (label)",
     "moderate/severe impairment: not recommended (label)",
     "halve dose in moderate, not recommended in severe impairment (label)",
+    "no dosing advice in moderate, not recommended in severe impairment (label)",
+    "monitor in mild/moderate, not recommended in severe impairment (label)",
 }
 
 
@@ -171,6 +173,8 @@ HEP_RESTRICTED = {
     "severe impairment: not recommended (label)",
     "moderate/severe impairment: not recommended (label)",
     "halve dose in moderate, not recommended in severe impairment (label)",
+    "no dosing advice in moderate, not recommended in severe impairment (label)",
+    "monitor in mild/moderate, not recommended in severe impairment (label)",
 }
 # Values whose label names moderate impairment too. Keyed on the value: widening the
 # level guard instead would withhold every HEP_UNKNOWN drug at moderate.

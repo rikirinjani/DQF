@@ -1,4 +1,5 @@
 {
+ "superseded":"Settled 2027-01-02, see hepatic_levels_APPROVED.json. Correction: the six drugs with no stored value paid nothing, they were scored as safe.",
  "title": "Options paper: the bare-string hepatic chain at api/server.py:308 and :765",
  "status": "OPTIONS ONLY, 2026-12-26. NOTHING CHANGED. api/server.py was not edited in either tree -- both consumers were WRAPPED so they see a bare-equivalent value and the real scoring code then runs unchanged. The GATE is untouched in every arm: it reads the raw value through api/eligibility.py, which is why no option moves a single bucket in 704 cases.",
  "the_decision_is_yours": "What penalty each stored hepatic value should draw is a dosing judgement, not a code decision. This paper measures the candidates; it does not pick one.",

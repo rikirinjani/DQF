@@ -1339,6 +1339,29 @@ def test_label_hepatic_and_lactation_values_package_a():
         assert safety(i, "no", "normal") - safety(i, "yes", "normal") == 1, i
 
 
+def test_hepatic_label_values_by_level():
+    """Below severe a label value costs what the label says at that level; missing is never safe."""
+    def pen(i, lvl):
+        f = lambda h: server._compute_safety(BY_ID[i], "none", "none", "normal", 50, "not_pregnant", False, h)
+        return f("normal") - f(lvl)
+    for i in ("rabeprazole", "canagliflozin", "ertugliflozin", "valsartan"):
+        assert (pen(i, "mild"), pen(i, "moderate")) == (0, 0), i
+    assert (pen("apixaban", "mild"), pen("apixaban", "moderate")) == (0, 2)
+    for i in ("doxazosin", "rivaroxaban", "edoxaban", "sitagliptin", "dabigatran",
+              "atenolol", "terazosin", "clonidine", "hydralazine", "vildagliptin", "gliclazide"):
+        assert (pen(i, "mild"), pen(i, "moderate")) == (1, 2), i
+    assert server._norm_hep("a value nobody listed", "mild") == "caution"
+    assert server._norm_hep(None, "severe") == "caution"
+    res = eligibility._rule_hepatic_contraindicated(BY_ID["valsartan"], _patient(hepatic_function="severe"))
+    assert res is None, res      # None = not known, so the gate withholds it
+    for i in ("apixaban", "doxazosin"):
+        assert BY_ID[i]["hepatic_safety"] in eligibility.HEP_RESTRICTED, i
+    # "safe" below severe was read off these labels one by one: a new holder must be too.
+    assert {i for i, d in BY_ID.items()
+            if "safe" in server.HEP_LABEL_LEVELS.get(d.get("hepatic_safety"), ())} == {
+        "rabeprazole", "canagliflozin", "ertugliflozin", "valsartan", "apixaban"}
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

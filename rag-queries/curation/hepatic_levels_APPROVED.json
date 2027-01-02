@@ -1,0 +1,63 @@
+{
+ "status": "APPROVED by the user 2027-01-02 ('Apply all three') and APPLIED on top of dd185ea. Mac gate PASS, grid 4264dcab. The irbesartan item is NOT part of this approval.",
+ "defect": "Hepatic scoring compares bare strings. (1) Six drugs with NO hepatic value (atenolol, terazosin, clonidine, hydralazine, vildagliptin, gliclazide) are scored as SAFE at mild and moderate impairment, no penalty and no warning. hepatic_scoring_chain_OPTIONS.json counted them among 19 drugs paying a point; they pay none. (2) Every other label-tagged value costs 1 at any level with no warning, even where the label needs no adjustment.",
+ "rule": "A missing or unlisted value is 'caution' (1 mild, 2 moderate, with the warning at moderate). A level is 'safe' only where the label gives a dosing instruction for it; a blood-level finding alone is not enough.",
+ "patch": "measurement/hepatic_levels_PROPOSED.patch",
+ "parts": {
+  "1_missing_is_caution": {
+   "effect": "No score rises. Grid d1a4ad10; first-ranked drug changes in 9 of 656 queries (rabeprazole -> pantoprazole at moderate), all undone by part 2.",
+   "scores_that_fall": {
+    "atenolol, terazosin, clonidine, hydralazine, vildagliptin, gliclazide": "1 at mild (no warning line), 2 at moderate (warning line)",
+    "warfarin, dabigatran, enoxaparin, exenatide, pramlintide, sitagliptin": "1 more at moderate, with the warning line; warfarin also 1 more at severe",
+    "after part 3, also apixaban and doxazosin": "1 more at moderate"
+   }
+  },
+  "2_no_adjustment_costs_nothing": {
+   "score_rises": true,
+   "drugs": {
+    "rabeprazole": "No dosage adjustment is necessary in patients with mild to moderate hepatic impairment.",
+    "canagliflozin": "No dosage adjustment is necessary in patients with mild or moderate hepatic impairment.",
+    "ertugliflozin": "No dosage adjustment of STEGLATRO is necessary in patients with mild or moderate hepatic impairment.",
+    "apixaban (mild only)": "No dose adjustment is required in patients with mild hepatic impairment (Child-Pugh class A)."
+   }
+  },
+  "3_three_cells": {
+   "apixaban": [
+    "no dosing advice in moderate, not recommended in severe impairment (label)",
+    "dosing recommendations cannot be provided [moderate]"
+   ],
+   "doxazosin": [
+    "monitor in mild/moderate, not recommended in severe impairment (label)",
+    "Monitor blood pressure and for symptoms of hypotension in patients with lesser degrees of hepatic impairment (Child-Pugh Class A and B)"
+   ],
+   "valsartan": [
+    "no data in severe impairment (label)",
+    "No dose adjustment is necessary for patients with mild-to-moderate liver disease. No dosing recommendations can be provided for patients with severe liver disease."
+   ]
+  },
+  "coupling": "Parts 2 and 3 go together: without the new values apixaban would read as safe at moderate and doxazosin as safe at both levels.",
+  "patch_scope": "The patch carries all three parts and pin 4264dcab. Part 1 alone is measured (d1a4ad10) but needs its own patch, tests and gate run."
+ },
+ "measured": {
+  "queries": 832,
+  "grid": "c34156f1 -> 4264dcab",
+  "bucket_moves": "valsartan only, ranked -> withheld at severe (8 queries)",
+  "first_rank_changes": "23 of 656 queries: PPI pantoprazole -> rabeprazole (mild 4, moderate 4); all-class queries insulin-glargine or pantoprazole -> rabeprazole (12); anticoagulants enoxaparin -> apixaban at mild (1); A1c linagliptin -> ertugliflozin (mild 1, moderate 1)",
+  "tests": "74/74; 4 negative controls caught, including a new drug given a value that reads as safe below severe",
+  "gate": "PASS on a copy with the pins moved"
+ },
+ "kept_cautious": {
+  "sitagliptin, dabigatran": "blood-level finding at moderate, no dosing instruction",
+  "rivaroxaban": "no instruction for mild",
+  "edoxaban": "needs no reduction at mild, but shares rivaroxaban's stored value, so it keeps today's 1-point cost there"
+ },
+ "caution_for_reviewer": "rabeprazole becomes first PPI in some queries at mild/moderate. Its label needs no adjustment there but reports exposure approximately doubled after a single dose.",
+ "separate_item_irbesartan": {
+  "patch": "measurement/classifier_irbesartan_PROPOSED.patch",
+  "effect": "L1 also reads 'breastfeeding women is not recommended'. 1 of 104 label records changes, to the value already stored. The committed classifier output must be regenerated with it or the gate's reproduction step fails.",
+  "status": "Measured only. Needs the committed output regenerated and the gate re-run before it can be applied."
+ },
+ "felodipine": "'apprised of the potential hazard' also matches enoxaparin, whose value was set by hand, and felodipine's result is a package B cell. Parked with package B.",
+ "sentence_length_filter": "Raising the 600-character limit to 3000 changes none of 104 records. Left alone.",
+ "spironolactone": "Stored 'caution' stays. Its label starts cirrhosis patients in hospital; no stored value says that. Not changed."
+}

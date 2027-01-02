@@ -151,6 +151,27 @@ def _norm_lact(raw):
     return "caution"
 
 
+# What a label-tagged hepatic value means BELOW severe: (mild, moderate). Severe is the gate's
+# (eligibility.HEP_RESTRICTED). Listed per value because "not recommended in severe" says
+# nothing about moderate: rabeprazole's label needs no adjustment there, apixaban's gives no
+# dosing advice. A value that is not listed, or is missing, is "caution", never a silent "safe".
+HEP_LABEL_LEVELS = {
+    "severe impairment: not recommended (label)": ("safe", "safe"),
+    "no data in severe impairment (label)": ("safe", "safe"),
+    "no dosing advice in moderate, not recommended in severe impairment (label)": ("safe", "caution"),
+    "monitor in mild/moderate, not recommended in severe impairment (label)": ("caution", "caution"),
+}
+
+
+def _norm_hep(raw, level):
+    """Normalize hepatic_safety to safe/caution/contraindicated at this level of impairment."""
+    if raw in ("safe", "caution", "contraindicated"):
+        return raw
+    if level in ("mild", "moderate") and raw in HEP_LABEL_LEVELS:
+        return HEP_LABEL_LEVELS[raw][level == "moderate"]
+    return "caution"
+
+
 def _compute_efficacy(drug, pain_type, cv_risk):
     """Efficacy score based on L4 clinical data, respecting indication boundaries."""
     cls = drug["class"]
@@ -305,15 +326,13 @@ def _compute_safety(drug, gi_risk, cv_risk, renal_function, age, pregnancy_statu
 
     # ── Hepatic impairment penalty ──────────────────────────────
     if hepatic_function != "normal":
-        hep = drug.get("hepatic_safety", "safe")
+        hep = _norm_hep(drug.get("hepatic_safety"), hepatic_function)
         if hep == "contraindicated":
             penalty = 6 if hepatic_function in ("moderate", "severe") else 3
-        elif hep == "caution" or hep in HEP_MODERATE_DOSE_CONCERNS:
+        elif hep == "caution":
             penalty = 2 if hepatic_function in ("moderate", "severe") else 1
-        elif hep == "safe":
-            penalty = 0
         else:
-            penalty = 1
+            penalty = 0
         score -= penalty
 
     # ── Elderly GI amplification (age > 65 + NSAID + GI risk) ──
@@ -783,11 +802,12 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
 
     # Hepatic concern
     if hepatic_function != "normal":
-        hep = drug.get("hepatic_safety", "safe")
+        raw_hep = drug.get("hepatic_safety")
+        hep = _norm_hep(raw_hep, hepatic_function)
         if hep == "contraindicated":
             concerns.append("Contraindicated in liver disease")
-        elif hep in HEP_MODERATE_DOSE_CONCERNS and hepatic_function == "moderate":
-            concerns.append(HEP_MODERATE_DOSE_CONCERNS[hep])
+        elif raw_hep in HEP_MODERATE_DOSE_CONCERNS and hepatic_function == "moderate":
+            concerns.append(HEP_MODERATE_DOSE_CONCERNS[raw_hep])
         elif hep == "caution" and hepatic_function in ("moderate", "severe"):
             concerns.append("Caution in hepatic impairment")
 
