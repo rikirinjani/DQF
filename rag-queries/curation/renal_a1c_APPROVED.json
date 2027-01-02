@@ -1,0 +1,102 @@
+{
+ "status": "APPROVED 2027-01-02 (user: Apply to all four), option 1 applied to api/evidence.json 1.6.0",
+ "objective": "glycemic_control_a1c",
+ "part_1_severe": [
+  {
+   "id": "linagliptin",
+   "stored_now": 0.7,
+   "dose": "5 mg (no reduction)",
+   "ci95": [
+    0.3,
+    0.9
+   ],
+   "weeks": 12,
+   "n": 133,
+   "baseline_a1c": "not read",
+   "patients": "eGFR below 30",
+   "pmid": "23033241",
+   "label_setid": "cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+   "quote": "treatment difference, -0.60%; 95% CI -0.89 to -0.31",
+   "option_2_figure": 0.6,
+   "option_1": "keep ranked at 0.7",
+   "week_52": {
+    "label": 0.7,
+    "ci95": [
+     0.4,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "sitagliptin",
+   "stored_now": 0.8,
+   "dose": "50 mg moderate, 25 mg severe or dialysis",
+   "ci95": [
+    0.1,
+    0.7
+   ],
+   "weeks": 12,
+   "n": 91,
+   "baseline_a1c": 7.7,
+   "patients": "CrCl below 50, including dialysis",
+   "pmid": "18518892",
+   "label_setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+   "quote": "[between-group difference (95% CI) = -0.4% (-0.7, -0.1)]",
+   "option_2_figure": 0.4,
+   "option_1": "do not rank",
+   "label_says": "the reductions in A1C and FPG with JANUVIA compared to placebo were generally similar to those observed in other monotherapy studies"
+  },
+  {
+   "id": "saxagliptin",
+   "stored_now": 0.6,
+   "dose": "2.5 mg",
+   "ci95": [
+    0.1,
+    0.7
+   ],
+   "weeks": 12,
+   "n": 170,
+   "baseline_a1c": "8.4 drug, 8.1 placebo",
+   "patients": "CrCl below 50, including dialysis",
+   "pmid": "21332627",
+   "label_setid": "f3ea58bb-0002-4a5d-9213-7e9066e3dc9c",
+   "quote": "the difference between treatments was -0.42% (95% confidence interval: -0.71 to -0.12%, p = 0.007)",
+   "option_2_figure": 0.4,
+   "option_1": "do not rank"
+  },
+  {
+   "id": "alogliptin",
+   "stored_now": 0.6,
+   "dose": "6.25 mg",
+   "patients": "no placebo-controlled trial found at this dose",
+   "pmid": null,
+   "label_setid": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0",
+   "quote": null,
+   "option_2_figure": null,
+   "option_1": "do not rank",
+   "label_says": "4 patients with severe renal impairment/end-stage renal disease"
+  }
+ ],
+ "part_2_moderate": [
+  {
+   "id": "empagliflozin",
+   "stored_now": 0.9,
+   "dose": "25 mg (no reduction)",
+   "ci95": [
+    0.28,
+    0.56
+   ],
+   "weeks": 24,
+   "n": 374,
+   "patients": "eGFR 30 to below 60",
+   "label_setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+   "pmid": "24795251",
+   "label_quote": "The glucose lowering benefit of JARDIANCE 25 mg decreased in adult patients with worsening renal function",
+   "quote": "In patients with stage 3 CKD, adjusted mean treatment difference versus placebo in change from baseline in HbA1c at week 24 was -0·42% (-0·56 to -0·28) for empagliflozin 25 mg",
+   "option_2_figure": 0.4,
+   "option_1": "do not rank",
+   "label_figure": "moderate [-0.4 (95% CI: -0.6, -0.3)]"
+  }
+ ],
+ "recommended": "option 1: do not rank where the stored trial does not fit the patient; no stored figure changes"
+}

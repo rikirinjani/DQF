@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.6.0",
   "evidence": {
     "omeprazole": {
       "erosive_esophagitis_healing": {
@@ -168,7 +168,10 @@
         "quote": "-0.6p<0.01 compared to placebo (-0.8, -0.3)",
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
-        "status": "label_sourced_contract_matched"
+        "status": "label_sourced_contract_matched",
+        "not_rankable_at_renal": {
+          "severe": "trial used 25 mg, label requires 6.25 mg at this kidney level"
+        }
       }
     },
     "empagliflozin": {
@@ -193,7 +196,10 @@
         "quote": "-0.9b (-1.0, -0.7)",
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
-        "status": "label_sourced_contract_matched"
+        "status": "label_sourced_contract_matched",
+        "not_rankable_at_renal": {
+          "moderate": "A1c fall of 0.9 in the stored trial, but 0.4 in its trial at eGFR 30-59 (label)"
+        }
       }
     },
     "exenatide": {
@@ -295,7 +301,10 @@
         "quote": "-0.8 (-1.0, -0.6)",
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
-        "status": "label_sourced_contract_matched"
+        "status": "label_sourced_contract_matched",
+        "not_rankable_at_renal": {
+          "severe": "trial used 100 mg, label requires 25 mg at this kidney level"
+        }
       }
     },
     "dapagliflozin": {
@@ -390,7 +399,10 @@
         "derived_from": "api/drugs.json l4_clinical.a1c_efficacy",
         "dose_rule": "highest approved dose arm (D5, 2026-12-23)",
         "caveat": "The label reports TWO 24-week placebo-controlled monotherapy trials. This record is the tabulated one. The second is reported in section-14 prose only: 'mean placebo-corrected reductions of -0.4% and -0.3%' for 5 mg every morning and 5 mg every evening, 365 patients randomised. That reading is NOT contract-complete -- the prose gives only the entry criterion (A1C ≥7% to ≤10%), which is a recruitment range and not a trial mean, and the trial has no table, so there is no baseline_a1c and contract_ok returns incomplete_evidence:baseline_a1c. Entered at 0.6 on that basis (D12, user, 2026-12-24). Source is a current generic SPL, not the brand: the only Onglyza-branded SPL in the harvest is a repackaging dated 2012. The generic carries the identical monotherapy table. Dose names this label's own column heading ('Saxagliptin 5 mg'); an earlier draft wrote 'ONGLYZA 5 mg', which this label does not say. Re-sourced 2026-12-24 from Glenmark e286ffd4 (20261126) to Aurobindo f3ea58bb (20261026), one month older: the numbers are identical on both, but Glenmark's parse loses 9 of its 10 captions, so the quoted table had no caption there and the 24-week horizon rested on duration_quote alone; Aurobindo's caption carries 'Week 24'. Quotes re-rendered with this label's own hyphens, which Glenmark wrote as Unicode minus signs.",
-        "status": "label_sourced_contract_matched"
+        "status": "label_sourced_contract_matched",
+        "not_rankable_at_renal": {
+          "severe": "trial used 5 mg, label requires 2.5 mg at this kidney level"
+        }
       }
     }
   },

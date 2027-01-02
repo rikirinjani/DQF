@@ -1421,6 +1421,28 @@ def test_renal_warnings_show_at_severe_only_and_survive_the_cap():
     assert n == 54, n
 
 
+def test_a1c_trials_that_do_not_fit_the_kidney_level_are_not_ranked():
+    """The approved four, at their level only, and nobody else changes."""
+    want = {"severe": {"sitagliptin", "saxagliptin", "alogliptin"}, "moderate": {"empagliflozin"}}
+    stored = {(i, lv) for i, recs in eligibility.EVIDENCE["evidence"].items()
+              for r in recs.values() for lv in r.get("not_rankable_at_renal", {})}
+    assert stored == {(i, lv) for lv, ids in want.items() for i in ids}, stored
+    for level in ("normal", "mild", "moderate", "severe"):
+        res = _scoped(A1C, renal_function=level)
+        rule = "trial_does_not_fit_kidney_level"
+        hit = {r["id"]: r["reasons"] for r in res["eligible_unranked"]
+               if any(x["rule"] == rule for x in r["reasons"])}
+        assert set(hit) == want.get(level, set()), (level, hit)
+        assert all(r[0]["detail"] for r in hit.values())
+        ranked = [r["id"] for r in res["eligible_ranked"]]
+        assert ranked[0] == "linagliptin" or level in ("normal", "mild"), (level, ranked)
+        assert not set(hit) & set(ranked)
+        if level == "severe":
+            assert ranked == ["linagliptin"], ranked
+        if level == "moderate":
+            assert {"sitagliptin", "saxagliptin", "alogliptin"} <= set(ranked), ranked
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

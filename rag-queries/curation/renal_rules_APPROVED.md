@@ -84,8 +84,8 @@ In memory, 156 queries per kidney level, 624 in all. No drug is added and no rem
 ## Not solved by this
 - Liraglutide and tirzepatide are quoted from Saxenda and Zepbound, the weight-loss labels of the same drugs.
 - Insulin glargine's caution comes from the Basaglar label; the Lantus label only says blood levels were not studied.
-- **A1c scores use full-dose trials.** Sitagliptin, saxagliptin and alogliptin stay ranked in severe disease, but
-  their labels cut the dose to a quarter or a half. Only linagliptin keeps its studied dose.
+- **A1c scores used full-dose trials** for sitagliptin, saxagliptin and alogliptin in severe disease. Fixed for the A1c
+  goal on 2027-01-02, see `renal_a1c_APPROVED.md`. Without a goal, all drugs are still scored on full-dose figures.
 - Safety still shows 10/10 for many drugs in severe kidney disease. This adds exclusions and warnings, not points.
 - Dose warnings at moderate are not included (for example canagliflozin and sitagliptin).
 - Thiazides, indapamide and furosemide are contraindicated when no urine is produced; DQF has no input for that.

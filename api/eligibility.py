@@ -461,6 +461,17 @@ def contract_ok(ev, contract):
     return True, None
 
 
+def renal_mismatch(ev, patient):
+    """Why this record's trial does not fit this kidney level, or None.
+
+    Stored per record as not_rankable_at_renal: {level: reason}. The trial used a dose
+    the label does not allow at that level, or the drug's own kidney trial found a
+    different effect (user approval 2027-01-02). The stored figure itself is unchanged.
+    """
+    level = patient.get("renal_function", "normal")
+    return ((ev or {}).get("not_rankable_at_renal") or {}).get(level)
+
+
 def transform(ev, contract):
     """Bounded, monotonic transform per contract.transform. Returns None if not applicable."""
     kind = contract.get("transform")
@@ -520,6 +531,12 @@ def assess(drugs, objective, patient):
         if not ok:
             unranked.append({"id": drug["id"], "name": drug["name"], "class": drug["class"],
                              "reasons": [{"rule": why, "state": "unrankable"}]})
+            continue
+        misfit = renal_mismatch(ev, patient)
+        if misfit:
+            unranked.append({"id": drug["id"], "name": drug["name"], "class": drug["class"],
+                             "reasons": [{"rule": "trial_does_not_fit_kidney_level",
+                                          "state": "unrankable", "detail": misfit}]})
             continue
         ranked.append({"drug": drug, "evidence": ev, "efficacy": transform(ev, contract)})
 
