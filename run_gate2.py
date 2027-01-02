@@ -88,7 +88,10 @@ PY_EXE = "./.venv/bin/python"
 # Re-pinned 2027-01-01, 57a82786 -> 61af90e4 (user-approved): display only. The 4-item cap no
 # longer hides a warning about the patient's own GI, CV, renal or hepatic risk. Ranks and
 # scores identical over 384 profiles. See rag-queries/curation/hidden_warnings_APPROVED.json.
-EXPECTED_GRID = "61af90e495fb0f8d543f2fba484da686bd7f76c0c3394ee0d3140ee3466ecba1"
+# Re-pinned 2027-01-02, 61af90e4 -> c34156f1 (user-approved "Apply A"): 19 stricter label values,
+# 5 hepatic and 14 lactation. No drug changes bucket; scores only fall.
+# See rag-queries/curation/pending_cells_package_A_APPROVED.json.
+EXPECTED_GRID = "c34156f188e9e5e61c65c53d967898f4cdbc1176f9dbc87daaeab3fc0f0e34b6"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",

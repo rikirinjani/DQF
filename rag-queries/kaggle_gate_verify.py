@@ -59,7 +59,8 @@ REPO_DIR = "/tmp/dqf-repo"
 # Re-pinned 2026-12-31 with run_gate2.py: dd6192bc -> 247d3247 (rivaroxaban hepatic).
 # Re-pinned 2026-12-31 with run_gate2.py: 247d3247 -> 57a82786 (celecoxib hepatic).
 # Re-pinned 2027-01-01 with run_gate2.py: 57a82786 -> 61af90e4 (hidden warnings).
-EXPECTED_GRID = "61af90e495fb0f8d543f2fba484da686bd7f76c0c3394ee0d3140ee3466ecba1"
+# Re-pinned 2027-01-02 with run_gate2.py: 61af90e4 -> c34156f1 (19 label values).
+EXPECTED_GRID = "c34156f188e9e5e61c65c53d967898f4cdbc1176f9dbc87daaeab3fc0f0e34b6"
 RESULTS = {"expected_head": EXPECTED_HEAD}
 
 subprocess.run(["git", "clone", "--depth", "1", REPO, REPO_DIR], check=True, timeout=300)

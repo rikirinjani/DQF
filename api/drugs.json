@@ -98,7 +98,7 @@
         "onset_min": 30
       },
       "pregnancy_safety": "C/D",
-      "lactation_safety": "safe",
+      "lactation_safety": "caution - discontinue nursing or the drug (label)",
       "hepatic_safety": "caution"
     },
     {
@@ -1771,8 +1771,8 @@
         "ddi_burden": "None clinically significant"
       },
       "pregnancy_safety": "B",
-      "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "lactation_safety": "caution - excreted in human milk (label)",
+      "hepatic_safety": "caution"
     },
     {
       "id": "famotidine",
@@ -2164,7 +2164,7 @@
         "smoking_negates": true
       },
       "pregnancy_safety": "B",
-      "lactation_safety": "safe",
+      "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "safe"
     },
     {
@@ -2940,7 +2940,7 @@
         "onset_min": 60
       },
       "pregnancy_safety": "D",
-      "lactation_safety": "safe",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "safe",
       "l3_systems": {
         "bp_reduction": 3,
@@ -3032,7 +3032,7 @@
         "onset_min": 120
       },
       "pregnancy_safety": "D",
-      "lactation_safety": "safe",
+      "lactation_safety": "caution - discontinue nursing or the drug (label)",
       "hepatic_safety": "caution",
       "l3_systems": {
         "bp_reduction": 3,
@@ -3308,8 +3308,8 @@
         "onset_min": 120
       },
       "pregnancy_safety": "B",
-      "lactation_safety": "safe",
-      "hepatic_safety": "safe",
+      "lactation_safety": "caution - discontinue nursing or the drug (label)",
+      "hepatic_safety": "caution",
       "l3_systems": {
         "bp_reduction": 3,
         "renal_protection": 3,
@@ -3402,8 +3402,8 @@
         "onset_min": 180
       },
       "pregnancy_safety": "B",
-      "lactation_safety": "safe",
-      "hepatic_safety": "safe",
+      "lactation_safety": "caution - discontinue nursing or the drug (label)",
+      "hepatic_safety": "caution",
       "l3_systems": {
         "bp_reduction": 3,
         "renal_protection": 2,
@@ -3593,7 +3593,7 @@
         "onset_min": "days"
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
-      "lactation_safety": "unknown",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "safe",
       "l3_systems": {
         "a1c_reduction": 3,
@@ -3684,7 +3684,7 @@
         "onset_min": "days"
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
-      "lactation_safety": "unknown",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "safe",
       "l3_systems": {
         "a1c_reduction": 3,
@@ -4731,7 +4731,7 @@
         "onset_min": 120
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
-      "lactation_safety": "caution - unknown excretion/infant effect (label)",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "safe"
     },
     {
@@ -5212,7 +5212,7 @@
         "onset_min": 150
       },
       "pregnancy_safety": "insufficient human data (label)",
-      "lactation_safety": "caution - discontinue nursing or the drug (label)",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "caution"
     },
     {
@@ -6730,7 +6730,7 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "caution"
     },
     {
       "id": "dulaglutide",
@@ -6817,7 +6817,7 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "caution"
     },
     {
       "id": "exenatide",
@@ -8529,7 +8529,7 @@
         "reversal_agent": "andexanet alfa (reduces anti-Xa activity 92-94%; PMID 29345686)"
       },
       "pregnancy_safety": "not recommended (label)",
-      "lactation_safety": "unknown - avoid (label)",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "severe impairment: not recommended (label)",
       "l3_systems": {
         "anticoagulation_efficacy": 3,
@@ -8711,7 +8711,7 @@
         "reversal_agent": "andexanet alfa (partial; PMID 29345686)"
       },
       "pregnancy_safety": "insufficient data (label)",
-      "lactation_safety": "unknown (label)",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "moderate/severe impairment: not recommended (label)",
       "l3_systems": {
         "anticoagulation_efficacy": 3,
@@ -8787,7 +8787,7 @@
         "reversal_agent": "idarucizumab (PMID 27789605)"
       },
       "pregnancy_safety": "limited data (label)",
-      "lactation_safety": "unknown (label)",
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "moderate (Child-Pugh B): no consistent change (label)",
       "l3_systems": {
         "anticoagulation_efficacy": 3,

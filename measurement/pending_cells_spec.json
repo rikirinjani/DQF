@@ -1,0 +1,300 @@
+{
+ "arms": {
+  "control_noop": [],
+  "A_stricter": [
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "dulaglutide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "lisinopril",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "irbesartan",
+    "field": "lactation_safety",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "apixaban",
+    "field": "lactation_safety",
+    "stored": "unknown - avoid (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "dabigatran",
+    "field": "lactation_safety",
+    "stored": "unknown (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "edoxaban",
+    "field": "lactation_safety",
+    "stored": "unknown (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "dapagliflozin",
+    "field": "lactation_safety",
+    "stored": "unknown",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "empagliflozin",
+    "field": "lactation_safety",
+    "stored": "unknown",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "lactation_safety",
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "losartan",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "ibuprofen",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - excreted in human milk (label)"
+   },
+   {
+    "drug": "sucralfate",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - unknown excretion/infant effect (label)"
+   }
+  ],
+  "B_pregnancy_looser": [
+   {
+    "drug": "acarbose",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "B"
+   },
+   {
+    "drug": "bisoprolol",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "clonidine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "furosemide",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "hydralazine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "methyldopa",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "nifedipine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "propranolol",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "verapamil",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "felodipine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "advise of potential fetal harm (label)"
+   }
+  ],
+  "C1_valsartan": [
+   {
+    "drug": "valsartan",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "no data in severe impairment (label)"
+   }
+  ],
+  "C2_terazosin_rank": [
+   {
+    "drug": "terazosin",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   }
+  ],
+  "C2_terazosin_exclude": [
+   {
+    "drug": "terazosin",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "not recommended (label)"
+   }
+  ],
+  "C3_olmesartan_avoid": [
+   {
+    "drug": "olmesartan",
+    "field": "lactation_safety",
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   }
+  ],
+  "C4_acid_drugs_nursing": [
+   {
+    "drug": "omeprazole",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - benefit/risk statement only (label)"
+   },
+   {
+    "drug": "esomeprazole",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - benefit/risk statement only (label)"
+   },
+   {
+    "drug": "lansoprazole",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - unknown excretion/infant effect (label)"
+   },
+   {
+    "drug": "pantoprazole",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - unknown excretion/infant effect (label)"
+   }
+  ],
+  "left_cimetidine": [
+   {
+    "drug": "cimetidine",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   }
+  ],
+  "left_glargine": [
+   {
+    "drug": "insulin-glargine",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   }
+  ],
+  "left_dapagliflozin": [
+   {
+    "drug": "dapagliflozin",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "not studied in (severe) hepatic impairment (label)"
+   }
+  ],
+  "left_rabeprazole": [
+   {
+    "drug": "rabeprazole",
+    "field": "pregnancy_safety",
+    "stored": "B",
+    "value": "insufficient human data (label)"
+   }
+  ],
+  "left_apixaban": [
+   {
+    "drug": "apixaban",
+    "field": "pregnancy_safety",
+    "stored": "not recommended (label)",
+    "value": "insufficient data (label)"
+   }
+  ]
+ },
+ "combine": [
+  "A_stricter",
+  "B_pregnancy_looser"
+ ],
+ "new_values": [
+  "no data in severe impairment (label)"
+ ]
+}

@@ -1,0 +1,1495 @@
+{
+ "status": "Package A APPLIED 2027-01-02 (see pending_cells_package_A_APPROVED.json). Package B ON HOLD by user decision 2027-01-02 ('Keep B on hold'). The separate decisions are still PROPOSED. Hashes here were measured on pin 61af90e4, before A.",
+ "base": "8b1c0ab, pin 61af90e4",
+ "measured_by": "measurement/measure_cells.py (832 queries per arm: 13 routes, 2 patients, 4 hepatic, 4 pregnancy, 2 lactation levels), on the Mac",
+ "package_A_stricter": {
+  "cells": [
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "dulaglutide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "hepatic_safety",
+    "stored": "safe",
+    "value": "caution"
+   },
+   {
+    "drug": "lisinopril",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "irbesartan",
+    "field": "lactation_safety",
+    "stored": "caution - unknown excretion/infant effect (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "apixaban",
+    "field": "lactation_safety",
+    "stored": "unknown - avoid (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "dabigatran",
+    "field": "lactation_safety",
+    "stored": "unknown (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "edoxaban",
+    "field": "lactation_safety",
+    "stored": "unknown (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "dapagliflozin",
+    "field": "lactation_safety",
+    "stored": "unknown",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "empagliflozin",
+    "field": "lactation_safety",
+    "stored": "unknown",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "lactation_safety",
+    "stored": "caution - discontinue nursing or the drug (label)",
+    "value": "avoid - breastfeeding not recommended (label)"
+   },
+   {
+    "drug": "losartan",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "chlorthalidone",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "ibuprofen",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - discontinue nursing or the drug (label)"
+   },
+   {
+    "drug": "ranitidine",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - excreted in human milk (label)"
+   },
+   {
+    "drug": "sucralfate",
+    "field": "lactation_safety",
+    "stored": "safe",
+    "value": "caution - unknown excretion/infant effect (label)"
+   }
+  ],
+  "grid": "c34156f188e9e5e61c65c53d967898f4cdbc1176f9dbc87daaeab3fc0f0e34b6",
+  "bucket_moves": [],
+  "ranked_changes": [
+   {
+    "drug": "apixaban",
+    "rows": 24,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 12,
+    "rank_same": 9,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 12
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "chlorthalidone",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 78,
+    "rank_same": 50,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dabigatran",
+    "rows": 24,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 2,
+    "rank_worse": 11,
+    "rank_same": 11,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 12
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dapagliflozin",
+    "rows": 48,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.0,
+     0.0
+    ],
+    "rank_better": 7,
+    "rank_worse": 24,
+    "rank_same": 17,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 24
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "diltiazem",
+    "rows": 32,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 5,
+    "rank_worse": 16,
+    "rank_same": 11,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dulaglutide",
+    "rows": 32,
+    "safety_delta": [
+     -2.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.6,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 23,
+    "rank_same": 6,
+    "concerns_added": {
+     "Caution in hepatic impairment": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "edoxaban",
+    "rows": 16,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 6,
+    "rank_same": 10,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 8
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "empagliflozin",
+    "rows": 48,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.0,
+     0.0
+    ],
+    "rank_better": 6,
+    "rank_worse": 24,
+    "rank_same": 18,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 24
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 96,
+    "rank_same": 32,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "ibuprofen",
+    "rows": 96,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 17,
+    "rank_worse": 27,
+    "rank_same": 52,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "irbesartan",
+    "rows": 32,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 12,
+    "rank_worse": 16,
+    "rank_same": 4,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "liraglutide",
+    "rows": 32,
+    "safety_delta": [
+     -2.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.6,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 23,
+    "rank_same": 6,
+    "concerns_added": {
+     "Caution in hepatic impairment": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "lisinopril",
+    "rows": 32,
+    "safety_delta": [
+     -4.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.2,
+     0.0
+    ],
+    "rank_better": 7,
+    "rank_worse": 16,
+    "rank_same": 9,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "losartan",
+    "rows": 32,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 15,
+    "rank_worse": 11,
+    "rank_same": 6,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "ranitidine",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 71,
+    "rank_same": 57,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "sucralfate",
+    "rows": 128,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 8,
+    "rank_worse": 32,
+    "rank_same": 88,
+    "concerns_added": {},
+    "concerns_removed": {}
+   }
+  ],
+  "other_drugs_changed": []
+ },
+ "package_B_pregnancy_looser": {
+  "history": "The user chose 'Rule fix only' for these cells on 2026-12-27 after learning they make drugs rankable in pregnancy. New since then: several manufacturers' current labels read per drug, and felodipine re-pointed to a stronger value.",
+  "values": "follow the committed classifier rule (a stated letter wins); felodipine is a hand-read exception",
+  "consequence": "12 drugs go from withheld to ranked in pregnancy. Liraglutide and acarbose would rank while insulin aspart, lispro and degludec stay withheld. The antihypertensives tie, so DQF would not favour the ones usually chosen in pregnancy.",
+  "cells": [
+   {
+    "drug": "acarbose",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "B"
+   },
+   {
+    "drug": "bisoprolol",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "clonidine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "diltiazem",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "furosemide",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "hydralazine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "liraglutide",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "methyldopa",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "nifedipine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "use if clearly needed (label)"
+   },
+   {
+    "drug": "propranolol",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "verapamil",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "C"
+   },
+   {
+    "drug": "felodipine",
+    "field": "pregnancy_safety",
+    "stored": "insufficient human data (label)",
+    "value": "advise of potential fetal harm (label)"
+   }
+  ],
+  "grid": "20751fceb0f678c67822aac9921fc5988a19886cd219633ede2bcfac6801a1ba",
+  "bucket_moves": [
+   {
+    "drug": "acarbose",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 72,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "bisoprolol",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "clonidine",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 72,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "diltiazem",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "felodipine",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "furosemide",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "hydralazine",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 72,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "liraglutide",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "methyldopa",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 72,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "nifedipine",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "propranolol",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   },
+   {
+    "drug": "verapamil",
+    "from": "WITHHELD",
+    "to": "RANKED",
+    "count": 96,
+    "hepatic": [
+     "mild",
+     "moderate",
+     "normal",
+     "severe"
+    ],
+    "pregnancy": [
+     "first_trimester",
+     "second_trimester",
+     "third_trimester"
+    ]
+   }
+  ],
+  "ranked_changes": [
+   {
+    "drug": "acarbose",
+    "rows": 24,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 24,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "bisoprolol",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "clonidine",
+    "rows": 24,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 24,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "diltiazem",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "felodipine",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "furosemide",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "hydralazine",
+    "rows": 24,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 24,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "liraglutide",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "methyldopa",
+    "rows": 24,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 24,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "nifedipine",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "propranolol",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "verapamil",
+    "rows": 32,
+    "safety_delta": [
+     0.0,
+     0.0
+    ],
+    "overall_delta": [
+     0.0,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 0,
+    "rank_same": 32,
+    "concerns_added": {},
+    "concerns_removed": {}
+   }
+  ],
+  "other_drugs_changed": [],
+  "hold": {
+   "decision": "Keep B on hold",
+   "date": "2027-01-02",
+   "suggested_before_reopening": [
+    "acarbose would rank in pregnancy with no pregnancy warning",
+    "the blood pressure drugs all tie"
+   ]
+  }
+ },
+ "A_and_B": {
+  "grid": "5e4961f8a531f0fab297edcc7c64e328590e9e43275de3640bc47ef0dffc2487"
+ },
+ "own_decisions": {
+  "valsartan": {
+   "note": "withheld at severe as the label supports, but also loses a point at mild and moderate, where the label says no adjustment is needed (scoring-chain defect). Better after that is settled.",
+   "cells": [
+    {
+     "drug": "valsartan",
+     "field": "hepatic_safety",
+     "stored": "safe",
+     "value": "no data in severe impairment (label)"
+    }
+   ],
+   "grid": "dcb4fadf90062f0f3249b29bf2fd8c7367771a098c0becb5ee552c93dca8d4e2",
+   "bucket_moves": [
+    {
+     "drug": "valsartan",
+     "from": "RANKED",
+     "to": "WITHHELD",
+     "count": 8,
+     "hepatic": [
+      "severe"
+     ],
+     "pregnancy": [
+      "not_pregnant"
+     ]
+    }
+   ],
+   "ranked_changes": [
+    {
+     "drug": "valsartan",
+     "rows": 24,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.3,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 14,
+     "rank_same": 10,
+     "concerns_added": {},
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "terazosin": {
+   "note": "'not recommended during pregnancy unless the potential benefit justifies the risk' (11/12) fits two values with opposite results; it stays withheld meanwhile",
+   "rank": {
+    "cells": [
+     {
+      "drug": "terazosin",
+      "field": "pregnancy_safety",
+      "stored": "insufficient human data (label)",
+      "value": "use if clearly needed (label)"
+     }
+    ],
+    "grid": "f209eec2b5e4cff551486b3ab4368ee44a8cabdde3cf6c390316050275db368f",
+    "bucket_moves": [
+     {
+      "drug": "terazosin",
+      "from": "WITHHELD",
+      "to": "RANKED",
+      "count": 72,
+      "hepatic": [
+       "mild",
+       "moderate",
+       "normal"
+      ],
+      "pregnancy": [
+       "first_trimester",
+       "second_trimester",
+       "third_trimester"
+      ]
+     }
+    ],
+    "ranked_changes": [
+     {
+      "drug": "terazosin",
+      "rows": 24,
+      "safety_delta": [
+       0.0,
+       0.0
+      ],
+      "overall_delta": [
+       0.0,
+       0.0
+      ],
+      "rank_better": 0,
+      "rank_worse": 0,
+      "rank_same": 24,
+      "concerns_added": {},
+      "concerns_removed": {}
+     }
+    ],
+    "other_drugs_changed": []
+   },
+   "exclude": {
+    "cells": [
+     {
+      "drug": "terazosin",
+      "field": "pregnancy_safety",
+      "stored": "insufficient human data (label)",
+      "value": "not recommended (label)"
+     }
+    ],
+    "grid": "44f9491efffc86684bc31dd202e9f49c7b9b126453fa6f6352dbbf91dcfd134c",
+    "bucket_moves": [
+     {
+      "drug": "terazosin",
+      "from": "WITHHELD",
+      "to": "EXCLUDED",
+      "count": 96,
+      "hepatic": [
+       "mild",
+       "moderate",
+       "normal",
+       "severe"
+      ],
+      "pregnancy": [
+       "first_trimester",
+       "second_trimester",
+       "third_trimester"
+      ]
+     }
+    ],
+    "ranked_changes": [
+     {
+      "drug": "terazosin",
+      "rows": 24,
+      "safety_delta": [
+       0.0,
+       0.0
+      ],
+      "overall_delta": [
+       0.0,
+       0.0
+      ],
+      "rank_better": 0,
+      "rank_worse": 0,
+      "rank_same": 24,
+      "concerns_added": {},
+      "concerns_removed": {}
+     }
+    ],
+    "other_drugs_changed": []
+   }
+  },
+  "olmesartan": {
+   "note": "open method question 30: section 8.2 and section 17 instruct at different strengths",
+   "cells": [
+    {
+     "drug": "olmesartan",
+     "field": "lactation_safety",
+     "stored": "caution - discontinue nursing or the drug (label)",
+     "value": "avoid - breastfeeding not recommended (label)"
+    }
+   ],
+   "grid": "0a5800bc28cb05351bdd4d07d77a928ead8e365c0b1fbf17f41a19d28bd35f69",
+   "bucket_moves": [],
+   "ranked_changes": [
+    {
+     "drug": "olmesartan",
+     "rows": 32,
+     "safety_delta": [
+      -3.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.9,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 16,
+     "rank_same": 16,
+     "concerns_added": {
+      "Avoid while breastfeeding (lack of safety data)": 16
+     },
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "acid_drugs_lactation": {
+   "note": "policy: should absent human data cost a point?",
+   "cells": [
+    {
+     "drug": "omeprazole",
+     "field": "lactation_safety",
+     "stored": "safe",
+     "value": "caution - benefit/risk statement only (label)"
+    },
+    {
+     "drug": "esomeprazole",
+     "field": "lactation_safety",
+     "stored": "safe",
+     "value": "caution - benefit/risk statement only (label)"
+    },
+    {
+     "drug": "lansoprazole",
+     "field": "lactation_safety",
+     "stored": "safe",
+     "value": "caution - unknown excretion/infant effect (label)"
+    },
+    {
+     "drug": "pantoprazole",
+     "field": "lactation_safety",
+     "stored": "safe",
+     "value": "caution - unknown excretion/infant effect (label)"
+    }
+   ],
+   "grid": "1e6da3e58fc71e39dfba8c69737ad458a2cf9edb9aad4ebac055bdb87ba6dd4a",
+   "bucket_moves": [],
+   "ranked_changes": [
+    {
+     "drug": "esomeprazole",
+     "rows": 128,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.4,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 37,
+     "rank_same": 91,
+     "concerns_added": {},
+     "concerns_removed": {}
+    },
+    {
+     "drug": "lansoprazole",
+     "rows": 128,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.3,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 36,
+     "rank_same": 92,
+     "concerns_added": {},
+     "concerns_removed": {}
+    },
+    {
+     "drug": "omeprazole",
+     "rows": 128,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.4,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 29,
+     "rank_same": 99,
+     "concerns_added": {},
+     "concerns_removed": {}
+    },
+    {
+     "drug": "pantoprazole",
+     "rows": 128,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.3,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 36,
+     "rank_same": 92,
+     "concerns_added": {},
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  }
+ },
+ "label_evidence": {
+  "_read_as": "labels with the wording / labels read, one per manufacturer",
+  "hydrochlorothiazide hepatic": "caution in impaired hepatic function, 12/12",
+  "chlorthalidone hepatic": "same, 12/12",
+  "ranitidine hepatic": "caution in hepatic dysfunction, 10/10",
+  "dulaglutide hepatic": "use with caution, 2/2",
+  "liraglutide hepatic": "use with caution, 12/12",
+  "valsartan hepatic": "no dosing recommendations can be provided for severe liver disease, 12/12",
+  "lisinopril lactation": "advise women not to breastfeed, 11/12",
+  "irbesartan lactation": "in breastfeeding women is not recommended, 12/12",
+  "apixaban lactation": "breastfeeding is not recommended, 9/10",
+  "dabigatran lactation": "not recommended / not to breastfeed, 12/12",
+  "edoxaban lactation": "not recommended, 1/1",
+  "dapagliflozin lactation": "not recommended while breastfeeding, 12/12",
+  "empagliflozin lactation": "same, 6/6",
+  "olmesartan lactation": "section 17 'not to breastfeed' 11/11, but 8.2 says choose the drug or nursing",
+  "diltiazem lactation": "if essential, alternative infant feeding, 8/12",
+  "losartan lactation": "discontinue nursing or the drug, 11/12",
+  "hydrochlorothiazide lactation": "same, 12/12",
+  "chlorthalidone lactation": "same, 12/12",
+  "ibuprofen lactation": "same, 10/10 prescription labels",
+  "ranitidine lactation": "caution in nursing, secreted in human milk, 10/10",
+  "sucralfate lactation": "caution in nursing, 12/12",
+  "felodipine pregnancy": "apprised of the potential hazard to the fetus, 12/12; 'only if benefit justifies' 0/12, so the older P4 proposal for felodipine is superseded",
+  "acarbose pregnancy": "only if clearly needed, 10/10",
+  "hydralazine pregnancy": "only if benefit justifies, 10/10",
+  "verapamil pregnancy": "same, 10/10",
+  "bisoprolol pregnancy": "same, 8/10 (no pregnancy text parsed in the other 2)",
+  "furosemide pregnancy": "same, 7/10; the other 3 are newer-format labels reporting no drug-associated risk of major birth defects",
+  "methyldopa pregnancy": "only if clearly needed, 5/5",
+  "nifedipine pregnancy": "only if benefit justifies, 8/10",
+  "clonidine pregnancy": "only if clearly needed, 9/10",
+  "diltiazem pregnancy": "only if benefit justifies, 10/12; the other 2 are newer-format, no drug-associated risk identified",
+  "liraglutide pregnancy": "same, 12/12",
+  "propranolol pregnancy": "same, 11/12",
+  "terazosin pregnancy": "not recommended unless the benefit justifies the risk, 11/12"
+ },
+ "left_alone": {
+  "cimetidine hepatic": "label sentence concerns renal AND liver impairment together; a caution would also push 'Broad CYP inhibition' or 'Antiandrogenic effects' off the list",
+  "insulin-glargine hepatic": "label: may be at higher risk of hypoglycemia, kinetics not studied (9/9); the other three insulins hold caution and glargine safe, so the class is inconsistent - worth a later look",
+  "dapagliflozin hepatic": "'no dose adjustment' and 'individually assess at severe' in the same section (12/12); held since 2026-12-26",
+  "pantoprazole hepatic": "no dosage adjustment (12/12); stored safe is right",
+  "perindopril hepatic": "bioavailability increased in impaired hepatic function (4/4); stored caution is right",
+  "verapamil lactation": "'nursing should be discontinued' in 11/12; stored avoid is right",
+  "indapamide pregnancy": "only if clearly needed (10/10); stored value is right, and the older P4 proposal to change it is withdrawn",
+  "apixaban pregnancy": "'not recommended' is in 0/10 current labels; changing it moves apixaban from excluded to withheld, never to ranked. Accuracy only",
+  "rabeprazole pregnancy": "no available human data (12/12); would withhold rabeprazole in pregnancy while the four other PPIs stay ranked",
+  "carvedilol, nebivolol, dabigatran, edoxaban, enoxaparin, rivaroxaban pregnancy": "newborn or bleeding warnings no stored value expresses; a vocabulary decision",
+  "insulin aspart, lispro, degludec pregnancy": "no instruction in the labels (0/15); stay withheld",
+  "hydrochlorothiazide pregnancy": "stored B is the labels' own category letter (chlorthalidone 8/12 including the newest, hydrochlorothiazide 3/12); the committed classifier rule puts a stated letter above 'only if clearly needed'",
+  "chlorthalidone pregnancy": "stored B is the labels' own category letter (chlorthalidone 8/12 including the newest, hydrochlorothiazide 3/12); the committed classifier rule puts a stated letter above 'only if clearly needed'",
+  "semaglutide pregnancy": "only if benefit justifies, 2/2; also stop 2 months before a planned pregnancy, 2/2 (no stored value can say that). Left until the two-month instruction has a value",
+  "omeprazole, esomeprazole pregnancy": "no advisory sentence in the labels; the older P4 proposal stays pending",
+  "amlodipine, metoprolol lactation": "labels report human data with low infant exposure; stored safe is defensible"
+ },
+ "left_alone_measured": {
+  "left_cimetidine": {
+   "cells": [
+    {
+     "drug": "cimetidine",
+     "field": "hepatic_safety",
+     "stored": "safe",
+     "value": "caution"
+    }
+   ],
+   "grid": "5705710873c4eadf97a3a892b6a3a886db96000abdae48e864684d6d9af9ca72",
+   "bucket_moves": [],
+   "ranked_changes": [
+    {
+     "drug": "cimetidine",
+     "rows": 128,
+     "safety_delta": [
+      -2.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.7,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 32,
+     "rank_same": 96,
+     "concerns_added": {
+      "Caution in hepatic impairment": 64
+     },
+     "concerns_removed": {
+      "Antiandrogenic effects": 32,
+      "Broad CYP inhibition": 32
+     }
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "left_glargine": {
+   "cells": [
+    {
+     "drug": "insulin-glargine",
+     "field": "hepatic_safety",
+     "stored": "safe",
+     "value": "caution"
+    }
+   ],
+   "grid": "0ebc197845b46a54ae2fdecfcb6a2094b08db5a025f45d650aa8dd9acb4a10fa",
+   "bucket_moves": [],
+   "ranked_changes": [
+    {
+     "drug": "insulin-glargine",
+     "rows": 128,
+     "safety_delta": [
+      -2.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.6,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 81,
+     "rank_same": 47,
+     "concerns_added": {
+      "Caution in hepatic impairment": 64
+     },
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "left_dapagliflozin": {
+   "cells": [
+    {
+     "drug": "dapagliflozin",
+     "field": "hepatic_safety",
+     "stored": "safe",
+     "value": "not studied in (severe) hepatic impairment (label)"
+    }
+   ],
+   "grid": "14fd96bf9cdc2a8e7ef9cf03330d402ebb3700acc648f3e51ca62ded6ed75f20",
+   "bucket_moves": [
+    {
+     "drug": "dapagliflozin",
+     "from": "RANKED",
+     "to": "WITHHELD",
+     "count": 12,
+     "hepatic": [
+      "severe"
+     ],
+     "pregnancy": [
+      "not_pregnant"
+     ]
+    }
+   ],
+   "ranked_changes": [
+    {
+     "drug": "dapagliflozin",
+     "rows": 36,
+     "safety_delta": [
+      -1.0,
+      0.0
+     ],
+     "overall_delta": [
+      -0.4,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 24,
+     "rank_same": 12,
+     "concerns_added": {},
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "left_rabeprazole": {
+   "cells": [
+    {
+     "drug": "rabeprazole",
+     "field": "pregnancy_safety",
+     "stored": "B",
+     "value": "insufficient human data (label)"
+    }
+   ],
+   "grid": "92c7bc2565cd860b743057f225a438f69008a9333d50ab2923a2356dcb40d30c",
+   "bucket_moves": [
+    {
+     "drug": "rabeprazole",
+     "from": "RANKED",
+     "to": "WITHHELD",
+     "count": 72,
+     "hepatic": [
+      "mild",
+      "moderate",
+      "normal"
+     ],
+     "pregnancy": [
+      "first_trimester",
+      "second_trimester",
+      "third_trimester"
+     ]
+    }
+   ],
+   "ranked_changes": [
+    {
+     "drug": "rabeprazole",
+     "rows": 24,
+     "safety_delta": [
+      0.0,
+      0.0
+     ],
+     "overall_delta": [
+      0.0,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 0,
+     "rank_same": 24,
+     "concerns_added": {},
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  },
+  "left_apixaban": {
+   "cells": [
+    {
+     "drug": "apixaban",
+     "field": "pregnancy_safety",
+     "stored": "not recommended (label)",
+     "value": "insufficient data (label)"
+    }
+   ],
+   "grid": "8b4f9292e8add318c6aa9115ea73e76551647abbcef4ff6cc414f11fcee997f4",
+   "bucket_moves": [
+    {
+     "drug": "apixaban",
+     "from": "EXCLUDED",
+     "to": "WITHHELD",
+     "count": 72,
+     "hepatic": [
+      "mild",
+      "moderate",
+      "normal"
+     ],
+     "pregnancy": [
+      "first_trimester",
+      "second_trimester",
+      "third_trimester"
+     ]
+    }
+   ],
+   "ranked_changes": [
+    {
+     "drug": "apixaban",
+     "rows": 24,
+     "safety_delta": [
+      0.0,
+      0.0
+     ],
+     "overall_delta": [
+      0.0,
+      0.0
+     ],
+     "rank_better": 0,
+     "rank_worse": 0,
+     "rank_same": 24,
+     "concerns_added": {},
+     "concerns_removed": {}
+    }
+   ],
+   "other_drugs_changed": []
+  }
+ },
+ "before_applying": [
+  "KEEP guard: cells already ending in (label) need supersedes_label",
+  "id lists in test_indication_gate.py",
+  "re-pin both gates",
+  "classifier gaps: irbesartan word order (L1), felodipine 'apprised of the potential hazard'",
+  "tool caveat: measure_cells.py ignores a change in the ORDER of another drug's warnings"
+ ],
+ "not_run": [
+  "suites or gate with the cells applied",
+  "Kaggle"
+ ]
+}

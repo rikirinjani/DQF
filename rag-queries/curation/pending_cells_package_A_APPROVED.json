@@ -1,0 +1,452 @@
+{
+ "status": "APPROVED by the user 2027-01-02 ('Apply A') and APPLIED to the working tree.",
+ "base": "8b1c0ab",
+ "applied_pin": "c34156f188e9e5e61c65c53d967898f4cdbc1176f9dbc87daaeab3fc0f0e34b6",
+ "cells": [
+  {
+   "drug": "hydrochlorothiazide",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "value": "caution"
+  },
+  {
+   "drug": "chlorthalidone",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "value": "caution"
+  },
+  {
+   "drug": "ranitidine",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "value": "caution"
+  },
+  {
+   "drug": "dulaglutide",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "value": "caution"
+  },
+  {
+   "drug": "liraglutide",
+   "field": "hepatic_safety",
+   "stored": "safe",
+   "value": "caution"
+  },
+  {
+   "drug": "lisinopril",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "irbesartan",
+   "field": "lactation_safety",
+   "stored": "caution - unknown excretion/infant effect (label)",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "apixaban",
+   "field": "lactation_safety",
+   "stored": "unknown - avoid (label)",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "dabigatran",
+   "field": "lactation_safety",
+   "stored": "unknown (label)",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "edoxaban",
+   "field": "lactation_safety",
+   "stored": "unknown (label)",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "dapagliflozin",
+   "field": "lactation_safety",
+   "stored": "unknown",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "empagliflozin",
+   "field": "lactation_safety",
+   "stored": "unknown",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "diltiazem",
+   "field": "lactation_safety",
+   "stored": "caution - discontinue nursing or the drug (label)",
+   "value": "avoid - breastfeeding not recommended (label)"
+  },
+  {
+   "drug": "losartan",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - discontinue nursing or the drug (label)"
+  },
+  {
+   "drug": "hydrochlorothiazide",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - discontinue nursing or the drug (label)"
+  },
+  {
+   "drug": "chlorthalidone",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - discontinue nursing or the drug (label)"
+  },
+  {
+   "drug": "ibuprofen",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - discontinue nursing or the drug (label)"
+  },
+  {
+   "drug": "ranitidine",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - excreted in human milk (label)"
+  },
+  {
+   "drug": "sucralfate",
+   "field": "lactation_safety",
+   "stored": "safe",
+   "value": "caution - unknown excretion/infant effect (label)"
+  }
+ ],
+ "label_evidence": {
+  "hydrochlorothiazide hepatic": "caution in impaired hepatic function, 12/12",
+  "chlorthalidone hepatic": "same, 12/12",
+  "ranitidine hepatic": "caution in hepatic dysfunction, 10/10",
+  "dulaglutide hepatic": "use with caution, 2/2",
+  "liraglutide hepatic": "use with caution, 12/12",
+  "lisinopril lactation": "advise women not to breastfeed, 11/12",
+  "irbesartan lactation": "in breastfeeding women is not recommended, 12/12",
+  "apixaban lactation": "breastfeeding is not recommended, 9/10",
+  "dabigatran lactation": "not recommended / not to breastfeed, 12/12",
+  "edoxaban lactation": "not recommended, 1/1",
+  "dapagliflozin lactation": "not recommended while breastfeeding, 12/12",
+  "empagliflozin lactation": "same, 6/6",
+  "diltiazem lactation": "if essential, alternative infant feeding, 8/12",
+  "losartan lactation": "discontinue nursing or the drug, 11/12",
+  "hydrochlorothiazide lactation": "same, 12/12",
+  "chlorthalidone lactation": "same, 12/12",
+  "ibuprofen lactation": "same, 10/10 prescription labels",
+  "ranitidine lactation": "caution in nursing, secreted in human milk, 10/10",
+  "sucralfate lactation": "caution in nursing, 12/12"
+ },
+ "measured": {
+  "bucket_moves": [],
+  "ranked_changes": [
+   {
+    "drug": "apixaban",
+    "rows": 24,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 12,
+    "rank_same": 9,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 12
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "chlorthalidone",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 78,
+    "rank_same": 50,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dabigatran",
+    "rows": 24,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 2,
+    "rank_worse": 11,
+    "rank_same": 11,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 12
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dapagliflozin",
+    "rows": 48,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.0,
+     0.0
+    ],
+    "rank_better": 7,
+    "rank_worse": 24,
+    "rank_same": 17,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 24
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "diltiazem",
+    "rows": 32,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 5,
+    "rank_worse": 16,
+    "rank_same": 11,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "dulaglutide",
+    "rows": 32,
+    "safety_delta": [
+     -2.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.6,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 23,
+    "rank_same": 6,
+    "concerns_added": {
+     "Caution in hepatic impairment": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "edoxaban",
+    "rows": 16,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 6,
+    "rank_same": 10,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 8
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "empagliflozin",
+    "rows": 48,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.0,
+     0.0
+    ],
+    "rank_better": 6,
+    "rank_worse": 24,
+    "rank_same": 18,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 24
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "hydrochlorothiazide",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 96,
+    "rank_same": 32,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "ibuprofen",
+    "rows": 96,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 17,
+    "rank_worse": 27,
+    "rank_same": 52,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "irbesartan",
+    "rows": 32,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 12,
+    "rank_worse": 16,
+    "rank_same": 4,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "liraglutide",
+    "rows": 32,
+    "safety_delta": [
+     -2.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.6,
+     0.0
+    ],
+    "rank_better": 3,
+    "rank_worse": 23,
+    "rank_same": 6,
+    "concerns_added": {
+     "Caution in hepatic impairment": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "lisinopril",
+    "rows": 32,
+    "safety_delta": [
+     -4.0,
+     0.0
+    ],
+    "overall_delta": [
+     -1.2,
+     0.0
+    ],
+    "rank_better": 7,
+    "rank_worse": 16,
+    "rank_same": 9,
+    "concerns_added": {
+     "Avoid while breastfeeding (lack of safety data)": 16
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "losartan",
+    "rows": 32,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 15,
+    "rank_worse": 11,
+    "rank_same": 6,
+    "concerns_added": {},
+    "concerns_removed": {}
+   },
+   {
+    "drug": "ranitidine",
+    "rows": 128,
+    "safety_delta": [
+     -3.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.9,
+     0.0
+    ],
+    "rank_better": 0,
+    "rank_worse": 71,
+    "rank_same": 57,
+    "concerns_added": {
+     "Caution in hepatic impairment": 64
+    },
+    "concerns_removed": {}
+   },
+   {
+    "drug": "sucralfate",
+    "rows": 128,
+    "safety_delta": [
+     -1.0,
+     0.0
+    ],
+    "overall_delta": [
+     -0.3,
+     0.0
+    ],
+    "rank_better": 8,
+    "rank_worse": 32,
+    "rank_same": 88,
+    "concerns_added": {},
+    "concerns_removed": {}
+   }
+  ],
+  "other_drugs_changed": []
+ },
+ "suites": "9/9; test_indication_gate 73/73 with test_label_hepatic_and_lactation_values_package_a added",
+ "negative_controls": "the new test fails on the old data, on empagliflozin reverted and on ranitidine reverted",
+ "mac_gate": "PASS",
+ "not_run": [
+  "Kaggle"
+ ]
+}

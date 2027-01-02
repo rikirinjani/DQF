@@ -1312,6 +1312,33 @@ def test_organ_risk_warnings_are_never_hidden():
     assert liver, "no caution-grade drug was tested"
 
 
+def test_label_hepatic_and_lactation_values_package_a():
+    """19 label-read cells (2027-01-02). Each must still warn or cost a point."""
+    avoid = ("lisinopril", "irbesartan", "apixaban", "dabigatran", "edoxaban",
+             "dapagliflozin", "empagliflozin", "diltiazem")
+    choose = ("losartan", "hydrochlorothiazide", "chlorthalidone", "ibuprofen")
+    scores = dict.fromkeys(("target", "selectivity", "efficacy", "safety", "convenience", "pk"), 1.0)
+
+    def safety(i, lact, hep):
+        return server._compute_safety(BY_ID[i], "low", "low", "normal", 45, "not_pregnant", lact, hep)
+
+    def concerns(i, lact, hep):
+        return server._generate_concerns(
+            BY_ID[i], scores, "high", "high", "severe", "acute", "not_pregnant", lact, hep)
+
+    for i in ("hydrochlorothiazide", "chlorthalidone", "ranitidine", "dulaglutide", "liraglutide"):
+        for level, cost in (("mild", 1), ("moderate", 2), ("severe", 2)):
+            assert safety(i, "no", "normal") - safety(i, "no", level) == cost, (i, level)
+        assert "Caution in hepatic impairment" in concerns(i, "no", "moderate"), i
+    for i in avoid:
+        assert safety(i, "no", "normal") - safety(i, "yes", "normal") == 4, i
+        assert any(c.startswith("Avoid while breastfeeding") for c in concerns(i, "yes", "normal")), i
+    for i in choose:
+        assert BY_ID[i]["lactation_safety"] == "caution - discontinue nursing or the drug (label)", i
+    for i in choose + ("ranitidine", "sucralfate"):
+        assert safety(i, "no", "normal") - safety(i, "yes", "normal") == 1, i
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
