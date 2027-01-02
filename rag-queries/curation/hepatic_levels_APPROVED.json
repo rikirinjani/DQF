@@ -55,7 +55,7 @@
  "separate_item_irbesartan": {
   "patch": "measurement/classifier_irbesartan_PROPOSED.patch",
   "effect": "L1 also reads 'breastfeeding women is not recommended'. 1 of 104 label records changes, to the value already stored. The committed classifier output must be regenerated with it or the gate's reproduction step fails.",
-  "status": "Measured only. Needs the committed output regenerated and the gate re-run before it can be applied."
+  "status": "Approved separately by the user and applied 2027-01-02: patch plus regenerated label_sourcing_safety_fields.json (1 cell). Mac gate PASS, grid unchanged at 4264dcab."
  },
  "felodipine": "'apprised of the potential hazard' also matches enoxaparin, whose value was set by hand, and felodipine's result is a package B cell. Parked with package B.",
  "sentence_length_filter": "Raising the 600-character limit to 3000 changes none of 104 records. Left alone.",

@@ -142,6 +142,7 @@ def classify_lactation(rec):
         return "avoid - lactation listed in contraindications (label)", "L0a contraindicated", hit
     sents = sentences(rec, "lactation") or sentences(rec, "lactation_any")
     hit = first(sents, r"breastfeeding is not recommended|not recommended .{0,40}(breast|nursing)|"
+                       r"(?:breastfeeding|nursing|lactating) (?:women|mothers) is not recommended|"
                        r"do not use .{0,40}nursing|should not breastfeed|"
                        r"advise .{0,40}not to breastfeed|lactation\b.{0,20}contraindicat|"
                        # Stop instructions that are conditional, phrased as a substitution, or in
