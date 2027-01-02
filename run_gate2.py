@@ -91,7 +91,11 @@ PY_EXE = "./.venv/bin/python"
 # Re-pinned 2027-01-02, 61af90e4 -> c34156f1 (user-approved "Apply A"): 19 stricter label values,
 # 5 hepatic and 14 lactation. No drug changes bucket; scores only fall.
 # See rag-queries/curation/pending_cells_package_A_APPROVED.json.
-EXPECTED_GRID = "5781ef8e547d4eb797f99bd595df8056a13acadd4ff834036e8f5326fca40150"
+# Re-pinned 2027-01-02, 5781ef8e -> 13c9ab35 (user-approved "Apply all"): display only. Ranitidine's
+# withdrawal warning is never hidden by the 4-item cap. The 22 moderate kidney warnings applied with
+# it do not move this grid, which has no moderate level; test_indication_gate.py holds them.
+# See rag-queries/curation/renal_moderate_warnings_APPROVED.json.
+EXPECTED_GRID = "13c9ab35367eff8e07f51d7a4df6bb66885d0dd08960f19da8158c88545feb68"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",

@@ -1443,6 +1443,44 @@ def test_a1c_trials_that_do_not_fit_the_kidney_level_are_not_ranked():
             assert {"sitagliptin", "saxagliptin", "alogliptin"} <= set(ranked), ranked
 
 
+def test_moderate_kidney_warnings_match_the_approved_table():
+    """Each approved text shows at moderate, only there, and pushes nothing off the list."""
+    path = Path(__file__).parent / "curation" / "renal_moderate_warnings_APPROVED.json"
+    want = {o["id"]: o["warning"] for o in json.load(open(path, encoding="utf-8"))["drugs"]}
+    have = {d["id"]: d["renal_moderate_warning"] for d in server.drugs if "renal_moderate_warning" in d}
+    assert have == want and len(want) == 22
+    assert not {"linagliptin", "valsartan"} & set(have)
+    for d in server.drugs:
+        bare = {k: v for k, v in d.items() if k != "renal_moderate_warning"}
+        for level in ("normal", "mild", "moderate", "severe"):
+            for hep in ("normal", "moderate"):
+                args = ({"efficacy": 5}, "high", "high", level, "none", "not_pregnant", "no", hep)
+                got, before = server._generate_concerns(d, *args), server._generate_concerns(bare, *args)
+                added = [want[d["id"]]] if level == "moderate" and d["id"] in want else []
+                assert [c for c in got if c not in before] == added, (d["id"], level, got)
+                assert [c for c in got if c not in added] == before, (d["id"], level)
+
+
+def test_moderate_kidney_warning_reaches_both_answers():
+    """End to end, on the class route and the A1c route."""
+    base = dict(age=55, renal_function="moderate", cv_risk="low", gi_risk="low", pain_type="none",
+                prioritize="balanced", pregnancy_status="not_pregnant", lactation="no",
+                hepatic_function="normal")
+    legacy = asyncio.run(server.query_drugs(QueryRequest(drug_class="Statin", **base)))
+    scoped = asyncio.run(server.query_drugs(QueryRequest(drug_class="any", objective=A1C, **base)))
+    for rows, i in ((legacy["results"], "pitavastatin"), (scoped["eligible_ranked"], "alogliptin")):
+        row = next(r for r in rows if r["id"] == i)
+        assert BY_ID[i]["renal_moderate_warning"] in row["concerns"], (i, row["concerns"])
+
+
+def test_ranitidine_withdrawal_is_never_hidden():
+    for level in ("normal", "mild", "moderate", "severe"):
+        for hep in ("normal", "mild", "moderate"):
+            got = server._generate_concerns(BY_ID["ranitidine"], {"efficacy": 5}, "high", "high", level,
+                                            "none", "first_trimester", "yes", hep)
+            assert "Withdrawn (NDMA)" in got, (level, hep, got)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

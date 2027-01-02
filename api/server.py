@@ -831,6 +831,8 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
     # of the [:4] display cap applied to the advisory remainder.
     _CRITICAL_MARKERS = ("Contraindicated", "Avoid in", "Avoid while",
                          "Pregnancy caution",
+                         # Withdrawn from the market: never hidden.
+                         "Withdrawn",
                          # The patient's own organ risks: never hidden, even past 4 items.
                          "GI risk", "CV risk", "Renal risk", "Aluminum toxicity",
                          "Caution in hepatic impairment")
@@ -839,7 +841,13 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
                 or c in HEP_MODERATE_DOSE_CONCERNS.values()
                 or c in REN_SEVERE_CONCERNS.values()]
     advisory = [c for c in concerns if c not in critical]
-    return (critical + advisory[:max(0, 4 - len(critical))])
+    shown = critical + advisory[:max(0, 4 - len(critical))]
+
+    # Moderate kidney impairment: the label's dose instruction, worded per drug in
+    # drugs.json. On top of the 4-item cap, so it never pushes another warning off.
+    if renal_function == "moderate" and drug.get("renal_moderate_warning"):
+        shown.insert(len(critical), drug["renal_moderate_warning"])
+    return shown
 
 
 # ---------------------------------------------------------------------------

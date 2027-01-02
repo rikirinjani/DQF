@@ -900,7 +900,8 @@
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "contraindicated",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Moderate kidney impairment: label starts at 1 mg, maximum 2 mg"
     },
     {
       "id": "lovastatin",
@@ -1789,7 +1790,8 @@
       "pregnancy_safety": "B",
       "lactation_safety": "caution - excreted in human milk (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is below 50: label lowers the dose to 150 mg a day"
     },
     {
       "id": "famotidine",
@@ -1882,7 +1884,8 @@
       "pregnancy_safety": "B",
       "lactation_safety": "safe",
       "hepatic_safety": "safe",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Moderate kidney impairment: label lowers the maximum dose"
     },
     {
       "id": "aluminum-magnesium-hydroxide",
@@ -2790,7 +2793,8 @@
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: contraindicated (label)"
+      "renal_safety": "severe impairment: contraindicated (label)",
+      "renal_moderate_warning": "Kidney impairment: label lowers the dose"
     },
     {
       "id": "aspirin",
@@ -4230,7 +4234,8 @@
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is 40 or below: label starts at 1.25 mg for high blood pressure"
     },
     {
       "id": "perindopril",
@@ -4323,7 +4328,8 @@
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: not recommended (label)"
+      "renal_safety": "severe impairment: not recommended (label)",
+      "renal_moderate_warning": "Moderate kidney impairment: label starts at 2 mg, maximum 8 mg"
     },
     {
       "id": "captopril",
@@ -4421,7 +4427,8 @@
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label lowers the starting dose if it is significant"
     },
     {
       "id": "trandolapril",
@@ -5477,7 +5484,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is 35 or below: label maximum is 50 mg a day"
     },
     {
       "id": "bisoprolol",
@@ -5561,7 +5569,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is below 40: label starts at 2.5 mg"
     },
     {
       "id": "carvedilol",
@@ -5994,7 +6003,8 @@
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: no advice given (label)"
+      "renal_safety": "severe impairment: no advice given (label)",
+      "renal_moderate_warning": "If kidney function is 50 or below: label suggests a lower starting dose in heart failure"
     },
     {
       "id": "indapamide",
@@ -6346,7 +6356,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - benefit/risk statement only (label)",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label says a lower starting dose may help"
     },
     {
       "id": "hydralazine",
@@ -6521,7 +6532,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
       "hepatic_safety": "contraindicated",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label says smaller doses may be enough"
     },
     {
       "id": "canagliflozin",
@@ -6609,7 +6621,8 @@
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "severe impairment: not recommended (label)",
-      "renal_safety": "eGFR below 30: not recommended for lowering glucose (label)"
+      "renal_safety": "eGFR below 30: not recommended for lowering glucose (label)",
+      "renal_moderate_warning": "Moderate kidney impairment: label maximum is 100 mg"
     },
     {
       "id": "ertugliflozin",
@@ -7058,7 +7071,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "not studied in (severe) hepatic impairment (label)",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is below 45: label halves the dose to 50 mg"
     },
     {
       "id": "saxagliptin",
@@ -7154,7 +7168,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "safe",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is below 45: label limits the dose to 2.5 mg"
     },
     {
       "id": "linagliptin",
@@ -7340,7 +7355,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Moderate kidney impairment: label halves the dose to 12.5 mg"
     },
     {
       "id": "vildagliptin",
@@ -7706,7 +7722,8 @@
       "pregnancy_safety": "caution - discontinue before delivery (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label advises conservative dosing"
     },
     {
       "id": "glimepiride",
@@ -7793,7 +7810,8 @@
       "pregnancy_safety": "caution - discontinue before delivery (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label starts at 1 mg"
     },
     {
       "id": "glyburide",
@@ -7884,7 +7902,8 @@
       "pregnancy_safety": "not recommended (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "Kidney impairment: label advises conservative dosing"
     },
     {
       "id": "gliclazide",
@@ -8486,7 +8505,8 @@
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
       "hepatic_safety": "caution",
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is 40 or below: label starts at 0.5 mg before each meal"
     },
     {
       "id": "pramlintide",
@@ -8759,7 +8779,8 @@
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
       },
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is 50 or below: label lowers the atrial fibrillation dose to 15 mg"
     },
     {
       "id": "edoxaban",
@@ -8840,7 +8861,8 @@
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
       },
-      "renal_safety": "severe impairment: lower dose or dose limit (label)"
+      "renal_safety": "severe impairment: lower dose or dose limit (label)",
+      "renal_moderate_warning": "If kidney function is 50 or below: label halves the dose to 30 mg"
     },
     {
       "id": "dabigatran",
