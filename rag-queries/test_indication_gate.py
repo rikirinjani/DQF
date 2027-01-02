@@ -432,7 +432,7 @@ def test_legacy_no_patient_factors_unchanged():
     assert res["excluded"] == [] and res["eligible_unranked"] == []
     assert set(res["hard_gates_applied"]) == {
         "pregnancy_x", "hepatic_contraindicated",
-        "pregnancy_restricted", "hepatic_restricted"}
+        "pregnancy_restricted", "hepatic_restricted", "renal_restricted"}
 
 
 def test_legacy_pregnancy_x_excluded():
@@ -1360,6 +1360,65 @@ def test_hepatic_label_values_by_level():
     assert {i for i, d in BY_ID.items()
             if "safe" in server.HEP_LABEL_LEVELS.get(d.get("hepatic_safety"), ())} == {
         "rabeprazole", "canagliflozin", "ertugliflozin", "valsartan", "apixaban"}
+
+
+def test_olmesartan_stricter_label_section_governs():
+    """8.2 says choose nursing or the drug; 17 says do not breastfeed. The stricter one is stored."""
+    d = BY_ID["olmesartan"]
+    assert d["lactation_safety"] == "avoid - breastfeeding not recommended (label)"
+    f = lambda lact: server._compute_safety(d, "none", "none", "normal", 50, "not_pregnant", lact, "normal")
+    assert f("no") - f("yes") == 4, (f("no"), f("yes"))
+
+
+def test_renal_values_match_the_approved_table():
+    """All 95 stored values, and what the rule does with them at every level."""
+    path = Path(__file__).parent / "curation" / "renal_rules_APPROVED.json"
+    table = {o["id"]: o for o in json.load(open(path, encoding="utf-8"))["drugs"]}
+    assert set(table) == set(BY_ID) and len(table) == 95
+    assert not eligibility.REN_KNOWN & eligibility.REN_UNKNOWN
+    want = {"exclude": True, "withhold": None}
+    for i, d in BY_ID.items():
+        raw, row = d.get("renal_safety"), table[i]
+        assert raw == row["stored_value"], i
+        assert raw in eligibility.REN_KNOWN or raw in eligibility.REN_UNKNOWN, (i, raw)
+        got = {lv: eligibility._rule_renal_restricted(d, _patient(renal_function=lv))
+               for lv in ("normal", "mild", "moderate", "severe")}
+        assert got["normal"] is False and got["mild"] is False, i
+        assert got["severe"] is want.get(row["severe"], False), (i, got)
+        assert got["moderate"] is want.get(row["moderate"], False), (i, got)
+    for raw in (None, "a value nobody listed"):
+        fake = dict(BY_ID["linagliptin"], renal_safety=raw)
+        assert eligibility._rule_renal_restricted(fake, _patient(renal_function="severe")) is None
+
+
+def test_renal_rule_is_wired_and_says_why():
+    """Both routes, with the reason in words next to the rule id."""
+    for objective in (None, A1C):
+        for level, key, state, text in (
+                ("severe", "excluded", "failed", "eGFR below 45: not recommended for lowering glucose (label)"),
+                ("moderate", "eligible_unranked", "unknown", "limit falls inside moderate (30-59): eGFR below 45")):
+            kw = dict(renal_function=level, drug_class="any")
+            if objective:
+                kw["objective"] = objective
+            res = asyncio.run(server.query_drugs(_req(**kw)))
+            row = next(r for r in res[key] if r["id"] == "dapagliflozin")
+            hit = [r for r in row["reasons"] if r["rule"] == "renal_restricted"]
+            assert len(hit) == 1 and hit[0]["state"] == state, (objective, level, row)
+            assert hit[0]["detail"].startswith(text), hit
+
+
+def test_renal_warnings_show_at_severe_only_and_survive_the_cap():
+    scores = dict.fromkeys(("target", "selectivity", "efficacy", "safety", "convenience", "pk"), 1.0)
+    n = 0
+    for i, d in BY_ID.items():
+        text = server.REN_SEVERE_CONCERNS.get(d["renal_safety"])
+        for level in ("normal", "mild", "moderate", "severe"):
+            got = server._generate_concerns(d, scores, "high", "high", level, "inflammatory",
+                                            "third_trimester", "yes", "moderate")
+            kidney = [c for c in got if c.startswith("Severe kidney impairment")]
+            assert kidney == ([text] if text and level == "severe" else []), (i, level, kidney)
+            n += bool(kidney)
+    assert n == 54, n
 
 
 if __name__ == "__main__":

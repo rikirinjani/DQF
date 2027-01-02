@@ -233,12 +233,66 @@ def _rule_hepatic_contraindicated(drug, patient):
     return raw == "contraindicated"
 
 
+# --- kidney function (user approval 2027-01-02) ------------------------------
+# Levels, as stated on the page: mild 60-89, moderate 30-59, severe 15-29 mL/min and
+# not on dialysis. Below 15 or dialysis is not covered.
+REN_RESTRICTED = {
+    "severe impairment: contraindicated (label)",
+    "severe impairment: contraindicated (EU product information)",
+    "severe impairment: not recommended (label)",
+    "advanced renal disease: avoid unless benefit outweighs risk (label)",
+    "serum creatinine above 2 mg/dL: not recommended (label)",
+    "eGFR below 30: not recommended for lowering glucose (label)",
+    "eGFR below 30: contraindicated, starting at 30-45 not recommended (label)",
+    "eGFR below 45: not recommended for lowering glucose (label)",
+    "eGFR below 45: not recommended (label)",
+}
+# The limit falls INSIDE the moderate band, so which side the patient is on is unknown.
+REN_LIMIT_INSIDE_MODERATE = {v for v in REN_RESTRICTED if "45" in v}
+REN_UNKNOWN = {
+    None,
+    "severe impairment: not established (label)",
+    "severe impairment: no advice given (label)",
+    "no kidney advice (label)",
+    "no US label found",
+}
+REN_KNOWN = REN_RESTRICTED | {
+    "severe impairment: lower dose or dose limit (label)",
+    "severe impairment: caution or monitor (label)",
+    "severe impairment: blood-level data only, no instruction (label)",
+    "no dose adjustment in renal impairment (label)",
+}
+
+
+def _rule_renal_restricted(drug, patient):
+    """The label advises against use at this level of kidney function."""
+    level = patient.get("renal_function", "normal")
+    raw = drug.get("renal_safety")
+    if level == "moderate":
+        return None if raw in REN_LIMIT_INSIDE_MODERATE else False
+    if level != "severe":
+        return False
+    if raw in REN_UNKNOWN or raw not in REN_KNOWN:
+        return None
+    return raw in REN_RESTRICTED
+
+
+def _renal_detail(drug, patient):
+    """Why the kidney rule fired, in words a reader can use."""
+    raw = drug.get("renal_safety") or "no kidney information stored"
+    if patient.get("renal_function") == "moderate":
+        return "limit falls inside moderate (30-59): " + raw
+    return raw
+
+
 # Each rule returns True (applies -> exclude), False (does not apply), or None (unknown).
+# An optional "detail" gives the reader the reason in words, next to the rule id.
 HARD_RULES = [
     {"id": "pregnancy_x", "applies": _rule_pregnancy_x},
     {"id": "hepatic_contraindicated", "applies": _rule_hepatic_contraindicated},
     {"id": "pregnancy_restricted", "applies": _rule_pregnancy_restricted},
     {"id": "hepatic_restricted", "applies": _rule_hepatic_restricted},
+    {"id": "renal_restricted", "applies": _rule_renal_restricted, "detail": _renal_detail},
 ]
 
 
@@ -275,10 +329,12 @@ def hard_gate(drug, patient):
             res = rule["applies"](drug, patient)
         except Exception:
             res = None
-        if res is True:
-            reasons.append({"rule": rule["id"], "state": "failed"})
-        elif res is None:
-            reasons.append({"rule": rule["id"], "state": "unknown"})
+        if res is False:
+            continue
+        reason = {"rule": rule["id"], "state": "failed" if res is True else "unknown"}
+        if rule.get("detail"):
+            reason["detail"] = rule["detail"](drug, patient)
+        reasons.append(reason)
     if any(r["state"] == "failed" for r in reasons):
         return "failed", reasons
     if reasons:

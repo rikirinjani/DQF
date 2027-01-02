@@ -99,7 +99,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "diclofenac",
@@ -217,7 +218,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "advanced renal disease: avoid unless benefit outweighs risk (label)"
     },
     {
       "id": "celecoxib",
@@ -318,7 +320,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "halve dose in moderate, not recommended in severe impairment (label)"
+      "hepatic_safety": "halve dose in moderate, not recommended in severe impairment (label)",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "paracetamol",
@@ -422,7 +425,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "atorvastatin",
@@ -527,7 +531,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "rosuvastatin",
@@ -622,7 +627,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "simvastatin",
@@ -716,7 +722,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "pravastatin",
@@ -801,7 +808,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "pitavastatin",
@@ -891,7 +899,8 @@
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "lovastatin",
@@ -1028,7 +1037,8 @@
       },
       "pregnancy_safety": "contraindicated in pregnancy (label)",
       "lactation_safety": "avoid - lactation listed in contraindications (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "omeprazole",
@@ -1138,7 +1148,8 @@
       },
       "pregnancy_safety": "C",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "esomeprazole",
@@ -1244,7 +1255,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "pantoprazole",
@@ -1355,7 +1367,8 @@
       },
       "pregnancy_safety": "advise of potential fetal harm (label)",
       "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "lansoprazole",
@@ -1465,7 +1478,8 @@
       },
       "pregnancy_safety": "advise of potential fetal harm (label)",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "rabeprazole",
@@ -1578,7 +1592,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "caution",
-      "hepatic_safety": "severe impairment: not recommended (label)"
+      "hepatic_safety": "severe impairment: not recommended (label)",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "cimetidine",
@@ -1669,7 +1684,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "ranitidine",
@@ -1772,7 +1788,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "famotidine",
@@ -1864,7 +1881,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "aluminum-magnesium-hydroxide",
@@ -1928,7 +1946,8 @@
       },
       "pregnancy_safety": "A",
       "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "calcium-carbonate",
@@ -2008,7 +2027,8 @@
       },
       "pregnancy_safety": "A",
       "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "no kidney advice (label)"
     },
     {
       "id": "sodium-alginate",
@@ -2086,7 +2106,8 @@
       },
       "pregnancy_safety": "A",
       "lactation_safety": "safe",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "no US label found"
     },
     {
       "id": "sucralfate",
@@ -2165,7 +2186,8 @@
       },
       "pregnancy_safety": "B",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "naproxen",
@@ -2298,7 +2320,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "indomethacin",
@@ -2423,7 +2446,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "advanced renal disease: avoid unless benefit outweighs risk (label)"
     },
     {
       "id": "meloxicam",
@@ -2535,7 +2559,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "piroxicam",
@@ -2649,7 +2674,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "advanced renal disease: avoid unless benefit outweighs risk (label)"
     },
     {
       "id": "ketorolac",
@@ -2763,7 +2789,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "caution",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: contraindicated (label)"
     },
     {
       "id": "aspirin",
@@ -2899,7 +2926,8 @@
       },
       "pregnancy_safety": "C/D",
       "lactation_safety": "safe",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "lisinopril",
@@ -2992,7 +3020,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "losartan",
@@ -3073,7 +3102,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "amlodipine",
@@ -3159,7 +3189,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "metoprolol",
@@ -3268,7 +3299,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "hydrochlorothiazide",
@@ -3363,7 +3395,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "chlorthalidone",
@@ -3444,7 +3477,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "metformin",
@@ -3548,7 +3582,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "eGFR below 30: contraindicated, starting at 30-45 not recommended (label)"
     },
     {
       "id": "empagliflozin",
@@ -3639,7 +3674,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "eGFR below 30: not recommended for lowering glucose (label)"
     },
     {
       "id": "dapagliflozin",
@@ -3734,7 +3770,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "eGFR below 45: not recommended for lowering glucose (label)"
     },
     {
       "id": "semaglutide",
@@ -3822,7 +3859,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "tirzepatide",
@@ -3916,7 +3954,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "insulin-glargine",
@@ -4013,7 +4052,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline. Review before merging into drugs.json."
-      }
+      },
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "enalapril",
@@ -4096,7 +4136,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "ramipril",
@@ -4188,7 +4229,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "perindopril",
@@ -4280,7 +4322,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "captopril",
@@ -4377,7 +4420,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "trandolapril",
@@ -4464,7 +4508,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "valsartan",
@@ -4555,7 +4600,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "no data in severe impairment (label)"
+      "hepatic_safety": "no data in severe impairment (label)",
+      "renal_safety": "severe impairment: not established (label)"
     },
     {
       "id": "candesartan",
@@ -4642,7 +4688,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "irbesartan",
@@ -4732,7 +4779,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "olmesartan",
@@ -4814,8 +4862,9 @@
         "onset_min": 120
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
-      "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "safe"
+      "lactation_safety": "avoid - breastfeeding not recommended (label)",
+      "hepatic_safety": "safe",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "telmisartan",
@@ -4902,7 +4951,8 @@
       },
       "pregnancy_safety": "avoid - fetal toxicity; discontinue when pregnancy is detected (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "nifedipine",
@@ -5009,7 +5059,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "felodipine",
@@ -5104,7 +5155,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "diltiazem",
@@ -5213,7 +5265,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "verapamil",
@@ -5326,7 +5379,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "atenolol",
@@ -5422,7 +5476,8 @@
         "onset_min": 90
       },
       "pregnancy_safety": "avoid - may cause fetal harm; discontinue when pregnancy is recognized (label)",
-      "lactation_safety": "caution - excreted in human milk (label)"
+      "lactation_safety": "caution - excreted in human milk (label)",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "bisoprolol",
@@ -5505,7 +5560,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "carvedilol",
@@ -5602,7 +5658,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "propranolol",
@@ -5687,7 +5744,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "nebivolol",
@@ -5764,7 +5822,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "furosemide",
@@ -5845,7 +5904,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "spironolactone",
@@ -5933,7 +5993,8 @@
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: no advice given (label)"
     },
     {
       "id": "indapamide",
@@ -6017,7 +6078,8 @@
       },
       "pregnancy_safety": "use if clearly needed (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "doxazosin",
@@ -6100,7 +6162,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "monitor in mild/moderate, not recommended in severe impairment (label)"
+      "hepatic_safety": "monitor in mild/moderate, not recommended in severe impairment (label)",
+      "renal_safety": "severe impairment: blood-level data only, no instruction (label)"
     },
     {
       "id": "terazosin",
@@ -6188,7 +6251,8 @@
         "onset_min": 150
       },
       "pregnancy_safety": "insufficient human data (label)",
-      "lactation_safety": "caution - unknown excretion/infant effect (label)"
+      "lactation_safety": "caution - unknown excretion/infant effect (label)",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "clonidine",
@@ -6281,7 +6345,8 @@
         "onset_min": 90
       },
       "pregnancy_safety": "insufficient human data (label)",
-      "lactation_safety": "caution - benefit/risk statement only (label)"
+      "lactation_safety": "caution - benefit/risk statement only (label)",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "hydralazine",
@@ -6368,7 +6433,8 @@
         "onset_min": 45
       },
       "pregnancy_safety": "insufficient human data (label)",
-      "lactation_safety": "caution - excreted in human milk (label)"
+      "lactation_safety": "caution - excreted in human milk (label)",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "methyldopa",
@@ -6454,7 +6520,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - excreted in human milk (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "canagliflozin",
@@ -6541,7 +6608,8 @@
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "severe impairment: not recommended (label)"
+      "hepatic_safety": "severe impairment: not recommended (label)",
+      "renal_safety": "eGFR below 30: not recommended for lowering glucose (label)"
     },
     {
       "id": "ertugliflozin",
@@ -6636,7 +6704,8 @@
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "severe impairment: not recommended (label)"
+      "hepatic_safety": "severe impairment: not recommended (label)",
+      "renal_safety": "eGFR below 45: not recommended (label)"
     },
     {
       "id": "liraglutide",
@@ -6730,7 +6799,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "dulaglutide",
@@ -6817,7 +6887,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "exenatide",
@@ -6900,7 +6971,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "not studied in (severe) hepatic impairment (label)"
+      "hepatic_safety": "not studied in (severe) hepatic impairment (label)",
+      "renal_safety": "severe impairment: not recommended (label)"
     },
     {
       "id": "sitagliptin",
@@ -6985,7 +7057,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "not studied in (severe) hepatic impairment (label)"
+      "hepatic_safety": "not studied in (severe) hepatic impairment (label)",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "saxagliptin",
@@ -7080,7 +7153,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "linagliptin",
@@ -7171,7 +7245,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "safe"
+      "hepatic_safety": "safe",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "alogliptin",
@@ -7264,7 +7339,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "vildagliptin",
@@ -7349,7 +7425,8 @@
         ],
         "success_rate": 0.52,
         "onset_min": "days"
-      }
+      },
+      "renal_safety": "no US label found"
     },
     {
       "id": "pioglitazone",
@@ -7437,7 +7514,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "rosiglitazone",
@@ -7534,7 +7612,8 @@
       },
       "pregnancy_safety": "avoid - not recommended in pregnancy or in 2nd/3rd trimester (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "glipizide",
@@ -7626,7 +7705,8 @@
       },
       "pregnancy_safety": "caution - discontinue before delivery (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "glimepiride",
@@ -7712,7 +7792,8 @@
       },
       "pregnancy_safety": "caution - discontinue before delivery (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "glyburide",
@@ -7802,7 +7883,8 @@
       },
       "pregnancy_safety": "not recommended (label)",
       "lactation_safety": "caution - discontinue nursing or the drug (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "gliclazide",
@@ -7894,7 +7976,8 @@
         ],
         "success_rate": 0.58,
         "onset_min": "days"
-      }
+      },
+      "renal_safety": "no US label found"
     },
     {
       "id": "insulin-aspart",
@@ -7999,7 +8082,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "insulin-lispro",
@@ -8101,7 +8185,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "insulin-degludec",
@@ -8204,7 +8289,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "acarbose",
@@ -8301,7 +8387,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "contraindicated"
+      "hepatic_safety": "contraindicated",
+      "renal_safety": "serum creatinine above 2 mg/dL: not recommended (label)"
     },
     {
       "id": "repaglinide",
@@ -8398,7 +8485,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "avoid - breastfeeding not recommended (label)",
-      "hepatic_safety": "caution"
+      "hepatic_safety": "caution",
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "pramlintide",
@@ -8486,7 +8574,8 @@
       },
       "pregnancy_safety": "insufficient human data (label)",
       "lactation_safety": "caution - unknown excretion/infant effect (label)",
-      "hepatic_safety": "not studied in (severe) hepatic impairment (label)"
+      "hepatic_safety": "not studied in (severe) hepatic impairment (label)",
+      "renal_safety": "no dose adjustment in renal impairment (label)"
     },
     {
       "id": "apixaban",
@@ -8573,7 +8662,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "rivaroxaban",
@@ -8668,7 +8758,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "edoxaban",
@@ -8748,7 +8839,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     },
     {
       "id": "dabigatran",
@@ -8832,7 +8924,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: contraindicated (EU product information)"
     },
     {
       "id": "warfarin",
@@ -8915,7 +9008,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: caution or monitor (label)"
     },
     {
       "id": "enoxaparin",
@@ -8995,7 +9089,8 @@
           "relevance_gate": "pass"
         },
         "_note": "Auto-extracted by L3 pipeline; adjudicated 2026-09-27 against Batch-6 triage + label sourcing (anticoagulant_rescore.json)."
-      }
+      },
+      "renal_safety": "severe impairment: lower dose or dose limit (label)"
     }
   ]
 }

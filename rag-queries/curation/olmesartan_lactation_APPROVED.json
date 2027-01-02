@@ -1,0 +1,29 @@
+{
+ "status": "APPROVED by the user 2027-01-02 ('Change to avoid') and APPLIED on top of 13b5d68. Mac gate PASS, grid 23222c75. Settles question 30 for olmesartan: within one label, the stricter instruction governs.",
+ "passages": {
+  "8.2": "a decision should be made whether to discontinue nursing or discontinue the drug, taking into account the importance of the drug to the mother",
+  "17": "Advise nursing women not to breastfeed during treatment with olmesartan medoxomil [see Use in Specific Populations (8.2)]"
+ },
+ "labels": "20 single-drug olmesartan labels read, BENICAR included; all 20 carry BOTH sentences",
+ "options": {
+  "keep": "caution - discontinue nursing or the drug (label), penalty 1, no warning",
+  "change": "avoid - breastfeeding not recommended (label), penalty 4, warning 'Avoid while breastfeeding (lack of safety data)'"
+ },
+ "measured": {
+  "queries": 832,
+  "grid_if_changed": "23222c75ff167ef9bbf9aca60349943f806de7c62e3bee32eb743a501cdba556",
+  "bucket_moves": 0,
+  "other_drugs_changed": 0,
+  "safety": "9.0 -> 6.0 and overall -0.9, breastfeeding queries only",
+  "first_rank": "7 of 656 queries change. Breastfeeding, antihypertensive class: olmesartan is first in 7 of 8 queries today; amlodipine takes all 7."
+ },
+ "recommendation": "change",
+ "why": [
+  "Section 17 is the instruction to give the mother, and it cites 8.2 as its source.",
+  "The rule 'within one label, the stricter instruction governs' errs on the safe side.",
+  "It matches candesartan, telmisartan, valsartan and irbesartan, stored at avoid."
+ ],
+ "against": "8.2 is the section written for the prescriber, and it leaves room to weigh the drug's importance to the mother.",
+ "rule_scope": "Within one label only. Where manufacturers differ, that is a separate question: losartan 1 of 12 labels read, nifedipine 2 of 10 and carvedilol 2 of 12 tell women not to breastfeed.",
+ "coverage": "Checked every drug stored below avoid (65) for a stop sentence: full labels for 41, stored label sections for 14, no label text for 10 (diclofenac, paracetamol, aluminum-magnesium-hydroxide, calcium-carbonate, sodium-alginate, naproxen, meloxicam, piroxicam, aspirin, tirzepatide). Stored sections may omit section 17."
+}

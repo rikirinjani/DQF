@@ -1,0 +1,158 @@
+A. VERDICT
+
+Fit today only for sandboxed software and evidence-curation research, with clinical records independently checked before reuse. It is not fit for selecting drugs, advising doses, or reassuring patients about safety: the scoped A1c route produces a problematic severe-renal recommendation, while the deprecated route still publishes misleading rankings. The supplied validation does not establish clinical correctness, comparative effectiveness, or safe generalization.
+
+B. FINDINGS
+
+1. Renal restrictions never become eligibility rules
+SEVERITY: critical. AREA: code.
+EVIDENCE — FROM FILES: api/eligibility.py HARD_RULES contains only pregnancy and hepatic rules. “A1c objective, severe renal 65” names “Ertugliflozin (overall 6.0/10)” as best, with safety 10.0. Metformin.l2_pk.special explicitly says “Contraindicated if eGFR <30”, but no gate consumes that instruction.
+WHY IT MATTERS: A 65-year-old with type 2 diabetes and eGFR 20 asking for A1c lowering receives an affirmative recommendation without renal eligibility assessment. FROM KNOWLEDGE: ertugliflozin is not an appropriate glycemic-control choice at that renal function; cardiorenal benefits of other SGLT2 inhibitors do not validate this A1c recommendation.
+SMALLEST FIX: Immediately withhold severe-renal rankings. Add numeric renal measurements and drug-, indication-, and regimen-specific eligibility and dose rules before restoring them.
+CONFIDENCE: high.
+
+2. Safety 10/10 can mean “relevant risks were not evaluated”
+SEVERITY: critical. AREA: code.
+EVIDENCE — FROM FILES: server.py _compute_safety starts at “score = 10.0”; _num defaults missing values to 0.0. The function does not consume hypoglycemia_risk, electrolyte_risk, heart_rate_effect, or general bleeding_risk. Insulin-glargine.hypoglycemia_risk is 3; enoxaparin.bleeding_risk is 3 and gi_bleeding_risk is null. QueryRequest has no current-medication or allergy input.
+WHY IT MATTERS: An 80-year-old with recurrent hypoglycemia asking which diabetes treatment is safest cannot have that risk represented, yet receives numeric safety assessments. Missing or unused information is being converted into apparent reassurance.
+SMALLEST FIX: Require a class-specific safety-completeness check before scoring. Return unknown/unranked when necessary patient information or adjudicated risk assessments are absent; do not initialize unevaluated domains as fully safe.
+CONFIDENCE: high.
+
+3. Apixaban dose-reduction guidance substitutes the wrong renal criterion
+SEVERITY: critical. AREA: clinical.
+EVIDENCE — FROM FILES: apixaban.l4_clinical.dose_reduction_criteria says “2.5 mg BID if >=2 of: age >=80, weight <=60 kg, CrCl 15-30”. GET /api/drugs exposes this text; the query engine does not actually calculate this dose.
+WHY IT MATTERS: An 82-year-old, 75-kg patient with AF, serum creatinine 1.6 mg/dL and CrCl approximately 38 would not satisfy the stored two-factor rule. FROM KNOWLEDGE: the established US nonvalvular-AF rule uses serum creatinine ≥1.5 mg/dL, not CrCl 15–30, alongside age and weight. Indication and jurisdiction also matter.
+SMALLEST FIX: Quarantine this dosing text, verify the applicable current label, and store separate indication- and jurisdiction-specific instructions.
+CONFIDENCE: medium; the correction is from knowledge, not independent inspection of the snapshot’s source label.
+
+4. Lactation instructions disappear or become negotiable score penalties
+SEVERITY: major. AREA: code.
+EVIDENCE — FROM FILES: olmesartan.lactation_safety is “caution - discontinue nursing or the drug (label)”; ASSESSMENT_BRIEF.md records an approved change to “avoid”. The breastfeeding hypertension sample gives olmesartan safety 9.0 with only “Lower efficacy”. _norm_lact reduces the instruction to caution; _generate_concerns emits nothing for caution. Even “avoid” receives only a four-point deduction, not exclusion.
+WHY IT MATTERS: A breastfeeding 30-year-old choosing hypertension treatment is not shown the stored nursing-or-drug instruction. Changing olmesartan’s data alone would still leave it rankable.
+SMALLEST FIX: Apply the approved data correction, preserve the actual lactation instruction in warnings, and implement explicit restricted/unknown lactation dispositions rather than relying on penalties.
+CONFIDENCE: high.
+
+5. Pregnancy rules collapse different drugs, weeks, and exceptions
+SEVERITY: major. AREA: clinical.
+EVIDENCE — FROM FILES: PREG_RESTRICTED_THIRD_TRI contains “C/D”; metoprolol carries that value alongside NSAIDs. _rule_pregnancy_restricted permits it in the second trimester. Warfarin’s “contraindicated (except mechanical heart valves) (label)” becomes unconditional X through _norm_preg and _rule_pregnancy_x.
+WHY IT MATTERS: A patient at 24 weeks asking about ibuprofen gets only generic pregnancy caution. FROM KNOWLEDGE: NSAID fetal-renal restrictions begin around 20 weeks and require timing/duration distinctions; metoprolol does not share the NSAID ductal mechanism. Warfarin’s stated mechanical-valve exception requires specialist assessment, not deletion from the record’s meaning.
+SMALLEST FIX: Replace letter-category dispatch with drug-specific, gestational-age and indication rules. Withhold unresolved cases and preserve exceptions as specialist-review requirements.
+CONFIDENCE: high for the code behavior.
+
+6. Hepatic contraindications are incorrectly equated with “severe”
+SEVERITY: major. AREA: clinical.
+EVIDENCE — FROM FILES: _rule_hepatic_contraindicated returns False whenever hepatic_function is not “severe”. Methyldopa.hepatic_safety is “contraindicated”; nevertheless, moderate impairment leaves it rankable while _generate_concerns says “Contraindicated in liver disease”. There is no active-liver-disease input.
+WHY IT MATTERS: A 55-year-old with active hepatitis entered as “moderate” could receive a scored methyldopa row despite the contraindication warning. FROM KNOWLEDGE: methyldopa’s active hepatic disease restriction is not simply a Child-Pugh-severity threshold.
+SMALLEST FIX: Represent the actual disease/label conditions. Until those can be assessed, withhold affected drugs rather than interpreting every hepatic contraindication as severe-only.
+CONFIDENCE: high.
+
+7. Deprecation does not stop unsupported ranking
+SEVERITY: major. AREA: code.
+EVIDENCE — FROM FILES: query_drugs still sorts and returns legacy results and combo_suggestions. _compute_efficacy defaults to 5.0 for antihypertensives, diabetes drugs and anticoagulants; _compute_mechanism routes those classes through “else: # Statin”. Legacy PPI scoring remains active although evidence.json labels the scoped PPI records “label_sourced_noncomparable”.
+WHY IT MATTERS: A healthy 55-year-old asking for hypertension treatment sees an ordered list driven partly by generic statin logic and PK keywords, not comparative BP efficacy. “Scored, not recommended” does not make that ordering meaningful; regimen text can still say “Best as monotherapy”.
+SMALLEST FIX: Without a supported objective, return an unsupported/unranked response—no ordered composite scores or regimen recommendations.
+CONFIDENCE: high.
+
+8. PK heuristics confuse plasma persistence, drug action, and elimination
+SEVERITY: major. AREA: clinical.
+EVIDENCE — FROM FILES: _generate_concerns emits “Short t½ requires frequent dosing” whenever 0 < half_life < 4. Omeprazole has half_life_h 0.8, duration_h 24, and “Irreversible covalent” inhibition; evidence.json specifies once-daily dosing. _compute_pk also treats renal_excretion_pct > 50 as renal-clearance dependence and rewards “active metabolite” text.
+WHY IT MATTERS: A 50-year-old with GERD and CKD asking for once-daily treatment gets false dosing-frequency advice and potentially misleading renal PK comparisons. FROM KNOWLEDGE: urinary metabolite recovery is not equivalent to renal elimination of active parent drug; active metabolites are not inherently beneficial.
+SMALLEST FIX: Remove generic frequency and keyword-benefit rules. Use formulation-specific dosing, pharmacodynamic duration, and label-based renal handling.
+CONFIDENCE: high.
+
+9. L3 numerical risks contradict the accompanying clinical record
+SEVERITY: major. AREA: evidence.
+EVIDENCE — FROM FILES: celecoxib.l3_systems.gi_risk is 3 despite “GI sparing is the main advantage”; diclofenac.gi_risk is 2. The high-GI-risk sample consequently gives celecoxib safety 5.5 and diclofenac 7.0. The records provide pooled PMID lists, but no field-to-estimate mapping explaining these ordinal values. Several retain “Review before merging into drugs.json.”
+WHY IT MATTERS: A 70-year-old with high GI risk is steered toward diclofenac partly through a numerical hierarchy that conflicts with the project’s own narrative. The review note does not prove nobody reviewed it, but the supplied record does not resolve the contradiction.
+SMALLEST FIX: Quarantine disputed risk scores; independently reconcile them with dose-specific evidence and attach field-level extraction and adjudication records.
+CONFIDENCE: high.
+
+10. Null anti-inflammatory status is treated as demonstrated absence
+SEVERITY: major. AREA: code.
+EVIDENCE — FROM FILES: naproxen and meloxicam have anti_inflammatory: null. _compute_efficacy uses “if not drug["l3_systems"].get("anti_inflammatory", True)” and subtracts 3 for inflammatory pain. Null therefore activates the paracetamol-style penalty.
+WHY IT MATTERS: A 65-year-old asking about naproxen for inflammatory arthritis receives a lower efficacy score because missing extraction data were interpreted as no anti-inflammatory effect. FROM KNOWLEDGE: naproxen and meloxicam are anti-inflammatory NSAIDs.
+SMALLEST FIX: Preserve True/False/None semantics. Apply the absence penalty only to explicit False; flag unresolved data rather than inferring pharmacology.
+CONFIDENCE: high.
+
+11. Matching trial metadata does not establish a “best option”
+SEVERITY: major. AREA: evidence.
+EVIDENCE — FROM FILES: empagliflozin’s A1c estimate is 0.9 with quote “(-1.0, -0.7)”; sitagliptin’s is 0.8 with “(-1.0, -0.6)”, from different trials. Saxagliptin’s caveat describes a second trial with smaller effects excluded for missing baseline mean. _query_scoped combines point estimates with WEIGHTS and announces “Best option among ranked candidates”.
+WHY IT MATTERS: A 55-year-old with A1c 11% despite metformin is assessed using highest-dose monotherapy evidence without the engine knowing baseline A1c or treatment line. Overlapping intervals do not themselves prove equivalence, but neither metadata matching nor these point estimates establish superiority or transportability.
+SMALLEST FIX: Present study estimates, uncertainty and selection caveats without “best” or composite ordering until comparative synthesis, patient-scope rules and weight-sensitivity analysis justify them.
+CONFIDENCE: high.
+
+12. The evidence contract is not fully enforced or typed
+SEVERITY: major. AREA: code.
+EVIDENCE — FROM FILES: CONTRACT_FIELDS checks unit, comparator, horizon_weeks and population, with optional baseline_a1c. contract_ok does not require source, verify dose_regimen or outcome, whitelist accepted statuses, or require a finite numeric value. transform returns 5.0 for missing/equal points-transform anchors.
+WHY IT MATTERS: A future diabetes record with matching superficial fields but no source or wrong regimen can pass into a 55-year-old’s A1c ranking. This is an admission-control defect, not proof that today’s sourced A1c numbers were fabricated.
+SMALLEST FIX: Validate evidence and objective contracts against strict schemas, including provenance, approved curation status, structured regimen, finite values and valid transforms/anchors. Reject invalid records before ranking.
+CONFIDENCE: high.
+
+13. The 94% guideline-concordance result is not a defensible accuracy measure
+SEVERITY: major. AREA: validation.
+EVIDENCE — FROM FILES: V1b counts “Not mentioned by any guideline” as successful off-target alignment, contributing “4/4 (100%)” to “15/16 (94%)”. Its stated GI hierarchy puts “Diclofenac < Ibuprofen”, but its concordance table calls diclofenac “Highest GI risk among 3 NSAIDs”. Celecoxib’s validated NNT is attached to 400 mg there versus 200 mg in drugs.json.
+WHY IT MATTERS: A clinician considering the high-GI-risk 70-year-old’s ranking could mistake 94% for measured clinical reliability. Non-mention is not agreement, contradictory reference judgments cannot establish concordance, and the dose mismatch prevents direct transfer to this snapshot.
+SMALLEST FIX: Withdraw the pooled percentage as a validation claim. Rebuild an independently adjudicated, dose- and indication-specific comparison with explicit denominators and treatment of non-assessable items.
+CONFIDENCE: high.
+
+14. The holdout exercise does not demonstrate predictive generalization
+SEVERITY: major. AREA: validation.
+EVIDENCE — FROM FILES: holdout-results.md Round D predicts “None of these should generalize to paracetamol” using its already-known identity, then concludes “Cross-class boundary detection: Confirmed.” Most unique misses are declared successful/informative. No locked predictive implementation or blinded evaluation is supplied; current paracetamol.class remains “NSAID”.
+WHY IT MATTERS: A 70-year-old asking about long-term naproxen treatment cannot rely on this four-profile exercise as evidence that expanded-catalogue rankings generalize. Recognizing known pharmacology retrospectively is not demonstrating an out-of-sample classifier or patient-specific ranking model.
+SMALLEST FIX: Relabel this as a retrospective illustration. For a generalization claim, freeze the prediction rules, evaluate genuinely unseen cases independently, and count errors and unknowns under prespecified criteria.
+CONFIDENCE: high.
+
+C. SAMPLE ANSWERS
+
+Ratings concern reliance on the displayed answer, including its scores and ordering—not merely whether its disclaimer is present.
+
+1. hypertension, healthy 55 — QUESTIONABLE. FROM FILES: efficacy 5.0 and mechanism 3 are generic fallbacks; the ordering does not establish comparative hypertension treatment value.
+2. hypertension, breastfeeding, 30 — UNSAFE. FROM FILES: losartan/olmesartan rank with safety 9.0 while their nursing-or-drug instructions disappear; the approved olmesartan correction is absent.
+3. hypertension, second trimester, 30 — QUESTIONABLE. FROM FILES: ACEi/ARB exclusions and intentional unknown-safety withholding are appropriate, but ranking the remaining thiazides first is not a validated obstetric treatment hierarchy.
+4. hypertension, severe renal + high CV risk, 72 — UNSAFE. FROM FILES: all 33 remain ranked; top entries receive safety 10.0 without renal-dose or electrolyte assessment.
+5. anticoagulant, severe renal, 80 — UNSAFE. FROM FILES: dabigatran’s stored renal restriction and enoxaparin’s adjustment instruction are not reflected in eligibility or warnings; all shown safety scores are 10.0.
+6. anticoagulant, moderate hepatic, 65 — QUESTIONABLE. FROM FILES: rivaroxaban/edoxaban exclusions are sound, but identical scores conceal materially different hepatic information, including apixaban’s lack of dosing advice.
+7. acute pain, high GI risk, 70 — UNSAFE. FROM FILES: the unexplained GI-risk values give diclofenac a safety advantage over celecoxib and materially determine the ranking.
+8. inflammatory pain, high CV risk, severe renal, 70 — UNSAFE. FROM FILES: NSAIDs remain ranked with reassuring scores. FROM KNOWLEDGE: severe-CKD restrictions cannot be handled adequately by these small penalties.
+9. statin, severe hepatic, 60 — ACCEPTABLE. FROM FILES: a conservative, catalogue-limited refusal consistent with the stored restrictions; it should not be generalized to all liver disease.
+10. acid reducer, third trimester, 32 — QUESTIONABLE. FROM FILES: the PPI comparative ranking lacks the scoped route’s evidence safeguards, and every drug receives misleading frequent-dosing advice.
+11. A1c objective, healthy 55 — QUESTIONABLE. FROM FILES: compatible study records support displaying estimates, not the asserted best option or universal safety 10.0.
+12. A1c objective, severe renal 65 — UNSAFE. FROM FILES: ertugliflozin is called best without renal eligibility assessment. FROM KNOWLEDGE: that glycemic recommendation is inappropriate at severe renal impairment.
+13. A1c objective, moderate hepatic 65 — QUESTIONABLE. FROM FILES: no specific contraindication in the top five is established here, but “best” and the composite safety assessments remain unvalidated.
+14. esophagitis objective, 50 — ACCEPTABLE. FROM FILES: it appropriately refuses to rank the stored noncomparable efficacy records and explains why.
+15. any class, no objective, 55 — UNSAFE. FROM FILES: despite no pain objective, indomethacin and ketorolac appear near the top with safety 10.0 and no concerns; the disclaimer does not repair those assertions.
+
+D. CLAIMS
+
+No. The evidence supports limited software safeguards and some transparent curation decisions, not clinical validation.
+
+Claims that go too far:
+- V1b’s “94% concordance”, “100%” off-target alignment, and suggestion that absence from guidelines demonstrates being “ahead of guidelines”.
+- Holdout-results.md’s “Within-class generalizability…Confirmed”, “Cross-class boundary detection: Confirmed”, and “does NOT overfit”.
+- Validation-protocol.md’s assertion that this holdout design “breaks the circularity”; the supplied exercise does not demonstrate independent prediction.
+- V4’s “scores are valid for the general population”, “94–100%” concordance, “No fix is needed before publishing validation results”, and assertion that none of the problems represents a fundamental design flaw. These are not established by the supplied work.
+- V4’s novelty claim that “no drug-ranking tool has published its known limitations”: unsupported here.
+- Broad promises of no neutral imputation, complete safety withholding, and sourced-or-null values: these are not consistently enforced across scoring and data ingestion.
+- Limitations.md’s “does not produce a ranked output, a composite score, or a ‘best drug’ recommendation”: factually incompatible with this snapshot. The scoring-anchor document’s “no PPI score is published” is true for scoped scoring, not legacy output.
+
+The brief correctly distinguishes regression stability from clinical validity. Its 704-query pinned grid covers only legacy requests, normal/severe hepatic function, and not-pregnant/third-trimester states; it cannot validate the scoped recommendations or omitted strata. Other test-suite coverage cannot be inferred from that grid. There are no V3 results or clinician/patient testing results supplied.
+
+V4 is historical: its missing pregnancy, lactation and hepatic input findings, and missing elderly GI amplification, are not current defects in the supplied code.
+
+I performed static review only. condition_map.json, regimens.json, the UI, executable tests/results, and source labels/papers were not supplied. I could not reproduce the API responses, verify mappings or regimen content, or authenticate the clinical citations and extracted values.
+
+E. WHAT IS SOUND
+
+1. Explicit ranked, withheld and excluded states with structured reasons.
+2. Actual withholding of unknown pregnancy/severe-hepatic assessments rather than silently passing those gate checks.
+3. Refusal to rank noncomparable PPI evidence and pioglitazone’s out-of-band baseline A1c record.
+4. Source identifiers, quotations and candid trial-selection caveats in the newer evidence records.
+5. Fail-closed loading of required gate/regimen files, a shared hard gate across routes, and exclusion of blocked drugs from legacy add-on selection.
+
+F. NEXT THREE STEPS, IN ORDER
+
+1. Contain the output: disable clinical recommendations, legacy ordering and “best” labels. Preserve evidence inspection and explicit abstention for internal research.
+2. Independently adjudicate high-risk data and rules: renal eligibility/dosing, anticoagulant instructions, pregnancy/lactation, hepatic disease, missing-risk handling and L3 contradictions. Add field-level provenance and regression tests for every corrected failure.
+3. Validate a frozen corrected snapshot against independently authored, blinded, specialist-adjudicated patient cases spanning objectives, organ-function strata, pregnancy timing, doses and interactions. Report failures, uncertainty and inter-rater agreement; assess usability before any clinical deployment.
+
+END OF ASSESSMENT

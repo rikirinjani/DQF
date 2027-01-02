@@ -1004,10 +1004,11 @@ tr.rank-1 .rank-num{
         <label for="renalFunction">Renal Function</label>
         <select id="renalFunction">
           <option value="normal" selected>Normal</option>
-          <option value="mild">Mild Impairment</option>
-          <option value="moderate">Moderate Impairment</option>
-          <option value="severe">Severe Impairment</option>
+          <option value="mild">Mild Impairment (60–89)</option>
+          <option value="moderate">Moderate Impairment (30–59)</option>
+          <option value="severe">Severe Impairment (15–29)</option>
         </select>
+        <div class="hint">mL/min. Below 15 or on dialysis is not covered.</div>
       </div>
 
       <div class="form-group">
@@ -1347,10 +1348,13 @@ function renderGated(kind, rows, label){
     return;
   }
   rows.forEach(row=>{
-    // Rule ids verbatim: they are the audit trail (D-P3-4).
-    const rules = (row.reasons||[])
-      .filter(r=>r.state !== 'pass')
-      .map(r=>r.rule + (r.state === 'unknown' ? ' (unknown)' : ''));
+    // Rule ids verbatim: they are the audit trail (D-P3-4). A rule that carries its
+    // own reason says it in words, and then the generic safety_unknown adds nothing.
+    const shown = (row.reasons||[]).filter(r=>r.state !== 'pass');
+    const explained = shown.every(r=>r.detail || r.rule === 'safety_unknown');
+    const rules = shown
+      .filter(r=>!(explained && r.rule === 'safety_unknown' && shown.length > 1))
+      .map(r=>r.rule + (r.detail ? ': ' + r.detail : r.state === 'unknown' ? ' (unknown)' : ''));
     const li = document.createElement('li');
     const name = document.createElement('span');
     name.className = 'gated-drug';

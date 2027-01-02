@@ -699,6 +699,17 @@ HEP_MODERATE_DOSE_CONCERNS = {
 }
 
 
+# Severe kidney impairment: what the label asks for when the drug stays ranked.
+REN_SEVERE_CONCERNS = {
+    "severe impairment: lower dose or dose limit (label)":
+        "Severe kidney impairment: label sets a lower dose or dose limit",
+    "severe impairment: caution or monitor (label)":
+        "Severe kidney impairment: label advises caution or monitoring",
+    "severe impairment: blood-level data only, no instruction (label)":
+        "Severe kidney impairment: label gives blood-level data only, no dosing advice",
+}
+
+
 def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type, pregnancy_status, lactation, hepatic_function):
     """Concerns from drug data + patient risk: at most 4, unless more are critical."""
     concerns = []
@@ -811,6 +822,10 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
         elif hep == "caution" and hepatic_function in ("moderate", "severe"):
             concerns.append("Caution in hepatic impairment")
 
+    # Kidney concern
+    if renal_function == "severe" and drug.get("renal_safety") in REN_SEVERE_CONCERNS:
+        concerns.append(REN_SEVERE_CONCERNS[drug["renal_safety"]])
+
     # Critical safety warnings (contraindication-grade) must survive any
     # truncation: they are emitted verbatim at the FRONT of the list, ahead
     # of the [:4] display cap applied to the advisory remainder.
@@ -821,7 +836,8 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
                          "Caution in hepatic impairment")
     critical = [c for c in concerns if any(c.startswith(m) for m in _CRITICAL_MARKERS)
                 or c in PREG_LABEL_CONCERNS.values()
-                or c in HEP_MODERATE_DOSE_CONCERNS.values()]
+                or c in HEP_MODERATE_DOSE_CONCERNS.values()
+                or c in REN_SEVERE_CONCERNS.values()]
     advisory = [c for c in concerns if c not in critical]
     return (critical + advisory[:max(0, 4 - len(critical))])
 
