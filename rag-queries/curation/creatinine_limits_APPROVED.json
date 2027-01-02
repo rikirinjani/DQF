@@ -1,0 +1,28 @@
+{
+  "status": "APPROVED and applied 2027-01-02: acarbose option 1, and the enalapril warning",
+  "base": "2904e88",
+  "drugs": [
+    {
+      "id": "acarbose",
+      "labels_matching": "7 of 7",
+      "effective": "20261110",
+      "setid": "d1b627e1-d78d-47dd-93f5-2bf4998466ba",
+      "quote": "Long-term clinical trials in diabetic patients with significant renal dysfunction (serum creatinine > 2.0 mg/dL) have not been conducted. Therefore, treatment of these patients with acarbose tablets is not recommended.",
+      "verbatim": true,
+      "proposed": "withhold at moderate",
+      "stored_value": "serum creatinine above 2 mg/dL: not recommended (label)",
+      "counting_note": "two differ only in capital letters"
+    },
+    {
+      "id": "enalapril",
+      "labels_matching": "68 of 68",
+      "effective": "20261209",
+      "setid": "b1df1832-dce4-443f-87fc-e4177d069035",
+      "quote": "In patients with heart failure who have hyponatremia (serum sodium less than 130 mEq/L) or with serum creatinine greater than 1.6 mg/dL, therapy should be initiated at 2.5 mg daily under close medical supervision",
+      "verbatim": true,
+      "proposed": "moderate warning",
+      "warning": "If blood creatinine is above 1.6 mg/dL: label starts at 2.5 mg in heart failure",
+      "counting_note": "60 in these words; 8 labels, mostly oral solution, word it 'the recommended initial dose is 2.5 mg once daily'"
+    }
+  ]
+}

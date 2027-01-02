@@ -36,7 +36,7 @@ salt, and a rivaroxaban line about children. Rosiglitazone was not on openFDA, a
 | canagliflozin | rank | INVOKANA is not recommended for use to improve glycemic control in patients with type 2 diabetes mellitus with an eGFR less than 30 mL/min/1.73 m 2 . | 5 of 5 |
 | ertugliflozin | withhold | Use of STEGLATRO is not recommended in patients with an estimated glomerular filtration rate (eGFR) less than 45 mL/min/1.73 m 2 . | 1 of 1 |
 | exenatide | rank | Exenatide is not recommended in patients with severe renal impairment (creatinine clearance <30 mL/min) or end-stage renal disease and should be used with caution in patients with renal transplantation [see Use in Specific Populations (8.6) ] . | 2 of 2 |
-| acarbose | rank | Therefore, treatment of these patients with acarbose tablets is not recommended. | 7 of 7 |
+| acarbose | withhold | Therefore, treatment of these patients with acarbose tablets is not recommended. | 7 of 7 |
 | dabigatran | rank | EU product information section 4.3: contraindicated in adults with severe renal impairment (CrCL < 30 mL/min). US label: CrCl 15-30, 75 mg twice daily for atrial fibrillation; for clots at CrCl <= 30, dosing recommendations cannot be provided | see judgement call 3 |
 
 **Withhold:** calcium-carbonate, sodium-alginate, valsartan, spironolactone, vildagliptin, gliclazide.
@@ -53,6 +53,9 @@ salt, and a rivaroxaban line about children. Rosiglitazone was not on openFDA, a
 Withhold ertugliflozin, dapagliflozin (limit 45) and metformin (starting not recommended at 30-45). The limit falls
 inside DQF's moderate band, so DQF cannot tell which side the patient is on. The reason shown must say that,
 not "safety unknown".
+
+Added the same day: acarbose is withheld too. Its limit is a creatinine of 2 mg/dL, which may fall inside moderate
+depending on age and sex. See `creatinine_limits_APPROVED.md`.
 
 ## Measured effect
 In memory, 156 queries per kidney level, 624 in all. No drug is added and no remaining drug changes order.

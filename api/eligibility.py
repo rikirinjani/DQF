@@ -249,6 +249,9 @@ REN_RESTRICTED = {
 }
 # The limit falls INSIDE the moderate band, so which side the patient is on is unknown.
 REN_LIMIT_INSIDE_MODERATE = {v for v in REN_RESTRICTED if "45" in v}
+# A creatinine limit: whether it falls inside moderate depends on age and sex, and sex is not
+# asked (user approval 2027-01-02, rag-queries/curation/creatinine_limits_APPROVED.md).
+REN_LIMIT_MAYBE_MODERATE = {"serum creatinine above 2 mg/dL: not recommended (label)"}
 REN_UNKNOWN = {
     None,
     "severe impairment: not established (label)",
@@ -269,7 +272,7 @@ def _rule_renal_restricted(drug, patient):
     level = patient.get("renal_function", "normal")
     raw = drug.get("renal_safety")
     if level == "moderate":
-        return None if raw in REN_LIMIT_INSIDE_MODERATE else False
+        return None if raw in REN_LIMIT_INSIDE_MODERATE | REN_LIMIT_MAYBE_MODERATE else False
     if level != "severe":
         return False
     if raw in REN_UNKNOWN or raw not in REN_KNOWN:
@@ -281,7 +284,8 @@ def _renal_detail(drug, patient):
     """Why the kidney rule fired, in words a reader can use."""
     raw = drug.get("renal_safety") or "no kidney information stored"
     if patient.get("renal_function") == "moderate":
-        return "limit falls inside moderate (30-59): " + raw
+        verb = "may fall" if raw in REN_LIMIT_MAYBE_MODERATE else "falls"
+        return f"limit {verb} inside moderate (30-59): {raw}"
     return raw
 
 

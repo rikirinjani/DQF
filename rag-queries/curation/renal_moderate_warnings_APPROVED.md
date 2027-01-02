@@ -66,7 +66,7 @@ and that warning took the last place. It is now always shown.
 - apixaban: its limit is a blood creatinine value plus age or weight.
 - dabigatran: lower dose only together with certain other drugs. Its stored rule is the European one.
 - dulaglutide, liraglutide: older labels advised caution when raising the dose; the current ones dropped it.
-- cimetidine, and lisinopril, enalapril, trandolapril, nebivolol, lovastatin: the instruction starts at severe or 30.
+- cimetidine, and lisinopril, trandolapril, nebivolol, lovastatin: the instruction starts at severe or 30.
 - insulins: closer glucose checks, no dose figure. Water tablets: general caution, no dose.
 - exenatide: the twice-daily labels (Byetta and its generic) start at 30. The weekly product was not on openFDA, so it is unchecked.
 - vildagliptin, gliclazide, sodium alginate, rosiglitazone: no US label found.
@@ -75,6 +75,10 @@ and that warning took the last place. It is now always shown.
 - Acarbose is not recommended above creatinine 2 mg/dL. Some moderate patients are above that, and DQF ranks it there.
 - Pitavastatin and canagliflozin have dose caps at moderate, so their stored effect may come from a dose not allowed.
 - Edoxaban should not be used for atrial fibrillation above 95 mL/min, per its label. DQF has no rule for that.
+
+## Added the same day
+Enalapril, the 23rd warning: "If blood creatinine is above 1.6 mg/dL: label starts at 2.5 mg in heart failure". See
+`creatinine_limits_APPROVED.md`. Acarbose, listed above, is now withheld at moderate.
 
 ## Checked after applying
 - Mac gate PASS: 9 suites, indication gate 82/82 (three new tests), fingerprint `13c9ab35` in both gate copies.

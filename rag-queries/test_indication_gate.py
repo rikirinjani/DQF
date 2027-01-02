@@ -1448,7 +1448,7 @@ def test_moderate_kidney_warnings_match_the_approved_table():
     path = Path(__file__).parent / "curation" / "renal_moderate_warnings_APPROVED.json"
     want = {o["id"]: o["warning"] for o in json.load(open(path, encoding="utf-8"))["drugs"]}
     have = {d["id"]: d["renal_moderate_warning"] for d in server.drugs if "renal_moderate_warning" in d}
-    assert have == want and len(want) == 22
+    assert have == want and len(want) == 23
     assert not {"linagliptin", "valsartan"} & set(have)
     for d in server.drugs:
         bare = {k: v for k, v in d.items() if k != "renal_moderate_warning"}
@@ -1459,6 +1459,19 @@ def test_moderate_kidney_warnings_match_the_approved_table():
                 added = [want[d["id"]]] if level == "moderate" and d["id"] in want else []
                 assert [c for c in got if c not in before] == added, (d["id"], level, got)
                 assert [c for c in got if c not in added] == before, (d["id"], level)
+
+
+def test_acarbose_creatinine_limit_withholds_at_moderate():
+    """Creatinine is not asked for, so moderate is unknown, and the reason says "may"."""
+    for cls in ("any", "Diabetes"):
+        for level, key in (("mild", None), ("moderate", "eligible_unranked"), ("severe", "excluded")):
+            res = asyncio.run(server.query_drugs(_req(renal_function=level, drug_class=cls)))
+            assert ("acarbose" in {r["id"] for r in res["results"]}) == (key is None), (cls, level)
+            if key:
+                row = next(r for r in res[key] if r["id"] == "acarbose")
+                text = next(r["detail"] for r in row["reasons"] if r["rule"] == "renal_restricted")
+                want = "serum creatinine above 2 mg/dL: not recommended (label)"
+                assert text == ("limit may fall inside moderate (30-59): " if level == "moderate" else "") + want
 
 
 def test_moderate_kidney_warning_reaches_both_answers():
