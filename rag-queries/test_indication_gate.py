@@ -408,7 +408,7 @@ PREG_CD_IDS = {
 # (8.6), hand-adjudicated in label_sourcing_hepatic_mapped11. It is the only
 # gate change in that batch -- the other three PPIs became bare "caution".
 HEP_RESTRICTED_IDS = {
-    "apixaban", "canagliflozin", "doxazosin", "edoxaban", "ertugliflozin",
+    "apixaban", "canagliflozin", "celecoxib", "doxazosin", "edoxaban", "ertugliflozin",
     "rabeprazole", "rivaroxaban",
 }
 # Labels that name MODERATE impairment as well as severe (user decision 2026-12-31).
@@ -1268,6 +1268,48 @@ def test_pregnancy_warning_wording_and_cap():
         got = _preg_concerns(BY_ID[i], "second_trimester")
         generic += any(c.startswith("Pregnancy caution") for c in got)
     assert generic == 4, generic
+
+
+def test_celecoxib_halve_dose_at_moderate():
+    """Label: halve the dose at moderate, not recommended at severe. Sourcing the
+    severe half must not make celecoxib look safer at moderate than "caution" did."""
+    drug = BY_ID["celecoxib"]
+    text = "Moderate liver impairment: label says halve the dose"
+    assert set(server.HEP_MODERATE_DOSE_CONCERNS) <= eligibility.HEP_RESTRICTED
+    assert drug["hepatic_safety"] in server.HEP_MODERATE_DOSE_CONCERNS
+    plain = dict(drug, hepatic_safety="caution")
+    for level in ("normal", "mild", "moderate"):
+        args = ("low", "low", "normal", 45, "not_pregnant", "no", level)
+        assert server._compute_safety(drug, *args) == server._compute_safety(plain, *args), level
+    scores = dict.fromkeys(("target", "selectivity", "efficacy", "safety", "convenience", "pk"), 1.0)
+    # Every other risk switched on: the dose instruction must survive the 4-item cap.
+    for preg in ("not_pregnant", "first_trimester"):
+        for level in ("normal", "mild", "moderate"):
+            got = server._generate_concerns(
+                drug, scores, "high", "high", "severe", "acute", preg, "yes", level)
+            assert (text in got) is (level == "moderate"), (preg, level, got)
+
+
+def test_organ_risk_warnings_are_never_hidden():
+    """The 4-item cap may drop dosing and efficacy notes, never a warning about the
+    patient's own GI, CV, renal or hepatic risk. Every other risk is switched on."""
+    liver = 0
+    for i, d in sorted(BY_ID.items()):
+        scores = dict.fromkeys(("target", "selectivity", "efficacy", "safety", "convenience", "pk"), 1.0)
+        for preg in ("not_pregnant", "first_trimester", "third_trimester"):
+            got = server._generate_concerns(
+                d, scores, "high", "high", "severe", "inflammatory", preg, "yes", "moderate")
+            l3, want = d["l3_systems"], set()
+            if d["class"] == "NSAID":
+                want |= {t for t, k, n in (("GI risk", "gi_risk", 2), ("CV risk", "cv_risk", 2),
+                                           ("Renal risk", "renal_risk", 1)) if server._num(l3.get(k)) >= n}
+            if d["class"] == "Mucosal Protectant":
+                want.add("Aluminum toxicity (CKD)")
+            if d.get("hepatic_safety") == "caution":
+                want.add("Caution in hepatic impairment")
+                liver += 1
+            assert want <= set(got), (i, preg, want - set(got))
+    assert liver, "no caution-grade drug was tested"
 
 
 if __name__ == "__main__":

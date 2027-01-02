@@ -1,0 +1,25 @@
+diff --git a/api/server.py b/api/server.py
+index 9cdd0e9..a29140c 100644
+--- a/api/server.py
++++ b/api/server.py
+@@ -681,7 +681,7 @@ HEP_MODERATE_DOSE_CONCERNS = {
+ 
+ 
+ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type, pregnancy_status, lactation, hepatic_function):
+-    """Generate 1–4 bullet-point concerns from drug data + patient risk."""
++    """Concerns from drug data + patient risk: at most 4, unless more are critical."""
+     concerns = []
+     l3 = drug["l3_systems"]
+     pk = drug["l2_pk"]
+@@ -795,7 +795,10 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
+     # truncation: they are emitted verbatim at the FRONT of the list, ahead
+     # of the [:4] display cap applied to the advisory remainder.
+     _CRITICAL_MARKERS = ("Contraindicated", "Avoid in", "Avoid while",
+-                         "Pregnancy caution")
++                         "Pregnancy caution",
++                         # The patient's own organ risks: never hidden, even past 4 items.
++                         "GI risk", "CV risk", "Renal risk", "Aluminum toxicity",
++                         "Caution in hepatic impairment")
+     critical = [c for c in concerns if any(c.startswith(m) for m in _CRITICAL_MARKERS)
+                 or c in PREG_LABEL_CONCERNS.values()
+                 or c in HEP_MODERATE_DOSE_CONCERNS.values()]

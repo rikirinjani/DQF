@@ -81,7 +81,14 @@ PY_EXE = "./.venv/bin/python"
 # in moderate and severe hepatic impairment, so severe goes from withheld to excluded. This
 # grid has NO moderate level: edoxaban and rivaroxaban at moderate are held only by
 # test_indication_gate.py. See rag-queries/curation/hepatic_moderate_two_drugs_APPROVED.json.
-EXPECTED_GRID = "247d3247d94f2dfcdc1cce823766b147202e029a1e79160fe07c733fb181c2a3"
+# Re-pinned 2026-12-31, 247d3247 -> 57a82786 (user-approved): celecoxib is excluded at severe
+# hepatic impairment. This grid has NO moderate level and hashes the same for a value that
+# would RAISE celecoxib there; test_celecoxib_halve_dose_at_moderate holds that part.
+# See rag-queries/curation/celecoxib_hepatic_APPROVED.json.
+# Re-pinned 2027-01-01, 57a82786 -> 61af90e4 (user-approved): display only. The 4-item cap no
+# longer hides a warning about the patient's own GI, CV, renal or hepatic risk. Ranks and
+# scores identical over 384 profiles. See rag-queries/curation/hidden_warnings_APPROVED.json.
+EXPECTED_GRID = "61af90e495fb0f8d543f2fba484da686bd7f76c0c3394ee0d3140ee3466ecba1"
 SUITES = ["rag-queries/test_indication_gate.py", "rag-queries/test_scorer_hardening.py",
           "rag-queries/test_anticoagulant_scorer.py", "rag-queries/test_merge_lock.py",
           "rag-queries/test_typed_evidence.py", "rag-queries/test_caption_recovery.py", "rag-queries/validate_caption_recovery.py", "rag-queries/smoke_audit_fixes.py",

@@ -1,0 +1,228 @@
+{
+ "status": "APPROVED by the user 2026-12-31 (arm T) and APPLIED to the working tree.",
+ "stored": "caution",
+ "label": "In patients with moderate hepatic impairment (Child-Pugh Class B), reduce the dose by 50%. The use of celecoxib capsules in patients with severe hepatic impairment is not recommended (2.7; both statements in 8 of 8 labels read, newest 2026-12-24)",
+ "arms": {
+  "V": "existing value 'severe impairment: not recommended (label)'. REJECTED: loses the penalty and the liver warning at moderate, so celecoxib rises in the ranking there",
+  "N": "new combined value, scored and worded as caution below severe",
+  "T": "as N, but the moderate warning is the dose instruction and is protected from the 4-item cap"
+ },
+ "measured_by": "measurement/measure_celecoxib_hepatic.py on the Mac, base bdfd6e5; 512 profiles; reproduces pin 247d3247 and restores",
+ "measured": {
+  "V": {
+   "grid": "57a82786b28a7c08d289e29e734c5c1878e2c18bb5414aeccd9c7c38f1aaf216",
+   "celecoxib": {
+    "normal": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "mild": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "moderate": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0,
+      0.5,
+      1.0
+     ],
+     "rank_improved": 62,
+     "liver_warning_shown_before_after": [
+      120,
+      0
+     ]
+    },
+    "severe": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->EXCLUDED": 128
+     },
+     "safety_change": [],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      120,
+      0
+     ]
+    }
+   },
+   "other_drugs_changed": 0,
+   "moderate_lines_displaced": {
+    "Caution in hepatic impairment": 120
+   }
+  },
+  "N": {
+   "grid": "57a82786b28a7c08d289e29e734c5c1878e2c18bb5414aeccd9c7c38f1aaf216",
+   "celecoxib": {
+    "normal": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "mild": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "moderate": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      120,
+      120
+     ]
+    },
+    "severe": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->EXCLUDED": 128
+     },
+     "safety_change": [],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      120,
+      0
+     ]
+    }
+   },
+   "other_drugs_changed": 0,
+   "moderate_lines_displaced": {}
+  },
+  "T": {
+   "grid": "57a82786b28a7c08d289e29e734c5c1878e2c18bb5414aeccd9c7c38f1aaf216",
+   "celecoxib": {
+    "normal": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "mild": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      0,
+      0
+     ]
+    },
+    "moderate": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->RANKED": 128
+     },
+     "safety_change": [
+      0.0
+     ],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      120,
+      128
+     ]
+    },
+    "severe": {
+     "cases": 128,
+     "buckets": {
+      "RANKED->EXCLUDED": 128
+     },
+     "safety_change": [],
+     "rank_improved": 0,
+     "liver_warning_shown_before_after": [
+      120,
+      0
+     ]
+    }
+   },
+   "other_drugs_changed": 0,
+   "moderate_lines_displaced": {
+    "Caution in hepatic impairment": 120,
+    "Renal risk": 8
+   }
+  }
+ },
+ "pin_blind_spot": "V, N and T hash identically: the grid has no moderate level, so it cannot tell the harmful arm from the good one. Unit tests must hold it.",
+ "trade_off": "in 8 of 128 moderate profiles (high GI, CV and renal risk, pregnant) the liver line displaces 'Renal risk', because more than four real warnings compete for four slots",
+ "patch": "measurement/celecoxib_hepatic_PROPOSED.patch (arm T; the real code reproduces the wrapper row for row over 512 profiles)",
+ "suites_on_scratch_copy": "8 of 9 pass; 1 expected failure, test_legacy_hepatic_contraindicated_excluded, whose id list needs celecoxib",
+ "separate_finding_cap_hides_liver_warnings": {
+  "rows": 5248,
+  "warning_dropped": 576,
+  "dropped:paracetamol": 128,
+  "dropped:ibuprofen": 80,
+  "dropped:diclofenac": 80,
+  "dropped:aspirin": 80,
+  "dropped:naproxen": 48,
+  "dropped:piroxicam": 48,
+  "dropped:meloxicam": 80,
+  "dropped:celecoxib": 16,
+  "dropped:indomethacin": 16,
+  "note": "existing behaviour, not caused by this change: the 4-item cap drops 'Caution in hepatic impairment' at moderate or severe. Same defect as the pregnancy one fixed in 75b4cc3."
+ },
+ "not_run": [
+  "Kaggle"
+ ],
+ "applied_pin": "57a82786b28a7c08d289e29e734c5c1878e2c18bb5414aeccd9c7c38f1aaf216",
+ "suites_on_applied_tree": "9/9; test_indication_gate 71/71, with test_celecoxib_halve_dose_at_moderate added",
+ "negative_controls": "the new test fails with the severe-only value, without the scoring rule, and without the cap protection",
+ "mac_gate": "PASS"
+}

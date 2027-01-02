@@ -1,0 +1,144 @@
+{
+ "status": "PROPOSED 2027-01-01 - display only, measured, NOT applied. Awaiting user approval. Recommended: arm S.",
+ "problem": "the 4-item cap on concerns hides 'Caution in hepatic impairment' behind dosing and efficacy notes",
+ "arms": {
+  "H": "protect only the liver warning. REJECTED: hides 'Renal risk' in 60 rows instead of 4",
+  "S": "protect GI, CV, renal, aluminum (CKD) and liver warnings; the list may then run to 5"
+ },
+ "measured_by": "measurement/measure_hidden_warnings.py on the Mac, base bdfd6e5 plus the uncommitted celecoxib change; 384 profiles; reproduces pin 57a82786",
+ "measured": {
+  "base": {
+   "grid": "57a82786b28a7c08d289e29e734c5c1878e2c18bb5414aeccd9c7c38f1aaf216",
+   "organ_warnings_hidden": {
+    "GI risk": "0 of 1312",
+    "CV risk": "0 of 992",
+    "Renal risk": "4 of 1312",
+    "Aluminum toxicity (CKD)": "0 of 192",
+    "Caution in hepatic impairment": "312 of 4288"
+   },
+   "rows_with_a_hidden_organ_warning": 316,
+   "worst_drugs": {
+    "paracetamol": 96,
+    "ibuprofen": 40,
+    "diclofenac": 40,
+    "aspirin": 40,
+    "meloxicam": 40,
+    "naproxen": 24,
+    "piroxicam": 24,
+    "indomethacin": 8
+   },
+   "other_hidden": {
+    "Antiandrogenic effects": 192,
+    "Myopathy risk": 84,
+    "No anti-inflammatory effect": 48,
+    "Short t½ requires frequent dosing": 48,
+    "Lower efficacy": 48,
+    "High DDI burden": 8
+   },
+   "newly_hidden_vs_today": {},
+   "list_lengths": {
+    "0": 40,
+    "1": 4960,
+    "2": 6448,
+    "3": 4680,
+    "4": 2176
+   },
+   "rows_whose_list_changes": 0,
+   "only_order_changes": 0,
+   "rank_score_or_other_field_changes": 0
+  },
+  "H": {
+   "grid": "56b516612fb30c1a6c6fc4b6ec0c0fc2f06c500402955611d3ca93e58f3abc04",
+   "organ_warnings_hidden": {
+    "GI risk": "0 of 1312",
+    "CV risk": "0 of 992",
+    "Renal risk": "60 of 1312",
+    "Aluminum toxicity (CKD)": "0 of 192",
+    "Caution in hepatic impairment": "0 of 4288"
+   },
+   "rows_with_a_hidden_organ_warning": 60,
+   "worst_drugs": {
+    "ibuprofen": 8,
+    "diclofenac": 8,
+    "aspirin": 8,
+    "indomethacin": 8,
+    "naproxen": 8,
+    "piroxicam": 8,
+    "meloxicam": 8,
+    "celecoxib": 4
+   },
+   "other_hidden": {
+    "Antiandrogenic effects": 192,
+    "Short t½ requires frequent dosing": 144,
+    "Lower efficacy": 136,
+    "No anti-inflammatory effect": 120,
+    "Myopathy risk": 84,
+    "High DDI burden": 8
+   },
+   "newly_hidden_vs_today": {
+    "No anti-inflammatory effect": 72,
+    "Short t½ requires frequent dosing": 96,
+    "Lower efficacy": 88,
+    "Renal risk": 56
+   },
+   "list_lengths": {
+    "0": 40,
+    "1": 4960,
+    "2": 6448,
+    "3": 4680,
+    "4": 2176
+   },
+   "rows_whose_list_changes": 4224,
+   "only_order_changes": 3912,
+   "rank_score_or_other_field_changes": 0
+  },
+  "S": {
+   "grid": "61af90e495fb0f8d543f2fba484da686bd7f76c0c3394ee0d3140ee3466ecba1",
+   "organ_warnings_hidden": {
+    "GI risk": "0 of 1312",
+    "CV risk": "0 of 992",
+    "Renal risk": "0 of 1312",
+    "Aluminum toxicity (CKD)": "0 of 192",
+    "Caution in hepatic impairment": "0 of 4288"
+   },
+   "rows_with_a_hidden_organ_warning": 0,
+   "worst_drugs": {},
+   "other_hidden": {
+    "Antiandrogenic effects": 192,
+    "Short t½ requires frequent dosing": 144,
+    "Lower efficacy": 136,
+    "No anti-inflammatory effect": 120,
+    "Myopathy risk": 84,
+    "High DDI burden": 8
+   },
+   "newly_hidden_vs_today": {
+    "No anti-inflammatory effect": 72,
+    "Short t½ requires frequent dosing": 96,
+    "Lower efficacy": 88
+   },
+   "list_lengths": {
+    "0": 40,
+    "1": 4960,
+    "2": 6448,
+    "3": 4680,
+    "4": 2116,
+    "5": 60
+   },
+   "rows_whose_list_changes": 4808,
+   "only_order_changes": 4492,
+   "rank_score_or_other_field_changes": 0
+  }
+ },
+ "new_pin_if_applied": "61af90e495fb0f8d543f2fba484da686bd7f76c0c3394ee0d3140ee3466ecba1",
+ "patch": "measurement/hidden_warnings_PROPOSED.patch (needs the celecoxib change underneath)",
+ "display": "api/query-tool.html renders every item, with no limit of its own (read, not viewed in a browser)",
+ "not_covered": [
+  "fixed drug notes can still be hidden: Myopathy risk (84 rows), Antiandrogenic effects (192), High DDI burden (8), the same as today",
+  "mild hepatic impairment shows no liver warning at all unless the drug is contraindicated; unchanged"
+ ],
+ "not_run": [
+  "full gate with the change applied",
+  "Kaggle"
+ ],
+ "suites_on_scratch_copy": "9 of 9 pass with no test changes (validate_caption_recovery first failed only because the scratch copy lacked its raw input files; it passes with them). No test covers this behaviour yet; one is to be written."
+}

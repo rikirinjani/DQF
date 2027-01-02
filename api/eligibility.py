@@ -130,6 +130,7 @@ HEP_KNOWN = {
     "caution - effect may be increased (label)",
     "severe impairment: not recommended (label)",
     "moderate/severe impairment: not recommended (label)",
+    "halve dose in moderate, not recommended in severe impairment (label)",
 }
 
 
@@ -169,6 +170,7 @@ PREG_RESTRICTED_THIRD_TRI = {"C/D", "caution - discontinue before delivery (labe
 HEP_RESTRICTED = {
     "severe impairment: not recommended (label)",
     "moderate/severe impairment: not recommended (label)",
+    "halve dose in moderate, not recommended in severe impairment (label)",
 }
 # Values whose label names moderate impairment too. Keyed on the value: widening the
 # level guard instead would withhold every HEP_UNKNOWN drug at moderate.

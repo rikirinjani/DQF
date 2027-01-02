@@ -308,7 +308,7 @@ def _compute_safety(drug, gi_risk, cv_risk, renal_function, age, pregnancy_statu
         hep = drug.get("hepatic_safety", "safe")
         if hep == "contraindicated":
             penalty = 6 if hepatic_function in ("moderate", "severe") else 3
-        elif hep == "caution":
+        elif hep == "caution" or hep in HEP_MODERATE_DOSE_CONCERNS:
             penalty = 2 if hepatic_function in ("moderate", "severe") else 1
         elif hep == "safe":
             penalty = 0
@@ -672,8 +672,16 @@ PREG_LABEL_CONCERNS = {
 }
 
 
+# Stored values that carry a dose instruction for moderate impairment: scored as "caution",
+# shown as the instruction itself. Severe is the gate's (eligibility.HEP_RESTRICTED).
+HEP_MODERATE_DOSE_CONCERNS = {
+    "halve dose in moderate, not recommended in severe impairment (label)":
+        "Moderate liver impairment: label says halve the dose",
+}
+
+
 def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type, pregnancy_status, lactation, hepatic_function):
-    """Generate 1–4 bullet-point concerns from drug data + patient risk."""
+    """Concerns from drug data + patient risk: at most 4, unless more are critical."""
     concerns = []
     l3 = drug["l3_systems"]
     pk = drug["l2_pk"]
@@ -778,6 +786,8 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
         hep = drug.get("hepatic_safety", "safe")
         if hep == "contraindicated":
             concerns.append("Contraindicated in liver disease")
+        elif hep in HEP_MODERATE_DOSE_CONCERNS and hepatic_function == "moderate":
+            concerns.append(HEP_MODERATE_DOSE_CONCERNS[hep])
         elif hep == "caution" and hepatic_function in ("moderate", "severe"):
             concerns.append("Caution in hepatic impairment")
 
@@ -785,9 +795,13 @@ def _generate_concerns(drug, scores, gi_risk, cv_risk, renal_function, pain_type
     # truncation: they are emitted verbatim at the FRONT of the list, ahead
     # of the [:4] display cap applied to the advisory remainder.
     _CRITICAL_MARKERS = ("Contraindicated", "Avoid in", "Avoid while",
-                         "Pregnancy caution")
+                         "Pregnancy caution",
+                         # The patient's own organ risks: never hidden, even past 4 items.
+                         "GI risk", "CV risk", "Renal risk", "Aluminum toxicity",
+                         "Caution in hepatic impairment")
     critical = [c for c in concerns if any(c.startswith(m) for m in _CRITICAL_MARKERS)
-                or c in PREG_LABEL_CONCERNS.values()]
+                or c in PREG_LABEL_CONCERNS.values()
+                or c in HEP_MODERATE_DOSE_CONCERNS.values()]
     advisory = [c for c in concerns if c not in critical]
     return (critical + advisory[:max(0, 4 - len(critical))])
 
